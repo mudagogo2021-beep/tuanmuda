@@ -17,3 +17,7 @@ Append one object to the array in `projects.json`:
 Keep the JSON valid: commas between entries, no trailing comma.
 Preview locally with `python3 -m http.server`, because `fetch` won't work from `file://`.
 The old static page is kept as `index.old.html`.
+
+## Library
+
+The public research library (generated from `library/items.json`) lives at [`library/`](library/). Use `python3 library/tools/libctl.py` to add or update items and regenerate pages. See `library/README.md`. Do not merge until Muda has reviewed screenshots.
