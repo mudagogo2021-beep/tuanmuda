@@ -1,0 +1,5 @@
+
+# Python cache
+library/tools/__pycache__/
+**/__pycache__/
+*.pyc

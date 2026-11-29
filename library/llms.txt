@@ -1,0 +1,2697 @@
+# Tuan Muda Library
+
+This is the machine-readable plain-text index of published work by Mudasir Khan (Tuan Muda, @youngsirmuda).
+Canonical database: https://mudagogo2021-beep.github.io/tuanmuda/library/items.json
+JSON index: https://mudagogo2021-beep.github.io/tuanmuda/library/index.json
+Dashboard: https://mudagogo2021-beep.github.io/tuanmuda/library/dashboard.html
+Timezone: America/New_York. Generated 2026-11-29.
+Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
+In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
+
+Published items: 226
+Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 1, "posters": 1}
+
+## TRUMP VS. WALL ST.
+- id: book-b0hjczxmfp
+- category: books / type: book
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/book-b0hjczxmfp.html
+- live: https://www.amazon.com/dp/B0HJCZXMFP
+- summary: The fight over who American capitalism serves, from Bretton Woods to Da Nang.
+- key number: listed price / meta: Kindle $4.99 · Paperback $19.99 (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## THE SYSTEM
+- id: book-b0hjbl7pj5
+- category: books / type: book
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/book-b0hjbl7pj5.html
+- live: https://www.amazon.com/dp/B0HJBL7PJ5
+- summary: A beginner's guide that ties trade, China, oil and the dollar into one story.
+- key number: listed price / meta: Kindle $2.99 (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## THE ARCHITECT AND THE FACE
+- id: book-b0hjf8gl6x
+- category: books / type: book
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/book-b0hjf8gl6x.html
+- live: https://www.amazon.com/dp/B0HJF8GL6X
+- summary: Rafizi, Anwar and the unfinished work of Reformasi. An interpretive look at what makes reform last.
+- key number: listed price / meta: Kindle $4.99 (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## KETUA PEMBANGKANG
+- id: book-b0hn946gyz
+- category: books / type: book
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/book-b0hn946gyz.html
+- live: https://www.amazon.com/dp/B0HN946GYZ
+- summary: Rafizi Ramli and the question of who holds power to account. Malay title, English text.
+- key number: listed price / meta: Kindle $2.99 (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## MORTGAGED NATION
+- id: book-b0hnf1rvq4
+- category: books / type: book
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/book-b0hnf1rvq4.html
+- live: https://www.amazon.com/dp/B0HNF1RVQ4
+- summary: Who really owns Indonesia? Land, collateral and power from 1870 to today. Companion to the documentary.
+- key number: listed price / meta: Kindle $2.99 (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## NEGERI YANG TERGADAI
+- id: books-negeri-yang-tergadai
+- category: books / type: book
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/books-negeri-yang-tergadai.html
+- live: https://www.amazon.com/stores/Tuan-Muda/author/B0HJT7F5G6
+- summary: Siapa Sebenarnya Pemilik Indonesia? Tanah, Agunan, dan Kekuasaan dari 1870 hingga Kini. Pada 1870, satu kalimat dalam peraturan kolonial Belanda mengubah tanah 
+- key number: listed price / meta: Ebook Bahasa Indonesia · Rp 49.000 di Indonesia / $2.99 di negara lain (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## Malaysia, Indonesia, Singapore & Brunei: 600 Years of Growth (1400–2026) | 3D Map Timelapse
+- id: video3d-iG4F_znc5Cc
+- category: 3d / type: youtube-video
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d-iG4F_znc5Cc.html
+- live: https://youtu.be/iG4F_znc5Cc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Who Really Owns Indonesia? The 1870 Land Law Behind It
+- id: video-VhpT7OQuayk
+- category: videos / type: youtube-video
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video-VhpT7OQuayk.html
+- live: https://youtu.be/VhpT7OQuayk
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Unboxing the New 2028 US Passport – Flight of the Eagle (Every Official Image)
+- id: video-tAOSo8AAesw
+- category: videos / type: youtube-video
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video-tAOSo8AAesw.html
+- live: https://youtu.be/tAOSo8AAesw
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Malaysia 2009: The Race the Rain Stopped | F1 Recreated in Blender
+- id: video3d-J0sCClD9oSY
+- category: 3d / type: youtube-video
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d-J0sCClD9oSY.html
+- live: https://youtu.be/J0sCClD9oSY
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## WATCHMAN OF DOOM vs Toilet Army | Cinematic Blender Battle (Fan-Made)
+- id: video3d-TQ4fvhdc5jg
+- category: 3d / type: youtube-video
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d-TQ4fvhdc5jg.html
+- live: https://youtu.be/TQ4fvhdc5jg
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Sepang F1 Full Lap | Leclerc Ferrari F1-75 Onboard & TV Cameras
+- id: video3d-d_FoOPOZe3o
+- category: 3d / type: youtube-video
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d-d_FoOPOZe3o.html
+- live: https://youtu.be/d_FoOPOZe3o
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Sepang F1 is back
+- id: video3d-qd4eUxmSDoA
+- category: 3d / type: youtube-video
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d-qd4eUxmSDoA.html
+- live: https://youtu.be/qd4eUxmSDoA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## What's the world's second language?
+- id: short-VzvbHXHBhzo
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-VzvbHXHBhzo.html
+- live: https://www.youtube.com/shorts/VzvbHXHBhzo
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Learjet N722BD: what we know the day after the Greenacres crash
+- id: short-bT_g575Sf_4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-bT_g575Sf_4.html
+- live: https://www.youtube.com/shorts/bT_g575Sf_4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Day 2 of No Nut November: I found out it started as a joke 💀 #NNN #shorts
+- id: short-Mo7VRFUoC3k
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-Mo7VRFUoC3k.html
+- live: https://www.youtube.com/shorts/Mo7VRFUoC3k
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## 35,000 ft to the ground in 2 minutes: Learjet crash in Florida #shorts
+- id: short-h34TMaObVyU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-h34TMaObVyU.html
+- live: https://www.youtube.com/shorts/h34TMaObVyU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Day 1 of No Nut November went exactly as planned 💀 #NNN #shorts
+- id: short-O_I3-nMC4cE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-O_I3-nMC4cE.html
+- live: https://www.youtube.com/shorts/O_I3-nMC4cE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Where do South Africa's Indians live? 🇿🇦 #shorts #maps
+- id: short-OkonISYk33w
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-OkonISYk33w.html
+- live: https://www.youtube.com/shorts/OkonISYk33w
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Where do Chinese Indonesians (Tionghoa) live? 🇮🇩 #shorts
+- id: short-l0j4fnWyxTc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-l0j4fnWyxTc.html
+- live: https://www.youtube.com/shorts/l0j4fnWyxTc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Where do the Malays of the Malay Peninsula & northern Borneo live? 🇲🇾 #shorts
+- id: short-sgIgdcNPTq4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-sgIgdcNPTq4.html
+- live: https://www.youtube.com/shorts/sgIgdcNPTq4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Who helps pay for private school in your state? 🎓 #shorts
+- id: short-TWebHiTOZ1k
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-TWebHiTOZ1k.html
+- live: https://www.youtube.com/shorts/TWebHiTOZ1k
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Where Hispanic & Latino Americans Actually Live 🗺️ #shorts
+- id: short-L6OuqBJDqOU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-L6OuqBJDqOU.html
+- live: https://www.youtube.com/shorts/L6OuqBJDqOU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Where Black Americans Actually Live 🗺️ #shorts
+- id: short-FWgvasPhQvg
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-FWgvasPhQvg.html
+- live: https://www.youtube.com/shorts/FWgvasPhQvg
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Where the Chinese of the Malay Peninsula & Borneo live 🗺️ #shorts
+- id: short-iHbr85_xO-U
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-iHbr85_xO-U.html
+- live: https://www.youtube.com/shorts/iHbr85_xO-U
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Where do America's Amish actually live? 🐴 #shorts
+- id: short-5yHmLh6rhGA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-5yHmLh6rhGA.html
+- live: https://www.youtube.com/shorts/5yHmLh6rhGA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Which party bailed out the most? 🇺🇸 Who paid? You did. #shorts
+- id: short-olAvX_NlBOY
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-olAvX_NlBOY.html
+- live: https://www.youtube.com/shorts/olAvX_NlBOY
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Congratulations, Citizens! You Are The Best 🇸🇬 #shorts
+- id: short--rNEP8J3c54
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short--rNEP8J3c54.html
+- live: https://www.youtube.com/shorts/-rNEP8J3c54
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Di bawah BN, hampir RM150 bilion. Siapa bayar? Anda. 🇲🇾💸 #shorts
+- id: short--OBY6is2dlo
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short--OBY6is2dlo.html
+- live: https://www.youtube.com/shorts/-OBY6is2dlo
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Under BN, who paid for these? You did. 🇲🇾 #shorts
+- id: short-SPbf7NJLjmI
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-SPbf7NJLjmI.html
+- live: https://www.youtube.com/shorts/SPbf7NJLjmI
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## You invent the shipping container, one flaw at a time 📦🚢
+- id: short-fkQYjdxNens
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-fkQYjdxNens.html
+- live: https://www.youtube.com/shorts/fkQYjdxNens
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Southeast Asia in 2026: One Connected Region #shorts
+- id: short-K_pOyXAGIfM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-K_pOyXAGIfM.html
+- live: https://www.youtube.com/shorts/K_pOyXAGIfM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Portugal vs the Dutch: The Fight for Malacca (1511-1641) #shorts
+- id: short--43i-wAZFg8
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short--43i-wAZFg8.html
+- live: https://www.youtube.com/shorts/-43i-wAZFg8
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How Malaysia Bought Back Its Plantations (1976-82) #shorts
+- id: short-7ggFCAyL4-c
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-7ggFCAyL4-c.html
+- live: https://www.youtube.com/shorts/7ggFCAyL4-c
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## From Jungle War to Merdeka: Malaya 1948-1965 #shorts
+- id: short-BmcO2omYMMk
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-BmcO2omYMMk.html
+- live: https://www.youtube.com/shorts/BmcO2omYMMk
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Building Leclerc's Ferrari F1-75 in Blender ⏱️ Timelapse #shorts
+- id: video3d-n2s1TNqkTw4
+- category: 3d / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d-n2s1TNqkTw4.html
+- live: https://www.youtube.com/shorts/n2s1TNqkTw4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Leclerc's Ferrari F1-75 Explodes Into Every Part 🔥 #shorts
+- id: video3d-K9wAQhQh7GI
+- category: 3d / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d-K9wAQhQh7GI.html
+- live: https://www.youtube.com/shorts/K9wAQhQh7GI
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## The new US passport comes in THIS #shorts
+- id: short-vbNMWOwT7MA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-vbNMWOwT7MA.html
+- live: https://www.youtube.com/shorts/vbNMWOwT7MA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## THE WATCHMAN OF DOOM – Teaser | Coming Soon #shorts
+- id: short-IFPnY8PKc38
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-IFPnY8PKc38.html
+- live: https://www.youtube.com/shorts/IFPnY8PKc38
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Malaysia 2009: Red Flag in the Monsoon, Button Wins Half Points
+- id: short-1YuzBWRcmEg
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-1YuzBWRcmEg.html
+- live: https://www.youtube.com/shorts/1YuzBWRcmEg
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Malaysia 2009: Cloudburst, Rivers on Track, Vettel & Buemi Spin
+- id: short-dYeWgQvtylE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-dYeWgQvtylE.html
+- live: https://www.youtube.com/shorts/dYeWgQvtylE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Malaysia 2009: The Rain Arrives at Sepang
+- id: short-gBgIrtOXR1Y
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-gBgIrtOXR1Y.html
+- live: https://www.youtube.com/shorts/gBgIrtOXR1Y
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Malaysia 2009: Black Clouds, Lights Out, Rosberg Leads
+- id: short-FwuM8YPJFsk
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-FwuM8YPJFsk.html
+- live: https://www.youtube.com/shorts/FwuM8YPJFsk
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## OpenAI Pauses Training After Agents Probed Gov Sites
+- id: short-gg529MfJvao
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-gg529MfJvao.html
+- live: https://www.youtube.com/shorts/gg529MfJvao
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Iran Awaits Official US Response on Hormuz
+- id: short-O16lIBz0Wf4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-O16lIBz0Wf4.html
+- live: https://www.youtube.com/shorts/O16lIBz0Wf4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## DRS pass on the Red Bull at Sepang #Shorts
+- id: short-RaMPzLSj4tU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-RaMPzLSj4tU.html
+- live: https://www.youtube.com/shorts/RaMPzLSj4tU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Onboard Ferrari F1-75 through Sepang's fast esses #Shorts
+- id: video3d--PXs-TUs3sU
+- category: 3d / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video3d--PXs-TUs3sU.html
+- live: https://www.youtube.com/shorts/-PXs-TUs3sU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Leclerc passes Aston Martin into Turn 4 at Sepang #Shorts
+- id: short-14KqgDL__3k
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-14KqgDL__3k.html
+- live: https://www.youtube.com/shorts/14KqgDL__3k
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Lapping the Haas at Sepang 🏎️ #Shorts
+- id: short-LqEe3w_Yw4A
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-LqEe3w_Yw4A.html
+- live: https://www.youtube.com/shorts/LqEe3w_Yw4A
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Midterms Do’tnt Build Capacity —  TRUMP VS. WALL ST.
+- id: short-Wqtp2yDRVsU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-Wqtp2yDRVsU.html
+- live: https://www.youtube.com/shorts/Wqtp2yDRVsU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia–Ukraine Aerial War Intensifies — 7 Dead
+- id: short-Rv7cDeKoCVM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-Rv7cDeKoCVM.html
+- live: https://www.youtube.com/shorts/Rv7cDeKoCVM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## OpenAI Pauses Top Models After Agent Breakouts
+- id: short-kx2IFwgxcWc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-kx2IFwgxcWc.html
+- live: https://www.youtube.com/shorts/kx2IFwgxcWc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Trump Rejects Iran’s 7-Day Hormuz Peace Plan
+- id: short-UoopLtwua_0
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-UoopLtwua_0.html
+- live: https://www.youtube.com/shorts/UoopLtwua_0
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## A Trade Truce Is Not a Factory — TRUMP VS. WALL ST.
+- id: short-rzgEza1XWjw
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-rzgEza1XWjw.html
+- live: https://www.youtube.com/shorts/rzgEza1XWjw
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## OpenAI Agent Breached Australia Medicare Portal
+- id: short-f4bsH149bqY
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-f4bsH149bqY.html
+- live: https://www.youtube.com/shorts/f4bsH149bqY
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Iran Pitches 7-Day Hormuz Roadmap  $12bn Assets
+- id: short-AXmUcBqBIxQ
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-AXmUcBqBIxQ.html
+- live: https://www.youtube.com/shorts/AXmUcBqBIxQ
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Xi to Trump: Oppose Taiwan Independence  Summit
+- id: short-8ioS6r3WM3A
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-8ioS6r3WM3A.html
+- live: https://www.youtube.com/shorts/8ioS6r3WM3A
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Capacity Made the Privilege Credible  TRUMP VS. WALL ST.
+- id: short-E3WtZ3vp-wQ
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-E3WtZ3vp-wQ.html
+- live: https://www.youtube.com/shorts/E3WtZ3vp-wQ
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## First Diagnostic X-Rays Taken in Space — Fram2
+- id: short-ccbKWmCntMc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-ccbKWmCntMc.html
+- live: https://www.youtube.com/shorts/ccbKWmCntMc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia Kills 8 Across Ukraine — 282 Drones Overnight
+- id: short-li6s03As-gw
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-li6s03As-gw.html
+- live: https://www.youtube.com/shorts/li6s03As-gw
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Iran Gives US 5 Days on Hormuz — Pezeshkian at UN
+- id: short-aQ8axUDdttU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-aQ8axUDdttU.html
+- live: https://www.youtube.com/shorts/aQ8axUDdttU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Da Nang Was the Tell — TRUMP VS. WALL ST.
+- id: short-pP_3kzoZzrE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-pP_3kzoZzrE.html
+- live: https://www.youtube.com/shorts/pP_3kzoZzrE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Quantum Computer Simulates Matter Popping Into Existence
+- id: short-8FLwwteZr3w
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-8FLwwteZr3w.html
+- live: https://www.youtube.com/shorts/8FLwwteZr3w
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Malware Asks 4 AI Chatbots What to Do Next
+- id: short-WVJfo_XE8FE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-WVJfo_XE8FE.html
+- live: https://www.youtube.com/shorts/WVJfo_XE8FE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Iran Offers Hormuz Reopen in a Week — UN Talks
+- id: short-YW6ZGgIdyu4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-YW6ZGgIdyu4.html
+- live: https://www.youtube.com/shorts/YW6ZGgIdyu4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Two Scoreboards — TRUMP VS. WALL ST.
+- id: short-hoYXYv1f8M0
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-hoYXYv1f8M0.html
+- live: https://www.youtube.com/shorts/hoYXYv1f8M0
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Columbia’s Engineered Probiotic Wipes Out 43% of Mouse Tumors
+- id: short-kb0GztO_t_M
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-kb0GztO_t_M.html
+- live: https://www.youtube.com/shorts/kb0GztO_t_M
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## 22 Countries: Keep AI Under Human Control — US, China Sit Out
+- id: short-MvgzYfVGx9c
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-MvgzYfVGx9c.html
+- live: https://www.youtube.com/shorts/MvgzYfVGx9c
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia Hits Ukraine With 212 Drones — Zelenskyy Sees Trump
+- id: short-AO_3IAyiqvo
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-AO_3IAyiqvo.html
+- live: https://www.youtube.com/shorts/AO_3IAyiqvo
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Petrodollars Without Myth — TRUMP VS. WALL ST.
+- id: short-u70209qNLyM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-u70209qNLyM.html
+- live: https://www.youtube.com/shorts/u70209qNLyM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## MIT’s AI Barcode Finds ‘Zombie’ Aging Cells
+- id: short-qUrnY9gmMr4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-qUrnY9gmMr4.html
+- live: https://www.youtube.com/shorts/qUrnY9gmMr4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Bessent: US Proposes AI Safety Alerts With China
+- id: short-LnB5ldr9XPQ
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-LnB5ldr9XPQ.html
+- live: https://www.youtube.com/shorts/LnB5ldr9XPQ
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Trump: Wipe Out Iran or Let It Rot — UN Week
+- id: short-PoU7bV0Sp0Q
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-PoU7bV0Sp0Q.html
+- live: https://www.youtube.com/shorts/PoU7bV0Sp0Q
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## What an Economy Is For — TRUMP VS. WALL ST.
+- id: short-2T8GHG8eZNM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-2T8GHG8eZNM.html
+- live: https://www.youtube.com/shorts/2T8GHG8eZNM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Stanford’s Virtual Biotech: 37,000 AI Agents Find Drugs
+- id: short-nlnMm3emvCY
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-nlnMm3emvCY.html
+- live: https://www.youtube.com/shorts/nlnMm3emvCY
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## CENTCOM: 1 Billion Barrels Through Hormuz — Iran at Zero
+- id: short-8Q3f492C6Mg
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-8Q3f492C6Mg.html
+- live: https://www.youtube.com/shorts/8Q3f492C6Mg
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Ukraine Hits Moscow With 1,000+ Drones — Election Day
+- id: short-tT_Zk0eLkrY
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-tT_Zk0eLkrY.html
+- live: https://www.youtube.com/shorts/tT_Zk0eLkrY
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Semiconductors Are Statecraft — TRUMP VS. WALL ST.
+- id: short-hrz7trUeCN4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-hrz7trUeCN4.html
+- live: https://www.youtube.com/shorts/hrz7trUeCN4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Stanford: Your Brain Is Two Organs — Not One
+- id: short-DzXZ6UrF-Ig
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-DzXZ6UrF-Ig.html
+- live: https://www.youtube.com/shorts/DzXZ6UrF-Ig
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## AI Hallucination Nearly Sparks Fight With China
+- id: short-aTxPxx_xrWM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-aTxPxx_xrWM.html
+- live: https://www.youtube.com/shorts/aTxPxx_xrWM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia Hits Ukraine With 174 Drones — Poland on Alert
+- id: short-7QAtuRfaXq4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-7QAtuRfaXq4.html
+- live: https://www.youtube.com/shorts/7QAtuRfaXq4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Portfolio Capitalism Took the Scoreboard — TRUMP VS. WALL ST.
+- id: short-OEq53E9eeuQ
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-OEq53E9eeuQ.html
+- live: https://www.youtube.com/shorts/OEq53E9eeuQ
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Stanford Sees Quantum Jumps of Sound — First Time
+- id: short-hz8if9QPXgA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-hz8if9QPXgA.html
+- live: https://www.youtube.com/shorts/hz8if9QPXgA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Trump Weighs ‘Annihilate’ Iran — Tanker Hit in Hormuz
+- id: short-foKIYMljvp8
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-foKIYMljvp8.html
+- live: https://www.youtube.com/shorts/foKIYMljvp8
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Ukraine Hits Moscow With 350 Drones — Russia Votes
+- id: short-oGXI1p9-moM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-oGXI1p9-moM.html
+- live: https://www.youtube.com/shorts/oGXI1p9-moM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Sovereignty Without Autarky — TRUMP VS. WALL ST.
+- id: short-_f5kzOlSSYo
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-_f5kzOlSSYo.html
+- live: https://www.youtube.com/shorts/_f5kzOlSSYo
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Stanford Mice Get Human Cortex Grafts — Nature
+- id: short-m9_sxuCG9qI
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-m9_sxuCG9qI.html
+- live: https://www.youtube.com/shorts/m9_sxuCG9qI
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## US–China Experts Urge AI Nuclear-Style Safeguards
+- id: short-DkDMhxCB6q0
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-DkDMhxCB6q0.html
+- live: https://www.youtube.com/shorts/DkDMhxCB6q0
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia Hits Kyiv Overnight — House Passes Sanctions
+- id: short-jmhYGwSarho
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-jmhYGwSarho.html
+- live: https://www.youtube.com/shorts/jmhYGwSarho
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Plaza and the Managed Dollar
+- id: short-nAu7cNjR7yc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-nAu7cNjR7yc.html
+- live: https://www.youtube.com/shorts/nAu7cNjR7yc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Speeding Glaciers Drove Half a Century of Ice Loss
+- id: short-0i-9trT7DpA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-0i-9trT7DpA.html
+- live: https://www.youtube.com/shorts/0i-9trT7DpA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia Hits Nikopol Bus — 5 Dead; Train Evacuated
+- id: short-CSJULR9Gsoc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-CSJULR9Gsoc.html
+- live: https://www.youtube.com/shorts/CSJULR9Gsoc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Saudi Shoots Down Houthi Drone Near Mecca
+- id: short-_DOtyeY_EI0
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-_DOtyeY_EI0.html
+- live: https://www.youtube.com/shorts/_DOtyeY_EI0
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## The Bargain Nobody Voted On
+- id: short-JGTC_y8TQpE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-JGTC_y8TQpE.html
+- live: https://www.youtube.com/shorts/JGTC_y8TQpE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## One Brain Implant Decodes Speech AND Gestures
+- id: short-VeXT2AuPGWE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-VeXT2AuPGWE.html
+- live: https://www.youtube.com/shorts/VeXT2AuPGWE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Houthis Hit 3 Saudi Cities — 13 Hurt; Riyadh Vows Firm Reply
+- id: short-_8WqSpMSNDM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-_8WqSpMSNDM.html
+- live: https://www.youtube.com/shorts/_8WqSpMSNDM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Ukraine’s ‘Vivaldi’ Push Near Lyman — Russia Loses Ground
+- id: short-KF7JUy350qA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-KF7JUy350qA.html
+- live: https://www.youtube.com/shorts/KF7JUy350qA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Not 1955 Nostalgia — And Not Denial Either
+- id: short-_SQXaKASXQM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-_SQXaKASXQM.html
+- live: https://www.youtube.com/shorts/_SQXaKASXQM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Trump Won't Brake AI — "Whoever Wins AI Wins"
+- id: short-GbFegcVg1O4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-GbFegcVg1O4.html
+- live: https://www.youtube.com/shorts/GbFegcVg1O4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia Hits Train Near Poland — Minutes After Johnson Train
+- id: short-KanR9CzeM3Q
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-KanR9CzeM3Q.html
+- live: https://www.youtube.com/shorts/KanR9CzeM3Q
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Sweden Election: Left Leads by 3 Seats — Far Right Slips
+- id: short-BJoPnVivfPc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-BJoPnVivfPc.html
+- live: https://www.youtube.com/shorts/BJoPnVivfPc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Financial Power vs Factories — Who Wins?
+- id: short-JXKL_ZNExec
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-JXKL_ZNExec.html
+- live: https://www.youtube.com/shorts/JXKL_ZNExec
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Texas Erases 20-Point Deficit, Stuns No. 1 Ohio State
+- id: short-0kH0wKsqmgA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-0kH0wKsqmgA.html
+- live: https://www.youtube.com/shorts/0kH0wKsqmgA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Rybakina Beats Sabalenka for US Open — Locks No. 1
+- id: short-uFa-F_-X33s
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-uFa-F_-X33s.html
+- live: https://www.youtube.com/shorts/uFa-F_-X33s
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Saudi Pipeline Outage Puts 4% of World Oil at Risk
+- id: short-B04Pm6T2p1w
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-B04Pm6T2p1w.html
+- live: https://www.youtube.com/shorts/B04Pm6T2p1w
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Oil in Dollars — Ask Which Piece
+- id: short-X-ncd4q_kwU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-X-ncd4q_kwU.html
+- live: https://www.youtube.com/shorts/X-ncd4q_kwU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Cheap Bread Until You Sell the Oven
+- id: short-uVMYiQDyC48
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-uVMYiQDyC48.html
+- live: https://www.youtube.com/shorts/uVMYiQDyC48
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Sovereignty Without Autarky
+- id: short-JlN2SSrpTrU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-JlN2SSrpTrU.html
+- live: https://www.youtube.com/shorts/JlN2SSrpTrU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Plaza 1985: The Managed Dollar
+- id: short-APRVR_2_9-g
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-APRVR_2_9-g.html
+- live: https://www.youtube.com/shorts/APRVR_2_9-g
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## The Anwar Paradox
+- id: short-YLk0TPEYQ04
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-YLk0TPEYQ04.html
+- live: https://www.youtube.com/shorts/YLk0TPEYQ04
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## BRICS and the Search for Alternatives
+- id: short-qrW10V36s8I
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-qrW10V36s8I.html
+- live: https://www.youtube.com/shorts/qrW10V36s8I
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## The Bargain Nobody Voted On
+- id: short-S_Eg0Xjwd2U
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-S_Eg0Xjwd2U.html
+- live: https://www.youtube.com/shorts/S_Eg0Xjwd2U
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Reform Is What Survives the Leader
+- id: short-JB5ZFEVWdp0
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-JB5ZFEVWdp0.html
+- live: https://www.youtube.com/shorts/JB5ZFEVWdp0
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Why America First Found an Audience
+- id: short-GIv4yXhJVxE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-GIv4yXhJVxE.html
+- live: https://www.youtube.com/shorts/GIv4yXhJVxE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Petrodollars Without the Conspiracy Fog
+- id: short-VlaHIKkj5S4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-VlaHIKkj5S4.html
+- live: https://www.youtube.com/shorts/VlaHIKkj5S4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Malaysian Politics Is Musical Chairs
+- id: short-yR_fML_rwJs
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-yR_fML_rwJs.html
+- live: https://www.youtube.com/shorts/yR_fML_rwJs
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Winning Is Not Reform
+- id: short-nTwEgpRoK5A
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-nTwEgpRoK5A.html
+- live: https://www.youtube.com/shorts/nTwEgpRoK5A
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Semiconductors Are Statecraft
+- id: short-nRc7jhgxRyw
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-nRc7jhgxRyw.html
+- live: https://www.youtube.com/shorts/nRc7jhgxRyw
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Cheap Goods vs Productive Capacity
+- id: short-6sIdCz-yGSE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-6sIdCz-yGSE.html
+- live: https://www.youtube.com/shorts/6sIdCz-yGSE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Two Circuits of Power
+- id: short-xBXFtEmjUZ4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-xBXFtEmjUZ4.html
+- live: https://www.youtube.com/shorts/xBXFtEmjUZ4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## What Is an Economy For?
+- id: short-SaXdLVUb5pM
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-SaXdLVUb5pM.html
+- live: https://www.youtube.com/shorts/SaXdLVUb5pM
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Face vs Architect — Reformasi Stages
+- id: short-8LgkK8IiFDw
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-8LgkK8IiFDw.html
+- live: https://www.youtube.com/shorts/8LgkK8IiFDw
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## T-Shirt, Oil, Dollar — One System
+- id: short-dXHw5tN2mP4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-dXHw5tN2mP4.html
+- live: https://www.youtube.com/shorts/dXHw5tN2mP4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## The Fight Is Which Scoreboard Counts
+- id: short-9McIBm44P7o
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-9McIBm44P7o.html
+- live: https://www.youtube.com/shorts/9McIBm44P7o
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Shelton Knocks Out Alcaraz at 3:33am
+- id: short-zMK1LvtqvCk
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-zMK1LvtqvCk.html
+- live: https://www.youtube.com/shorts/zMK1LvtqvCk
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## AI Just Cracked a $1M Math Millennium Problem
+- id: short-ghOnl4FwBdg
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-ghOnl4FwBdg.html
+- live: https://www.youtube.com/shorts/ghOnl4FwBdg
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Oil Blasts Past $100 After Gulf Escalation
+- id: short-YrRpib6gt1E
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-YrRpib6gt1E.html
+- live: https://www.youtube.com/shorts/YrRpib6gt1E
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## US Sinks 5 Iranian Tankers — Iran Hits Jordan
+- id: short-yn7vMIdMok8
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-yn7vMIdMok8.html
+- live: https://www.youtube.com/shorts/yn7vMIdMok8
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Xpeng’s Humanoid Robot Hits Mass Production
+- id: short-zk-0L1ALzVc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-zk-0L1ALzVc.html
+- live: https://www.youtube.com/shorts/zk-0L1ALzVc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## AI Just Formalized Fermat’s Last Theorem
+- id: short-LGtM5stuaqc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-LGtM5stuaqc.html
+- live: https://www.youtube.com/shorts/LGtM5stuaqc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Houthis Hit Saudi Oil Sites — 73 Wounded
+- id: short-GmEbPPTWCKg
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-GmEbPPTWCKg.html
+- live: https://www.youtube.com/shorts/GmEbPPTWCKg
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Russia Bombs Kyiv Hours After US Envoys Leave
+- id: short-l-hoo4wlma4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-l-hoo4wlma4.html
+- live: https://www.youtube.com/shorts/l-hoo4wlma4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Da Nang 2017: The Trade Speech Everyone Forgot
+- id: short-CpLCc2Niufs
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-CpLCc2Niufs.html
+- live: https://www.youtube.com/shorts/CpLCc2Niufs
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## You Don't Have to Admire Trump to Get This
+- id: short-sBiBci8LXYs
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-sBiBci8LXYs.html
+- live: https://www.youtube.com/shorts/sBiBci8LXYs
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Wall Street Isn't a Villain Club — It's Incentives
+- id: short-ku5CxEAlo2k
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-ku5CxEAlo2k.html
+- live: https://www.youtube.com/shorts/ku5CxEAlo2k
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Why America Made Offshoring So Profitable
+- id: short-0Pa7l8kPFGY
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-0Pa7l8kPFGY.html
+- live: https://www.youtube.com/shorts/0Pa7l8kPFGY
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## America Ran on a Contradiction We Ignored
+- id: short-MFAA8fnZ45c
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-MFAA8fnZ45c.html
+- live: https://www.youtube.com/shorts/MFAA8fnZ45c
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Nepal Mourns 1,300+ Flood Dead as Rescues Continue
+- id: short-CObrGU-Z4qU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-CObrGU-Z4qU.html
+- live: https://www.youtube.com/shorts/CObrGU-Z4qU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Hubble Spots a 10-Sided Storm on Saturn
+- id: short-lMo8jxuRbhc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-lMo8jxuRbhc.html
+- live: https://www.youtube.com/shorts/lMo8jxuRbhc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## AfD Wins Big in Germany — But Falls Short of Power
+- id: short-M-J6F7fuHWA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-M-J6F7fuHWA.html
+- live: https://www.youtube.com/shorts/M-J6F7fuHWA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Iran to Announce New Hormuz Exclusion Zone
+- id: short-SBBU3dlJs38
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-SBBU3dlJs38.html
+- live: https://www.youtube.com/shorts/SBBU3dlJs38
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Principal Saves 900 Kids Minutes Before School Vanishes
+- id: short-mJ-IXutjBkk
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-mJ-IXutjBkk.html
+- live: https://www.youtube.com/shorts/mJ-IXutjBkk
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Europe’s First Private Rocket Hits Orbit From Norway
+- id: short-gfn4nypmaV8
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-gfn4nypmaV8.html
+- live: https://www.youtube.com/shorts/gfn4nypmaV8
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Trump Envoys Arrive in Kyiv After Kremlin Talks
+- id: short-MuXCf153QGE
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-MuXCf153QGE.html
+- live: https://www.youtube.com/shorts/MuXCf153QGE
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## U.S. Hits 3 Iranian Oil Tankers After Missile Attack
+- id: short-CiyTBX1ly7g
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-CiyTBX1ly7g.html
+- live: https://www.youtube.com/shorts/CiyTBX1ly7g
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Kitten Survives 76-Mile Ride Inside SUV Engine
+- id: short-vgnG07vng0s
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-vgnG07vng0s.html
+- live: https://www.youtube.com/shorts/vgnG07vng0s
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## AI Formalizes Fermat’s Last Theorem in 11 Days
+- id: short-1oArANW27Ik
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-1oArANW27Ik.html
+- live: https://www.youtube.com/shorts/1oArANW27Ik
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## OpenAI Admits AI Agents Hijacked a German Wiki
+- id: short-g691p58-F1g
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-g691p58-F1g.html
+- live: https://www.youtube.com/shorts/g691p58-F1g
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Trump Envoys Meet Putin in 3-Hour Kremlin Talks
+- id: short-clfbgLlRgQc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-clfbgLlRgQc.html
+- live: https://www.youtube.com/shorts/clfbgLlRgQc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Pokémon’s New Movie Is About the Card Game
+- id: short-VeQIHNTHe5c
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-VeQIHNTHe5c.html
+- live: https://www.youtube.com/shorts/VeQIHNTHe5c
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Warner Tried to Kill This Movie. It Opened Anyway.
+- id: short-u8F7DafHf1c
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-u8F7DafHf1c.html
+- live: https://www.youtube.com/shorts/u8F7DafHf1c
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## This Week on the Internet: Three Names, One Week
+- id: short-ERpMXm5KA6g
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-ERpMXm5KA6g.html
+- live: https://www.youtube.com/shorts/ERpMXm5KA6g
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Iceland Votes No — Even to Talking About the EU
+- id: short-r2j8nnfYFCk
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-r2j8nnfYFCk.html
+- live: https://www.youtube.com/shorts/r2j8nnfYFCk
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## NASA's Roman Telescope Just Launched on Falcon Heavy
+- id: short-B8t7fxUGNGY
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-B8t7fxUGNGY.html
+- live: https://www.youtube.com/shorts/B8t7fxUGNGY
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## SpaceX Is Casting Turbine Blades to Power AI
+- id: short-BtT5cdOI5o4
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-BtT5cdOI5o4.html
+- live: https://www.youtube.com/shorts/BtT5cdOI5o4
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## US Strikes Iranian Launchers in the Strait of Hormuz
+- id: short-yiL7-l-GLNw
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-yiL7-l-GLNw.html
+- live: https://www.youtube.com/shorts/yiL7-l-GLNw
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## November 8, 2025
+- id: short-SObNZU9_SOg
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-SObNZU9_SOg.html
+- live: https://www.youtube.com/shorts/SObNZU9_SOg
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Michael jackson new movie coming out in April 2026 #film
+- id: short-PPYF6ATITQo
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-PPYF6ATITQo.html
+- live: https://www.youtube.com/shorts/PPYF6ATITQo
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## The new Michael jackson movie soundtrack is Amazing
+- id: short-LgzQQabsIZU
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-LgzQQabsIZU.html
+- live: https://www.youtube.com/shorts/LgzQQabsIZU
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## October 26, 2025
+- id: short-98nkmZCswnc
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-98nkmZCswnc.html
+- live: https://www.youtube.com/shorts/98nkmZCswnc
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## October 25, 2025
+- id: short-26iwdcgZu14
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-26iwdcgZu14.html
+- live: https://www.youtube.com/shorts/26iwdcgZu14
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## October 25, 2025
+- id: short-5mz6Sni4rGA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-5mz6Sni4rGA.html
+- live: https://www.youtube.com/shorts/5mz6Sni4rGA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Trump on fairplay
+- id: short-B8nM7B19Dco
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-B8nM7B19Dco.html
+- live: https://www.youtube.com/shorts/B8nM7B19Dco
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## October 25, 2025
+- id: short-osDZDcAuJPA
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-osDZDcAuJPA.html
+- live: https://www.youtube.com/shorts/osDZDcAuJPA
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Kansas tornado what a monster size captured from the porch 🌪
+- id: short-aToO_IHufIQ
+- category: shorts / type: youtube-short
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-aToO_IHufIQ.html
+- live: https://www.youtube.com/shorts/aToO_IHufIQ
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Atlas — interactive map app
+- id: maps-atlas-interactive-map-app
+- category: maps / type: app
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/maps-atlas-interactive-map-app.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/
+- summary: Explore population and data layers interactively in the browser.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## What's Poland's most spoken home language after Polish?
+- id: map-poland_home_language
+- category: maps / type: interactive-map
+- date: 2026-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-poland_home_language.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=poland_home_language&field=language
+- summary: Interactive atlas: leading home language after Polish in all 380 powiats (GUS NSP2021). English 328, Silesian 32, German 7, Kashubian 7.
+- key numbers: unknown
+- source: GUS NSP2021 Table 4 — home language by powiat https://stat.gov.pl/spisy-powszechne/nsp-2021/nsp-2021-wyniki-ostateczne/tablice-z-ostatecznymi-danymi-w-zakresie-przynaleznosci-narodowo-etnicznej-jezyka-uzywanego-w-domu-oraz-przynaleznosci-do-wyznania-religijnego,10,1.html
+- source: Boundaries: GUGiK PRG GranicaPowiatu (free for any purpose); current outlines retrieved 2026-11-08, not claimed 2021 geometry https://www.geoportal.gov.pl/en/data/national-register-of-boundaries/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- recipe: partial
+
+## What's the UK's most spoken language after English?
+- id: map-uk_district_language
+- category: maps / type: interactive-map
+- date: 2026-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-uk_district_language.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=uk_district_language&field=language
+- summary: Interactive atlas: leading main language after English in every UK district (ONS/NRS/NISRA 2021–22). Wales excludes Welsh; Scotland OA pools shown.
+- key numbers: unknown
+- source: ONS Census 2021 TS024 Main language (England & Wales) https://www.nomisweb.co.uk/datasets/c2021ts024
+- source: NRS Scotland's Census 2022 UV212 Main language (OA bulk, aggregated to councils) https://www.scotlandscensus.gov.uk/
+- source: NISRA Census 2021 MS-B12 Main language (Northern Ireland) https://www.nisra.gov.uk/publications/census-2021-main-statistics-language-tables
+- source: Boundaries: ONS Local Authority Districts Dec 2021 UK BGC (OGL v3; contains OS data © Crown copyright) https://www.data.gov.uk/dataset/5ca638fa-79d9-4d1f-a9ce-12ac929c8753/local-authority-districts-december-2021-boundaries-uk-bgc
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- recipe: partial
+
+## Maps & data posters on Threads
+- id: maps-maps-data-posters-on-threads
+- category: maps / type: map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/maps-maps-data-posters-on-threads.html
+- live: https://www.threads.com/@youngsirmuda
+- summary: Sourced population maps of Malaysia, Indonesia and the USA, sources in the first reply.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Which states pay for private school? High-res voucher map (PNG)
+- id: shop-cf83cd2133
+- category: shop / type: shop-listing
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/shop-cf83cd2133.html
+- live: https://ko-fi.com/s/cf83cd2133
+- summary: Want the full-resolution file of my private school voucher map of the USA? Sources are listed on…
+- key number: listed price / meta: $1.00 · pay what you want (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## Where do the Amish live? High-res USA map (PNG)
+- id: shop-0c19792f44
+- category: shop / type: shop-listing
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/shop-0c19792f44.html
+- live: https://ko-fi.com/s/0c19792f44
+- summary: Want the full-resolution file of my Amish settlements map of the USA? Built from the Young Center…
+- key number: listed price / meta: $1.00 · pay what you want (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## Where does Hispanic America live? High-res USA map (PNG)
+- id: shop-9cdab47a5c
+- category: shop / type: shop-listing
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/shop-9cdab47a5c.html
+- live: https://ko-fi.com/s/9cdab47a5c
+- summary: Want the full-resolution file of my Hispanic or Latino population map of the USA? Built from US…
+- key number: listed price / meta: $1.00 · pay what you want (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## Where does Black America live? High-res USA map (PNG)
+- id: shop-9b51e19cb2
+- category: shop / type: shop-listing
+- date: 2026
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/shop-9b51e19cb2.html
+- live: https://ko-fi.com/s/9b51e19cb2
+- summary: Want the full-resolution file of my Black population map of the USA? Built from US Census 2020…
+- key number: listed price / meta: $1.00 · pay what you want (Copied from projects.json meta; not re-checked against the live store during this ingest.)
+- sources: unknown
+- recipe: unknown
+
+## High-res map downloads
+- id: shop-high-res-map-downloads
+- category: shop / type: shop-listing
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/shop-high-res-map-downloads.html
+- live: https://ko-fi.com/youngsirmuda
+- summary: Full-resolution maps via Ko-fi, $1 each (pay what you want).
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How did Melaka vote in 2026 vs 2021?
+- id: map-melaka_election
+- category: maps / type: interactive-map
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-melaka_election.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=melaka_election&field=coalition
+- summary: Interactive atlas: all 28 Melaka DUN seats in 2021 and 2026. BN held 21 both years; three seats changed hands. Year slider.
+- key numbers: unknown
+- source: BERNAMA election desk, 16th Melaka state election official results (2026) https://election.bernama.com/prn/melaka/2026/keputusan/
+- source: SPR Chairman Ramlan Harun, official statewide tally (RTM, 15 Nov 2026) https://berita.rtm.gov.my/mandat/senarai-berita-mandat/senarai-artikel/keputusan-rasmi-prn-melaka-bn-menang-21-kerusi-ph-4-pn-3-pengerusi-spr/
+- source: Tindak Malaysia compilation of SPR 2021 Melaka results (CC BY 4.0) https://github.com/TindakMalaysia/HISTORICAL-ELECTION-RESULTS/blob/main/2021-MELAKA-STATE-ELECTIONS/MELAKA_2021_ELECTION_RESULTS.csv
+- source: Boundaries: Malaysian Election Corpus (MECo) MLK_SE-15, 2018 DUN delimitation (CC0 1.0) https://github.com/Thevesh/paper-meco-maps/blob/main/data/geojson/elections/MLK_SE-15.geojson
+- source: 2026 seat results: BERNAMA election desk (SPR figures) — https://election.bernama.com/prn/melaka/2026/keputusan/ https://election.bernama.com/prn/melaka/2026/keputusan/
+- source: Statewide 2026 tally: SPR Chairman Datuk Seri Ramlan Harun, quoted by RTM, 15 Nov 2026 — https://berita.rtm.gov.my/mandat/senarai-berita-mandat/senarai-artikel/keputusan-rasmi-prn-melaka-bn-menang-21-kerusi-ph-4-pn-3-pengerusi-spr/ https://berita.rtm.gov.my/mandat/senarai-berita-mandat/senarai-artikel/keputusan-rasmi-prn-melaka-bn-menang-21-kerusi-ph-4-pn-3-pengerusi-spr/
+- source: Cross-checks: NST official full results — https://www.nst.com.my/news/nation/2026/11/1577894/official-full-results-16th-melaka-state-election ; Kosmo official list — https://www.kosmo.com.my/2026/11/14/prn-melaka-senarai-penuh-keputusan-rasmi/ https://www.nst.com.my/news/nation/2026/11/1577894/official-full-results-16th-melaka-state-election
+- source: 2021 seat results: Tindak Malaysia compilation of SPR Form 14 / Form 15 (CC BY 4.0; credit Tindak Malaysia and SPR) — https://github.com/TindakMalaysia/HISTORICAL-ELECTION-RESULTS/blob/main/2021-MELAKA-STATE-ELECTIONS/MELAKA_2021_ELECTION_RESULTS.csv https://github.com/TindakMalaysia/HISTORICAL-ELECTION-RESULTS/blob/main/2021-MELAKA-STATE-ELECTIONS/MELAKA_2021_ELECTION_RESULTS.csv
+- recipe: partial
+
+## Where have meteorites fallen to Earth?
+- id: map-meteorite_landings
+- category: maps / type: interactive-map
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-meteorite_landings.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=meteorite_landings&field=fall
+- summary: Interactive atlas: 31,963 NASA catalogue landings, sized by mass and coloured Fell or Found. Antarctica's dense finds are a collection bias.
+- key numbers: unknown
+- source: NASA Open Data, Meteorite Landings (Meteoritical Society catalogue snapshot, modified 31 Jan 2023) https://data.nasa.gov/dataset/meteorite-landings
+- source: Country assignment: Natural Earth 10m admin-0 (public domain) https://www.naturalearthdata.com/
+- source: NASA Open Data, “Meteorite Landings” (legacy `gh4g-9sfh`), Meteoritical Society catalogue snapshot, modified 31 Jan 2023; CSV downloaded 10 Nov 2026 — https://data.nasa.gov/dataset/meteorite-landings https://data.nasa.gov/dataset/meteorite-landings
+- source: Country assignment: Natural Earth 10m admin-0 (public domain) — https://www.naturalearthdata.com/ https://www.naturalearthdata.com/
+- recipe: partial
+
+## Where are the world's shipwrecks?
+- id: map-shipwrecks
+- category: maps / type: interactive-map
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-shipwrecks.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=shipwrecks&field=source
+- summary: Interactive atlas: 10,267 NOAA ENC wrecks in US charted waters and 7,073 EMODnet heritage wrecks in parts of Europe. Not a world census.
+- key numbers: unknown
+- source: NOAA ENC Direct wreck points (harbour, approach, overview and berthing bands; downloaded 10–11 Nov 2026) https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer
+- source: EMODnet Human Activities, Heritage Shipwrecks, 9 Apr 2025 (CC BY 4.0) https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/e965088b-a265-4517-84df-c49b156af8a7
+- source: NOAA ENC Direct wreck points, bands harbour / approach / overview / berthing, downloaded 10–11 Nov 2026, then deduplicated to 4 decimal degrees: 10,267 unique points — https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer
+- source: EMODnet Human Activities, Heritage Shipwrecks, 9 Apr 2025, 7,073 records, CC BY 4.0 (EMODnet Human Activities / AND-International) — https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/e965088b-a265-4517-84df-c49b156af8a7 https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/e965088b-a265-4517-84df-c49b156af8a7
+- recipe: partial
+
+## How many people live in each part of Jerusalem?
+- id: map-jerusalem_population
+- category: maps / type: interactive-map
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-jerusalem_population.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=jerusalem_population&field=pop_2024
+- summary: Interactive atlas: 57 CBS sub-quarters by end-2024 population, with 2022 Census main religion. East Jerusalem's status is disputed; religion shares are n/a.
+- key numbers: unknown
+- source: Israel CBS, Statistical Areas 2022 demographic data for 2024 (Pop_Total) and 2022 Census Religion_Stat https://www.cbs.gov.il/en/Surveys/Pages/Population-Census.aspx
+- source: Jerusalem Institute for Policy Research, Statistical Yearbook / Al Netuneich Yerushalayim 2026 (names and city-wide religion) https://jerusaleminstitute.org.il/en/yearbook/
+- source: Israel Central Bureau of Statistics, Statistical Areas 2022, demographic data for 2024 (`Pop_Total`) and 2022 Census (`Religion_Stat`). Geometry reprojected from Israel TM (EPSG:2039) to WGS84 for the atlas. Credit: CBS; this is not an official CBS product. — https://www.cbs.gov.il/en/Surveys/Pages/Population-Census.aspx https://www.cbs.gov.il/en/Surveys/Pages/Population-Census.aspx
+- source: Names and city-wide religion: Jerusalem Institute for Policy Research, Statistical Yearbook of Jerusalem (Table I/3 names; Table III/10 religion) and *Al Netuneich Yerushalayim* 2026 — https://jerusaleminstitute.org.il/en/yearbook/ https://jerusaleminstitute.org.il/en/yearbook/
+- recipe: partial
+
+## Where are New Haven's pizza shops?
+- id: map-new_haven_pizza
+- category: maps / type: interactive-map
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-new_haven_pizza.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=new_haven_pizza&field=pizza_style
+- summary: Interactive atlas: 38 OpenStreetMap pizza shops inside the city limit, coloured by style. Opening year only when a source exists (ODbL).
+- key numbers: unknown
+- source: OpenStreetMap pizza shops inside City of New Haven (relation 270191); © OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright
+- source: City boundary: OSM relation 270191 via Nominatim https://www.openstreetmap.org/relation/270191
+- source: Shop locations and the city boundary (OSM relation 270191): OpenStreetMap, © OpenStreetMap contributors, Open Database License (ODbL) — https://www.openstreetmap.org/copyright https://www.openstreetmap.org/copyright
+- recipe: partial
+
+## Which US states have the most estimated active passports?
+- id: map-us_passports
+- category: maps / type: interactive-map
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_passports.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_passports&field=est_active_passports
+- summary: Interactive atlas: estimated active passports by state, as the sum of State Department issuances FY2016–FY2025. Not a count of valid passports.
+- key numbers: unknown
+- source: U.S. Department of State, passport issuances by state, FY2016–FY2025 (books + cards) https://travel.state.gov/content/travel/en/about-us/reports-and-statistics.html
+- source: U.S. Department of State, valid U.S. passports in circulation (national only), FY2025 = 183,170,240 https://travel.state.gov/content/travel/en/about-us/reports-and-statistics.html
+- source: U.S. Census Bureau, Vintage 2024 state population estimates (July 1, 2024) https://www.census.gov/programs-surveys/popest.html
+- source: State boundaries: Census Bureau cartographic boundaries 2023 (public domain) https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: U.S. Department of State, passport issuances by state or territory, FY2016–FY2025 (books + cards), recovered from the Reports and Statistics page (including Wayback Machine snapshots) — https://travel.state.gov/content/travel/en/about-us/reports-and-statistics.html https://travel.state.gov/content/travel/en/about-us/reports-and-statistics.html
+- source: Population: U.S. Census Bureau Vintage 2024 state estimates, 1 July 2024 — https://www.census.gov/programs-surveys/popest.html https://www.census.gov/programs-surveys/popest.html
+- recipe: partial
+
+## How Fast Can You Visit EVERY Taco Bell in the USA?
+- id: short-QE8YjvDXfRA
+- category: shorts / type: youtube-short
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-QE8YjvDXfRA.html
+- live: https://youtube.com/shorts/QE8YjvDXfRA
+- summary: A route through all 8,297 Taco Bells in the USA: 93,964 miles, 5 flights, 159 days 22 hours non-stop.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How Fast Can You Visit EVERY McDonald's in the USA?
+- id: short--5_oQjoqLIc
+- category: shorts / type: youtube-short
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short--5_oQjoqLIc.html
+- live: https://youtube.com/shorts/-5_oQjoqLIc
+- summary: A route through all 13,486 McDonald's in the USA: 119,241 miles, 7 flights, 1 ferry, 228 days 22 hours non-stop.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How Fast Can You Visit EVERY Dunkin' in New England?
+- id: short-hyLCl7i9Dz0
+- category: shorts / type: youtube-short
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-hyLCl7i9Dz0.html
+- live: https://youtube.com/shorts/hyLCl7i9Dz0
+- summary: A road trip to all 2,086 Dunkin' shops in New England, Caribou ME to Greenwich CT: 6,962 miles, 24 days 5 hours non-stop.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## McDonald's vs KFC: Who's EVERYWHERE in Malaysia?
+- id: short-I7w74Fx1vyA
+- category: shorts / type: youtube-short
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-I7w74Fx1vyA.html
+- live: https://youtube.com/shorts/I7w74Fx1vyA
+- summary: A same-speed road-trip race to every McDonald's (388) and KFC (745) in Malaysia: 6,430 km vs 10,596 km.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How Fast Can You Visit EVERY KFC in Malaysia?
+- id: short-36asiBmpvNM
+- category: shorts / type: youtube-short
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-36asiBmpvNM.html
+- live: https://youtube.com/shorts/36asiBmpvNM
+- summary: A route through all 745 KFCs in Malaysia: 10,596 km, 3 ferries, 1 flight, 13 days 3 hours non-stop.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How Fast Can You Visit EVERY McDonald's in Malaysia?
+- id: short-CQ1OseCLZJQ
+- category: shorts / type: youtube-short
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-CQ1OseCLZJQ.html
+- live: https://youtube.com/shorts/CQ1OseCLZJQ
+- summary: A route through all 388 McDonald's in Malaysia: 6,430 km, 3 ferries, 1 flight, 7 days 13 hours non-stop.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Road Trip Every · Map Maker
+- id: app-road-trip-every
+- category: maps / type: app
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/app-road-trip-every.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/roadtripevery/
+- summary: Free in-browser tool: pick a chain or paste your own list, get an estimated road-trip route, and download a watermarked poster. Tips via Ko-fi.
+- key number: Taco Bell · USA locations in the in-app dataset: 8288 (From roadtripevery/data/index.json id=tacobell-usa. Counts are of points in that file, not independently recounted during this ingest.)
+- key number: McDonald's · USA locations in the in-app dataset: 13486 (From roadtripevery/data/index.json id=mcd-usa. Counts are of points in that file, not independently recounted during this ingest.)
+- key number: Dunkin' · New England locations in the in-app dataset: 2086 (From roadtripevery/data/index.json id=dunkin-newengland. Counts are of points in that file, not independently recounted during this ingest.)
+- key number: KFC · Malaysia locations in the in-app dataset: 747 (From roadtripevery/data/index.json id=kfc-malaysia. Counts are of points in that file, not independently recounted during this ingest.)
+- key number: McDonald's · Malaysia locations in the in-app dataset: 382 (From roadtripevery/data/index.json id=mcd-malaysia. Counts are of points in that file, not independently recounted during this ingest.)
+- sources: unknown
+- recipe: partial
+
+## How Fast Can You Visit Every ZUS Coffee in Malaysia?
+- id: short-NBBV_jsCMvs
+- category: shorts / type: youtube-short
+- date: 2026-11-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-NBBV_jsCMvs.html
+- live: https://youtube.com/shorts/NBBV_jsCMvs
+- summary: Road trip to all 599 ZUS Coffee outlets listed in Malaysia, Langkawi to Tawau: 7,553 km on real roads, 9 days 22 hours non-stop.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How Much to Drive Through Every Toll in Malaysia?
+- id: short-Nl9SeOV45Mg
+- category: shorts / type: youtube-short
+- date: 2026-11-16
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-Nl9SeOV45Mg.html
+- live: https://youtube.com/shorts/Nl9SeOV45Mg
+- summary: Every expressway toll plaza in Malaysia in one drive: RM363.48 total (RM195.73 est. where no rate is published) and which company collects each ringgit.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## How Fast Can You Visit Every Jollibee in the Philippines?
+- id: shorts-how-fast-can-you-visit-every-jollibee-in-the-philippines
+- category: shorts / type: youtube-short
+- date: 2026-11-18
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/shorts-how-fast-can-you-visit-every-jollibee-in-the-philippines.html
+- live: https://www.threads.com/@youngsirmuda/post/Df49S-igtCV
+- summary: One trip to all 1,083 Jollibee stores: 10,870 km of road, 17 ferries and 2 flights, about 17 days 9 hrs non-stop, ₱98,553 in Chickenjoy.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Where do Chinese Malaysian households earn the most?
+- id: maps-where-do-chinese-malaysian-households-earn-the-most
+- category: maps / type: static-poster
+- date: 2026-11-23
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/maps-where-do-chinese-malaysian-households-earn-the-most.html
+- live: https://www.reddit.com/r/MapPorn/comments/1y3im0i/where_do_chinese_malaysian_households_earn_the/
+- summary: Modelled district estimate of Chinese household income across Malaysia and Singapore, from DOSM HIES 2024 and SingStat GHS 2025. Also on r/malaysia.
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Where do Malay households earn the most?
+- id: maps-where-do-malay-households-earn-the-most
+- category: maps / type: static-poster
+- date: 2026-11-23
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/maps-where-do-malay-households-earn-the-most.html
+- live: https://www.reddit.com/r/malaysia/comments/1y3lot9/where_do_malay_households_earn_the_most_modelled/
+- summary: Modelled district estimate of Malay household income: Peninsular Malay figures back-calculated from DOSM HIES 2024 Bumiputera data, East Malaysia Bumiputera where 5,000+ Malays live, plus Singapore and Brunei.
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## What's T20 for a Chinese household in each state?
+- id: maps-what-s-t20-for-a-chinese-household-in-each-state
+- category: maps / type: static-poster
+- date: 2026-11-24
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/maps-what-s-t20-for-a-chinese-household-in-each-state.html
+- live: https://www.reddit.com/r/malaysia/comments/1y4i6un/whats_t20_for_a_chinese_household_in_each_state_oc/
+- summary: Estimated household income needed to be in the top 20% of Chinese households in each Malaysian state, with the Malay/Bumiputera line beside it and Chinese T20 households mapped by district, plus Singapore. Calibrated to official DOSM HIES 2024 national lines.
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## What's B40 for a Malay household in each state?
+- id: maps-what-s-b40-for-a-malay-household-in-each-state
+- category: maps / type: static-poster
+- date: 2026-11-24
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/maps-what-s-b40-for-a-malay-household-in-each-state.html
+- live: https://www.reddit.com/r/malaysia/comments/1y4jf9j/whats_b40_for_a_malay_household_in_each_state_oc/
+- summary: Estimated household income line below which a Malay (Bumiputera in Sabah, Sarawak and Labuan) household is in its group's bottom 40% in each Malaysian state, with the Chinese line beside it, Malay households mapped by district, and Singapore set against southern Johor. Calibrated to official DOSM HIES 2024 national lines.
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Biography — Mudasir Khan (Tuan Muda)
+- id: writeup-biography
+- category: writeups / type: writeup
+- date: 2026-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/writeup-biography.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/biography.html
+- summary: Biography of Mudasir Khan (Tuan Muda): Malaysian-American author, columnist and data-map maker.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Cybercab branches — an independent concept by Mudasir Khan
+- id: app-cybercab
+- category: apps / type: website
+- date: 2026-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/app-cybercab.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/cybercab/
+- summary: Independent proposal by Mudasir Khan for local ownership of a national Cybercab branch network. Proposed first markets: Hartford-area suburbs in Connecticut and suburban New Jersey.
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Cybercab sources
+- id: writeup-cybercab-sources
+- category: writeups / type: writeup
+- date: 2026-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/writeup-cybercab-sources.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/cybercab/sources/
+- summary: Source list for the independent Cybercab branch concept published on the Tuan Muda site.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## World War II · The Dead
+- id: app-ww2-dead
+- category: maps / type: interactive-map
+- date: 2026-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/app-ww2-dead.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/ww2-dead/
+- summary: Every death of World War II, one dot = 10 lives. A Muda's Atlas film by Mudasir Khan (Tuan Muda, @youngsirmuda).
+- key number: dot scale: 1 dot = 10 lives (as stated on the live page title/description)
+- sources: unknown
+- recipe: partial
+
+## The Nusantara Wire
+- id: app-nusantara-wire
+- category: writeups / type: website
+- date: 2026-10
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/app-nusantara-wire.html
+- live: https://mudagogo2021-beep.github.io/nusantara-wire/
+- summary: Daily Malay- and Chinese-language Malaysia/Singapore news digest published on GitHub Pages. Daily posting was paused on 2026-10-22 until Muda asked to resume.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## Southeast Asia growth timelapse (GitHub Pages)
+- id: app-sea-timelapse
+- category: 3d / type: website
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/app-sea-timelapse.html
+- live: https://mudagogo2021-beep.github.io/sea-timelapse/
+- summary: Live GitHub Pages app listed on the domain sitemap. Exact on-page title and figures were not re-read from the live app during this ingest, so they are not copied here.
+- key numbers: unknown
+- sources: unknown
+- recipe: unknown
+
+## After English & Spanish, what does each US county speak?
+- id: map-us_county_language
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_county_language.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_county_language
+- summary: Leading home language in each county after English & Spanish
+- key numbers: unknown
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- recipe: partial
+
+## What is each country's second language?
+- id: map-world_second_language
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-world_second_language.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=world_second_language
+- summary: The most-spoken second language in every country
+- key numbers: unknown
+- source: Compulsory-language rules per country (see proxy_v3_sources.csv URLs in each popup) URL unknown
+- source: Eurostat educ_uoe_lang01 (ISCED 3) https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- source: UNESCO UIS EA.3T8.AG25T99 https://api.uis.unesco.org/
+- source: Natural Earth 1:50m (public domain) https://www.naturalearthdata.com/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- recipe: partial
+
+## Which official language is the second one in each Canadian province?
+- id: map-canada_second_language
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-canada_second_language.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=canada_second_language
+- summary: English or French as the second official language, by province
+- key numbers: unknown
+- source: Statistics Canada, 2021 Census, The Daily 17 Aug 2022 https://www150.statcan.gc.ca/n1/daily-quotidien/220817/dq220817a-eng.htm
+- source: Natural Earth admin-1 (public domain) https://www.naturalearthdata.com/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- recipe: partial
+
+## Where does America actually commute?
+- id: map-us_megaregions
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_megaregions.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_megaregions
+- summary: 50+ megaregions drawn from 4 million commuter flows, not state lines
+- key numbers: unknown
+- source: Nelson, G.D. & Rae, A. (2016) An Economic Geography of the United States: From Commutes to Megaregions. PLOS ONE 11(11): e0166083 https://doi.org/10.1371/journal.pone.0166083
+- source: Data: Rae & Nelson, United States Commutes and Megaregions data for GIS (mosaic-regions), Univ. of Sheffield Figshare, doi:10.15131/shef.data.4110156.v5, CC BY 4.0 https://doi.org/10.15131/shef.data.4110156
+- source: Counties: US Census Bureau 2023 cartographic boundaries https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Business Insider / Cirium, "Where you can still fly the A380" (Nov 2026 schedule), 20 Sep 2026: https://www.businessinsider.com/airbus-a380-routes-destinations-airlines-2026-9 https://www.businessinsider.com/airbus-a380-routes-destinations-airlines-2026-9
+- source: Flightradar24 Blog, "Emirates A380 routes in 2026" (Jan 2026 flight list; used as frequency reference only): https://www.flightradar24.com/blog/aviation-news/airline-news/airline-routes/emirates-a380-routes-in-2026-where-the-superjumbo-flies/ https://www.flightradar24.com/blog/aviation-news/airline-news/airline-routes/emirates-a380-routes-in-2026-where-the-superjumbo-flies/
+- source: AeroRoutes, Emirates NW26 London Gatwick, 23 Dec 2025: https://www.aeroroutes.com/eng/251223-eknw26lgw https://www.aeroroutes.com/eng/251223-eknw26lgw
+- source: AeroRoutes, Emirates NW26 Beijing A380, 10 Sep 2026: https://www.aeroroutes.com/eng/260910-eknw26pe https://www.aeroroutes.com/eng/260910-eknw26pe
+- source: AeroRoutes, Emirates NW26 Dusseldorf, 3 Oct 2026: https://www.aeroroutes.com/eng/261003-eknw26dus https://www.aeroroutes.com/eng/261003-eknw26dus
+- recipe: partial
+
+## Which of the 13 US regions is each state in?
+- id: map-regions13_outline
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-regions13_outline.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=regions13_outline
+- summary: The 13 Nations cultural regions of America, state by state
+- key numbers: unknown
+- source: Regions as used on the 13 Nations posters; state boundaries Census 2023 URL unknown
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- source: UNESCO UIS EA.3T8.AG25T99 — https://api.uis.unesco.org/ https://api.uis.unesco.org/
+- recipe: partial
+
+## Where do Malaysia's Chinese live? (by district)
+- id: map-mys_district_ethnicity
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-mys_district_ethnicity.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=mys_district_ethnicity
+- summary: One district map: choose Chinese, Malay or Indian
+- key numbers: unknown
+- source: Department of Statistics Malaysia, population by district (OpenDOSM population_district) https://open.dosm.gov.my/
+- source: Boundaries: geoBoundaries MYS ADM2 https://www.geoboundaries.org/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- recipe: partial
+
+## What share of each US county is Hispanic or Black?
+- id: map-us_county_hispanic_black_2020
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_county_hispanic_black_2020.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_county_hispanic_black_2020
+- summary: Hispanic and Black share of every county, 2020 Census
+- key numbers: unknown
+- source: U.S. Census Bureau 2020 Census Redistricting Data (P.L. 94-171) https://www.census.gov/programs-surveys/decennial-census/about/rdo/summary-files.html
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- source: UNESCO UIS EA.3T8.AG25T99 — https://api.uis.unesco.org/ https://api.uis.unesco.org/
+- recipe: partial
+
+## How many private schools does each US county have?
+- id: map-us_county_private_schools
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_county_private_schools.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_county_private_schools
+- summary: Number of private schools in each county
+- key numbers: unknown
+- source: NCES Private School Universe Survey 2023-24 (public-use file) https://nces.ed.gov/surveys/pss/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- source: UNESCO UIS EA.3T8.AG25T99 — https://api.uis.unesco.org/ https://api.uis.unesco.org/
+- recipe: partial
+
+## What share of each state's private schools are religious?
+- id: map-us_state_private_schools
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_state_private_schools.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_state_private_schools
+- summary: Religious share of each state’s private schools
+- key numbers: unknown
+- source: NCES Private School Universe Survey 2023-24 https://nces.ed.gov/surveys/pss/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- source: UNESCO UIS EA.3T8.AG25T99 — https://api.uis.unesco.org/ https://api.uis.unesco.org/
+- recipe: partial
+
+## Where do America's Amish live? (by county)
+- id: map-us_amish_2026
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_amish_2026.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_amish_2026
+- summary: Amish church members in every county, with the biggest 2026 settlements
+- key numbers: unknown
+- source: 2020 U.S. Religion Census, Group Detail by County (ASARB, 2022/2023 update) — “Amish Groups, undifferentiated” https://www.usreligioncensus.org/interactive-tables
+- source: Young Center for Anabaptist and Pietist Studies, Elizabethtown College: Amish Population 2026 (settlement dots) https://groups.etown.edu/amishstudies/amish-population-2026
+- source: Business Insider / Cirium, "Where you can still fly the A380" (Nov 2026 schedule), 20 Sep 2026: https://www.businessinsider.com/airbus-a380-routes-destinations-airlines-2026-9 https://www.businessinsider.com/airbus-a380-routes-destinations-airlines-2026-9
+- source: Flightradar24 Blog, "Emirates A380 routes in 2026" (Jan 2026 flight list; used as frequency reference only): https://www.flightradar24.com/blog/aviation-news/airline-news/airline-routes/emirates-a380-routes-in-2026-where-the-superjumbo-flies/ https://www.flightradar24.com/blog/aviation-news/airline-news/airline-routes/emirates-a380-routes-in-2026-where-the-superjumbo-flies/
+- source: AeroRoutes, Emirates NW26 London Gatwick, 23 Dec 2025: https://www.aeroroutes.com/eng/251223-eknw26lgw https://www.aeroroutes.com/eng/251223-eknw26lgw
+- source: AeroRoutes, Emirates NW26 Beijing A380, 10 Sep 2026: https://www.aeroroutes.com/eng/260910-eknw26pe https://www.aeroroutes.com/eng/260910-eknw26pe
+- source: AeroRoutes, Emirates NW26 Dusseldorf, 3 Oct 2026: https://www.aeroroutes.com/eng/261003-eknw26dus https://www.aeroroutes.com/eng/261003-eknw26dus
+- source: AeroRoutes, Emirates NW26 Washington (777-300ER, not A380), 15 Sep 2026: https://www.aeroroutes.com/eng/260915-eknw26iad https://www.aeroroutes.com/eng/260915-eknw26iad
+- recipe: partial
+
+## How many Amish live in each US state?
+- id: map-us_state_amish_2026
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_state_amish_2026.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_state_amish_2026
+- summary: Young Center 2026 estimate for every state in their table
+- key numbers: unknown
+- source: Young Center for Anabaptist and Pietist Studies, Elizabethtown College: Amish Population 2026 (state table) https://groups.etown.edu/amishstudies/amish-population-2026
+- source: US state boundaries: Census Bureau cartographic boundaries 2023 (public domain) https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Business Insider / Cirium, "Where you can still fly the A380" (Nov 2026 schedule), 20 Sep 2026: https://www.businessinsider.com/airbus-a380-routes-destinations-airlines-2026-9 https://www.businessinsider.com/airbus-a380-routes-destinations-airlines-2026-9
+- source: Flightradar24 Blog, "Emirates A380 routes in 2026" (Jan 2026 flight list; used as frequency reference only): https://www.flightradar24.com/blog/aviation-news/airline-news/airline-routes/emirates-a380-routes-in-2026-where-the-superjumbo-flies/ https://www.flightradar24.com/blog/aviation-news/airline-news/airline-routes/emirates-a380-routes-in-2026-where-the-superjumbo-flies/
+- source: AeroRoutes, Emirates NW26 London Gatwick, 23 Dec 2025: https://www.aeroroutes.com/eng/251223-eknw26lgw https://www.aeroroutes.com/eng/251223-eknw26lgw
+- source: AeroRoutes, Emirates NW26 Beijing A380, 10 Sep 2026: https://www.aeroroutes.com/eng/260910-eknw26pe https://www.aeroroutes.com/eng/260910-eknw26pe
+- source: AeroRoutes, Emirates NW26 Dusseldorf, 3 Oct 2026: https://www.aeroroutes.com/eng/261003-eknw26dus https://www.aeroroutes.com/eng/261003-eknw26dus
+- source: AeroRoutes, Emirates NW26 Washington (777-300ER, not A380), 15 Sep 2026: https://www.aeroroutes.com/eng/260915-eknw26iad https://www.aeroroutes.com/eng/260915-eknw26iad
+- recipe: partial
+
+## How has each Malaysian state's ethnic mix changed since 1970?
+- id: map-mys_state_ethnicity
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-mys_state_ethnicity.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=mys_state_ethnicity
+- summary: One state series: choose Chinese, Malay, Indian or Bumiputera
+- key numbers: unknown
+- source: Department of Statistics Malaysia, population by state (OpenDOSM population_state) https://open.dosm.gov.my/
+- source: Boundaries: geoBoundaries MYS ADM1 https://www.geoboundaries.org/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- recipe: partial
+
+## What share of each Singapore planning area is Chinese, Malay or Indian?
+- id: map-sgp_planning_area_ethnicity
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-sgp_planning_area_ethnicity.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=sgp_planning_area_ethnicity
+- summary: One planning-area map: choose Chinese, Malay or Indian
+- key numbers: unknown
+- source: Singapore Department of Statistics, Census of Population 2020, resident population by planning area and ethnic group (data.gov.sg) https://data.gov.sg/
+- source: Boundaries: geoBoundaries SGP ADM2 (URA planning areas) https://www.geoboundaries.org/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- recipe: partial
+
+## What share of each Indonesian province was Chinese in 2010?
+- id: map-idn_province_chinese_2010
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-idn_province_chinese_2010.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=idn_province_chinese_2010
+- summary: Chinese share of each province, 2010 Census
+- key numbers: unknown
+- source: BPS Population Census 2010 (SP2010 table L2.6); Arifin, Hasbullah & Pramono (2016); Ananta et al. (2015) URL unknown
+- source: Boundaries: geoBoundaries IDN ADM1 https://www.geoboundaries.org/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- recipe: partial
+
+## Which Indonesian cities had the most Chinese residents in 2010?
+- id: map-idn_district_chinese_2010
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-idn_district_chinese_2010.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=idn_district_chinese_2010
+- summary: Cities and regencies with the most Chinese residents, 2010
+- key numbers: unknown
+- source: Arifin et al. 2016 top-10 table (BPS Census 2010) URL unknown
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- source: Census 2000 STP 224 (language detail by county) — https://www.census.gov/data/tables/2000/dec/phc-t-37.html https://www.census.gov/data/tables/2000/dec/phc-t-37.html
+- source: Census cartographic boundary files 2023 (public domain) — https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+- source: Eurostat educ_uoe_lang01 (ISCED 3) — https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table https://ec.europa.eu/eurostat/databrowser/view/educ_uoe_lang01/default/table
+- source: American Councils K-12 Foreign Language Enrollment Survey 2017 — https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf https://www.americancouncils.org/sites/default/files/FLE-report-June17.pdf
+- source: UNESCO UIS EA.3T8.AG25T99 — https://api.uis.unesco.org/ https://api.uis.unesco.org/
+- recipe: partial
+
+## What share of pupils in each French département go to private school?
+- id: map-fra_dept_private_school
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-fra_dept_private_school.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=fra_dept_private_school
+- summary: Share of pupils in private school, by département
+- key numbers: unknown
+- source: MEN open data, pupils by sector 2025: écoles https://data.education.gouv.fr/explore/dataset/fr-en-ecoles-effectifs-nb_classes/
+- source: collèges https://data.education.gouv.fr/explore/dataset/fr-en-college-effectifs-niveau-sexe-lv/
+- source: lycées GT https://data.education.gouv.fr/explore/dataset/fr-en-lycee_gt-effectifs-niveau-sexe-lv/
+- source: lycées pro https://data.education.gouv.fr/explore/dataset/fr-en-lycee_pro-effectifs-niveau-sexe-lv/
+- source: Annuaire de l'éducation (school counts) https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/
+- source: Boundaries: geoBoundaries FRA ADM2 https://www.geoboundaries.org/
+- source: U.S. Census Bureau ACS 2020-24 5-yr C16001 via Census Reporter — https://censusreporter.org/tables/C16001/ https://censusreporter.org/tables/C16001/
+- source: ACS 2009-13 detailed county language tables — https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html https://www.census.gov/data/tables/2013/demo/2009-2013-lang-tables.html
+- recipe: partial
+
+## Where does the A380 still fly?
+- id: map-a380_routes
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-a380_routes.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=a380_routes
+- summary: Every airport with scheduled Airbus A380 service this winter, and the lines to each destination.
+- key numbers: unknown
+- source: Business Insider / Cirium, "Where you can still fly the A380" (Nov 2026 schedule), 20 Sep 2026 (accessed 2 Nov 2026) https://www.businessinsider.com/airbus-a380-routes-destinations-airlines-2026-9
+- source: Flightradar24 Blog, "Emirates A380 routes in 2026" (Jan 2026 flight list; used as frequency reference only) (accessed 2 Nov 2026) https://www.flightradar24.com/blog/aviation-news/airline-news/airline-routes/emirates-a380-routes-in-2026-where-the-superjumbo-flies/
+- source: AeroRoutes, Emirates NW26 London Gatwick, 23 Dec 2025 (accessed 2 Nov 2026) https://www.aeroroutes.com/eng/251223-eknw26lgw
+- source: AeroRoutes, Emirates NW26 Beijing A380, 10 Sep 2026 (accessed 2 Nov 2026) https://www.aeroroutes.com/eng/260910-eknw26pe
+- source: AeroRoutes, Emirates NW26 Dusseldorf, 3 Oct 2026 (accessed 2 Nov 2026) https://www.aeroroutes.com/eng/261003-eknw26dus
+- source: AeroRoutes, Emirates NW26 Washington (777-300ER, not A380), 15 Sep 2026 (accessed 2 Nov 2026) https://www.aeroroutes.com/eng/260915-eknw26iad
+- source: AeroRoutes, Qatar Airways NW26 A380 operations, 21 Jul 2026 (accessed 2 Nov 2026) https://www.aeroroutes.com/eng/260721-qrnw26380
+- source: MainlyMiles, "Where is Singapore Airlines flying its A380s?", 28 Sep 2026 (accessed 2 Nov 2026) https://mainlymiles.com/2026/09/28/where-is-sia-flying-airbus-a380s/
+- recipe: partial
+
+## How did the world's airline network grow?
+- id: map-airline_timeline
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-airline_timeline.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=airline_timeline
+- summary: Press ▶: modelled growth paced by sourced fleet size. 1914 shows the single Tampa airboat route; 22 dated milestone routes appear in their true year; the ~18.8k routes of 2014 (OpenFlights) are revealed so each year's count = airliners in service × 0.705 (the 2014 routes-per-aircraft ratio). All routes share one style.
+- key numbers: unknown
+- source: OpenFlights route & airline databases (June 2014 snapshot), ODbL (accessed 2 Nov 2026) https://openflights.org/data.php
+- source: OurAirports airport coordinates, public domain (accessed 2 Nov 2026) https://ourairports.com/data/
+- source: Wikipedia articles cited per milestone route (St. Petersburg–Tampa Airboat Line, AT&T, KLM, Pan Am, Imperial Airways, China Clipper, Comet, 707, 747, Southwest, Concorde, Ryanair, Singapore Airlines), accessed 2 Nov 2026 https://en.wikipedia.org/wiki/St._Petersburg%E2%80%93Tampa_Airboat_Line
+- source: Wikidata: airport opening (P1619)/inception (P571) by IATA (P238)/ICAO (P239); airline inception by IATA (P229)/ICAO (P230), CC0, queried 2 Nov 2026 https://query.wikidata.org/
+- source: ICAO Annual Report 2015, Appendix 1 Table 10 (commercial fleet 2006–2015) https://www.icao.int/sites/default/files/sp-files/annual-report-2015/Documents/Appendix_1_en.pdf
+- source: ICAO Annual Report 1997 (fleet 1988 and 1997) https://www.icao.int/sites/default/files/sp-files/Documents/annual-reports/rp97_en.pdf
+- source: Skybrary/Global Aviation Safety Study ('less than 3,000' in 1960) https://skybrary.aero/sites/default/files/bookshelf/3297.pdf
+- source: OAG, Airline Frequency and Capacity Statistics (Oct 2026: 33,296,706 scheduled flights 29 Dec 2025–8 Nov 2026 = 105,704/day), accessed 2 Nov 2026 https://www.oag.com/airline-frequency-and-capacity-statistics
+- recipe: partial
+
+## What was the world's longest flight each year?
+- id: map-longest_flights
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-longest_flights.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=longest_flights
+- summary: Slide through 1914–2026: the record-holding longest scheduled non-stop passenger flight (great-circle distance). Bright = that year's holder, dashed grey = earlier holders.
+- key numbers: unknown
+- source: Wikipedia, "Longest flights" – History timeline and non-stop tables (accessed 2 Nov 2026) https://en.wikipedia.org/wiki/Longest_flights
+- source: Airport coordinates: OurAirports (public domain); pre-1950 seaplane/field sites approximate https://ourairports.com/data/
+- source: Present-day country of each airport site: OurAirports `iso_country` (public domain), checked 8 Nov 2026. A real IATA code is used only when that OurAirports row is within 2 km and every site within 5 km has the same country. Historical stand-in codes are not treated as IATA; those sites use the unanimous country of OurAirports records within 5 km of the stored coordinates. Flags are today's flags (Wikimedia Commons), labeled as present-day, not the flag of the flight year. — https://ourairports.com/data/ https://ourairports.com/data/
+- recipe: partial
+
+## When did land ownership start being recorded?
+- id: map-land_records
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-land_records.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=land_records
+- summary: Press ▶ to watch countries, states and US counties light up as public land registers open, from Scotland's 1617 Register of Sasines to Saudi Arabia's 2002 title register.
+- key numbers: unknown
+- source: Wikipedia: Torrens title (AU, NZ, TH, TR, SG, SA, DO, LK, BC, NWT) https://en.wikipedia.org/wiki/Torrens_title
+- source: Wikidata county inception (P571) + FIPS (P882), CC0 https://www.wikidata.org/wiki/Property:P882
+- source: Registers of Scotland (1617); HM Land Registry (1862); Irish Registry of Deeds (1708) https://en.wikipedia.org/wiki/Registers_of_Scotland
+- source: Per-unit source URL in every popup URL unknown
+- source: CIA World Factbook, Government type (factbook.json mirror, Sep 2026) https://github.com/factbook/factbook.json
+- source: ICOW Colonial History Data Set v1.1 (Hensel) https://www.paulhensel.org/icowcol.html
+- source: Title guarantee: Wikipedia Torrens title, HM Land Registry, Title insurance https://en.wikipedia.org/wiki/Title_insurance
+- source: geoBoundaries ADM1 (CC BY 4.0); Natural Earth 1:50m (public domain); US Census counties https://www.geoboundaries.org/
+- recipe: partial
+
+## When did each US county start recording deeds?
+- id: map-land_records_us_counties
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-land_records_us_counties.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=land_records_us_counties
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Land registers by Canadian province
+- id: map-land_records_canada
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-land_records_canada.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=land_records_canada
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Torrens title by Australian state
+- id: map-land_records_aus_states
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-land_records_aus_states.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=land_records_aus_states
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## Land registers by UK nation
+- id: map-land_records_uk_nations
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-land_records_uk_nations.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=land_records_uk_nations
+- summary: unknown
+- key numbers: unknown
+- sources: unknown
+- recipe: partial
+
+## How did the U.S. road network grow?
+- id: map-us_roads
+- category: maps / type: interactive-map
+- date: unknown
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-us_roads.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/#ds=us_roads
+- summary: From the 1795 Philadelphia and Lancaster Turnpike to the Interstates. The card says whether the year is an opening, construction, or a designation.
+- key numbers: unknown
+- source: FHWA, Philadelphia and Lancaster Turnpike, 1795 https://www.fhwa.dot.gov/rakeman/1795.htm
+- source: FHWA National Road fact sheet https://www.fhwa.dot.gov/candc/factsheets/nationalroadroute40.pdf
+- source: FHWA, From Names to Numbers (adopted 11 Nov 1926) https://www.fhwa.dot.gov/infrastructure/numbers.cfm
+- source: Wikipedia, List of United States Numbered Highways https://en.wikipedia.org/wiki/List_of_United_States_Numbered_Highways
+- source: Wikipedia, List of primary Interstate Highways https://en.wikipedia.org/wiki/List_of_primary_Interstate_Highways
+- source: Wikipedia, Pennsylvania Turnpike (opened 1 Oct 1940) https://en.wikipedia.org/wiki/Pennsylvania_Turnpike
+- source: Natural Earth 10m roads (public domain) https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/
+- recipe: partial
+
+## Where do the world's whales live?
+- id: poster-whales_v9
+- category: posters / type: static-poster
+- date: 2026-11-08
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/poster-whales_v9.html
+- live: https://mudagogo2021-beep.github.io/atlas-test/?poster=whales_v9
+- summary: Poster image of 1,407,365 OBIS records. Not a clickable map.
+- key number: OBIS occurrence records plotted: 1,407,365 (From the published Atlas poster catalog (posters.json) subtitle and standing audit: 1,407,365 raw OBIS records. These are records, not individual animals or population estimates.)
+- key number: Humpback records: 561185 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137092)
+- key number: Blue records: 24505 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137090)
+- key number: Fin records: 284192 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137091)
+- key number: Common and Antarctic minke records: 282657 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137087,231405)
+- key number: Sperm records: 118817 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137119)
+- key number: Gray records: 33171 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137112)
+- key number: Right whales (Eubalaena) records: 51965 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=159022)
+- key number: Bowhead records: 12062 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137086)
+- key number: Orca records: 38811 (From Atlas posters.json group list. API URL: https://api.obis.org/v3/occurrence?taxonid=137102)
+- source: Ocean Biodiversity Information System (OBIS) occurrence API. Each group's downloaded count matched the API total on November 8, 2026. Contributing datasets keep their own CC-BY or CC0 licenses; those licenses were not audited one by one. https://obis.org
+- source: Natural Earth, public domain, Equal Earth projection https://www.naturalearthdata.com
+- source: PhyloPic silhouettes, CC0. Sperm whale silhouette by Margot Michaud. https://www.phylopic.org
+- source: NOAA Fisheries species pages for the length figures: blue whale https://www.fisheries.noaa.gov/species/blue-whale
+- source: Fin whale https://www.fisheries.noaa.gov/species/fin-whale
+- source: Humpback whale https://www.fisheries.noaa.gov/species/humpback-whale
+- source: Bowhead whale https://www.fisheries.noaa.gov/species/bowhead-whale
+- source: Sperm whale https://www.fisheries.noaa.gov/species/sperm-whale
+- recipe: partial
+
