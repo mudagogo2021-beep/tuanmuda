@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 226
-Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 1, "posters": 1}
+Published items: 227
+Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 2, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -2693,5 +2693,16 @@ Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop"
 - source: Humpback whale https://www.fisheries.noaa.gov/species/humpback-whale
 - source: Bowhead whale https://www.fisheries.noaa.gov/species/bowhead-whale
 - source: Sperm whale https://www.fisheries.noaa.gov/species/sperm-whale
+- recipe: partial
+
+## Guess what's missing
+- id: apps-guess-what-s-missing
+- category: apps / type: game
+- date: 2026-11-29
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-guess-what-s-missing.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/games/guess-whats-missing/
+- summary: A click-to-guess map game of Asia. Every country is on the map; tap an empty outline and type its name. A correct guess fills it with colour; a wrong guess leaves it empty. Classic mode matches the meme, with Easy, Medium, Hard and Expert rounds.
+- key numbers: unknown
+- sources: unknown
 - recipe: partial
 

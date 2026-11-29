@@ -2,7 +2,7 @@
   "generated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
   "totals": {
-    "public_items": 226,
+    "public_items": 227,
     "unpublished_private": 65,
     "unlisted_private": 2,
     "full_database": 293
@@ -15,7 +15,7 @@
     "maps": 41,
     "shop": 5,
     "writeups": 3,
-    "apps": 1,
+    "apps": 2,
     "posters": 1
   },
   "by_type": {
@@ -28,23 +28,24 @@
     "shop-listing": 5,
     "static-poster": 5,
     "writeup": 2,
-    "website": 3
+    "website": 3,
+    "game": 1
   },
   "by_platform": {
     "amazon": 6,
     "youtube": 167,
     "ko-fi": 9,
-    "github-pages": 42,
+    "github-pages": 43,
     "threads": 2,
     "reddit": 4
   },
   "added_by_month": {
-    "2026-11": 226
+    "2026-11": 227
   },
   "published_by_month": {
     "2026": 11,
     "unknown": 187,
-    "2026-11": 27,
+    "2026-11": 28,
     "2026-10": 1
   },
   "freshness": {
@@ -54,39 +55,39 @@
     "publication_date_unknown": 187
   },
   "completeness": {
-    "average": 0.3416,
+    "average": 0.3436,
     "components": {
-      "summary": 0.2788,
-      "key_numbers": 0.0575,
-      "sources": 0.1549,
+      "summary": 0.2819,
+      "key_numbers": 0.0573,
+      "sources": 0.1586,
       "live_link": 1.0,
-      "recipe_scripts": 0.2168
+      "recipe_scripts": 0.2203
     }
   },
-  "source_coverage": 0.1549,
+  "source_coverage": 0.1586,
   "source_backed_rate": 1.0,
   "recipe": {
     "levels": {
       "unknown": 178,
-      "partial": 48
+      "partial": 49
     },
     "reproducibility_full": 0.0,
-    "reproducibility_full_or_partial": 0.2124
+    "reproducibility_full_or_partial": 0.2159
   },
   "storage": {
-    "library_bytes": 4721084,
+    "library_bytes": 4758159,
     "recipes_bytes": 670992,
-    "items_json_bytes": 670414
+    "items_json_bytes": 672918
   },
   "link_health": {
-    "checked": 40,
-    "ok": 40,
+    "checked": 0,
+    "ok": 0,
     "broken": 0,
     "unknown": 0,
-    "unchecked": 186,
+    "unchecked": 227,
     "broken_urls": [],
-    "rate": 1.0,
-    "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
+    "note": "Link check not run in this stats object.",
+    "rate": null
   },
   "duplicates": {
     "groups": {
@@ -105,14 +106,14 @@
       {
         "id": "completeness",
         "name": "Completeness",
-        "score": 34.2,
+        "score": 34.4,
         "how": "For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.",
         "detail": {
-          "summary": 0.2788,
-          "key_numbers": 0.0575,
-          "sources": 0.1549,
+          "summary": 0.2819,
+          "key_numbers": 0.0573,
+          "sources": 0.1586,
           "live_link": 1.0,
-          "recipe_scripts": 0.2168
+          "recipe_scripts": 0.2203
         }
       },
       {
@@ -122,8 +123,8 @@
         "how": "Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.",
         "detail": {
           "items_with_key_numbers": 13,
-          "items_without_key_numbers": 213,
-          "source_coverage_any_source": 0.1549
+          "items_without_key_numbers": 214,
+          "source_coverage_any_source": 0.1586
         }
       },
       {
@@ -135,16 +136,16 @@
           "stale_items": 0,
           "stale_days_threshold": 90,
           "publication_date_unknown": 187,
-          "publication_date_unknown_share": 0.8274
+          "publication_date_unknown_share": 0.8238
         }
       },
       {
         "id": "coverage",
         "name": "Coverage vs inventory",
-        "score": 100.0,
+        "score": 100.4,
         "how": "Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.",
         "detail": {
-          "public_items": 226,
+          "public_items": 227,
           "unpublished_in_private_index": 65,
           "unlisted_in_private_index": 2,
           "full_database_items": 293
@@ -157,25 +158,25 @@
         "how": "Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.",
         "detail": {
           "full": 0,
-          "partial": 48,
+          "partial": 49,
           "unknown": 178,
-          "full_or_partial_rate": 0.2124,
+          "full_or_partial_rate": 0.2159,
           "scripts_copied_count": 12
         }
       },
       {
         "id": "link_health",
         "name": "Link health",
-        "score": 100.0,
+        "score": null,
         "how": "Among live URLs that were checked and returned a definite result, the share with HTTP 2xx or 3xx. Timeouts and blocked requests are unknown, not broken, and are excluded from the denominator. Not every URL is checked in every build (cap applied).",
         "detail": {
-          "checked": 40,
-          "ok": 40,
+          "checked": 0,
+          "ok": 0,
           "broken": 0,
           "unknown": 0,
-          "unchecked": 186,
-          "rate": 1.0,
-          "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
+          "unchecked": 227,
+          "note": "Link check not run in this stats object.",
+          "rate": null
         }
       },
       {
@@ -200,7 +201,7 @@
       }
     ],
     "composite": {
-      "score": 79.2,
+      "score": 76.3,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -208,11 +209,12 @@
         "freshness",
         "coverage",
         "reproducibility",
-        "link_health",
         "duplicates",
         "schema"
       ],
-      "omitted": []
+      "omitted": [
+        "link_health"
+      ]
     }
   },
   "item_rows": [
@@ -3835,6 +3837,22 @@
       "has_sources": true,
       "has_live": true,
       "live": "https://mudagogo2021-beep.github.io/atlas-test/?poster=whales_v9"
+    },
+    {
+      "id": "apps-guess-what-s-missing",
+      "title": "Guess what's missing",
+      "category": "apps",
+      "type": "game",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "platforms": [
+        "github-pages"
+      ],
+      "completeness": 0.8,
+      "recipe": "partial",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/games/guess-whats-missing/"
     }
   ]
 }

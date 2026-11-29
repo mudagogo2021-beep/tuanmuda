@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 226,
+  "item_count": 227,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -7158,6 +7158,24 @@
           "url": "https://www.fisheries.noaa.gov/species/killer-whale"
         }
       ],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "apps-guess-what-s-missing",
+      "title": "Guess what's missing",
+      "category": "apps",
+      "type": "game",
+      "date": "2026-11-29",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "summary": "A click-to-guess map game of Asia. Every country is on the map; tap an empty outline and type its name. A correct guess fills it with colour; a wrong guess leaves it empty. Classic mode matches the meme, with Easy, Medium, Hard and Expert rounds.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-guess-what-s-missing.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/games/guess-whats-missing/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [],
+      "sources": [],
       "recipe_completeness": "partial"
     }
   ]

@@ -15442,6 +15442,55 @@
         "Catalog downloaded / dated: November 8, 2026",
         "Credit: OBIS (CC-BY/CC0) · Natural Earth (public domain) · PhyloPic (CC0)"
       ]
+    },
+    {
+      "category": "apps",
+      "type": "game",
+      "title": "Guess what's missing",
+      "date": "2026-11-29",
+      "status": "published",
+      "visibility": "public",
+      "summary": "A click-to-guess map game of Asia. Every country is on the map; tap an empty outline and type its name. A correct guess fills it with colour; a wrong guess leaves it empty. Classic mode matches the meme, with Easy, Medium, Hard and Expert rounds.",
+      "description": "A click-to-guess map game of Asia. Every country is on the map; tap an empty outline and type its name. A correct guess fills it with colour; a wrong guess leaves it empty.",
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/games/guess-whats-missing/"
+      },
+      "platforms": [
+        "github-pages"
+      ],
+      "recipe": {
+        "completeness": "partial",
+        "data_sources": [
+          "Natural Earth admin-0 countries, via world-atlas 50m TopoJSON (cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json), clipped to an Asia view and inlined in the page"
+        ],
+        "steps": [
+          "Built as a single self-contained HTML file, with d3 (including d3-geo) and the geodata inlined so it works offline.",
+          "Renders real country shapes in a blue-ocean, white-land outline style.",
+          "Click-to-guess mechanic: empty countries are tappable outlines; typing the correct name fills the country with colour and a label; a wrong guess leaves it empty, shakes the shape, and counts as a miss.",
+          "Classic mode uses a fixed set of 18 countries. Other modes pick a random set. Includes score, timer, give-up, pinch-zoom, and larger tap targets for small countries."
+        ],
+        "scripts": [],
+        "tools": [
+          "d3",
+          "d3-geo",
+          "world-atlas 50m",
+          "Natural Earth"
+        ],
+        "settings": {
+          "classic_countries": "India, Pakistan, Iran, Iraq, Syria, Jordan, Israel, Palestine, Lebanon, Turkmenistan, Bangladesh, Myanmar, Nepal, Bhutan, Sri Lanka, Mongolia, Taiwan, Kuwait"
+        },
+        "style_rules": [
+          "Blue ocean, white land, thin black borders",
+          "Title in bold italic serif: Guess what's missing"
+        ],
+        "music_credits": "unknown"
+      },
+      "notes": [
+        "Linked from the Tuan Muda landing page as “🗺️ Guess what's missing”."
+      ],
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "id": "apps-guess-what-s-missing"
     }
   ],
   "item_count": 226,
