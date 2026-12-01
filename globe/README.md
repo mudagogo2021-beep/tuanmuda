@@ -31,6 +31,6 @@ python3 -m http.server 8765 --directory /tmp/tm-preview
 ```
 
 
-The static edition shows a simplified Tuan Muda interface (places bar, search, working layers, Help) and hides controls that only work with the local Node server. Jump cameras for Kuala Lumpur and Singapore use a city-wide overview, not a close building view.
+The static edition shows a simplified Tuan Muda interface (places bar, search, working layers, Feeds & APIs, Help) and hides controls that only work with the local Node server. Jump cameras for Kuala Lumpur and Singapore use a city-wide overview, not a close building view.
 
-Nothing in this recipe writes API keys. Photorealistic 3D and voice stay on the local LaptopROG install (`C:\Users\user\tools\gods-eye-view`, `npm run dev`, http://localhost:4173/).
+The Feeds & APIs panel lets you add your own ATC/audio, webcam, traffic-camera, GeoJSON or link feeds, and optionally paste API keys or a proxy URL. Those values stay in the browser's `localStorage` on that device; this recipe never writes API keys into the built files. Cesium ion tokens can unlock World Terrain and 3D buildings directly in the page. Live flights, ships, Mapillary, TomTom traffic and OpenSky still need the local God's Eye View server or an HTTPS tunnel/proxy URL you paste in the panel. Photorealistic 3D (Google) and voice stay on the local LaptopROG install (`C:\Users\user\tools\gods-eye-view`, `npm run dev`, http://localhost:4173/).
