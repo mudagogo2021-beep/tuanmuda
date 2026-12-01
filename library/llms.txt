@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 227
-Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 2, "posters": 1}
+Published items: 228
+Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 3, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -2704,5 +2704,18 @@ Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop"
 - summary: A click-to-guess map game of Asia. Every country is on the map; tap an empty outline and type its name. A correct guess fills it with colour; a wrong guess leaves it empty. Classic mode matches the meme, with Easy, Medium, Hard and Expert rounds.
 - key numbers: unknown
 - sources: unknown
+- recipe: partial
+
+## Tuan Muda Globe
+- id: apps-tuan-muda-globe
+- category: apps / type: app
+- date: 2026-11-30
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-tuan-muda-globe.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/globe/
+- summary: A public web edition of Bilawal Sidhu's open-source God's Eye View: a 3D globe with satellite imagery, terrain, earthquakes, satellites and launches. Live flights, ships, cameras, fires, voice and photorealistic 3D stay on the local app. By Tuan Muda (@youngsirmuda).
+- key numbers: unknown
+- source: God's Eye View by Bilawal Sidhu (v0.3.0, MIT License) https://github.com/bilawalsidhu/gods-eye-view
+- source: Tuan Muda Globe attribution and licenses https://mudagogo2021-beep.github.io/tuanmuda/globe/ATTRIBUTION.md
+- source: Upstream data sources https://mudagogo2021-beep.github.io/tuanmuda/globe/DATA_SOURCES.md
 - recipe: partial
 

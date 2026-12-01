@@ -15491,6 +15491,92 @@
       "added": "2026-11-29",
       "updated": "2026-11-29",
       "id": "apps-guess-what-s-missing"
+    },
+    {
+      "id": "apps-tuan-muda-globe",
+      "status": "published",
+      "visibility": "public",
+      "category": "apps",
+      "type": "app",
+      "title": "Tuan Muda Globe",
+      "date": "2026-11-30",
+      "added": "2026-11-30",
+      "updated": "2026-11-29",
+      "summary": "A public web edition of Bilawal Sidhu's open-source God's Eye View: a 3D globe with satellite imagery, terrain, earthquakes, satellites and launches. Live flights, ships, cameras, fires, voice and photorealistic 3D stay on the local app. By Tuan Muda (@youngsirmuda).",
+      "description": "A public web edition of Bilawal Sidhu's open-source God's Eye View: a 3D globe with satellite imagery, terrain, earthquakes, satellites and launches. Live flights, ships, cameras, fires, voice and photorealistic 3D stay on the local app.",
+      "full_text": null,
+      "key_numbers": [],
+      "sources": [
+        {
+          "name": "God's Eye View by Bilawal Sidhu (v0.3.0, MIT License)",
+          "url": "https://github.com/bilawalsidhu/gods-eye-view"
+        },
+        {
+          "name": "Tuan Muda Globe attribution and licenses",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/globe/ATTRIBUTION.md"
+        },
+        {
+          "name": "Upstream data sources",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/globe/DATA_SOURCES.md"
+        }
+      ],
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/globe/"
+      },
+      "platforms": [
+        "github-pages"
+      ],
+      "image": "img/tuan-muda-globe.jpg",
+      "transcript": null,
+      "poster_text": null,
+      "related_ids": [],
+      "recipe": {
+        "completeness": "partial",
+        "data_sources": [
+          {
+            "name": "God's Eye View v0.3.0 (MIT), with the Tuan Muda static-web patches documented in globe/PATCHES.md",
+            "url": "https://github.com/bilawalsidhu/gods-eye-view"
+          },
+          {
+            "name": "Esri World Imagery, OpenStreetMap, Re:Earth terrain, USGS earthquakes, CelesTrak, Launch Library 2, OpenFreeMap — see globe/ATTRIBUTION.md and globe/DATA_SOURCES.md",
+            "url": "https://mudagogo2021-beep.github.io/tuanmuda/globe/ATTRIBUTION.md"
+          }
+        ],
+        "steps": [
+          "Rebuild from God's Eye View v0.3.0 using the recipe in globe/README.md and the edition patches in globe/PATCHES.md.",
+          "Set GEV_BASE=/tuanmuda/globe/ and GEV_STATIC_WEB=1, then run the static build script (copied to library/recipes/apps-tuan-muda-globe/build-web.sh).",
+          "Copy the output to tuanmuda/globe/, including LICENSE.txt, DATA_SOURCES.md, THIRD_PARTY_NOTICES.md, and ATTRIBUTION.md.",
+          "The TeleGeography submarine-cable dataset (CC BY-NC-SA 3.0) and Bhote Koshi 2026 event imagery (CC BY-NC 4.0) are omitted from this public build.",
+          "No API keys are baked into the web edition. Live flights, ships, cameras, fires, voice and photorealistic 3D stay on the local LaptopROG install."
+        ],
+        "scripts": [
+          "library/recipes/apps-tuan-muda-globe/build-web.sh",
+          "globe/README.md",
+          "globe/PATCHES.md"
+        ],
+        "tools": [
+          "Node.js 24.14+ or 26.x",
+          "npm",
+          "Vite",
+          "GitHub Pages"
+        ],
+        "settings": {
+          "GEV_BASE": "/tuanmuda/globe/",
+          "GEV_STATIC_WEB": "1",
+          "upstream": "github.com/bilawalsidhu/gods-eye-view v0.3.0"
+        },
+        "style_rules": [
+          "Public title: Tuan Muda Globe — Powered by God's Eye View | youngsirmuda",
+          "Introduce the owner only as Tuan Muda on this page; keep credit to Bilawal Sidhu and the MIT license visible",
+          "No photos of Muda; no API keys in the public build"
+        ],
+        "music_credits": "none"
+      },
+      "local_files": [],
+      "notes": [
+        "Linked from the Tuan Muda landing page as “Tuan Muda Globe”.",
+        "A static GitHub Pages edition. The full local app runs on LaptopROG at http://localhost:4173/."
+      ]
     }
   ],
   "item_count": 226,

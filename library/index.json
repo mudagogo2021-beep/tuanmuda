@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 227,
+  "item_count": 228,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -7176,6 +7176,37 @@
       ],
       "key_numbers": [],
       "sources": [],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "apps-tuan-muda-globe",
+      "title": "Tuan Muda Globe",
+      "category": "apps",
+      "type": "app",
+      "date": "2026-11-30",
+      "added": "2026-11-30",
+      "updated": "2026-11-29",
+      "summary": "A public web edition of Bilawal Sidhu's open-source God's Eye View: a 3D globe with satellite imagery, terrain, earthquakes, satellites and launches. Live flights, ships, cameras, fires, voice and photorealistic 3D stay on the local app. By Tuan Muda (@youngsirmuda).",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-tuan-muda-globe.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/globe/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [],
+      "sources": [
+        {
+          "name": "God's Eye View by Bilawal Sidhu (v0.3.0, MIT License)",
+          "url": "https://github.com/bilawalsidhu/gods-eye-view"
+        },
+        {
+          "name": "Tuan Muda Globe attribution and licenses",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/globe/ATTRIBUTION.md"
+        },
+        {
+          "name": "Upstream data sources",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/globe/DATA_SOURCES.md"
+        }
+      ],
       "recipe_completeness": "partial"
     }
   ]
