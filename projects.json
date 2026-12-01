@@ -1699,5 +1699,14 @@
     "date": "2026-11-16",
     "description": "Every expressway toll plaza in Malaysia in one drive: RM363.48 total (RM195.73 est. where no rate is published) and which company collects each ringgit.",
     "short": true
+  },
+  {
+    "title": "Tuan Muda Globe",
+    "category": "maps",
+    "url": "https://mudagogo2021-beep.github.io/tuanmuda/globe/",
+    "image": "img/tuan-muda-globe.jpg",
+    "date": "2026-11-30",
+    "description": "A public web edition of Bilawal Sidhu's open-source God's Eye View: a 3D globe with satellite imagery, terrain, earthquakes, satellites and launches. Live flights, ships, cameras and voice stay on the local app.",
+    "meta": "Powered by God's Eye View"
   }
 ]
