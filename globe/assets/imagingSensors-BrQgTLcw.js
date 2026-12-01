@@ -1,0 +1,1 @@
+import{cj as a,ck as s,l as e}from"./index-CZ7LKet5.js";const n=new URL("/tuanmuda/globe/assets/imaging_sensors-Bia6g_iQ.json",import.meta.url),r=a(async()=>s(await e(n)));export{r as loadImagingSensors};

@@ -9,3 +9,5 @@ Applied on top of github.com/bilawalsidhu/gods-eye-view @ v0.3.0:
 5. `src/cityPois.js` — add Kuala Lumpur and Singapore presets.
 6. `src/layers/submarineCables/bundledSource.js` — do not ship the CC BY-NC-SA TeleGeography dataset in the public web build.
 7. Build script omits `public/events/bhote-koshi-2026` (CC BY-NC 4.0).
+8. `src/muda/feedsStore.js` and `src/muda/feedsPanel.js` — a Feeds & APIs sheet (next to Layers and Help) so a visitor can add named ATC/audio, webcam, traffic-camera, GeoJSON, or link feeds, drop color-coded pins on the globe, play or watch them in a floating viewer, and store optional API keys plus a proxy/backend URL. Feeds and keys are written only to this browser's `localStorage` (never to the repo or a third-party backend). Cesium ion can optionally switch on World Terrain and OSM Buildings in the browser; Mapillary, TomTom and OpenSky are stored for backup and still need a God's Eye View server or HTTPS proxy URL (wired through `staticWebFetch.js`). Export / Import JSON moves feeds and keys between devices. Starters are real public sources (USGS significant-earthquake GeoJSON, LiveATC directory link), not simulated streams.
+
