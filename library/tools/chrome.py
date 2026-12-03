@@ -113,6 +113,7 @@ def header(active="library"):
         f'{a(SITE + "/", "Portfolio", "home")}'
         f'{a(SITE + "/library/", "Library", "library")}'
         f'{a(SITE + "/library/dashboard.html", "Dashboard", "dashboard")}'
+        f'{a(SITE + "/network/", "Network", "network")}'
         f'{a(SITE + "/biography.html", "About", "about")}'
         "</nav></div></header>\n"
     )
