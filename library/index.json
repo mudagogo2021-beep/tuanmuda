@@ -7217,7 +7217,7 @@
       "date": "2026-12-03",
       "added": "2026-12-03",
       "updated": "2026-12-03",
-      "summary": "Interactive graph of Bursa Malaysia listed issuers cross-matched with the ICIJ Offshore Leaks Database (export generated 26 November 2026). Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. Reviewed name matches: 52 exact and 2 high-confidence fuzzy pairs covering 33 listed issuers, in a graph of 7,623 nodes and 33,520 edges. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. By Tuan Muda (@youngsirmuda).",
+      "summary": "Expanded ICIJ Malaysia graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included.",
       "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-malaysia-corporate-offshore-network.html",
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/network/",
       "platforms": [
@@ -7250,14 +7250,44 @@
         },
         {
           "label": "graph nodes",
-          "value": "7623",
-          "note": "node_count in network/nominee_icij_graph.json. The 33 matched issuers sit inside the Malaysia and Labuan ICIJ network. The other 790 roster issuers are not drawn.",
+          "value": "13234",
+          "note": "node_count in network/nominee_icij_graph.json after the 3 December 2026 Malaysia-search expansion. The 33 matched issuers sit inside that network. The other 790 roster issuers are not drawn.",
           "estimate": false
         },
         {
-          "label": "graph edges",
-          "value": "33520",
-          "note": "edge_count in network/nominee_icij_graph.json.",
+          "label": "unique graph edges",
+          "value": "23773",
+          "note": "edge_count in network/nominee_icij_graph.json. Duplicate source-target-relation edges were collapsed. The 2 December file listed 33,520 edge records (16,485 unique) and 7,623 nodes.",
+          "estimate": false
+        },
+        {
+          "label": "other ICIJ entities",
+          "value": "6542",
+          "note": "ICIJ_ENTITY group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "Labuan entities",
+          "value": "423",
+          "note": "ICIJ_LABUAN_ENTITY group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "ICIJ officers",
+          "value": "5578",
+          "note": "ICIJ_OFFICER group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "ICIJ intermediaries",
+          "value": "658",
+          "note": "ICIJ_INTERMEDIARY group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "Hong Kong Malaysia Building hits excluded",
+          "value": "458",
+          "note": "Entities whose only malaysia hit was the Hong Kong office building Malaysia Building were not added. Counted in metadata malaysia_search_expansion.hk_malaysia_building_address_only_excluded.",
           "estimate": false
         }
       ],

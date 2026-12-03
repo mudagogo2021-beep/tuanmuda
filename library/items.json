@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-03T03:40:00-05:00",
+  "updated": "2026-12-03T05:30:00-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -15588,8 +15588,8 @@
       "date": "2026-12-03",
       "added": "2026-12-03",
       "updated": "2026-12-03",
-      "summary": "Interactive graph of Bursa Malaysia listed issuers cross-matched with the ICIJ Offshore Leaks Database (export generated 26 November 2026). Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. Reviewed name matches: 52 exact and 2 high-confidence fuzzy pairs covering 33 listed issuers, in a graph of 7,623 nodes and 33,520 edges. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. By Tuan Muda (@youngsirmuda).",
-      "description": "Bursa Malaysia × ICIJ Offshore Leaks explorer by Tuan Muda (@youngsirmuda). Public-record name matches for 33 listed issuers. Not proof of control, nominee ownership, or wrongdoing.",
+      "summary": "Expanded ICIJ Malaysia graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included.",
+      "description": "Bursa Malaysia × ICIJ Offshore Leaks explorer by Tuan Muda (@youngsirmuda). 13,234 nodes and 23,773 unique edges. Public-record name matches for 33 listed issuers. Not proof of control, nominee ownership, or wrongdoing.",
       "full_text": null,
       "key_numbers": [
         {
@@ -15618,14 +15618,44 @@
         },
         {
           "label": "graph nodes",
-          "value": "7623",
-          "note": "node_count in network/nominee_icij_graph.json. The 33 matched issuers sit inside the Malaysia and Labuan ICIJ network. The other 790 roster issuers are not drawn.",
+          "value": "13234",
+          "note": "node_count in network/nominee_icij_graph.json after the 3 December 2026 Malaysia-search expansion. The 33 matched issuers sit inside that network. The other 790 roster issuers are not drawn.",
           "estimate": false
         },
         {
-          "label": "graph edges",
-          "value": "33520",
-          "note": "edge_count in network/nominee_icij_graph.json.",
+          "label": "unique graph edges",
+          "value": "23773",
+          "note": "edge_count in network/nominee_icij_graph.json. Duplicate source-target-relation edges were collapsed. The 2 December file listed 33,520 edge records (16,485 unique) and 7,623 nodes.",
+          "estimate": false
+        },
+        {
+          "label": "other ICIJ entities",
+          "value": "6542",
+          "note": "ICIJ_ENTITY group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "Labuan entities",
+          "value": "423",
+          "note": "ICIJ_LABUAN_ENTITY group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "ICIJ officers",
+          "value": "5578",
+          "note": "ICIJ_OFFICER group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "ICIJ intermediaries",
+          "value": "658",
+          "note": "ICIJ_INTERMEDIARY group_counts in network/nominee_icij_graph.json.",
+          "estimate": false
+        },
+        {
+          "label": "Hong Kong Malaysia Building hits excluded",
+          "value": "458",
+          "note": "Entities whose only malaysia hit was the Hong Kong office building Malaysia Building were not added. Counted in metadata malaysia_search_expansion.hk_malaysia_building_address_only_excluded.",
           "estimate": false
         }
       ],
@@ -15696,7 +15726,7 @@
             "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/bursa_icij_matches.json"
           },
           {
-            "name": "Compiled graph: 7,623 nodes and 33,520 edges (33 matched Bursa issuers plus the Malaysia and Labuan ICIJ neighbourhood).",
+            "name": "Compiled graph: 13,234 nodes and 23,773 unique edges (33 matched Bursa issuers plus the expanded ICIJ Malaysia network).",
             "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/nominee_icij_graph.json"
           }
         ],
@@ -15706,7 +15736,8 @@
           "Request the live Bursa listing directory and the listed-companies API. Both returned HTTP 403 (Cloudflare) at about 9:29 PM ET on 2 December 2026, so they were not scraped.",
           "Use Wikidata P7288 (Bursa Malaysia stock code) and P414 for companies listed on Bursa Malaysia (Q43335): 823 issuers with a stock code. Use the 2017 Wikipedia Malaysia Exchange list for aliases only. Do not add Wikipedia-only names as current listings. Directors and substantial shareholders are not included.",
           "Cross-match normalized names with compile_bursa_icij_graph.py (also not stored in this repository). Keep exact matches and fuzzy matches with a similarity ratio of at least 0.88, plus token and length guards. Drop obvious false positives (personal names, generic phrases, short acronyms with no Malaysia link) in review.",
-          "Publish the reviewed pairs as network/bursa_icij_matches.json (52 exact, 2 fuzzy, 33 listed issuers) and the compiled graph as network/nominee_icij_graph.json (7,623 nodes, 33,520 edges). Minify the JSON without dropping fields.",
+          "Publish the reviewed pairs as network/bursa_icij_matches.json (52 exact, 2 fuzzy, 33 listed issuers) and the compiled graph as network/nominee_icij_graph.json. Minify the JSON without dropping fields.",
+          "On 3 December 2026, expand the graph with compile_expand_malaysia_search.py (not stored in this repository) to the official ICIJ search for malaysia: https://offshoreleaks.icij.org/search?q=malaysia&c=&j=&d= . Add non-address malaysia hits in names, former names, and officers linked only to non-Malaysia entities, plus companies registered at a Malaysian address. Omit the address nodes. Exclude 458 entities whose only hit was the Hong Kong office building Malaysia Building. Collapse duplicate edges. Result: 13,234 nodes and 23,773 unique edges, up from 7,623 nodes and 16,485 unique edges. A rematch of the 823 issuers added no exact or fuzzy pairs.",
           "Build the viewer at network/index.html with Cytoscape.js 3.35.0 (network/vendor/cytoscape.min.js) and network/app.js, in the Tuan Muda navy-and-gold theme. The page loads the published graph in the browser, with search, filters, presets, an inspector, and client-side JSON drag-and-drop or file upload. Uploaded files are not sent to a server.",
           "Host the static network/ directory on GitHub Pages. State on the page that a name match is a research lead, not proof of control, nominee ownership, or wrongdoing, and that private SSM filings are not in the published file."
         ],
@@ -15726,7 +15757,7 @@
           "network/SOURCES.md"
         ],
         "tools": [
-          "Python (compile_icij_malaysia_labuan.py and compile_bursa_icij_graph.py; those two files are not in this repository)",
+          "Python (compile_icij_malaysia_labuan.py, compile_bursa_icij_graph.py, and compile_expand_malaysia_search.py; those files are not in this repository)",
           "Cytoscape.js 3.35.0",
           "Static HTML, CSS, and JavaScript",
           "GitHub Pages"
@@ -15736,10 +15767,12 @@
           "theme": "Tuan Muda navy #070b18 and gold #e8c35a; Playfair Display and Inter",
           "graph_file": "network/nominee_icij_graph.json",
           "matches_file": "network/bursa_icij_matches.json",
-          "default_view": "one hop from the 33 matched Bursa issuers",
+          "default_view": "one hop from the 33 matched issuers (184 nodes, 186 unique edges); full Malaysia network toggle off",
           "fuzzy_similarity_minimum": "0.88",
           "hosting": "GitHub Pages at /tuanmuda/network/",
-          "ssm_filings_included": "no"
+          "ssm_filings_included": "no",
+          "published_nodes": "13234",
+          "published_unique_edges": "23773"
         },
         "style_rules": [
           "Introduce the maker only as Tuan Muda (@youngsirmuda). Do not write his real name on this public page.",
@@ -15753,7 +15786,8 @@
       "local_files": [],
       "notes": [
         "Linked from the Tuan Muda landing page as Network and from the Tools card Malaysia Corporate & Offshore Network.",
-        "compile_icij_malaysia_labuan.py and compile_bursa_icij_graph.py produced the published JSON. Those compiler files are not in this git repository. The outputs and network/SOURCES.md are."
+        "compile_icij_malaysia_labuan.py, compile_bursa_icij_graph.py, and compile_expand_malaysia_search.py produced the published JSON. Those compiler files are not in this git repository. The outputs and network/SOURCES.md are.",
+        "The viewer opens on one hop from the 33 matched issuers (184 nodes, 186 unique edges). The full-network toggle stays off because a force layout of 13,234 nodes is heavy."
       ]
     }
   ],
