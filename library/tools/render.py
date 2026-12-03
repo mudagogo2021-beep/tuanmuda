@@ -140,7 +140,9 @@ def item_page(item):
     live = (item.get("links") or {}).get("live") or ""
     date = item.get("date") or "unknown"
     rec = item.get("recipe") or {}
-    html = head(f"{title} — Tuan Muda Library", desc[:300], canonical)
+    # This public research page introduces its maker only as Tuan Muda.
+    author = "Tuan Muda" if item.get("id") == "apps-malaysia-corporate-offshore-network" else "Mudasir Khan"
+    html = head(f"{title} — Tuan Muda Library", desc[:300], canonical, author=author)
     html += header("library")
     img = img_src(item.get("image") or "")
     img_html = f'<p><img src="{escape(img)}" alt="" style="max-width:100%;border-radius:16px;border:1px solid var(--line)"></p>' if img else ""
@@ -479,6 +481,7 @@ def update_sitemap(repo_root: Path, items):
         f"{LIBRARY}/",
         f"{LIBRARY}/dashboard.html",
         f"{SITE}/network/",
+        f"{SITE}/globe/",
         f"{LIBRARY}/llms.txt",
     ]
     urls.extend(f"{LIBRARY}/items/{i['id']}.html" for i in items)

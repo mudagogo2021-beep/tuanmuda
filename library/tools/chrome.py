@@ -81,13 +81,14 @@ def sanitize_public_text(s):
     return re.sub(r"\bSNAP\b", repl, s)
 
 
-def head(title, description, canonical, extra=""):
+def head(title, description, canonical, extra="", author="Mudasir Khan"):
     title = sanitize_public_text(title)
     description = sanitize_public_text(description)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
-<meta name="author" content="Mudasir Khan">
+<meta name="author" content="{escape(author)}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23070b18'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23e8c35a'/%3E%3C/svg%3E">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{escape(canonical)}">
 <meta property="og:type" content="website">
