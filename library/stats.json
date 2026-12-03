@@ -77,9 +77,9 @@
     "reproducibility_full_or_partial": 0.2227
   },
   "storage": {
-    "library_bytes": 4916724,
+    "library_bytes": 4916306,
     "recipes_bytes": 687634,
-    "items_json_bytes": 689743
+    "items_json_bytes": 689787
   },
   "link_health": {
     "checked": 0,
