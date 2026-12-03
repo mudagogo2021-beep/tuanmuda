@@ -832,7 +832,13 @@
       cy.layout(opts).run();
     }
 
+    function hideFocusBanner() {
+      const bar = document.getElementById("focusBanner");
+      if (bar) bar.hidden = true;
+    }
+
     function renderGraph(shouldRelayout = true) {
+      hideFocusBanner();
       const { cyNodes, cyEdges } = computeFilteredElements();
 
       if (!cy) {
@@ -1027,6 +1033,8 @@
           if (closeBtn) closeBtn.addEventListener("click", () => { banner.hidden = true; });
         }
         renderGraph(true);
+        if (window.DatabaseView) window.DatabaseView.setGraph(rawGraph);
+        if (document.body.dataset.view === "database") hideLoader();
         showToast(`Loaded ${rawGraph.nodes.length} nodes & ${rawGraph.edges.length} edges from ${sourceName}`);
       } catch (err) {
         const loader = document.getElementById("loader");
@@ -1237,6 +1245,98 @@
         if (e.target === about) about.close();
       });
     }
+
+    function showGraphWorkspace() {
+      const db = document.getElementById("databaseView");
+      const ws = document.getElementById("graphWorkspace");
+      if (db) db.hidden = true;
+      if (ws) ws.hidden = false;
+      document.body.dataset.view = "graph";
+      const g = document.getElementById("viewGraph");
+      const d = document.getElementById("viewDatabase");
+      if (g) { g.classList.add("is-on"); g.setAttribute("aria-selected", "true"); }
+      if (d) { d.classList.remove("is-on"); d.setAttribute("aria-selected", "false"); }
+      const url = new URL(window.location.href);
+      url.searchParams.delete("view");
+      url.hash = "";
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+
+    function renderFocusNeighborhood(nodeId) {
+      const nodeMap = new Map(rawGraph.nodes.map((n) => [n.id, n]));
+      const center = nodeMap.get(nodeId);
+      if (!center) return;
+      const keep = new Set([nodeId]);
+      const edges = [];
+      for (const e of rawGraph.edges) {
+        if (e.source === nodeId || e.target === nodeId) {
+          keep.add(e.source);
+          keep.add(e.target);
+          edges.push(e);
+        }
+      }
+      const cyNodes = [];
+      for (const id of keep) {
+        const n = nodeMap.get(id);
+        if (!n) continue;
+        cyNodes.push({
+          data: {
+            ...n.data,
+            id: n.id,
+            label: n.label,
+            group: n.group,
+            computed_hop: id === nodeId ? 0 : 1,
+            is_seed_ring: id === nodeId ? "yes" : "no"
+          }
+        });
+      }
+      const cyEdges = edges.map((e) => {
+        let edgeLabel = e.relation;
+        if (e.relation === "SHAREHOLDER_OF" && e.data.ownership_pct != null) edgeLabel = `${Number(e.data.ownership_pct).toFixed(1)}%`;
+        else if (e.relation === "ICIJ_MATCH" && e.data.similarity_score != null) edgeLabel = `MATCH (${Number(e.data.similarity_score).toFixed(2)})`;
+        else if (e.data.link) edgeLabel = e.data.link;
+        return { data: { ...e.data, id: e.id, source: e.source, target: e.target, relation: e.relation, display_label: edgeLabel } };
+      });
+      if (!cy) {
+        cy = cytoscape({ container: document.getElementById("cy"), elements: { nodes: cyNodes, edges: cyEdges }, style: getCytoscapeStyle() });
+        bindGraphEvents();
+      } else {
+        cy.elements().remove();
+        cy.add([...cyNodes, ...cyEdges]);
+      }
+      cy.resize();
+      const large = cyNodes.length > 80;
+      cy.layout({ name: large ? "grid" : "cose", animate: false, padding: 40, nodeRepulsion: 9000, idealEdgeLength: 90 }).run();
+      const node = cy.getElementById(nodeId);
+      if (node) {
+        cy.elements().addClass("dimmed");
+        node.closedNeighborhood().removeClass("dimmed");
+        node.select();
+      }
+      document.getElementById("statNodes").textContent = cyNodes.length;
+      document.getElementById("statEdges").textContent = cyEdges.length;
+      const banner = document.getElementById("focusBanner");
+      const text = document.getElementById("focusBannerText");
+      if (text) text.textContent = `1-hop neighborhood of ${center.label}: ${cyNodes.length} nodes, ${cyEdges.length} edges.`;
+      if (banner) banner.hidden = false;
+      if (typeof renderNodeInspector === "function") renderNodeInspector(node ? node.data() : center.data);
+      showToast(`Graph focused on ${center.label}`);
+    }
+
+    window.NetworkApp = {
+      focusInGraph(nodeId) {
+        showGraphWorkspace();
+        requestAnimationFrame(() => renderFocusNeighborhood(nodeId));
+      },
+      resizeGraph() {
+        if (!cy) return;
+        cy.resize();
+        cy.fit(undefined, 40);
+      }
+    };
+
+    const clearFocusBtn = document.getElementById("btnClearFocus");
+    if (clearFocusBtn) clearFocusBtn.addEventListener("click", () => renderGraph(true));
 
     function loadPublishedGraph() {
       if (!window.location.protocol.startsWith("http")) {

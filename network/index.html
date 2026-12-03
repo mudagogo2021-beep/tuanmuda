@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malaysia Corporate &amp; Offshore Network — Tuan Muda (@youngsirmuda)</title>
-<meta name="description" content="Interactive Bursa Malaysia × ICIJ Offshore Leaks graph by Tuan Muda (@youngsirmuda). Public-record name matches for 33 listed issuers among 823 Wikidata stock codes. Research leads, not proof of control or wrongdoing.">
+<meta name="description" content="Searchable database and interactive graph of Bursa Malaysia × ICIJ Offshore Leaks by Tuan Muda (@youngsirmuda). 13,234 records. Name matches are research leads, not proof of control or wrongdoing.">
 <meta name="author" content="Tuan Muda">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mudagogo2021-beep.github.io/tuanmuda/network/">
@@ -132,6 +132,38 @@ table.matches{width:100%;border-collapse:collapse;font-size:.75rem}
 table.matches th,table.matches td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 table.matches th{position:sticky;top:0;background:#162044;color:var(--mu);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase}
 .callout{background:#1a1408;border:1px solid #5c4a1e;border-radius:12px;padding:12px 14px;color:#f3e6c2}
+.view-switch{display:flex;gap:6px;flex:none}
+body[data-view="database"] .graph-only{display:none}
+body[data-view="database"] #graphWorkspace{position:absolute;width:1200px;height:700px;visibility:hidden;pointer-events:none}
+#databaseView{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+#databaseView[hidden]{display:none}
+.db-bar{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.db-bar .text-input{width:min(340px,100%);flex:1 1 220px}
+.db-bar select{max-width:220px;width:auto}
+.db-pills{display:flex;flex-wrap:wrap;gap:6px}
+.db-count{color:var(--mu);font-size:.78rem;font-variant-numeric:tabular-nums}
+.db-table-wrap{flex:1;min-height:0;overflow:auto}
+table.db{width:100%;border-collapse:collapse;font-size:.8rem}
+table.db th,table.db td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.db th{position:sticky;top:0;background:#10182f;color:var(--mu);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;z-index:2}
+table.db th[aria-sort="ascending"]::after{content:" ↑";color:var(--au)}
+table.db th[aria-sort="descending"]::after{content:" ↓";color:var(--au)}
+table.db tbody tr{cursor:pointer}
+table.db tbody tr:hover,table.db tbody tr.is-open{background:#18244a}
+table.db td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.db-pager{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.record-drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#0d1328;border-left:1px solid var(--line);z-index:30;display:flex;flex-direction:column;box-shadow:-16px 0 40px #0008}
+body.drawer-open #databaseView{padding-right:min(440px,100%)}
+.record-drawer[hidden]{display:none}
+.record-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:16px 16px 8px}
+.record-h h2{font:800 1.25rem/1.25 'Playfair Display',serif;margin:4px 0 0}
+.record-b{overflow:auto;padding:0 16px 20px}
+.rel-group{margin:12px 0}
+.rel-link{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;cursor:pointer}
+.rel-link:hover{border-color:var(--au)}
+.rel-link small{display:block;color:var(--mu)}
+.focus-banner{position:absolute;top:52px;left:12px;z-index:6;display:flex;gap:8px;align-items:center;max-width:min(560px,calc(100% - 24px));padding:8px 10px;border-radius:12px;background:#1a1408ee;border:1px solid #5c4a1e;color:#f3e6c2;font-size:.75rem}
+.focus-banner[hidden]{display:none}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--au);outline-offset:2px}
 @media(max-width:980px){
   body{height:auto;min-height:100vh;overflow:auto}
@@ -143,6 +175,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   header.site .c{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
   nav.site-nav a{margin-left:0;margin-right:14px}
   .disclaimer{flex-direction:column}
+  #databaseView{min-height:80vh}
+  .record-drawer{width:100%}
+  body.drawer-open #databaseView{padding-right:0}
+  .db-bar .text-input{flex-basis:100%}
 }
 </style>
 </head>
@@ -171,7 +207,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <div class="eb">Tuan Muda · @youngsirmuda</div>
       <h1>Malaysia Corporate &amp; Offshore Network</h1>
     </div>
-    <div class="presets" role="group" aria-label="Graph presets">
+    <div class="view-switch" role="tablist" aria-label="View">
+      <button type="button" class="chip is-on" id="viewGraph" role="tab" aria-selected="true" aria-controls="graphWorkspace">Graph</button>
+      <button type="button" class="chip" id="viewDatabase" role="tab" aria-selected="false" aria-controls="databaseView">Searchable database</button>
+    </div>
+    <div class="presets graph-only" role="group" aria-label="Graph presets">
       <button type="button" class="chip" data-preset="matched" aria-pressed="false">Matched issuers</button>
       <button type="button" class="chip is-on" data-preset="onehop" aria-pressed="true">One hop</button>
       <button type="button" class="chip" data-preset="strong" aria-pressed="false">Strongest links</button>
@@ -181,13 +221,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <label class="btn btn-primary" for="fileInput">Load JSON</label>
       <input type="file" id="fileInput" accept=".json,application/json">
       <button type="button" class="btn" id="btnDemo">Load demo</button>
-      <button type="button" class="btn" id="btnRelayout">Re-run layout</button>
-      <button type="button" class="btn" id="btnFit">Fit view</button>
-      <button type="button" class="btn" id="btnExportPng">Export PNG</button>
+      <button type="button" class="btn graph-only" id="btnRelayout">Re-run layout</button>
+      <button type="button" class="btn graph-only" id="btnFit">Fit view</button>
+      <button type="button" class="btn graph-only" id="btnExportPng">Export PNG</button>
     </div>
   </div>
 
-  <div class="workspace">
+  <div class="workspace" id="graphWorkspace">
     <aside class="sidebar">
       <div>
         <div class="section-title">Search &amp; focus</div>
@@ -270,6 +310,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       </div>
       <div class="drop-overlay" id="dropOverlay">Drop a graph JSON file to load it in this browser</div>
       <div class="status-toast" id="statusToast" role="status"></div>
+      <div class="focus-banner" id="focusBanner" hidden>
+        <span id="focusBannerText">Showing the 1-hop neighborhood.</span>
+        <button type="button" class="btn" id="btnClearFocus">Back to filters</button>
+      </div>
     </main>
 
     <aside class="inspector">
@@ -279,6 +323,52 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       </div>
     </aside>
   </div>
+
+  <section id="databaseView" hidden aria-label="Searchable database">
+    <div class="db-bar">
+      <input type="search" id="dbSearch" class="text-input" placeholder="Search name, ticker, former name, jurisdiction, country, leak, ICIJ id…" aria-label="Search records" autocomplete="off">
+      <label class="toggle-item"><span class="toggle-left"><input type="checkbox" id="dbBursaOnly"> Bursa-matched only</span></label>
+      <select id="dbSource" aria-label="Source dataset"><option value="all">All sources</option></select>
+      <select id="dbJurisdiction" aria-label="Jurisdiction"><option value="all">All jurisdictions</option></select>
+      <select id="dbCountry" aria-label="Country"><option value="all">All countries</option></select>
+      <select id="dbPageSize" aria-label="Rows per page"><option value="50" selected>50 rows</option><option value="100">100 rows</option></select>
+      <button type="button" class="btn btn-primary" id="btnExportCsv">Export filtered CSV</button>
+    </div>
+    <div class="db-bar" style="padding-top:0">
+      <div class="db-pills" id="dbTypes" role="group" aria-label="Record type"></div>
+      <div class="db-count" id="dbCount">Loading the published graph…</div>
+    </div>
+    <div class="db-table-wrap">
+      <table class="db">
+        <thead>
+          <tr>
+            <th data-sort="name" aria-sort="ascending">Name</th>
+            <th data-sort="typeLabel">Type</th>
+            <th data-sort="place">Jurisdiction / country</th>
+            <th data-sort="degree" class="num">Connections</th>
+            <th data-sort="linkScore" class="num">Link score</th>
+            <th data-sort="sourceFamily">Source dataset</th>
+          </tr>
+        </thead>
+        <tbody id="dbRows"></tbody>
+      </table>
+    </div>
+    <div class="db-pager">
+      <button type="button" class="btn" id="dbPrev">Previous</button>
+      <span class="db-count" id="dbPageLabel"></span>
+      <button type="button" class="btn" id="dbNext">Next</button>
+    </div>
+    <aside class="record-drawer" id="recordDrawer" hidden aria-label="Record detail">
+      <div class="record-h">
+        <div>
+          <div class="eb" id="recordKicker">Record</div>
+          <h2 id="recordTitle">Record</h2>
+        </div>
+        <button type="button" class="btn" id="recordClose">Close</button>
+      </div>
+      <div class="record-b" id="recordBody"></div>
+    </aside>
+  </section>
 </div>
 
 <div class="loader" id="loader" role="status" aria-live="polite">
@@ -310,7 +400,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     </div>
     <h3>Quick start</h3>
     <ol>
-      <li><strong>Click a preset.</strong> The page opens on One hop: the 33 matched issuers and their next offshore neighbour (184 nodes, 186 unique edges). Matched issuers shows each listed company and its direct ICIJ name match. Strongest links keeps issuers with an ICIJ link score of 80 or more. Full network draws all 13,234 nodes. Leave that off unless you want it. A force layout of the whole file is heavy.</li>
+      <li><strong>Switch views.</strong> Graph draws the network. Searchable database lists all 13,234 records from the same file, with search, filters, and a CSV download. Open it directly at <a href="#database">#database</a>.</li>
+      <li><strong>Click a preset.</strong> The graph opens on One hop: the 33 matched issuers and their next offshore neighbour (184 nodes, 186 unique edges). Matched issuers shows each listed company and its direct ICIJ name match. Strongest links keeps issuers with an ICIJ link score of 80 or more. Full network draws all 13,234 nodes. Leave that off unless you want it. A force layout of the whole file is heavy.</li>
       <li><strong>Search a ticker or company</strong> — try 1155, MAYBANK, or a Labuan name — then click a highlighted node.</li>
       <li><strong>Click a node</strong> to dim the rest of the graph and read its connections in the inspector. Gold dashed edges are name-match bridges.</li>
       <li><strong>Load your own file.</strong> Use Load JSON, or drop an SSM or ICIJ graph JSON onto the canvas. Parsing stays in this browser. The file is not uploaded.</li>
@@ -344,5 +435,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <script src="vendor/cytoscape.min.js"></script>
 <script src="app.js"></script>
+<script src="database.js"></script>
 </body>
 </html>
