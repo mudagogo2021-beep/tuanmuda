@@ -478,6 +478,7 @@ def update_sitemap(repo_root: Path, items):
         f"{SITE}/cybercab/sources/",
         f"{LIBRARY}/",
         f"{LIBRARY}/dashboard.html",
+        f"{SITE}/network/",
         f"{LIBRARY}/llms.txt",
     ]
     urls.extend(f"{LIBRARY}/items/{i['id']}.html" for i in items)
