@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 228,
+  "item_count": 229,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -7205,6 +7205,98 @@
         {
           "name": "Upstream data sources",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/globe/DATA_SOURCES.md"
+        }
+      ],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "apps-malaysia-corporate-offshore-network",
+      "title": "Malaysia Corporate & Offshore Network",
+      "category": "apps",
+      "type": "app",
+      "date": "2026-12-03",
+      "added": "2026-12-03",
+      "updated": "2026-12-03",
+      "summary": "Interactive graph of Bursa Malaysia listed issuers cross-matched with the ICIJ Offshore Leaks Database (export generated 26 November 2026). Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. Reviewed name matches: 52 exact and 2 high-confidence fuzzy pairs covering 33 listed issuers, in a graph of 7,623 nodes and 33,520 edges. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. By Tuan Muda (@youngsirmuda).",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-malaysia-corporate-offshore-network.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/network/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [
+        {
+          "label": "Wikidata issuers with a Bursa stock code",
+          "value": "823",
+          "note": "Wikidata P7288 and P414 for companies listed on Bursa Malaysia (Q43335), counted in network/nominee_icij_graph.json metadata bursa_source.company_count_in_roster.",
+          "estimate": false
+        },
+        {
+          "label": "listed issuers with a reviewed name match",
+          "value": "33",
+          "note": "bursa_issuers_matched in network/bursa_icij_matches.json and the graph metadata.",
+          "estimate": false
+        },
+        {
+          "label": "exact name-match pairs",
+          "value": "52",
+          "note": "exact_pairs in network/bursa_icij_matches.json after manual review.",
+          "estimate": false
+        },
+        {
+          "label": "high-confidence fuzzy pairs",
+          "value": "2",
+          "note": "fuzzy_pairs in network/bursa_icij_matches.json. Fuzzy matches required a similarity ratio of at least 0.88, plus token and length guards.",
+          "estimate": false
+        },
+        {
+          "label": "graph nodes",
+          "value": "7623",
+          "note": "node_count in network/nominee_icij_graph.json. The 33 matched issuers sit inside the Malaysia and Labuan ICIJ network. The other 790 roster issuers are not drawn.",
+          "estimate": false
+        },
+        {
+          "label": "graph edges",
+          "value": "33520",
+          "note": "edge_count in network/nominee_icij_graph.json.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "ICIJ Offshore Leaks Database (export generated 26 November 2026; ODbL, contents CC BY-SA)",
+          "url": "https://offshoreleaks.icij.org/pages/database"
+        },
+        {
+          "name": "ICIJ bulk CSV",
+          "url": "https://offshoreleaks-data.icij.org/offshoreleaks/csv/full-oldb.LATEST.zip"
+        },
+        {
+          "name": "Wikidata P7288 (Bursa Malaysia stock code)",
+          "url": "https://www.wikidata.org/wiki/Property:P7288"
+        },
+        {
+          "name": "Wikidata P414 (stock exchange)",
+          "url": "https://www.wikidata.org/wiki/Property:P414"
+        },
+        {
+          "name": "Bursa Malaysia (Q43335)",
+          "url": "https://www.wikidata.org/wiki/Q43335"
+        },
+        {
+          "name": "Wikipedia list used for aliases only (Main Market as of 10 April 2017; retrieved 2 December 2026)",
+          "url": "https://en.wikipedia.org/wiki/List_of_companies_listed_on_the_Malaysia_Exchange"
+        },
+        {
+          "name": "Published source note",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/SOURCES.md"
+        },
+        {
+          "name": "Reviewed cross-match pairs",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/bursa_icij_matches.json"
+        },
+        {
+          "name": "Cytoscape.js 3.35.0",
+          "url": "https://js.cytoscape.org/"
         }
       ],
       "recipe_completeness": "partial"
