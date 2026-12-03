@@ -310,14 +310,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     </div>
     <h3>Quick start</h3>
     <ol>
-      <li><strong>Click a preset.</strong> Matched issuers shows each listed company and its direct ICIJ name match. One hop adds the next offshore neighbour. Strongest links keeps issuers with an ICIJ link score of 80 or more. Full network draws the whole Malaysia and Labuan ICIJ file.</li>
+      <li><strong>Click a preset.</strong> The page opens on One hop: the 33 matched issuers and their next offshore neighbour (184 nodes, 186 unique edges). Matched issuers shows each listed company and its direct ICIJ name match. Strongest links keeps issuers with an ICIJ link score of 80 or more. Full network draws all 13,234 nodes. Leave that off unless you want it. A force layout of the whole file is heavy.</li>
       <li><strong>Search a ticker or company</strong> — try 1155, MAYBANK, or a Labuan name — then click a highlighted node.</li>
       <li><strong>Click a node</strong> to dim the rest of the graph and read its connections in the inspector. Gold dashed edges are name-match bridges.</li>
       <li><strong>Load your own file.</strong> Use Load JSON, or drop an SSM or ICIJ graph JSON onto the canvas. Parsing stays in this browser. The file is not uploaded.</li>
     </ol>
     <div class="kpis">
-      <div class="kpi"><b>7,623</b><span>nodes in the published graph</span></div>
-      <div class="kpi"><b>33,520</b><span>edges</span></div>
+      <div class="kpi"><b>13,234</b><span>nodes in the published graph</span></div>
+      <div class="kpi"><b>23,773</b><span>unique edges</span></div>
       <div class="kpi"><b>823</b><span>Wikidata issuers checked</span></div>
       <div class="kpi"><b>33</b><span>listed issuers with a reviewed match</span></div>
       <div class="kpi"><b>52 + 2</b><span>exact and fuzzy pairs</span></div>
@@ -325,7 +325,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <h3>Bursa roster</h3>
     <p>Official Bursa Malaysia listing pages and the listed-companies API returned HTTP 403 (Cloudflare) at about 9:29 PM ET on 2 December 2026. The roster is Wikidata <a href="https://www.wikidata.org/wiki/Property:P7288" rel="noopener">P7288</a> (Bursa Malaysia stock code) and <a href="https://www.wikidata.org/wiki/Property:P414" rel="noopener">P414</a> for companies listed on <a href="https://www.wikidata.org/wiki/Q43335" rel="noopener">Bursa Malaysia (Q43335)</a>: 823 issuers with a stock code. A 2017 Wikipedia list was used only for aliases. Wikipedia-only names were not added as current listings. Wikidata can omit new listings and can still carry renamed or historical codes. Directors and substantial shareholders are not in this file.</p>
     <h3>ICIJ Offshore Leaks</h3>
-    <p>Bulk CSV export from the <a href="https://offshoreleaks.icij.org/pages/database" rel="noopener">ICIJ Offshore Leaks Database</a>, generated 26 November 2026 and downloaded 2 December 2026. License: Open Database License (ODbL); database contents CC BY-SA. Cite the International Consortium of Investigative Journalists. The published graph keeps the Malaysia and Labuan network around the matched issuers, not the entire global leak.</p>
+    <p>Bulk CSV export from the <a href="https://offshoreleaks.icij.org/pages/database" rel="noopener">ICIJ Offshore Leaks Database</a>, generated 26 November 2026 and downloaded 2 December 2026. License: Open Database License (ODbL); database contents CC BY-SA. Cite the International Consortium of Investigative Journalists. On 3 December 2026 the graph was expanded to the same records as the <a href="https://offshoreleaks.icij.org/search?q=malaysia&amp;c=&amp;j=&amp;d=" rel="noopener">official ICIJ search for “malaysia”</a>: names, former names, and Malaysia officers who are linked only to non-Malaysia entities, plus companies registered at a Malaysian address. Address nodes themselves are omitted. 458 entities whose only hit was the Hong Kong office building “Malaysia Building” were excluded. Duplicate edges from mixed id formats were collapsed. The published file is 13,234 nodes and 23,773 unique edges: 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. A rematch found no new exact or fuzzy pairs.</p>
     <h3>What a match means</h3>
     <p>Names were compared after normalization. Fuzzy pairs needed a similarity ratio of at least 0.88, plus token and length guards. Obvious false positives — personal names, generic phrases, short acronyms with no Malaysia link — were dropped in review. <em>offshore_link_score</em> counts exact matches, fuzzy matches, and neighbours. It is an ICIJ-connection indicator, not an SSM nominee-risk score.</p>
     <h3>SSM is not in the published file</h3>
