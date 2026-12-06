@@ -1,10 +1,10 @@
 // Tuan Muda city cache: a searched city is generated once with Gemini, saved for
 // everyone, served from cache for MAX_AGE_DAYS (365), then regenerated on the next
 // search; earlier versions are kept under history keys.
-//   GET /city?q=<name>   -> { city, generatedAt, version, cached }
-//   GET /cities          -> { cities: [{ key, cityName, generatedAt, version }] }
-//   GET /history?q=<name>-> { versions: [{ version, generatedAt }] }
-import { buildPrompt, sanitizeCity } from "./city-schema.js";
+//   GET /city?q=<name>    -> { city, generatedAt, version, cached }
+//   GET /cities           -> { cities: [{ key, cityName, generatedAt, version }] }
+//   GET /history?q=<name> -> { versions: [{ version, generatedAt }] }
+import { buildPayload, finishCity } from "./city-schema.js";
 
 const DAY = 86400000;
 const normKey = (q) =>
@@ -31,23 +31,27 @@ async function allowGeneration(env, ip) {
   return true;
 }
 
-async function generate(env, q) {
-  const model = env.GEMINI_MODEL || "gemini-2.5-flash";
-  const r = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-    {
+export async function generate(env, q) {
+  const model = env.GEMINI_MODEL || "gemini-3-flash-preview";
+  const payload = buildPayload(q.slice(0, 80)); // prompt + response schema copied from the page
+  let lastErr;
+  for (let attempt = 0, delay = 1000; attempt < 3; attempt++, delay *= 2) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: buildPrompt(q) }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.4 },
-      }),
+      body: JSON.stringify(payload),
+    });
+    if (r.ok) {
+      const data = await r.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error("empty model response");
+      return finishCity(JSON.parse(text)); // same post-processing + sanitizer as the page
     }
-  );
-  if (!r.ok) throw new Error(`gemini ${r.status}`);
-  const data = await r.json();
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
-  return sanitizeCity(JSON.parse(text.replace(/^```json\s*|\s*```$/g, "")));
+    lastErr = new Error(`gemini ${r.status}`);
+    if ([400, 401, 403].includes(r.status)) break;
+    await new Promise((res) => setTimeout(res, delay));
+  }
+  throw lastErr;
 }
 
 export default {
@@ -78,7 +82,7 @@ export default {
     if (cur && Date.now() - Date.parse(cur.generatedAt) < maxAge) {
       return json(env, { ...cur, cached: true });
     }
-    if (!env.GEMINI_API_KEY) return json(env, { error: "generator not configured" }, 503);
+    if (!env.GEMINI_API_KEY) return cur ? json(env, { ...cur, cached: true, stale: true }) : json(env, { error: "generator not configured" }, 503);
     const ip = req.headers.get("CF-Connecting-IP") || "anon";
     if (!(await allowGeneration(env, ip))) return json(env, { error: "rate limited, try later" }, 429);
 

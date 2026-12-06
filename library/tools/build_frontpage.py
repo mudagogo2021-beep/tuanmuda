@@ -174,6 +174,7 @@ def build():
 <meta name="description" content="Front page of Tuan Muda (Mudasir Khan, @youngsirmuda): the latest maps, data tools, books and videos, narrated as a current-affairs front page from the Tuan Muda Library.">
 <meta name="author" content="Mudasir Khan"><meta name="robots" content="index, follow">
 <link rel="canonical" href="{SITE}/">
+<link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tuan Muda">
 <meta property="og:title" content="{e(lead['headline'])} — Tuan Muda">
 <meta property="og:description" content="{e(lead['dek'])}">

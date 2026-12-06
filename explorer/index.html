@@ -1,0 +1,3346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <title>Universal City Demographics & Wealth Sankey Explorer</title>
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #ffffff;
+      --panel: #eef1f5;
+      --border: #d8dee6;
+      --border-strong: #b9c3d0;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --ink-subtle: #6b7280;
+      --accent: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .page-wrap {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+    }
+
+    /* Universal City Search Bar */
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+
+    .search-form {
+      display: flex;
+      flex: 1 1 380px;
+      align-items: center;
+      gap: 8px;
+      min-width: 260px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: #f9fafb;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .search-btn {
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .search-btn:hover:not(:disabled) {
+      background: #1f2937;
+    }
+
+    .search-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    [hidden] { display: none !important; } /* TM-ADD */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 2px;
+    }
+
+    .preset-chip {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: #e5eaf1;
+    }
+
+    .preset-chip.active {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    /* Editorial Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .group-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .group-pill:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .group-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn,
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .toggle-btn:hover,
+    .action-btn:hover {
+      background: #f3f5f8;
+      border-color: var(--border-strong);
+    }
+
+    .toggle-btn.on {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    .action-btn.primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .action-btn.primary:hover {
+      background: #1f2937;
+    }
+
+    /* Chart Card & Loading Overlay */
+    .chart-card {
+      position: relative;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px 6px;
+      box-shadow: 0 2px 12px rgba(17, 24, 39, 0.04);
+      display: flex;
+      justify-content: center;
+      min-height: 420px;
+    }
+
+    #sankeySvg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    #sankeySvg.portrait-svg {
+      max-width: 900px;
+    }
+
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(247, 248, 250, 0.88);
+      backdrop-filter: blur(4px);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3.5px solid #cbd5e1;
+      border-top-color: #0284c7;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .loading-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      max-width: 440px;
+      line-height: 1.45;
+    }
+
+    .sankey-el {
+      transition: opacity 0.18s ease, fill-opacity 0.18s ease, stroke-opacity 0.18s ease;
+    }
+
+    .sankey-el.dimmed {
+      opacity: 0.14 !important;
+    }
+
+    .sankey-el.highlighted {
+      opacity: 1 !important;
+    }
+
+    .clickable {
+      cursor: pointer;
+    }
+
+    /* Floating Tooltip */
+    #tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      background: rgba(17, 24, 39, 0.96);
+      color: #f9fafb;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.45;
+      min-width: 245px;
+      max-width: 340px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      transition: opacity 0.12s ease;
+    }
+
+    .tt-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tt-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .tt-hint {
+      margin-left: auto;
+      font-size: 10px;
+      color: #9ca3af;
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 3px;
+    }
+
+    .tt-label {
+      color: #d1d5db;
+    }
+
+    .tt-val {
+      font-weight: 600;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .tt-focus {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fde68a;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    /* Modals (Export PNG + Math/Table Inspector) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 1100px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
+      background: #dfe4ec;
+    }
+
+    .modal-body.light {
+      background: #ffffff;
+    }
+
+    #exportPreviewImg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      background: #F7F8FA;
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    .audit-table th,
+    .audit-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: right;
+    }
+
+    .audit-table th:first-child,
+    .audit-table td:first-child {
+      text-align: left;
+    }
+
+    .audit-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .math-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Toast status message */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10002;
+      background: #111827;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .page-wrap {
+        padding: 10px;
+      }
+      .search-bar,
+      .toolbar {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Universal City Search Header -->
+    <div class="search-bar">
+      <form id="citySearchForm" class="search-form">
+        <input
+          type="text"
+          id="citySearchInput"
+          class="search-input"
+          placeholder="Search any U.S. city or global metro (e.g. Chicago, IL · Atlanta, GA · Austin, TX · Miami, FL)..."
+          value="Klang Valley, Malaysia"
+          autocomplete="off"
+        />
+        <button type="submit" id="btnGenerateCity" class="search-btn">Generate Sankey</button>
+      </form>
+      <div class="preset-row" id="presetRow">
+        <span class="preset-label">Try:</span>
+        <button type="button" class="preset-chip active" data-city="Klang Valley, Malaysia">Klang Valley, MY</button>
+        <button type="button" class="preset-chip" data-city="New York City, NY">New York City</button>
+        <button type="button" class="preset-chip" data-city="Chicago, IL">Chicago</button>
+        <button type="button" class="preset-chip" data-city="Atlanta, GA">Atlanta</button>
+        <button type="button" class="preset-chip" data-city="Houston, TX">Houston</button>
+        <button type="button" class="preset-chip" data-city="Seattle, WA">Seattle</button>
+      </div>
+      <div class="preset-row" id="savedRow" hidden style="flex-basis:100%">
+        <span class="preset-label">Saved cities:</span>
+        <span id="savedChips" style="display:contents"></span>
+      </div>
+      <div id="generatedNote" hidden style="flex-basis:100%;font-size:12px;font-weight:600;color:#0369a1"></div>
+    </div>
+
+    <!-- Interactive Editorial Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="pill-group" id="groupPills"></div>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" id="btnOrientation" class="toggle-btn on">Orientation: Landscape</button>
+        <button type="button" id="btnBirthplaceLabels" class="toggle-btn on">Birthplace Labels: ON</button>
+        <button type="button" id="btnPillarLabels" class="toggle-btn on">Pillar Labels: ON</button>
+        <button type="button" id="btnRegionMode" class="toggle-btn on">District Mix: Wealth</button>
+        <button type="button" id="btnAuditModal" class="action-btn">Data & Math</button>
+        <button type="button" id="btnApiKeyModal" class="action-btn">API Key</button>
+        <button type="button" id="btnResetFocus" class="action-btn">Reset Focus</button>
+        <button type="button" id="btnExportSvg" class="action-btn">SVG</button>
+        <button type="button" id="btnExportPng" class="action-btn primary">Full-Res PNG (3000×1680)</button>
+      </div>
+    </div>
+
+    <!-- Main Publication-Grade SVG Container -->
+    <div class="chart-card">
+      <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-title" id="loadingTitle">Modeling city demographics & wealth...</div>
+        <div class="loading-sub" id="loadingSub">
+          Computing closed-system 1980–2024 population shares, birthplace-to-income-to-wealth flows, percentage-shaded asset pillars, and sub-region wealth mixes.
+        </div>
+      </div>
+      <svg id="sankeySvg" viewBox="0 0 1500 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="City Demographics and Wealth Sankey Diagram"></svg>
+    </div>
+  </div>
+
+  <!-- Full-Res PNG Export Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Full Resolution PNG Preview">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="modalResTitle">Full-Resolution PNG (3000 × 1680 px)</div>
+          <div class="modal-sub">Right-click (or long-press on mobile) the image below and choose <strong>Save Image</strong>, or use Copy / Download.</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCopyPng" class="action-btn">Copy Image</button>
+          <a id="btnDirectDownloadPng" class="action-btn primary" download="city-wealth-sankey-2x.png" href="#">Download PNG</a>
+          <button type="button" id="btnCloseExportModal" class="action-btn">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img id="exportPreviewImg" alt="City Demographics and Wealth Sankey Full-Resolution PNG" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & Math Audit Modal -->
+  <div id="auditModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Closed-System Accounting Table">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="auditModalTitle">Closed-System Accounting Table</div>
+          <div class="modal-sub">All columns are strictly normalized to 100.0% with zero double-counting.</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCloseAuditModal" class="action-btn">Close</button>
+        </div>
+      </div>
+      <div class="modal-body light" id="auditModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Gemini API Key Modal (for GitHub Pages / static hosting; stored only in browser localStorage) -->
+  <div id="apiKeyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Gemini API Key Settings">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Gemini API Key (For Generating New Cities)</div>
+          <div class="modal-sub">Stored only in your browser's localStorage — never committed to GitHub.</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCloseApiKeyModal" class="action-btn">Close</button>
+        </div>
+      </div>
+      <div class="modal-body light">
+        <div class="math-note">
+          <strong>Klang Valley, Malaysia</strong> and <strong>New York City, NY</strong> work instantly with no key.
+          To search and generate any other U.S. city on GitHub Pages, paste a free Gemini API key from
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-weight:700;">Google AI Studio</a>.
+        </div>
+        <form id="apiKeyForm" style="display:flex;flex-direction:column;gap:10px;">
+          <input
+            type="password"
+            id="apiKeyInput"
+            class="search-input"
+            placeholder="Paste your Gemini API key (AIza...)"
+            autocomplete="off"
+          />
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" id="btnClearApiKey" class="action-btn">Clear Saved Key</button>
+            <button type="submit" class="search-btn">Save Key</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip & Status Toast -->
+  <div id="tooltip"></div>
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const CANVAS_BG = '#F7F8FA';
+      // TM-ADD: shared city cache (Cloudflare Worker, see explorer/worker/). Empty = cache skipped.
+      const CACHE_URL = '';
+      const apiKey = ''; // Automatically injected by runtime environment (leave blank for GitHub)
+      const STORAGE_KEY = 'city_sankey_gemini_api_key';
+
+      function getSavedUserKey() {
+        try { return (localStorage.getItem(STORAGE_KEY) || '').trim(); } catch (_) { return ''; }
+      }
+
+      function updateApiKeyBtn() {
+        const btn = document.getElementById('btnApiKeyModal');
+        if (!btn) return;
+        const hasKey = Boolean(getSavedUserKey());
+        btn.classList.toggle('on', hasKey);
+        btn.textContent = hasKey ? 'API Key: Set' : 'API Key';
+      }
+
+      function openApiKeyModal() {
+        document.getElementById('apiKeyInput').value = getSavedUserKey();
+        document.getElementById('apiKeyModal').classList.add('open');
+      }
+
+      const PILLARS = [
+        { id: 'equities', name: 'Equities' },
+        { id: 'realEstate', name: 'Real estate' },
+        { id: 'pensions', name: 'Pensions' },
+        { id: 'privateBiz', name: 'Private biz' },
+        { id: 'otherNet', name: 'Other net' }
+      ];
+
+      // =========================================================================
+      // BUILT-IN SHOWCASE CITIES (KLANG VALLEY, MALAYSIA + NEW YORK CITY, NY)
+      // =========================================================================
+      const BUILTIN_CITIES = {
+        'klang valley, malaysia': {
+          cityName: 'Klang Valley, Malaysia',
+          slug: 'klang-valley-my',
+          headline: 'Chinese Malaysians (30%) hold ~57% of Klang Valley wealth; Malay (49%) & Other Bumi (3%) hold ~31%',
+          subtitle: 'Greater KL / Klang Valley (8.80M) · Malay 48.5% (~30% wealth) · Other Bumi 3.0% (~1%) · Chinese 29.5% (~57%) · Indian 9.5% (~7%) · Non-Citizen 8.5% (~5%)',
+          currency: 'RM ',
+          pop1980Label: '1.85M',
+          pop2024M: 8.80,
+          incomeTotalB: 420.0,
+          wealthTotalT: 3.10,
+          regionLabel: 'District',
+          regionSub: '5 Greater KL zones',
+          sourceLine: 'Sources: DOSM Malaysia Census 2020 & 2024 Population Estimates; DOSM Household Income Survey (HIS); BNM & Khazanah Research wealth benchmarks. Solid = published; hatched = modeled. Group shares are modelled estimates, not published figures.',
+          birthplaceMeta: [
+            { id: 'local', name: 'Born in KV / Selangor', short: 'Local KV', opacity: 0.92 },
+            { id: 'domestic', name: 'Other Malaysian States', short: 'Other MY', opacity: 0.62 },
+            { id: 'foreign', name: 'Foreign Born', short: 'Foreign', opacity: 0.36 }
+          ],
+          subRegions: [
+            { id: 'kl', name: 'Kuala Lumpur', short: 'Kuala Lumpur', popShares: { malay: 43, otherBumi: 3, chinese: 36, indian: 9, nonCitizen: 8, other: 1 } },
+            { id: 'petaling', name: 'Petaling (PJ/Subang)', short: 'Petaling', popShares: { malay: 46, otherBumi: 3, chinese: 33, indian: 9, nonCitizen: 8, other: 1 } },
+            { id: 'huluLangat', name: 'Hulu Langat (Cheras)', short: 'Hulu Langat', popShares: { malay: 54, otherBumi: 3, chinese: 27, indian: 8, nonCitizen: 7, other: 1 } },
+            { id: 'klang', name: 'Klang / Shah Alam', short: 'Klang / S.A.', popShares: { malay: 53, otherBumi: 3, chinese: 22, indian: 14, nonCitizen: 7, other: 1 } },
+            { id: 'gombakSepang', name: 'Gombak / Sepang', short: 'Gombak/Sep.', popShares: { malay: 62, otherBumi: 4, chinese: 17, indian: 8, nonCitizen: 8, other: 1 } }
+          ],
+          callouts: [
+            {
+              groupId: 'malay',
+              title: 'Malay Shift (1980→2024):',
+              line1: '34% → 49% of Klang Valley pop',
+              line2: '→ 41% income · 30% est. wealth'
+            },
+            {
+              groupId: 'chinese',
+              title: 'Chinese KL & Petaling Core:',
+              line1: '30% of Klang Valley pop',
+              line2: '→ 57% wealth (67% in KL/PJ)'
+            }
+          ],
+          groups: [
+            {
+              id: 'malay',
+              name: 'Malay',
+              shortName: 'Malay',
+              miniName: 'Malay',
+              color: '#047857', // Emerald Green
+              pop1980: 34.0,
+              pop2024: 48.5,
+              popHatched: false,
+              income: 41.0,
+              incomeHatched: false,
+              wealth: 29.8,
+              birthplace: { local: 44, domestic: 50, foreign: 6 },
+              birthplaceIncome: { local: 47, domestic: 49, foreign: 4 },
+              birthplaceWealth: { local: 53, domestic: 44, foreign: 3 },
+              birthplacePillars: {
+                local:    { equities: 14, realEstate: 46, pensions: 26, privateBiz: 7,  otherNet: 7 },
+                domestic: { equities: 16, realEstate: 38, pensions: 31, privateBiz: 7,  otherNet: 8 },
+                foreign:  { equities: 18, realEstate: 32, pensions: 22, privateBiz: 16, otherNet: 12 }
+              },
+              subRegions: { kl: 24, petaling: 26, huluLangat: 20, klang: 16, gombakSepang: 14 }
+            },
+            {
+              id: 'otherBumi',
+              name: 'Other Bumiputera',
+              shortName: 'Other Bumi',
+              miniName: 'O.Bumi',
+              color: '#0D9488', // Jade Teal
+              pop1980: 1.0,
+              pop2024: 3.0,
+              popHatched: false,
+              income: 2.0,
+              incomeHatched: true,
+              wealth: 1.2,
+              birthplace: { local: 22, domestic: 75, foreign: 3 },
+              birthplaceIncome: { local: 25, domestic: 72, foreign: 3 },
+              birthplaceWealth: { local: 32, domestic: 65, foreign: 3 },
+              birthplacePillars: {
+                local:    { equities: 12, realEstate: 45, pensions: 28, privateBiz: 7,  otherNet: 8 },
+                domestic: { equities: 15, realEstate: 34, pensions: 35, privateBiz: 7,  otherNet: 9 },
+                foreign:  { equities: 18, realEstate: 30, pensions: 24, privateBiz: 16, otherNet: 12 }
+              },
+              subRegions: { kl: 22, petaling: 24, huluLangat: 18, klang: 18, gombakSepang: 18 }
+            },
+            {
+              id: 'chinese',
+              name: 'Chinese Malaysian',
+              shortName: 'Chinese',
+              miniName: 'Chin',
+              color: '#B91C1C', // Crimson Red
+              pop1980: 48.0,
+              pop2024: 29.5,
+              popHatched: false,
+              income: 41.5,
+              incomeHatched: false,
+              wealth: 56.5,
+              birthplace: { local: 58, domestic: 36, foreign: 6 },
+              birthplaceIncome: { local: 60, domestic: 35, foreign: 5 },
+              birthplaceWealth: { local: 64, domestic: 32, foreign: 4 },
+              birthplacePillars: {
+                local:    { equities: 27, realEstate: 39, pensions: 13, privateBiz: 15, otherNet: 6 },
+                domestic: { equities: 34, realEstate: 29, pensions: 15, privateBiz: 15, otherNet: 7 },
+                foreign:  { equities: 32, realEstate: 32, pensions: 11, privateBiz: 17, otherNet: 8 }
+              },
+              subRegions: { kl: 34, petaling: 33, huluLangat: 16, klang: 11, gombakSepang: 6 }
+            },
+            {
+              id: 'indian',
+              name: 'Indian Malaysian',
+              shortName: 'Indian',
+              miniName: 'Ind',
+              color: '#D97706', // Warm Amber
+              pop1980: 14.0,
+              pop2024: 9.5,
+              popHatched: false,
+              income: 8.5,
+              incomeHatched: false,
+              wealth: 7.0,
+              birthplace: { local: 54, domestic: 40, foreign: 6 },
+              birthplaceIncome: { local: 56, domestic: 39, foreign: 5 },
+              birthplaceWealth: { local: 58, domestic: 38, foreign: 4 },
+              birthplacePillars: {
+                local:    { equities: 16, realEstate: 45, pensions: 24, privateBiz: 8,  otherNet: 7 },
+                domestic: { equities: 20, realEstate: 36, pensions: 27, privateBiz: 9,  otherNet: 8 },
+                foreign:  { equities: 24, realEstate: 30, pensions: 20, privateBiz: 16, otherNet: 10 }
+              },
+              subRegions: { kl: 22, petaling: 30, huluLangat: 14, klang: 26, gombakSepang: 8 }
+            },
+            {
+              id: 'nonCitizen',
+              name: 'Non-Citizen (Expat/Migrant)',
+              shortName: 'Non-Citizen',
+              miniName: 'Non-Cit',
+              color: '#1D4ED8', // Royal Blue
+              pop1980: 2.0,
+              pop2024: 8.5,
+              popHatched: false,
+              income: 6.0,
+              incomeHatched: true,
+              wealth: 4.5,
+              birthplace: { local: 4, domestic: 2, foreign: 94 },
+              birthplaceIncome: { local: 3, domestic: 2, foreign: 95 },
+              birthplaceWealth: { local: 2, domestic: 2, foreign: 96 },
+              birthplacePillars: {
+                local:    { equities: 22, realEstate: 34, pensions: 18, privateBiz: 14, otherNet: 12 },
+                domestic: { equities: 24, realEstate: 30, pensions: 18, privateBiz: 16, otherNet: 12 },
+                foreign:  { equities: 42, realEstate: 20, pensions: 12, privateBiz: 14, otherNet: 12 }
+              },
+              subRegions: { kl: 48, petaling: 28, huluLangat: 10, klang: 8, gombakSepang: 6 }
+            },
+            {
+              id: 'other',
+              name: 'Other Malaysian',
+              shortName: 'Other',
+              miniName: 'Other',
+              color: '#6D28D9', // Deep Violet
+              pop1980: 1.0,
+              pop2024: 1.0,
+              popHatched: false,
+              income: 1.0,
+              incomeHatched: true,
+              wealth: 1.0,
+              birthplace: { local: 45, domestic: 35, foreign: 20 },
+              birthplaceIncome: { local: 44, domestic: 36, foreign: 20 },
+              birthplaceWealth: { local: 46, domestic: 34, foreign: 20 },
+              birthplacePillars: {
+                local:    { equities: 24, realEstate: 40, pensions: 18, privateBiz: 10, otherNet: 8 },
+                domestic: { equities: 28, realEstate: 32, pensions: 20, privateBiz: 11, otherNet: 9 },
+                foreign:  { equities: 32, realEstate: 28, pensions: 16, privateBiz: 14, otherNet: 10 }
+              },
+              subRegions: { kl: 36, petaling: 28, huluLangat: 14, klang: 12, gombakSepang: 10 }
+            }
+          ]
+        },
+
+        'new york city, ny': {
+          cityName: 'New York City, NY',
+          slug: 'nyc-ny',
+          headline: 'Non-Jewish White (21%) & Jewish (12%, split by race) hold ~70% of NYC wealth',
+          subtitle: 'NYC 5 boroughs (8.48M) · White Jewish 10.2% (~24% wealth) · Non-White Jewish 1.8% (~2.5%) · Hispanic 28% (~4%) · Black 20% (~4%)',
+          currency: '$',
+          pop1980Label: '7.07M',
+          pop2024M: 8.48,
+          incomeTotalB: 445.0,
+          wealthTotalT: 5.92,
+          regionLabel: 'Borough',
+          regionSub: '5 NYC boroughs',
+          sourceLine: 'Sources: ACS 2024 1-year NYC counties (B03002, C02015, B06004, B19025); Fed DFA 2025 Q2; 1980 NY Census; UJA-Fed NY & Pew. Solid = published; hatched = modeled. Group shares are modelled estimates, not published figures.',
+          birthplaceMeta: [
+            { id: 'local', name: 'Born in NY', short: 'NY', opacity: 0.92 },
+            { id: 'domestic', name: 'Out of State / PR', short: 'Out of State', opacity: 0.62 },
+            { id: 'foreign', name: 'Foreign Born', short: 'Foreign', opacity: 0.36 }
+          ],
+          subRegions: [
+            { id: 'manhattan', name: 'Manhattan', short: 'Manhattan', popShares: { nonJewishWhite: 32, whiteJewish: 14, nonWhiteJewish: 2, hispanic: 25, black: 11, chinese: 6, indian: 2, otherAsian: 4, other: 4 } },
+            { id: 'brooklyn', name: 'Brooklyn', short: 'Brooklyn', popShares: { nonJewishWhite: 18, whiteJewish: 16, nonWhiteJewish: 3, hispanic: 19, black: 26, chinese: 8, indian: 2, otherAsian: 3, other: 5 } },
+            { id: 'queens', name: 'Queens', short: 'Queens', popShares: { nonJewishWhite: 16, whiteJewish: 5, nonWhiteJewish: 3, hispanic: 28, black: 16, chinese: 11, indian: 7, otherAsian: 9, other: 5 } },
+            { id: 'statenIsland', name: 'Staten Island', short: 'Staten Isl.', popShares: { nonJewishWhite: 47, whiteJewish: 7, nonWhiteJewish: 1, hispanic: 19, black: 9, chinese: 4, indian: 3, otherAsian: 5, other: 5 } },
+            { id: 'bronx', name: 'The Bronx', short: 'The Bronx', popShares: { nonJewishWhite: 6, whiteJewish: 2, nonWhiteJewish: 1, hispanic: 55, black: 28, chinese: 1, indian: 1, otherAsian: 2, other: 4 } }
+          ],
+          callouts: [
+            { groupId: 'nonJewishWhite', title: 'Manhattan Non-J. White:', line1: '32% of group pop', line2: '→ 52% of group wealth' },
+            { groupId: 'whiteJewish', title: 'Brooklyn White Jewish:', line1: '44% of group pop', line2: '→ 35% of group wealth' }
+          ],
+          groups: [
+            {
+              id: 'nonJewishWhite', name: 'Non-Jewish White', shortName: 'Non-J. White', miniName: 'NJW', color: '#1E3A8A',
+              pop1980: 35.5, pop2024: 20.8, popHatched: true, income: 33.5, incomeHatched: true, wealth: 43.0,
+              birthplace: { local: 38, domestic: 42, foreign: 20 },
+              birthplaceIncome: { local: 34, domestic: 48, foreign: 18 },
+              birthplaceWealth: { local: 42, domestic: 41, foreign: 17 },
+              birthplacePillars: {
+                local:    { equities: 28, realEstate: 36, pensions: 18, privateBiz: 11, otherNet: 7 },
+                domestic: { equities: 50, realEstate: 16, pensions: 12, privateBiz: 14, otherNet: 8 },
+                foreign:  { equities: 38, realEstate: 26, pensions: 13, privateBiz: 14, otherNet: 9 }
+              },
+              subRegions: { manhattan: 52, brooklyn: 24, queens: 12, statenIsland: 9, bronx: 3 }
+            },
+            {
+              id: 'whiteJewish', name: 'White Jewish', shortName: 'W. Jewish', miniName: 'W.Jew', color: '#0284C7',
+              pop1980: 15.7, pop2024: 10.2, popHatched: true, income: 17.0, incomeHatched: true, wealth: 24.0,
+              birthplace: { local: 62, domestic: 21, foreign: 17 },
+              birthplaceIncome: { local: 58, domestic: 29, foreign: 13 },
+              birthplaceWealth: { local: 64, domestic: 24, foreign: 12 },
+              birthplacePillars: {
+                local:    { equities: 32, realEstate: 36, pensions: 13, privateBiz: 13, otherNet: 6 },
+                domestic: { equities: 49, realEstate: 17, pensions: 12, privateBiz: 14, otherNet: 8 },
+                foreign:  { equities: 35, realEstate: 28, pensions: 13, privateBiz: 16, otherNet: 8 }
+              },
+              subRegions: { manhattan: 42, brooklyn: 35, queens: 14, statenIsland: 5, bronx: 4 }
+            },
+            {
+              id: 'nonWhiteJewish', name: 'Non-White Jewish', shortName: 'NW Jewish', miniName: 'NW.Jew', color: '#7C3AED',
+              pop1980: 0.8, pop2024: 1.8, popHatched: true, income: 2.0, incomeHatched: true, wealth: 2.5,
+              birthplace: { local: 48, domestic: 14, foreign: 38 },
+              birthplaceIncome: { local: 44, domestic: 20, foreign: 36 },
+              birthplaceWealth: { local: 46, domestic: 18, foreign: 36 },
+              birthplacePillars: {
+                local:    { equities: 24, realEstate: 43, pensions: 15, privateBiz: 11, otherNet: 7 },
+                domestic: { equities: 36, realEstate: 26, pensions: 15, privateBiz: 14, otherNet: 9 },
+                foreign:  { equities: 25, realEstate: 38, pensions: 12, privateBiz: 17, otherNet: 8 }
+              },
+              subRegions: { manhattan: 26, brooklyn: 34, queens: 30, statenIsland: 4, bronx: 6 }
+            },
+            {
+              id: 'hispanic', name: 'Hispanic', shortName: 'Hispanic', miniName: 'Hisp', color: '#EA580C',
+              pop1980: 19.7, pop2024: 28.4, popHatched: false, income: 16.5, incomeHatched: false, wealth: 3.6,
+              birthplace: { local: 46, domestic: 14, foreign: 40 },
+              birthplaceIncome: { local: 50, domestic: 17, foreign: 33 },
+              birthplaceWealth: { local: 54, domestic: 18, foreign: 28 },
+              birthplacePillars: {
+                local:    { equities: 8,  realEstate: 56, pensions: 22, privateBiz: 7,  otherNet: 7 },
+                domestic: { equities: 16, realEstate: 38, pensions: 24, privateBiz: 11, otherNet: 11 },
+                foreign:  { equities: 9,  realEstate: 46, pensions: 18, privateBiz: 15, otherNet: 12 }
+              },
+              subRegions: { manhattan: 16, brooklyn: 22, queens: 32, statenIsland: 6, bronx: 24 }
+            },
+            {
+              id: 'black', name: 'Black', shortName: 'Black', miniName: 'Black', color: '#3F6212',
+              pop1980: 23.9, pop2024: 19.7, popHatched: false, income: 12.7, incomeHatched: false, wealth: 4.2,
+              birthplace: { local: 53, domestic: 14, foreign: 33 },
+              birthplaceIncome: { local: 46, domestic: 15, foreign: 39 },
+              birthplaceWealth: { local: 42, domestic: 15, foreign: 43 },
+              birthplacePillars: {
+                local:    { equities: 9,  realEstate: 48, pensions: 30, privateBiz: 6,  otherNet: 7 },
+                domestic: { equities: 16, realEstate: 34, pensions: 29, privateBiz: 10, otherNet: 11 },
+                foreign:  { equities: 11, realEstate: 44, pensions: 26, privateBiz: 10, otherNet: 9 }
+              },
+              subRegions: { manhattan: 12, brooklyn: 39, queens: 27, statenIsland: 4, bronx: 18 }
+            },
+            {
+              id: 'chinese', name: 'Chinese', shortName: 'Chinese', miniName: 'Chin', color: '#9F1239',
+              pop1980: 1.8, pop2024: 6.8, popHatched: false, income: 6.5, incomeHatched: true, wealth: 8.5,
+              birthplace: { local: 26, domestic: 6, foreign: 68 },
+              birthplaceIncome: { local: 33, domestic: 10, foreign: 57 },
+              birthplaceWealth: { local: 28, domestic: 8, foreign: 64 },
+              birthplacePillars: {
+                local:    { equities: 30, realEstate: 46, pensions: 11, privateBiz: 7,  otherNet: 6 },
+                domestic: { equities: 46, realEstate: 25, pensions: 12, privateBiz: 9,  otherNet: 8 },
+                foreign:  { equities: 29, realEstate: 41, pensions: 12, privateBiz: 10, otherNet: 8 }
+              },
+              subRegions: { manhattan: 22, brooklyn: 34, queens: 39, statenIsland: 3, bronx: 2 }
+            },
+            {
+              id: 'indian', name: 'Indian', shortName: 'Indian', miniName: 'Ind', color: '#CA8A04',
+              pop1980: 0.6, pop2024: 3.1, popHatched: false, income: 4.0, incomeHatched: true, wealth: 5.0,
+              birthplace: { local: 24, domestic: 9, foreign: 67 },
+              birthplaceIncome: { local: 18, domestic: 10, foreign: 72 },
+              birthplaceWealth: { local: 15, domestic: 10, foreign: 75 },
+              birthplacePillars: {
+                local:    { equities: 32, realEstate: 44, pensions: 11, privateBiz: 7,  otherNet: 6 },
+                domestic: { equities: 46, realEstate: 24, pensions: 12, privateBiz: 10, otherNet: 8 },
+                foreign:  { equities: 36, realEstate: 35, pensions: 12, privateBiz: 10, otherNet: 7 }
+              },
+              subRegions: { manhattan: 24, brooklyn: 16, queens: 48, statenIsland: 6, bronx: 6 }
+            },
+            {
+              id: 'otherAsian', name: 'Other Asian', shortName: 'Oth. Asian', miniName: 'O.Asn', color: '#0D9488',
+              pop1980: 1.0, pop2024: 4.5, popHatched: false, income: 4.3, incomeHatched: true, wealth: 4.7,
+              birthplace: { local: 27, domestic: 8, foreign: 65 },
+              birthplaceIncome: { local: 29, domestic: 11, foreign: 60 },
+              birthplaceWealth: { local: 25, domestic: 10, foreign: 65 },
+              birthplacePillars: {
+                local:    { equities: 25, realEstate: 46, pensions: 15, privateBiz: 7,  otherNet: 7 },
+                domestic: { equities: 38, realEstate: 26, pensions: 17, privateBiz: 10, otherNet: 9 },
+                foreign:  { equities: 26, realEstate: 40, pensions: 16, privateBiz: 10, otherNet: 8 }
+              },
+              subRegions: { manhattan: 23, brooklyn: 19, queens: 48, statenIsland: 5, bronx: 5 }
+            },
+            {
+              id: 'other', name: 'Other', shortName: 'Other', miniName: 'Other', color: '#475569',
+              pop1980: 1.0, pop2024: 4.7, popHatched: false, income: 3.5, incomeHatched: true, wealth: 4.5,
+              birthplace: { local: 50, domestic: 16, foreign: 34 },
+              birthplaceIncome: { local: 48, domestic: 21, foreign: 31 },
+              birthplaceWealth: { local: 51, domestic: 20, foreign: 29 },
+              birthplacePillars: {
+                local:    { equities: 25, realEstate: 41, pensions: 18, privateBiz: 8,  otherNet: 8 },
+                domestic: { equities: 37, realEstate: 23, pensions: 17, privateBiz: 13, otherNet: 10 },
+                foreign:  { equities: 27, realEstate: 34, pensions: 18, privateBiz: 12, otherNet: 9 }
+              },
+              subRegions: { manhattan: 24, brooklyn: 28, queens: 28, statenIsland: 6, bronx: 14 }
+            }
+          ]
+        }
+      };
+
+      const CITY_CACHE = {};
+
+      // =========================================================================
+      // CONSERVATION SANITIZER (GUARANTEES EXACT 100.0% SUMS FOR ANY CITY)
+      // =========================================================================
+      function normalizeObj(obj, keys) {
+        const sum = keys.reduce((s, k) => s + Math.max(0.1, Number(obj[k]) || 0), 0) || 1;
+        const out = {};
+        let running = 0;
+        keys.forEach((k, idx) => {
+          if (idx === keys.length - 1) {
+            out[k] = Number(Math.max(0.1, 100 - running).toFixed(2));
+          } else {
+            const v = Number(((Math.max(0.1, Number(obj[k]) || 0) / sum) * 100).toFixed(2));
+            out[k] = v;
+            running += v;
+          }
+        });
+        return out;
+      }
+
+      function sanitizeDataset(raw) {
+        const ds = JSON.parse(JSON.stringify(raw));
+        const regionIds = ds.subRegions.map((r) => r.id);
+        const bpIds = ['local', 'domestic', 'foreign'];
+        const pilIds = PILLARS.map((p) => p.id);
+
+        // Normalize 1980 pop, 2024 pop, income, wealth across groups to sum to 100.0%
+        ['pop1980', 'pop2024', 'income', 'wealth'].forEach((field) => {
+          const total = ds.groups.reduce((s, g) => s + Math.max(0.2, Number(g[field]) || 0), 0) || 1;
+          let acc = 0;
+          ds.groups.forEach((g, idx) => {
+            if (idx === ds.groups.length - 1) {
+              g[field] = Number(Math.max(0.2, 100 - acc).toFixed(1));
+            } else {
+              const v = Number(((Math.max(0.2, Number(g[field]) || 0) / total) * 100).toFixed(1));
+              g[field] = v;
+              acc += v;
+            }
+          });
+        });
+
+        // Normalize per-group distributions & derive aggregate pillars strictly
+        ds.groups.forEach((g) => {
+          g.birthplace = normalizeObj(g.birthplace || { local: 45, domestic: 30, foreign: 25 }, bpIds);
+          g.birthplaceIncome = normalizeObj(g.birthplaceIncome || g.birthplace, bpIds);
+          g.birthplaceWealth = normalizeObj(g.birthplaceWealth || g.birthplaceIncome, bpIds);
+          g.subRegions = normalizeObj(g.subRegions || {}, regionIds);
+
+          g.birthplacePillars = g.birthplacePillars || {};
+          bpIds.forEach((bpId) => {
+            g.birthplacePillars[bpId] = normalizeObj(
+              g.birthplacePillars[bpId] || { equities: 30, realEstate: 35, pensions: 17, privateBiz: 10, otherNet: 8 },
+              pilIds
+            );
+          });
+
+          const derivedPillars = {};
+          pilIds.forEach((pilId) => {
+            let sum = 0;
+            bpIds.forEach((bpId) => {
+              sum += (g.birthplaceWealth[bpId] / 100) * g.birthplacePillars[bpId][pilId];
+            });
+            derivedPillars[pilId] = Number(sum.toFixed(2));
+          });
+          g.pillars = derivedPillars;
+        });
+
+        // Ensure birthplaceMeta has opacities
+        const defaultOpacities = [0.92, 0.62, 0.36];
+        ds.birthplaceMeta = ds.birthplaceMeta.slice(0, 3).map((b, i) => ({
+          id: bpIds[i],
+          name: b.name || ['Local Born', 'Domestic Migrant', 'Foreign Born'][i],
+          short: b.short || ['Local', 'Domestic', 'Foreign'][i],
+          opacity: defaultOpacities[i]
+        }));
+
+        // Ensure subRegion popShares exist
+        const groupIds = ds.groups.map((g) => g.id);
+        ds.subRegions.forEach((sr) => {
+          if (!sr.popShares || Object.keys(sr.popShares).length === 0) {
+            sr.popShares = {};
+            ds.groups.forEach((g) => { sr.popShares[g.id] = g.pop2024; });
+          } else {
+            sr.popShares = normalizeObj(sr.popShares, groupIds);
+          }
+        });
+
+        return ds;
+      }
+
+      // =========================================================================
+      // APP STATE
+      // =========================================================================
+      const state = {
+        data: null,
+        orientation: 'landscape',
+        showBirthplaceLabels: true,
+        showPillarLabels: true,
+        regionMode: 'wealth',
+        lockedGroup: null,
+        hoveredGroup: null,
+        hoveredRegion: null,
+        lastPngDataUrl: null
+      };
+
+      // =========================================================================
+      // GEMINI API UNIVERSAL CITY GENERATOR (EXPONENTIAL BACKOFF + STRICT SCHEMA)
+      // =========================================================================
+      async function fetchWithBackoff(url, options, maxRetries = 3) {
+        let delay = 1000;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          const resp = await fetch(url, options);
+          if (resp.ok) return resp;
+          if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
+            throw new Error('API_KEY_REQUIRED');
+          }
+          if (attempt === maxRetries) {
+            throw new Error(`API error (${resp.status})`);
+          }
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+
+      async function generateCityViaGemini(cityQuery) {
+        const userKey = getSavedUserKey();
+        const activeKey = userKey || apiKey;
+
+        const systemPrompt = `You are a senior urban demographer and financial economist.
+Generate a realistic, closed-system parametric demographic & wealth dataset for the requested city/metro area, following the exact methodology of our NYC/Bay Area/Klang Valley Sankey charts:
+- Identify 5 to 7 mutually exclusive majority/minority racial or ethnic groups relevant to that specific city (for US cities, use ACS 2024 categories such as White, Hispanic, Black, Asian [or Chinese/Indian/Other Asian if large], Multiracial/Other; for international metros, use that country's official census ethnic/nationality groups).
+- Order groups with the largest or economically dominant groups near the top.
+- Use distinct, high-contrast publication-grade hex colors (e.g., #1E3A8A, #EA580C, #047857, #B91C1C, #CA8A04, #0284C7, #7C3AED, #0D9488).
+- Anchor 1980 Population vs. 2024 Population (in millions), Aggregate Annual Income (in billions of local currency, or USD '$' for US cities), and Modeled Net Wealth (in trillions, scaled by Federal Reserve DFA / national wealth-to-income multipliers).
+- For every group, model realistic birthplace shares (local state/metro born vs. domestic out-of-state migrant vs. foreign born) across Population, Income, and Net Wealth, AND birthplace-specific asset pillar mixes (local-born higher Real estate & Pensions; domestic transplants higher Equities).
+- Choose 5 real, recognizable sub-regions (boroughs, counties, districts, or city quadrants) for that metro area, and distribute each group's wealth across those 5 sub-regions.
+- Provide 2 concise micro-callouts highlighting the most interesting geographic/demographic contrast in that city.
+- Every percentage set MUST sum to 100.`;
+
+        const userPrompt = `Build the complete 1980–2024 Demographics, Birthplace, Income, Net Wealth, Asset Pillars, and 5 Sub-Regions Sankey dataset for: "${cityQuery}".`;
+
+        const payload = {
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                cityName: { type: 'STRING' },
+                headline: { type: 'STRING' },
+                subtitle: { type: 'STRING' },
+                currency: { type: 'STRING', description: 'e.g. "$" or "RM " or "£" or "€"' },
+                pop1980Label: { type: 'STRING', description: 'e.g. "3.01M"' },
+                pop2024M: { type: 'NUMBER', description: '2024 population in millions, e.g. 2.74' },
+                incomeTotalB: { type: 'NUMBER', description: 'Total annual aggregate household income in billions' },
+                wealthTotalT: { type: 'NUMBER', description: 'Estimated total household net wealth in trillions' },
+                regionLabel: { type: 'STRING', description: 'e.g. "District", "County", "Side", "Borough"' },
+                regionSub: { type: 'STRING', description: 'e.g. "5 metro counties"' },
+                sourceLine: { type: 'STRING' },
+                birthplaceMeta: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      id: { type: 'STRING' },
+                      name: { type: 'STRING' },
+                      short: { type: 'STRING' }
+                    },
+                    required: ['id', 'name', 'short']
+                  }
+                },
+                subRegions: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      id: { type: 'STRING' },
+                      name: { type: 'STRING' },
+                      short: { type: 'STRING' }
+                    },
+                    required: ['id', 'name', 'short']
+                  }
+                },
+                callouts: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      groupId: { type: 'STRING' },
+                      title: { type: 'STRING' },
+                      line1: { type: 'STRING' },
+                      line2: { type: 'STRING' }
+                    },
+                    required: ['groupId', 'title', 'line1', 'line2']
+                  }
+                },
+                groups: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      id: { type: 'STRING' },
+                      name: { type: 'STRING' },
+                      shortName: { type: 'STRING' },
+                      miniName: { type: 'STRING' },
+                      color: { type: 'STRING' },
+                      pop1980: { type: 'NUMBER' },
+                      pop2024: { type: 'NUMBER' },
+                      popHatched: { type: 'BOOLEAN' },
+                      income: { type: 'NUMBER' },
+                      incomeHatched: { type: 'BOOLEAN' },
+                      wealth: { type: 'NUMBER' },
+                      birthplace: {
+                        type: 'OBJECT',
+                        properties: { local: { type: 'NUMBER' }, domestic: { type: 'NUMBER' }, foreign: { type: 'NUMBER' } },
+                        required: ['local', 'domestic', 'foreign']
+                      },
+                      birthplaceIncome: {
+                        type: 'OBJECT',
+                        properties: { local: { type: 'NUMBER' }, domestic: { type: 'NUMBER' }, foreign: { type: 'NUMBER' } },
+                        required: ['local', 'domestic', 'foreign']
+                      },
+                      birthplaceWealth: {
+                        type: 'OBJECT',
+                        properties: { local: { type: 'NUMBER' }, domestic: { type: 'NUMBER' }, foreign: { type: 'NUMBER' } },
+                        required: ['local', 'domestic', 'foreign']
+                      },
+                      birthplacePillars: {
+                        type: 'OBJECT',
+                        properties: {
+                          local: {
+                            type: 'OBJECT',
+                            properties: { equities: { type: 'NUMBER' }, realEstate: { type: 'NUMBER' }, pensions: { type: 'NUMBER' }, privateBiz: { type: 'NUMBER' }, otherNet: { type: 'NUMBER' } },
+                            required: ['equities', 'realEstate', 'pensions', 'privateBiz', 'otherNet']
+                          },
+                          domestic: {
+                            type: 'OBJECT',
+                            properties: { equities: { type: 'NUMBER' }, realEstate: { type: 'NUMBER' }, pensions: { type: 'NUMBER' }, privateBiz: { type: 'NUMBER' }, otherNet: { type: 'NUMBER' } },
+                            required: ['equities', 'realEstate', 'pensions', 'privateBiz', 'otherNet']
+                          },
+                          foreign: {
+                            type: 'OBJECT',
+                            properties: { equities: { type: 'NUMBER' }, realEstate: { type: 'NUMBER' }, pensions: { type: 'NUMBER' }, privateBiz: { type: 'NUMBER' }, otherNet: { type: 'NUMBER' } },
+                            required: ['equities', 'realEstate', 'pensions', 'privateBiz', 'otherNet']
+                          }
+                        },
+                        required: ['local', 'domestic', 'foreign']
+                      },
+                      subRegionShares: {
+                        type: 'ARRAY',
+                        description: '5 numbers matching the order of subRegions array, summing to 100',
+                        items: { type: 'NUMBER' }
+                      }
+                    },
+                    required: [
+                      'id', 'name', 'shortName', 'miniName', 'color',
+                      'pop1980', 'pop2024', 'popHatched', 'income', 'incomeHatched', 'wealth',
+                      'birthplace', 'birthplaceIncome', 'birthplaceWealth', 'birthplacePillars', 'subRegionShares'
+                    ]
+                  }
+                }
+              },
+              required: [
+                'cityName', 'headline', 'subtitle', 'currency', 'pop1980Label',
+                'pop2024M', 'incomeTotalB', 'wealthTotalT', 'regionLabel', 'regionSub',
+                'sourceLine', 'birthplaceMeta', 'subRegions', 'callouts', 'groups'
+              ]
+            }
+          }
+        };
+        const modelName = userKey ? 'gemini-3-flash-preview' : 'gemini-3-flash-preview';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${activeKey}`;
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty model response');
+        const parsed = JSON.parse(text);
+
+        // Convert subRegionShares array to keyed subRegions map
+        parsed.slug = parsed.cityName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        parsed.subRegions = parsed.subRegions.slice(0, 5);
+        parsed.groups.forEach((g) => {
+          const map = {};
+          parsed.subRegions.forEach((sr, idx) => {
+            map[sr.id] = (g.subRegionShares && g.subRegionShares[idx] != null) ? g.subRegionShares[idx] : 20;
+          });
+          g.subRegions = map;
+        });
+
+        // Estimate subRegion popShares from group pop2024 * subRegion spatial weight
+        parsed.subRegions.forEach((sr) => {
+          const popMap = {};
+          parsed.groups.forEach((g) => {
+            popMap[g.id] = g.pop2024 * (g.subRegions[sr.id] / 100);
+          });
+          sr.popShares = popMap;
+        });
+
+        // TM-ADD: generated cities are AI-modelled
+        parsed.sourceLine = String(parsed.sourceLine || '').slice(0, 300) + ' AI-modelled estimates, not published figures.';
+        return sanitizeDataset(parsed);
+      }
+
+      // =========================================================================
+      // LOAD CITY CONTROLLER
+      // =========================================================================
+      async function loadCity(query) {
+        const cleanKey = query.trim().toLowerCase();
+        if (!cleanKey) return;
+
+        document.getElementById('citySearchInput').value = query;
+        document.querySelectorAll('.preset-chip').forEach((chip) => {
+          chip.classList.toggle('active', chip.dataset.city.toLowerCase() === cleanKey);
+        });
+
+        // Check built-in or session cache first
+        if (BUILTIN_CITIES[cleanKey]) {
+          if (!CITY_CACHE[cleanKey]) CITY_CACHE[cleanKey] = sanitizeDataset(BUILTIN_CITIES[cleanKey]);
+          applyCityData(CITY_CACHE[cleanKey]);
+          return;
+        }
+        if (CITY_CACHE[cleanKey]) {
+          applyCityData(CITY_CACHE[cleanKey]);
+          return;
+        }
+
+        // TM-ADD: shared cache next (generated once, saved for everyone, refreshed after 365 days)
+        const overlay = document.getElementById('loadingOverlay');
+        if (CACHE_URL) {
+          document.getElementById('loadingTitle').textContent = `Looking up ${query}...`;
+          overlay.classList.add('active');
+          document.getElementById('btnGenerateCity').disabled = true;
+          try {
+            const rec = await fetchFromCache(query);
+            if (rec) {
+              const ds = sanitizeDataset(rec.city);
+              ds.generatedAt = rec.generatedAt;
+              CITY_CACHE[cleanKey] = ds;
+              applyCityData(ds);
+              showToast(rec.cached ? `Loaded saved Sankey for ${ds.cityName}` : `Generated and saved Sankey for ${ds.cityName}`);
+              loadSavedCities();
+              overlay.classList.remove('active');
+              document.getElementById('btnGenerateCity').disabled = false;
+              return;
+            }
+          } catch (_) { /* cache unreachable or busy: fall back to the visitor's own key */ }
+          overlay.classList.remove('active');
+          document.getElementById('btnGenerateCity').disabled = false;
+          if (!getSavedUserKey()) {
+            showToast('The shared city database is busy. Try again later, or add your own Gemini key.');
+            openApiKeyModal();
+            return;
+          }
+        }
+
+        // Otherwise generate dynamically via Gemini API (visitor's own key)
+        const btn = document.getElementById('btnGenerateCity');
+        document.getElementById('loadingTitle').textContent = `Modeling ${query}...`;
+        overlay.classList.add('active');
+        btn.disabled = true;
+
+        try {
+          const generated = await generateCityViaGemini(query);
+          generated.generatedAt = new Date().toISOString();
+          CITY_CACHE[cleanKey] = generated;
+          applyCityData(generated);
+          showToast(`Generated closed-system Sankey for ${generated.cityName}`);
+        } catch (err) {
+          if (err && err.message === 'API_KEY_REQUIRED') {
+            openApiKeyModal();
+            showToast('Add a free Gemini API key to generate new cities');
+          } else {
+            showToast(`Could not load "${query}". Check your API key or try again.`);
+          }
+        } finally {
+          overlay.classList.remove('active');
+          btn.disabled = false;
+        }
+      }
+
+      // =========================================================================
+      // TM-ADD: SHARED CITY CACHE CLIENT, GENERATED-DATE LABEL, SAVED-CITY CHIPS
+      // =========================================================================
+      async function fetchFromCache(query) {
+        const r = await fetch(`${CACHE_URL.replace(/\/$/, '')}/city?q=${encodeURIComponent(query)}`);
+        if (!r.ok) throw new Error(`cache ${r.status}`);
+        const rec = await r.json();
+        if (!rec || !rec.city || !rec.city.groups) throw new Error('bad cache record');
+        return rec;
+      }
+
+      function updateGeneratedNote(ds) {
+        const el = document.getElementById('generatedNote');
+        if (!el) return;
+        if (ds && ds.generatedAt) {
+          const d = new Date(ds.generatedAt);
+          el.textContent = `Generated ${d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })} \u00b7 modelled by AI, refreshes after 365 days`;
+          el.hidden = false;
+        } else {
+          el.hidden = true;
+        }
+      }
+
+      async function loadSavedCities() {
+        if (!CACHE_URL) return;
+        try {
+          const r = await fetch(`${CACHE_URL.replace(/\/$/, '')}/cities`);
+          if (!r.ok) return;
+          const { cities } = await r.json();
+          const row = document.getElementById('savedRow');
+          const wrap = document.getElementById('savedChips');
+          wrap.textContent = '';
+          (cities || []).forEach((c) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'preset-chip';
+            b.dataset.city = c.cityName;
+            b.textContent = c.cityName;
+            b.title = `Generated ${String(c.generatedAt).slice(0, 10)}`;
+            b.addEventListener('click', () => loadCity(c.cityName));
+            wrap.appendChild(b);
+          });
+          row.hidden = !(cities && cities.length);
+        } catch (_) { /* optional */ }
+      }
+
+      function applyCityData(ds) {
+        state.data = ds;
+        updateGeneratedNote(ds);
+        state.lockedGroup = null;
+        state.hoveredGroup = null;
+        state.hoveredRegion = null;
+        rebuildGroupPills();
+        updateRegionModeButton();
+        updateExportButtonLabels();
+        render();
+      }
+
+      // =========================================================================
+      // HELPERS & MATH
+      // =========================================================================
+      function getPillarShade(sharePct) {
+        const t = Math.max(0, Math.min(1, (sharePct - 5) / 47));
+        return {
+          colorOpacity: (0.05 + t * 0.68).toFixed(2),
+          darkOpacity: (Math.pow(t, 1.3) * 0.22).toFixed(2)
+        };
+      }
+
+      function getPerCapita(g) {
+        const ds = state.data;
+        const val = Math.round(((ds.incomeTotalB * 1e9) * (g.income / 100)) / ((ds.pop2024M * 1e6) * (g.pop2024 / 100)));
+        const cur = ds.currency;
+        const shortCur = cur.trim();
+        return {
+          val,
+          short: (shortCur === '$' ? '$' : shortCur + ' ') + Math.round(val / 1000) + 'k',
+          formatted: cur + val.toLocaleString('en-US')
+        };
+      }
+
+      function getRegionRanking(region, mode) {
+        const ds = state.data;
+        let ranked;
+        if (mode === 'population') {
+          ranked = ds.groups.map((g) => ({
+            group: g,
+            pct: region.popShares[g.id] || 0
+          })).sort((a, b) => b.pct - a.pct);
+        } else {
+          const totalW = ds.groups.reduce((s, g) => s + g.wealth * (g.subRegions[region.id] / 100), 0) || 1;
+          ranked = ds.groups.map((g) => ({
+            group: g,
+            pct: ((g.wealth * (g.subRegions[region.id] / 100)) / totalW) * 100
+          })).sort((a, b) => b.pct - a.pct);
+        }
+        return { ranked };
+      }
+
+      function svgEl(tag, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            node.setAttribute(k, String(v));
+          }
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function fmtPct(val) {
+        if (val >= 10) return Math.round(val) + '%';
+        return val.toFixed(1).replace(/\.0$/, '') + '%';
+      }
+
+      function ribbonPathH(x0, y0Top, y0Bot, x1, y1Top, y1Bot, tension) {
+        const t = tension || 0.48;
+        const dx = (x1 - x0) * t;
+        return [
+          `M ${x0.toFixed(2)} ${y0Top.toFixed(2)}`,
+          `C ${(x0 + dx).toFixed(2)} ${y0Top.toFixed(2)}, ${(x1 - dx).toFixed(2)} ${y1Top.toFixed(2)}, ${x1.toFixed(2)} ${y1Top.toFixed(2)}`,
+          `L ${x1.toFixed(2)} ${y1Bot.toFixed(2)}`,
+          `C ${(x1 - dx).toFixed(2)} ${y1Bot.toFixed(2)}, ${(x0 + dx).toFixed(2)} ${y0Bot.toFixed(2)}, ${x0.toFixed(2)} ${y0Bot.toFixed(2)}`,
+          'Z'
+        ].join(' ');
+      }
+
+      function ribbonPathV(x0L, x0R, y0, x1L, x1R, y1, tension) {
+        const t = tension || 0.48;
+        const dy = (y1 - y0) * t;
+        return [
+          `M ${x0L.toFixed(2)} ${y0.toFixed(2)}`,
+          `C ${x0L.toFixed(2)} ${(y0 + dy).toFixed(2)}, ${x1L.toFixed(2)} ${(y1 - dy).toFixed(2)}, ${x1L.toFixed(2)} ${y1.toFixed(2)}`,
+          `L ${x1R.toFixed(2)} ${y1.toFixed(2)}`,
+          `C ${x1R.toFixed(2)} ${(y1 - dy).toFixed(2)}, ${x0R.toFixed(2)} ${(y0 + dy).toFixed(2)}, ${x0R.toFixed(2)} ${y0.toFixed(2)}`,
+          'Z'
+        ].join(' ');
+      }
+
+      function stackColumn(values, startY, availH, gap) {
+        const total = values.reduce((a, b) => a + b, 0) || 1;
+        let y = startY;
+        return values.map((v) => {
+          const h = Math.max(2, (v / total) * availH);
+          const rect = { y0: y, y1: y + h, h };
+          y += h + gap;
+          return rect;
+        });
+      }
+
+      function stackRow(values, startX, availW, gap) {
+        const total = values.reduce((a, b) => a + b, 0) || 1;
+        let x = startX;
+        return values.map((v) => {
+          const w = Math.max(2, (v / total) * availW);
+          const rect = { x0: x, x1: x + w, w };
+          x += w + gap;
+          return rect;
+        });
+      }
+
+      function buildDefs(svg, groups) {
+        const defs = svgEl('defs', {}, svg);
+        groups.forEach((g) => {
+          const pNode = svgEl('pattern', {
+            id: `hatch-node-${g.id}`,
+            width: 7, height: 7,
+            patternUnits: 'userSpaceOnUse',
+            patternTransform: 'rotate(45)'
+          }, defs);
+          svgEl('rect', { width: 7, height: 7, fill: g.color, 'fill-opacity': '0.16' }, pNode);
+          svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 7, stroke: g.color, 'stroke-width': '2.2', 'stroke-opacity': '0.86' }, pNode);
+
+          const pRib = svgEl('pattern', {
+            id: `hatch-rib-${g.id}`,
+            width: 8, height: 8,
+            patternUnits: 'userSpaceOnUse',
+            patternTransform: 'rotate(45)'
+          }, defs);
+          svgEl('rect', { width: 8, height: 8, fill: g.color, 'fill-opacity': '0.18' }, pRib);
+          svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: g.color, 'stroke-width': '1.5', 'stroke-opacity': '0.38' }, pRib);
+        });
+      }
+
+      function getCanvasDims() {
+        return state.orientation === 'portrait'
+          ? { W: 900, H: 1600, exportW: 1800, exportH: 3200 }
+          : { W: 1500, H: 840, exportW: 3000, exportH: 1680 };
+      }
+
+      function updateExportButtonLabels() {
+        const dims = getCanvasDims();
+        const slug = state.data ? state.data.slug : 'city';
+        document.getElementById('btnExportPng').textContent = `Full-Res PNG (${dims.exportW}×${dims.exportH})`;
+        document.getElementById('modalResTitle').textContent = `Full-Resolution PNG (${dims.exportW} × ${dims.exportH} px)`;
+        document.getElementById('btnDirectDownloadPng').download = `${slug}-sankey-${state.orientation}-2x.png`;
+      }
+
+      function updateRegionModeButton() {
+        const lbl = state.data ? state.data.regionLabel : 'District';
+        document.getElementById('btnRegionMode').textContent =
+          `${lbl} Mix: ${state.regionMode === 'wealth' ? 'Wealth' : 'Pop'}`;
+      }
+
+      function rebuildGroupPills() {
+        const pillWrap = document.getElementById('groupPills');
+        pillWrap.innerHTML = '';
+        state.data.groups.forEach((g) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group-pill';
+          btn.dataset.group = g.id;
+          btn.innerHTML = `<span class="pill-dot" style="background:${g.color}"></span>${g.name}`;
+          btn.addEventListener('click', () => {
+            state.lockedGroup = (state.lockedGroup === g.id) ? null : g.id;
+            state.hoveredRegion = null;
+            updateToolbarUI();
+            applyHighlight();
+          });
+          pillWrap.appendChild(btn);
+        });
+      }
+
+      function updateToolbarUI() {
+        document.querySelectorAll('.group-pill').forEach((pill) => {
+          pill.classList.toggle('active', pill.dataset.group === state.lockedGroup);
+        });
+      }
+
+      // =========================================================================
+      // TOOLBAR & SEARCH WIRING
+      // =========================================================================
+      function initUI() {
+        document.getElementById('citySearchForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          loadCity(document.getElementById('citySearchInput').value);
+        });
+
+        document.querySelectorAll('.preset-chip').forEach((chip) => {
+          chip.addEventListener('click', () => loadCity(chip.dataset.city));
+        });
+
+        const btnOrient = document.getElementById('btnOrientation');
+        btnOrient.addEventListener('click', () => {
+          state.orientation = state.orientation === 'landscape' ? 'portrait' : 'landscape';
+          btnOrient.textContent = state.orientation === 'landscape' ? 'Orientation: Landscape' : 'Orientation: Portrait';
+          updateExportButtonLabels();
+          render();
+        });
+
+        const btnBP = document.getElementById('btnBirthplaceLabels');
+        btnBP.addEventListener('click', () => {
+          state.showBirthplaceLabels = !state.showBirthplaceLabels;
+          btnBP.classList.toggle('on', state.showBirthplaceLabels);
+          btnBP.textContent = `Birthplace Labels: ${state.showBirthplaceLabels ? 'ON' : 'OFF'}`;
+          render();
+        });
+
+        const btnPil = document.getElementById('btnPillarLabels');
+        btnPil.addEventListener('click', () => {
+          state.showPillarLabels = !state.showPillarLabels;
+          btnPil.classList.toggle('on', state.showPillarLabels);
+          btnPil.textContent = `Pillar Labels: ${state.showPillarLabels ? 'ON' : 'OFF'}`;
+          render();
+        });
+
+        document.getElementById('btnRegionMode').addEventListener('click', () => {
+          state.regionMode = state.regionMode === 'wealth' ? 'population' : 'wealth';
+          updateRegionModeButton();
+          render();
+        });
+
+        document.getElementById('btnAuditModal').addEventListener('click', openAuditModal);
+        document.getElementById('btnCloseAuditModal').addEventListener('click', () => {
+          document.getElementById('auditModal').classList.remove('open');
+        });
+        document.getElementById('auditModal').addEventListener('click', (e) => {
+          if (e.target.id === 'auditModal') e.target.classList.remove('open');
+        });
+
+        document.getElementById('btnApiKeyModal').addEventListener('click', openApiKeyModal);
+        document.getElementById('btnCloseApiKeyModal').addEventListener('click', () => {
+          document.getElementById('apiKeyModal').classList.remove('open');
+        });
+        document.getElementById('apiKeyModal').addEventListener('click', (e) => {
+          if (e.target.id === 'apiKeyModal') e.target.classList.remove('open');
+        });
+        document.getElementById('apiKeyForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('apiKeyInput').value.trim();
+          try {
+            if (val) localStorage.setItem(STORAGE_KEY, val);
+            else localStorage.removeItem(STORAGE_KEY);
+          } catch (_) {}
+          updateApiKeyBtn();
+          document.getElementById('apiKeyModal').classList.remove('open');
+          showToast(val ? 'Gemini API key saved in browser' : 'API key cleared');
+        });
+        document.getElementById('btnClearApiKey').addEventListener('click', () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          document.getElementById('apiKeyInput').value = '';
+          updateApiKeyBtn();
+          showToast('Saved API key cleared');
+        });
+
+        document.getElementById('btnResetFocus').addEventListener('click', () => {
+          state.lockedGroup = null;
+          state.hoveredGroup = null;
+          state.hoveredRegion = null;
+          updateToolbarUI();
+          applyHighlight();
+          hideTooltip();
+        });
+
+        document.getElementById('btnExportSvg').addEventListener('click', exportSvg);
+        document.getElementById('btnExportPng').addEventListener('click', exportPng);
+
+        document.getElementById('btnCloseExportModal').addEventListener('click', () => {
+          document.getElementById('exportModal').classList.remove('open');
+        });
+        document.getElementById('exportModal').addEventListener('click', (e) => {
+          if (e.target.id === 'exportModal') e.target.classList.remove('open');
+        });
+        document.getElementById('btnCopyPng').addEventListener('click', copyPngToClipboard);
+      }
+
+      // =========================================================================
+      // MAIN RENDER DISPATCH
+      // =========================================================================
+      function render() {
+        if (!state.data) return;
+        const svg = document.getElementById('sankeySvg');
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        if (state.orientation === 'portrait') {
+          svg.setAttribute('viewBox', '0 0 900 1600');
+          svg.classList.add('portrait-svg');
+          renderPortrait(svg, state.data);
+        } else {
+          svg.setAttribute('viewBox', '0 0 1500 840');
+          svg.classList.remove('portrait-svg');
+          renderLandscape(svg, state.data);
+        }
+        applyHighlight();
+      }
+
+      // =========================================================================
+      // LANDSCAPE RENDERER (1500 x 840)
+      // =========================================================================
+      function renderLandscape(svg, ds) {
+        const W = 1500, H = 840;
+        const GROUPS = ds.groups;
+        const BIRTHPLACES = ds.birthplaceMeta;
+        const REGIONS = ds.subRegions;
+
+        svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: CANVAS_BG }, svg);
+        buildDefs(svg, GROUPS);
+
+        // Header
+        svgEl('text', {
+          x: 38, y: 40, fill: '#111827',
+          'font-family': 'Georgia, "Times New Roman", serif',
+          'font-size': ds.headline.length > 88 ? '22' : '24.5',
+          'font-weight': '700', 'letter-spacing': '-0.3'
+        }, svg).textContent = ds.headline;
+
+        svgEl('text', {
+          x: 38, y: 65, fill: '#4b5563',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '12.8', 'font-weight': '500'
+        }, svg).textContent = ds.subtitle;
+
+        svgEl('text', {
+          x: W - 38, y: 65, 'text-anchor': 'end', fill: '#6b7280',
+          'font-family': 'Georgia, "Times New Roman", serif', 'font-size': '12.5', 'font-style': 'italic', 'font-weight': '600'
+        }, svg).textContent = 'ESTIMATED (hatched)';
+
+        svgEl('line', { x1: 38, y1: 80, x2: W - 38, y2: 80, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
+
+        const cols = {
+          pop1980:    { x: 76,   w: 42, title: '1980 Population', sub: ds.pop1980Label },
+          pop2024:    { x: 248,  w: 44, title: '2024 Population', sub: `${ds.pop2024M.toFixed(2)}M` },
+          birthplace: { x: 442,  w: 36, title: 'Birthplace',      sub: 'each thread split' },
+          income:     { x: 672,  w: 52, title: 'Income',          sub: `${ds.currency}${Math.round(ds.incomeTotalB)}B · /cap` },
+          wealth:     { x: 904,  w: 46, title: 'Net wealth',      sub: `${ds.currency}${ds.wealthTotalT.toFixed(2)}T` },
+          pillars:    { x: 1096, w: 38, title: 'Pillars',         sub: 'darker = higher %' },
+          region:     { x: 1310, w: 34, title: ds.regionLabel,    sub: ds.regionSub }
+        };
+
+        Object.values(cols).forEach((c) => {
+          const cx = c.x + c.w / 2;
+          svgEl('text', {
+            x: cx, y: 106, 'text-anchor': 'middle', fill: '#111827',
+            'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '13.5', 'font-weight': '700'
+          }, svg).textContent = c.title;
+          svgEl('text', {
+            x: cx, y: 123, 'text-anchor': 'middle', fill: '#6b7280',
+            'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '11.5', 'font-weight': '500'
+          }, svg).textContent = c.sub;
+        });
+
+        svgEl('text', {
+          x: cols.region.x + cols.region.w / 2, y: 139, 'text-anchor': 'middle', fill: '#6b7280',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '9.5', 'font-style': 'italic', 'font-weight': '500'
+        }, svg).textContent = 'Stacked by group wealth mix';
+
+        const topY = 156;
+        const totalH = 594;
+        const groupGap = GROUPS.length > 7 ? 7 : 10;
+        const availH = totalH - groupGap * (GROUPS.length - 1);
+
+        const pos1980 = stackColumn(GROUPS.map((g) => g.pop1980), topY, availH, groupGap);
+        const pos2024 = stackColumn(GROUPS.map((g) => g.pop2024), topY, availH, groupGap);
+
+        const posBirthplace = pos2024.map((rect, i) => {
+          const g = GROUPS[i];
+          const subGap = rect.h > 40 ? 2 : 0.7;
+          const subAvail = Math.max(2, rect.h - subGap * (BIRTHPLACES.length - 1));
+          let y = rect.y0;
+          const subs = BIRTHPLACES.map((bp) => {
+            const share = g.birthplace[bp.id];
+            const h = (share / 100) * subAvail;
+            const sub = { id: bp.id, name: bp.name, short: bp.short, share, y0: y, y1: y + h, h };
+            y += h + subGap;
+            return sub;
+          });
+          return { y0: rect.y0, y1: rect.y1, h: rect.h, subs };
+        });
+
+        const posIncome = stackColumn(GROUPS.map((g) => g.income), topY, availH, groupGap);
+        const posWealth = stackColumn(GROUPS.map((g) => g.wealth), topY, availH, groupGap);
+
+        const posPillars = posWealth.map((rect, i) => {
+          const g = GROUPS[i];
+          const subGap = rect.h > 50 ? 1.5 : (rect.h > 18 ? 0.6 : 0.25);
+          const subAvail = Math.max(2, rect.h - subGap * (PILLARS.length - 1));
+          let y = rect.y0;
+          const subs = PILLARS.map((pil) => {
+            const share = g.pillars[pil.id];
+            const h = (share / 100) * subAvail;
+            const sub = { id: pil.id, name: pil.name, share, y0: y, y1: y + h, h };
+            y += h + subGap;
+            return sub;
+          });
+          return { y0: rect.y0, y1: rect.y1, h: rect.h, subs };
+        });
+
+        const regionTotals = REGIONS.map((reg) =>
+          GROUPS.reduce((sum, g) => sum + g.wealth * (g.subRegions[reg.id] / 100), 0)
+        );
+        const regionGap = 11;
+        const availHRegion = totalH - regionGap * (REGIONS.length - 1);
+        const posRegions = stackColumn(regionTotals, topY, availHRegion, regionGap);
+
+        const ribbonsLayer = svgEl('g', { id: 'ribbonsLayer' }, svg);
+        const nodesLayer = svgEl('g', { id: 'nodesLayer' }, svg);
+        const labelsLayer = svgEl('g', { id: 'labelsLayer', 'font-family': 'system-ui, -apple-system, sans-serif' }, svg);
+
+        svgEl('text', {
+          x: (cols.pop1980.x + cols.pop2024.x + cols.pop2024.w) / 2, y: topY - 10,
+          'text-anchor': 'middle', fill: '#6b7280', 'font-size': '10.2', 'font-style': 'italic', 'font-weight': '500'
+        }, labelsLayer).textContent = '100% share scale · dashed = then vs now, not a flow';
+
+        // 1980 -> 2024 Dashed Comparison
+        GROUPS.forEach((g, i) => {
+          const r0 = pos1980[i], r1 = pos2024[i];
+          const path = svgEl('path', {
+            d: ribbonPathH(cols.pop1980.x + cols.pop1980.w, r0.y0, r0.y1, cols.pop2024.x, r1.y0, r1.y1, 0.46),
+            fill: g.color, 'fill-opacity': '0.13',
+            stroke: g.color, 'stroke-width': '1.1', 'stroke-dasharray': '4,3', 'stroke-opacity': '0.58',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, ribbonsLayer);
+          attachGroupEvents(path, g);
+        });
+
+        // 2024 Pop -> Birthplace
+        GROUPS.forEach((g, i) => {
+          const rPop = pos2024[i], rBP = posBirthplace[i];
+          let py = rPop.y0;
+          rBP.subs.forEach((sub, si) => {
+            const ph = rPop.h * (sub.share / 100);
+            const path = svgEl('path', {
+              d: ribbonPathH(cols.pop2024.x + cols.pop2024.w, py, py + ph, cols.birthplace.x, sub.y0, sub.y1, 0.45),
+              fill: g.color, 'fill-opacity': (0.14 + BIRTHPLACES[si].opacity * 0.24).toFixed(2),
+              stroke: g.color, 'stroke-width': '0.45', 'stroke-opacity': '0.26',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, ribbonsLayer);
+            attachGroupEvents(path, g, { type: 'birthplace', sub });
+            py += ph;
+          });
+        });
+
+        // Birthplace -> Income (sized by birthplaceIncome)
+        GROUPS.forEach((g, i) => {
+          const rBP = posBirthplace[i], rInc = posIncome[i];
+          let iy = rInc.y0;
+          rBP.subs.forEach((sub, si) => {
+            const incShare = g.birthplaceIncome[sub.id];
+            const ih = rInc.h * (incShare / 100);
+            const path = svgEl('path', {
+              d: ribbonPathH(cols.birthplace.x + cols.birthplace.w, sub.y0, sub.y1, cols.income.x, iy, iy + ih, 0.48),
+              fill: g.incomeHatched ? `url(#hatch-rib-${g.id})` : g.color,
+              'fill-opacity': g.incomeHatched ? (0.48 + BIRTHPLACES[si].opacity * 0.50).toFixed(2) : (0.16 + BIRTHPLACES[si].opacity * 0.24).toFixed(2),
+              stroke: g.color, 'stroke-width': '0.5', 'stroke-opacity': '0.28',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, ribbonsLayer);
+            attachGroupEvents(path, g, { type: 'birthplaceFlow', sub });
+            iy += ih;
+          });
+        });
+
+        // Income -> Net wealth (birthplaceIncome -> birthplaceWealth)
+        GROUPS.forEach((g, i) => {
+          const rInc = posIncome[i], rW = posWealth[i];
+          let iy = rInc.y0, wy = rW.y0;
+          BIRTHPLACES.forEach((bp, si) => {
+            const ih = rInc.h * (g.birthplaceIncome[bp.id] / 100);
+            const wh = rW.h * (g.birthplaceWealth[bp.id] / 100);
+            const subObj = { id: bp.id, name: bp.name, short: bp.short, share: g.birthplace[bp.id] };
+
+            svgEl('path', {
+              d: ribbonPathH(cols.income.x + cols.income.w, iy, iy + ih, cols.wealth.x, wy, wy + wh, 0.48),
+              fill: g.color, 'fill-opacity': (0.04 + bp.opacity * 0.14).toFixed(2),
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, ribbonsLayer);
+
+            const path = svgEl('path', {
+              d: ribbonPathH(cols.income.x + cols.income.w, iy, iy + ih, cols.wealth.x, wy, wy + wh, 0.48),
+              fill: `url(#hatch-rib-${g.id})`, 'fill-opacity': (0.46 + bp.opacity * 0.54).toFixed(2),
+              stroke: CANVAS_BG, 'stroke-width': si > 0 ? '0.9' : '0.4', 'stroke-opacity': '0.85',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, ribbonsLayer);
+            attachGroupEvents(path, g, { type: 'birthplaceWealth', sub: subObj });
+
+            iy += ih;
+            wy += wh;
+          });
+        });
+
+        // Net wealth -> Pillars (birthplaceWealth x birthplacePillars)
+        GROUPS.forEach((g, i) => {
+          const rW = posWealth[i], rPil = posPillars[i];
+          const pilCursors = rPil.subs.map((s) => s.y0);
+          let wy = rW.y0;
+
+          BIRTHPLACES.forEach((bp) => {
+            const bpWealthPct = g.birthplaceWealth[bp.id];
+            const bpH = rW.h * (bpWealthPct / 100);
+            let subWy = wy;
+
+            rPil.subs.forEach((pilSub, pi) => {
+              const bpAssetShare = g.birthplacePillars[bp.id][pilSub.id];
+              const flowPctOfGroup = (bpWealthPct * bpAssetShare) / 100;
+              const srcH = bpH * (bpAssetShare / 100);
+              const dstH = pilSub.share > 0 ? pilSub.h * (flowPctOfGroup / pilSub.share) : 0;
+
+              const dstY0 = pilCursors[pi];
+              const dstY1 = dstY0 + dstH;
+              pilCursors[pi] = dstY1;
+
+              if (srcH >= 0.08 || dstH >= 0.08) {
+                svgEl('path', {
+                  d: ribbonPathH(cols.wealth.x + cols.wealth.w, subWy, subWy + srcH, cols.pillars.x, dstY0, dstY1, 0.46),
+                  fill: g.color, 'fill-opacity': (0.04 + bp.opacity * 0.14).toFixed(2),
+                  class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+                }, ribbonsLayer);
+
+                const path = svgEl('path', {
+                  d: ribbonPathH(cols.wealth.x + cols.wealth.w, subWy, subWy + srcH, cols.pillars.x, dstY0, dstY1, 0.46),
+                  fill: `url(#hatch-rib-${g.id})`, 'fill-opacity': (0.45 + bp.opacity * 0.55).toFixed(2),
+                  stroke: g.color, 'stroke-width': '0.35', 'stroke-opacity': '0.28',
+                  class: 'sankey-el clickable', 'data-group': g.id
+                }, ribbonsLayer);
+                attachGroupEvents(path, g, { type: 'birthplacePillar', bp, pilSub, bpAssetShare, flowPctOfGroup });
+              }
+              subWy += srcH;
+            });
+            wy += bpH;
+          });
+        });
+
+        // Pillars -> Sub-Regions (all 5 pillars fan out into every sub-region)
+        const regionOffsets = posRegions.map((r) => r.y0);
+        GROUPS.forEach((g, i) => {
+          const rPil = posPillars[i];
+          const pilShareTotal = rPil.subs.reduce((s, sub) => s + sub.share, 0) || 100;
+
+          const groupRegCursors = [];
+          const groupRegHeights = [];
+          REGIONS.forEach((reg, ri) => {
+            const share = g.subRegions[reg.id] / 100;
+            const rVal = g.wealth * share;
+            const rh = (rVal / (regionTotals[ri] || 1)) * posRegions[ri].h;
+            groupRegCursors[ri] = regionOffsets[ri];
+            groupRegHeights[ri] = rh;
+            regionOffsets[ri] += rh;
+          });
+
+          rPil.subs.forEach((sub) => {
+            const shade = getPillarShade(sub.share);
+            const ribOpacity = (0.14 + parseFloat(shade.colorOpacity) * 0.28).toFixed(2);
+            let subY = sub.y0;
+
+            REGIONS.forEach((reg, ri) => {
+              const regShare = g.subRegions[reg.id] / 100;
+              const srcH = sub.h * regShare;
+              const dstH = groupRegHeights[ri] * (sub.share / pilShareTotal);
+              const dstY0 = groupRegCursors[ri];
+              const dstY1 = dstY0 + dstH;
+              groupRegCursors[ri] = dstY1;
+
+              if (srcH >= 0.08 || dstH >= 0.08) {
+                const path = svgEl('path', {
+                  d: ribbonPathH(cols.pillars.x + cols.pillars.w, subY, subY + srcH, cols.region.x, dstY0, dstY1, 0.50),
+                  fill: g.color, 'fill-opacity': ribOpacity,
+                  stroke: g.color, 'stroke-width': '0.35', 'stroke-opacity': '0.26',
+                  class: 'sankey-el clickable', 'data-group': g.id, 'data-region': reg.id
+                }, ribbonsLayer);
+                attachGroupEvents(path, g, { type: 'pillarRegionLink', pillar: sub, region: reg, share: g.subRegions[reg.id] });
+              }
+              subY += srcH;
+            });
+          });
+        });
+
+        // 1980 Pop Nodes
+        GROUPS.forEach((g, i) => {
+          const r = pos1980[i];
+          const rect = svgEl('rect', {
+            x: cols.pop1980.x, y: r.y0, width: cols.pop1980.w, height: r.h, rx: 1.5,
+            fill: g.popHatched ? `url(#hatch-node-${g.id})` : g.color,
+            stroke: g.color, 'stroke-width': g.popHatched ? '1.2' : '0',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, nodesLayer);
+          attachGroupEvents(rect, g);
+
+          const cy = (r.y0 + r.y1) / 2;
+          if (r.h >= 16) {
+            if (g.popHatched) {
+              svgEl('rect', {
+                x: cols.pop1980.x + 4, y: cy - 7.5, width: cols.pop1980.w - 8, height: 15, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.94',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+            }
+            svgEl('text', {
+              x: cols.pop1980.x + cols.pop1980.w / 2, y: cy + 3.8,
+              'text-anchor': 'middle', fill: g.popHatched ? g.color : '#ffffff', 'font-size': '11', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.pop1980);
+          } else {
+            svgEl('text', {
+              x: cols.pop1980.x - 6, y: cy + 3.5,
+              'text-anchor': 'end', fill: g.color, 'font-size': '10.2', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.pop1980);
+          }
+        });
+
+        // 2024 Pop Nodes
+        GROUPS.forEach((g, i) => {
+          const r = pos2024[i];
+          const rect = svgEl('rect', {
+            x: cols.pop2024.x, y: r.y0, width: cols.pop2024.w, height: r.h, rx: 1.5,
+            fill: g.popHatched ? `url(#hatch-node-${g.id})` : g.color,
+            stroke: g.color, 'stroke-width': g.popHatched ? '1.2' : '0',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, nodesLayer);
+          attachGroupEvents(rect, g);
+
+          const cy = (r.y0 + r.y1) / 2;
+          if (r.h >= 15) {
+            if (g.popHatched) {
+              svgEl('rect', {
+                x: cols.pop2024.x + 4, y: cy - 7.5, width: cols.pop2024.w - 8, height: 15, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.94',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+            }
+            svgEl('text', {
+              x: cols.pop2024.x + cols.pop2024.w / 2, y: cy + 3.8,
+              'text-anchor': 'middle', fill: g.popHatched ? g.color : '#ffffff', 'font-size': '11.2', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.pop2024);
+          } else {
+            svgEl('rect', {
+              x: cols.pop2024.x + 4, y: cy - 6, width: cols.pop2024.w - 8, height: 12, rx: 2.5,
+              fill: CANVAS_BG, 'fill-opacity': '0.95',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer);
+            svgEl('text', {
+              x: cols.pop2024.x + cols.pop2024.w / 2, y: cy + 3,
+              'text-anchor': 'middle', fill: g.color, 'font-size': '9', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.pop2024);
+          }
+
+          const lbl = g.name.length > 20 ? g.shortName : g.name;
+          const pillW = lbl.length * 6.3 + 12;
+          const lx = cols.pop2024.x - 8;
+          svgEl('rect', {
+            x: lx - pillW, y: cy - 9, width: pillW, height: 18, rx: 4,
+            fill: CANVAS_BG, 'fill-opacity': '0.94',
+            class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+          }, labelsLayer);
+          svgEl('text', {
+            x: lx - 5, y: cy + 4,
+            'text-anchor': 'end', fill: g.color, 'font-size': '11.4', 'font-weight': '700',
+            class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+          }, labelsLayer).textContent = lbl;
+        });
+
+        // Birthplace Sub-Nodes
+        GROUPS.forEach((g, i) => {
+          const rBP = posBirthplace[i];
+          rBP.subs.forEach((sub, si) => {
+            const rect = svgEl('rect', {
+              x: cols.birthplace.x, y: sub.y0, width: cols.birthplace.w, height: Math.max(1.2, sub.h), rx: 1,
+              fill: g.color, 'fill-opacity': BIRTHPLACES[si].opacity.toFixed(2),
+              stroke: CANVAS_BG, 'stroke-width': '0.7',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, nodesLayer);
+            attachGroupEvents(rect, g, { type: 'birthplace', sub });
+
+            if (state.showBirthplaceLabels && (i <= 1 || sub.h >= 15)) {
+              const cy = (sub.y0 + sub.y1) / 2;
+              const txt = `${sub.short} ${Math.round(sub.share)}%`;
+              const pillW = txt.length * 5.5 + 10;
+              const rx = cols.birthplace.x + cols.birthplace.w + 7;
+              svgEl('rect', {
+                x: rx, y: cy - 7.5, width: pillW, height: 15, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.94',
+                stroke: g.color, 'stroke-opacity': '0.28', 'stroke-width': '0.7',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+              svgEl('text', {
+                x: rx + 5, y: cy + 3.2,
+                fill: '#1f2937', 'font-size': '9.6', 'font-weight': '600',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer).textContent = txt;
+            }
+          });
+        });
+
+        // Income Nodes
+        GROUPS.forEach((g, i) => {
+          const r = posIncome[i];
+          const pc = getPerCapita(g);
+          const rect = svgEl('rect', {
+            x: cols.income.x, y: r.y0, width: cols.income.w, height: r.h, rx: 1.5,
+            fill: g.incomeHatched ? `url(#hatch-node-${g.id})` : g.color,
+            stroke: g.color, 'stroke-width': g.incomeHatched ? '1.2' : '0',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, nodesLayer);
+          attachGroupEvents(rect, g);
+
+          let iy = r.y0;
+          BIRTHPLACES.forEach((bp, si) => {
+            const ih = r.h * (g.birthplaceIncome[bp.id] / 100);
+            if (si > 0 && r.h >= 18) {
+              svgEl('line', {
+                x1: cols.income.x + 1, y1: iy, x2: cols.income.x + cols.income.w - 1, y2: iy,
+                stroke: CANVAS_BG, 'stroke-width': '0.9', 'stroke-opacity': '0.82',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, nodesLayer);
+            }
+            iy += ih;
+          });
+
+          const cy = (r.y0 + r.y1) / 2;
+          const cx = cols.income.x + cols.income.w / 2;
+          if (r.h >= 24) {
+            if (g.incomeHatched) {
+              svgEl('rect', {
+                x: cols.income.x + 3, y: cy - 12.5, width: cols.income.w - 6, height: 25, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.95',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+            }
+            svgEl('text', {
+              x: cx, y: cy - 1.5, 'text-anchor': 'middle',
+              fill: g.incomeHatched ? g.color : '#ffffff', 'font-size': '10.6', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.income);
+            svgEl('text', {
+              x: cx, y: cy + 9.5, 'text-anchor': 'middle',
+              fill: g.incomeHatched ? '#374151' : '#e5e7eb', 'font-size': '8.8', 'font-weight': '600',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = pc.short;
+          } else {
+            const txt = `${fmtPct(g.income)} · ${pc.short}`;
+            const pw = txt.length * 5.4 + 8;
+            svgEl('rect', {
+              x: cols.income.x - pw - 6, y: cy - 7.5, width: pw, height: 15, rx: 3,
+              fill: CANVAS_BG, 'fill-opacity': '0.95',
+              stroke: g.color, 'stroke-opacity': '0.28', 'stroke-width': '0.7',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer);
+            svgEl('text', {
+              x: cols.income.x - 10, y: cy + 3.4, 'text-anchor': 'end',
+              fill: g.color, 'font-size': '9.4', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = txt;
+          }
+        });
+
+        // Micro-Callouts (placed cleanly in Income -> Wealth gap)
+        if (ds.callouts && ds.callouts.length > 0) {
+          const cBoxX = cols.income.x + cols.income.w + 14;
+          const cBoxW = 152;
+          ds.callouts.slice(0, 2).forEach((co, idx) => {
+            const gIdx = GROUPS.findIndex((g) => g.id === co.groupId);
+            const targetIdx = gIdx >= 0 ? gIdx : idx;
+            const g = GROUPS[targetIdx] || GROUPS[0];
+            const rInc = posIncome[targetIdx] || posIncome[0];
+            const yTop = Math.min(H - 130, Math.max(topY + 12, rInc.y0 + 18 + (idx === 1 && targetIdx === 0 ? 58 : 0)));
+            const cg = svgEl('g', { class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none' }, labelsLayer);
+            svgEl('rect', {
+              x: cBoxX, y: yTop, width: cBoxW, height: 46, rx: 5,
+              fill: '#ffffff', 'fill-opacity': '0.97',
+              stroke: g.color, 'stroke-width': '1', 'stroke-opacity': '0.45'
+            }, cg);
+            svgEl('text', { x: cBoxX + 8, y: yTop + 14, fill: g.color, 'font-size': '9.6', 'font-weight': '700' }, cg).textContent = co.title.slice(0, 28);
+            svgEl('text', { x: cBoxX + 8, y: yTop + 27, fill: '#374151', 'font-size': '9.2', 'font-weight': '500' }, cg).textContent = co.line1.slice(0, 30);
+            svgEl('text', { x: cBoxX + 8, y: yTop + 40, fill: g.color, 'font-size': '9.2', 'font-weight': '700' }, cg).textContent = co.line2.slice(0, 30);
+          });
+        }
+
+        // Net wealth Nodes
+        GROUPS.forEach((g, i) => {
+          const r = posWealth[i];
+          const rect = svgEl('rect', {
+            x: cols.wealth.x, y: r.y0, width: cols.wealth.w, height: r.h, rx: 1.5,
+            fill: `url(#hatch-node-${g.id})`,
+            stroke: g.color, 'stroke-width': '1.2',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, nodesLayer);
+          attachGroupEvents(rect, g);
+
+          let wy = r.y0;
+          BIRTHPLACES.forEach((bp, si) => {
+            const wh = r.h * (g.birthplaceWealth[bp.id] / 100);
+            if (si > 0 && r.h >= 18) {
+              svgEl('line', {
+                x1: cols.wealth.x + 1, y1: wy, x2: cols.wealth.x + cols.wealth.w - 1, y2: wy,
+                stroke: CANVAS_BG, 'stroke-width': '0.9', 'stroke-opacity': '0.85',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, nodesLayer);
+            }
+            wy += wh;
+          });
+
+          const cy = (r.y0 + r.y1) / 2;
+          if (r.h >= 16) {
+            svgEl('rect', {
+              x: cols.wealth.x + 4, y: cy - 8, width: cols.wealth.w - 8, height: 16, rx: 3,
+              fill: CANVAS_BG, 'fill-opacity': '0.95',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer);
+            svgEl('text', {
+              x: cols.wealth.x + cols.wealth.w / 2, y: cy + 3.8, 'text-anchor': 'middle',
+              fill: g.color, 'font-size': '11', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.wealth);
+          } else {
+            const txt = fmtPct(g.wealth);
+            const pw = txt.length * 6.5 + 8;
+            svgEl('rect', {
+              x: cols.wealth.x - pw - 6, y: cy - 7.5, width: pw, height: 15, rx: 3,
+              fill: CANVAS_BG, 'fill-opacity': '0.95',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer);
+            svgEl('text', {
+              x: cols.wealth.x - 10, y: cy + 3.5, 'text-anchor': 'end',
+              fill: g.color, 'font-size': '10.5', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = txt;
+          }
+        });
+
+        // Pillars Sub-Nodes (darker = higher %)
+        GROUPS.forEach((g, i) => {
+          const rPil = posPillars[i];
+          rPil.subs.forEach((sub) => {
+            const shade = getPillarShade(sub.share);
+            const hVal = Math.max(0.9, sub.h);
+
+            svgEl('rect', {
+              x: cols.pillars.x, y: sub.y0, width: cols.pillars.w, height: hVal, rx: 1,
+              fill: g.color, 'fill-opacity': shade.colorOpacity,
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, nodesLayer);
+
+            svgEl('rect', {
+              x: cols.pillars.x, y: sub.y0, width: cols.pillars.w, height: hVal, rx: 1,
+              fill: '#0f172a', 'fill-opacity': shade.darkOpacity,
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, nodesLayer);
+
+            const rect = svgEl('rect', {
+              x: cols.pillars.x, y: sub.y0, width: cols.pillars.w, height: hVal, rx: 1,
+              fill: `url(#hatch-node-${g.id})`,
+              stroke: g.color, 'stroke-width': '0.85',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, nodesLayer);
+            attachGroupEvents(rect, g, { type: 'pillar', sub });
+
+            if (state.showPillarLabels && (i <= 1 || sub.h >= 15)) {
+              const cy = (sub.y0 + sub.y1) / 2;
+              const txt = `${sub.name} ${Math.round(sub.share)}%`;
+              const pillW = txt.length * 5.5 + 10;
+              const lx = cols.pillars.x - 7;
+              svgEl('rect', {
+                x: lx - pillW, y: cy - 7.5, width: pillW, height: 15, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.94',
+                stroke: g.color, 'stroke-opacity': '0.28', 'stroke-width': '0.7',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+              svgEl('text', {
+                x: lx - 5, y: cy + 3.2, 'text-anchor': 'end',
+                fill: '#1f2937', 'font-size': '9.6', 'font-weight': '600',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer).textContent = txt;
+            }
+          });
+        });
+
+        // Sub-Region Nodes (stacked demographic mix aligned 1:1 with incoming ribbons)
+        REGIONS.forEach((reg, ri) => {
+          const r = posRegions[ri];
+          const info = getRegionRanking(reg, state.regionMode);
+          const top1 = info.ranked[0];
+          const top2 = info.ranked[1];
+
+          let ry = r.y0;
+          GROUPS.forEach((g) => {
+            const rVal = g.wealth * (g.subRegions[reg.id] / 100);
+            const rh = (rVal / (regionTotals[ri] || 1)) * r.h;
+            if (rh > 0.25) {
+              svgEl('rect', {
+                x: cols.region.x, y: ry, width: cols.region.w, height: rh,
+                fill: g.color, 'fill-opacity': '0.58',
+                class: 'sankey-el', 'data-group': g.id, 'data-region': reg.id, 'pointer-events': 'none'
+              }, nodesLayer);
+
+              const slice = svgEl('rect', {
+                x: cols.region.x, y: ry, width: cols.region.w, height: rh,
+                fill: `url(#hatch-node-${g.id})`,
+                stroke: CANVAS_BG, 'stroke-width': rh > 3 ? '0.6' : '0',
+                class: 'sankey-el clickable', 'data-group': g.id, 'data-region': reg.id
+              }, nodesLayer);
+              attachRegionEvents(slice, reg, regionTotals[ri]);
+            }
+            ry += rh;
+          });
+
+          svgEl('rect', {
+            x: cols.region.x, y: r.y0, width: cols.region.w, height: r.h, rx: 2,
+            fill: 'none', stroke: '#334155', 'stroke-width': '1.2', 'pointer-events': 'none'
+          }, nodesLayer);
+
+          const cy = (r.y0 + r.y1) / 2;
+          svgEl('text', {
+            x: cols.region.x + cols.region.w + 9, y: cy - 3,
+            fill: '#111827', 'font-size': '11.4', 'font-weight': '700'
+          }, labelsLayer).textContent = `${reg.short} · ${Math.round(regionTotals[ri])}%`;
+
+          const mixLabel = svgEl('text', {
+            x: cols.region.x + cols.region.w + 9, y: cy + 12,
+            'font-size': '9.6', 'font-weight': '700'
+          }, labelsLayer);
+          svgEl('tspan', { fill: top1.group.color }, mixLabel).textContent = `${top1.group.miniName} ${Math.round(top1.pct)}%`;
+          if (top2) {
+            svgEl('tspan', { fill: '#6b7280' }, mixLabel).textContent = ' · ';
+            svgEl('tspan', { fill: top2.group.color }, mixLabel).textContent = `${top2.group.miniName} ${Math.round(top2.pct)}%`;
+          }
+        });
+
+        // Footer
+        svgEl('line', { x1: 38, y1: 774, x2: W - 38, y2: 774, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
+        svgEl('text', {
+          x: 38, y: 794, fill: '#4b5563',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.3'
+        }, svg).textContent = ds.sourceLine;
+
+        svgEl('text', {
+          x: 38, y: 812, fill: '#6b7280',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.3', 'font-style': 'italic'
+        }, svg).textContent = 'Birthplace shares drive Income, Net wealth, & Pillars (darker pillar = higher ownership %); all 5 pillars fan out into each district mix.';
+
+        svgEl('text', {
+          x: W - 38, y: 812, 'text-anchor': 'end', fill: '#4b5563',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '12', 'font-weight': '700'
+        }, svg).textContent = '@youngsirmuda';
+      }
+
+      // =========================================================================
+      // PORTRAIT RENDERER (900 x 1600 — Top to Bottom, 9:16 Mobile/Poster)
+      // =========================================================================
+      function renderPortrait(svg, ds) {
+        const W = 900, H = 1600;
+        const GROUPS = ds.groups;
+        const BIRTHPLACES = ds.birthplaceMeta;
+        const REGIONS = ds.subRegions;
+
+        svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: CANVAS_BG }, svg);
+        buildDefs(svg, GROUPS);
+
+        // Split headline cleanly across 2 lines
+        const words = ds.headline.split(' ');
+        const mid = Math.ceil(words.length / 2);
+        const hLine1 = words.slice(0, mid).join(' ');
+        const hLine2 = words.slice(mid).join(' ');
+
+        svgEl('text', {
+          x: 32, y: 40, fill: '#111827',
+          'font-family': 'Georgia, "Times New Roman", serif', 'font-size': '22.5', 'font-weight': '700', 'letter-spacing': '-0.3'
+        }, svg).textContent = hLine1;
+        svgEl('text', {
+          x: 32, y: 68, fill: '#111827',
+          'font-family': 'Georgia, "Times New Roman", serif', 'font-size': '22.5', 'font-weight': '700', 'letter-spacing': '-0.3'
+        }, svg).textContent = hLine2;
+
+        svgEl('text', {
+          x: 32, y: 94, fill: '#4b5563',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '12', 'font-weight': '500'
+        }, svg).textContent = ds.subtitle.slice(0, 118);
+
+        // Top Legend (3 columns)
+        const legColW = 282;
+        GROUPS.forEach((g, idx) => {
+          const row = Math.floor(idx / 3);
+          const col = idx % 3;
+          const lx = 32 + col * legColW;
+          const ly = 110 + row * 18;
+          const lg = svgEl('g', { class: 'sankey-el clickable', 'data-group': g.id }, svg);
+          svgEl('rect', { x: lx, y: ly, width: 11, height: 11, rx: 3, fill: g.color }, lg);
+          svgEl('text', {
+            x: lx + 16, y: ly + 9.5, fill: '#111827',
+            'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '11.2', 'font-weight': '700'
+          }, lg).textContent = `${g.name} (${fmtPct(g.pop2024)})`;
+          attachGroupEvents(lg, g);
+        });
+
+        svgEl('line', { x1: 32, y1: 170, x2: W - 32, y2: 170, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
+
+        const leftX = 148;
+        const totalW = 720;
+        const groupGap = GROUPS.length > 7 ? 6 : 8;
+        const availW = totalW - groupGap * (GROUPS.length - 1);
+
+        const rows = {
+          pop1980:    { y: 192,  h: 34, title: '1980 Pop',       sub: `${ds.pop1980Label} (100%)` },
+          pop2024:    { y: 344,  h: 36, title: '2024 Pop',       sub: `${ds.pop2024M.toFixed(2)}M (100%)` },
+          birthplace: { y: 528,  h: 32, title: 'Birthplace',     sub: BIRTHPLACES.map((b) => b.short).join(' · ').slice(0, 20) },
+          income:     { y: 742,  h: 42, title: 'Income',         sub: `${ds.currency}${Math.round(ds.incomeTotalB)}B · /cap` },
+          wealth:     { y: 970,  h: 36, title: 'Net wealth',     sub: `${ds.currency}${ds.wealthTotalT.toFixed(2)}T (est.)` },
+          pillars:    { y: 1152, h: 32, title: 'Pillars',        sub: 'darker = higher %' },
+          region:     { y: 1384, h: 38, title: ds.regionLabel,   sub: ds.regionSub }
+        };
+
+        Object.values(rows).forEach((r) => {
+          const cy = r.y + r.h / 2;
+          svgEl('text', {
+            x: leftX - 14, y: cy - 2, 'text-anchor': 'end', fill: '#111827',
+            'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '13.5', 'font-weight': '700'
+          }, svg).textContent = r.title;
+          svgEl('text', {
+            x: leftX - 14, y: cy + 13, 'text-anchor': 'end', fill: '#6b7280',
+            'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.8', 'font-weight': '500'
+          }, svg).textContent = r.sub;
+        });
+
+        const pos1980 = stackRow(GROUPS.map((g) => g.pop1980), leftX, availW, groupGap);
+        const pos2024 = stackRow(GROUPS.map((g) => g.pop2024), leftX, availW, groupGap);
+
+        const posBirthplace = pos2024.map((rect, i) => {
+          const g = GROUPS[i];
+          const subGap = rect.w > 45 ? 1.8 : 0.6;
+          const subAvail = Math.max(2, rect.w - subGap * (BIRTHPLACES.length - 1));
+          let x = rect.x0;
+          const subs = BIRTHPLACES.map((bp) => {
+            const share = g.birthplace[bp.id];
+            const w = (share / 100) * subAvail;
+            const sub = { id: bp.id, name: bp.name, short: bp.short, share, x0: x, x1: x + w, w };
+            x += w + subGap;
+            return sub;
+          });
+          return { x0: rect.x0, x1: rect.x1, w: rect.w, subs };
+        });
+
+        const posIncome = stackRow(GROUPS.map((g) => g.income), leftX, availW, groupGap);
+        const posWealth = stackRow(GROUPS.map((g) => g.wealth), leftX, availW, groupGap);
+
+        const posPillars = posWealth.map((rect, i) => {
+          const g = GROUPS[i];
+          const subGap = rect.w > 60 ? 1.5 : (rect.w > 22 ? 0.6 : 0.25);
+          const subAvail = Math.max(2, rect.w - subGap * (PILLARS.length - 1));
+          let x = rect.x0;
+          const subs = PILLARS.map((pil) => {
+            const share = g.pillars[pil.id];
+            const w = (share / 100) * subAvail;
+            const sub = { id: pil.id, name: pil.name, share, x0: x, x1: x + w, w };
+            x += w + subGap;
+            return sub;
+          });
+          return { x0: rect.x0, x1: rect.x1, w: rect.w, subs };
+        });
+
+        const regionTotals = REGIONS.map((reg) =>
+          GROUPS.reduce((sum, g) => sum + g.wealth * (g.subRegions[reg.id] / 100), 0)
+        );
+        const regionGap = 10;
+        const availWRegion = totalW - regionGap * (REGIONS.length - 1);
+        const posRegions = stackRow(regionTotals, leftX, availWRegion, regionGap);
+
+        const ribbonsLayer = svgEl('g', { id: 'ribbonsLayer' }, svg);
+        const nodesLayer = svgEl('g', { id: 'nodesLayer' }, svg);
+        const labelsLayer = svgEl('g', { id: 'labelsLayer', 'font-family': 'system-ui, -apple-system, sans-serif' }, svg);
+
+        svgEl('text', {
+          x: leftX + totalW / 2, y: 286, 'text-anchor': 'middle', fill: '#6b7280',
+          'font-size': '10.5', 'font-style': 'italic', 'font-weight': '500'
+        }, labelsLayer).textContent = '100% share scale · dashed = then vs now, not a flow';
+
+        // 1980 -> 2024
+        GROUPS.forEach((g, i) => {
+          const r0 = pos1980[i], r1 = pos2024[i];
+          const path = svgEl('path', {
+            d: ribbonPathV(r0.x0, r0.x1, rows.pop1980.y + rows.pop1980.h, r1.x0, r1.x1, rows.pop2024.y, 0.46),
+            fill: g.color, 'fill-opacity': '0.13',
+            stroke: g.color, 'stroke-width': '1.1', 'stroke-dasharray': '4,3', 'stroke-opacity': '0.58',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, ribbonsLayer);
+          attachGroupEvents(path, g);
+        });
+
+        // 2024 -> Birthplace
+        GROUPS.forEach((g, i) => {
+          const rPop = pos2024[i], rBP = posBirthplace[i];
+          let px = rPop.x0;
+          rBP.subs.forEach((sub, si) => {
+            const pw = rPop.w * (sub.share / 100);
+            const path = svgEl('path', {
+              d: ribbonPathV(px, px + pw, rows.pop2024.y + rows.pop2024.h, sub.x0, sub.x1, rows.birthplace.y, 0.46),
+              fill: g.color, 'fill-opacity': (0.14 + BIRTHPLACES[si].opacity * 0.24).toFixed(2),
+              stroke: g.color, 'stroke-width': '0.45', 'stroke-opacity': '0.26',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, ribbonsLayer);
+            attachGroupEvents(path, g, { type: 'birthplace', sub });
+            px += pw;
+          });
+        });
+
+        // Birthplace -> Income
+        GROUPS.forEach((g, i) => {
+          const rBP = posBirthplace[i], rInc = posIncome[i];
+          let ix = rInc.x0;
+          rBP.subs.forEach((sub, si) => {
+            const iw = rInc.w * (g.birthplaceIncome[sub.id] / 100);
+            const path = svgEl('path', {
+              d: ribbonPathV(sub.x0, sub.x1, rows.birthplace.y + rows.birthplace.h, ix, ix + iw, rows.income.y, 0.48),
+              fill: g.incomeHatched ? `url(#hatch-rib-${g.id})` : g.color,
+              'fill-opacity': g.incomeHatched ? (0.48 + BIRTHPLACES[si].opacity * 0.50).toFixed(2) : (0.16 + BIRTHPLACES[si].opacity * 0.24).toFixed(2),
+              stroke: g.color, 'stroke-width': '0.5', 'stroke-opacity': '0.28',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, ribbonsLayer);
+            attachGroupEvents(path, g, { type: 'birthplaceFlow', sub });
+            ix += iw;
+          });
+        });
+
+        // Income -> Wealth
+        GROUPS.forEach((g, i) => {
+          const rInc = posIncome[i], rW = posWealth[i];
+          let ix = rInc.x0, wx = rW.x0;
+          BIRTHPLACES.forEach((bp, si) => {
+            const iw = rInc.w * (g.birthplaceIncome[bp.id] / 100);
+            const ww = rW.w * (g.birthplaceWealth[bp.id] / 100);
+            const subObj = { id: bp.id, name: bp.name, short: bp.short, share: g.birthplace[bp.id] };
+
+            svgEl('path', {
+              d: ribbonPathV(ix, ix + iw, rows.income.y + rows.income.h, wx, wx + ww, rows.wealth.y, 0.48),
+              fill: g.color, 'fill-opacity': (0.04 + bp.opacity * 0.14).toFixed(2),
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, ribbonsLayer);
+
+            const path = svgEl('path', {
+              d: ribbonPathV(ix, ix + iw, rows.income.y + rows.income.h, wx, wx + ww, rows.wealth.y, 0.48),
+              fill: `url(#hatch-rib-${g.id})`, 'fill-opacity': (0.46 + bp.opacity * 0.54).toFixed(2),
+              stroke: CANVAS_BG, 'stroke-width': si > 0 ? '0.9' : '0.4', 'stroke-opacity': '0.85',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, ribbonsLayer);
+            attachGroupEvents(path, g, { type: 'birthplaceWealth', sub: subObj });
+
+            ix += iw;
+            wx += ww;
+          });
+        });
+
+        // Wealth -> Pillars
+        GROUPS.forEach((g, i) => {
+          const rW = posWealth[i], rPil = posPillars[i];
+          const pilCursors = rPil.subs.map((s) => s.x0);
+          let wx = rW.x0;
+
+          BIRTHPLACES.forEach((bp) => {
+            const bpWealthPct = g.birthplaceWealth[bp.id];
+            const bpW = rW.w * (bpWealthPct / 100);
+            let subWx = wx;
+
+            rPil.subs.forEach((pilSub, pi) => {
+              const bpAssetShare = g.birthplacePillars[bp.id][pilSub.id];
+              const flowPctOfGroup = (bpWealthPct * bpAssetShare) / 100;
+              const srcW = bpW * (bpAssetShare / 100);
+              const dstW = pilSub.share > 0 ? pilSub.w * (flowPctOfGroup / pilSub.share) : 0;
+
+              const dstX0 = pilCursors[pi];
+              const dstX1 = dstX0 + dstW;
+              pilCursors[pi] = dstX1;
+
+              if (srcW >= 0.08 || dstW >= 0.08) {
+                svgEl('path', {
+                  d: ribbonPathV(subWx, subWx + srcW, rows.wealth.y + rows.wealth.h, dstX0, dstX1, rows.pillars.y, 0.46),
+                  fill: g.color, 'fill-opacity': (0.04 + bp.opacity * 0.14).toFixed(2),
+                  class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+                }, ribbonsLayer);
+
+                const path = svgEl('path', {
+                  d: ribbonPathV(subWx, subWx + srcW, rows.wealth.y + rows.wealth.h, dstX0, dstX1, rows.pillars.y, 0.46),
+                  fill: `url(#hatch-rib-${g.id})`, 'fill-opacity': (0.45 + bp.opacity * 0.55).toFixed(2),
+                  stroke: g.color, 'stroke-width': '0.35', 'stroke-opacity': '0.28',
+                  class: 'sankey-el clickable', 'data-group': g.id
+                }, ribbonsLayer);
+                attachGroupEvents(path, g, { type: 'birthplacePillar', bp, pilSub, bpAssetShare, flowPctOfGroup });
+              }
+              subWx += srcW;
+            });
+            wx += bpW;
+          });
+        });
+
+        // Pillars -> Sub-Regions (all 5 pillars fan out)
+        const regionOffsets = posRegions.map((r) => r.x0);
+        GROUPS.forEach((g, i) => {
+          const rPil = posPillars[i];
+          const pilShareTotal = rPil.subs.reduce((s, sub) => s + sub.share, 0) || 100;
+
+          const groupRegCursors = [];
+          const groupRegWidths = [];
+          REGIONS.forEach((reg, ri) => {
+            const share = g.subRegions[reg.id] / 100;
+            const rVal = g.wealth * share;
+            const rw = (rVal / (regionTotals[ri] || 1)) * posRegions[ri].w;
+            groupRegCursors[ri] = regionOffsets[ri];
+            groupRegWidths[ri] = rw;
+            regionOffsets[ri] += rw;
+          });
+
+          rPil.subs.forEach((sub) => {
+            const shade = getPillarShade(sub.share);
+            const ribOpacity = (0.14 + parseFloat(shade.colorOpacity) * 0.28).toFixed(2);
+            let subX = sub.x0;
+
+            REGIONS.forEach((reg, ri) => {
+              const regShare = g.subRegions[reg.id] / 100;
+              const srcW = sub.w * regShare;
+              const dstW = groupRegWidths[ri] * (sub.share / pilShareTotal);
+              const dstX0 = groupRegCursors[ri];
+              const dstX1 = dstX0 + dstW;
+              groupRegCursors[ri] = dstX1;
+
+              if (srcW >= 0.08 || dstW >= 0.08) {
+                const path = svgEl('path', {
+                  d: ribbonPathV(subX, subX + srcW, rows.pillars.y + rows.pillars.h, dstX0, dstX1, rows.region.y, 0.50),
+                  fill: g.color, 'fill-opacity': ribOpacity,
+                  stroke: g.color, 'stroke-width': '0.35', 'stroke-opacity': '0.26',
+                  class: 'sankey-el clickable', 'data-group': g.id, 'data-region': reg.id
+                }, ribbonsLayer);
+                attachGroupEvents(path, g, { type: 'pillarRegionLink', pillar: sub, region: reg, share: g.subRegions[reg.id] });
+              }
+              subX += srcW;
+            });
+          });
+        });
+
+        // 1980 & 2024 Nodes
+        [
+          { pos: pos1980, row: rows.pop1980, field: 'pop1980', showNames: false },
+          { pos: pos2024, row: rows.pop2024, field: 'pop2024', showNames: true }
+        ].forEach(({ pos, row, field, showNames }) => {
+          GROUPS.forEach((g, i) => {
+            const r = pos[i];
+            const rect = svgEl('rect', {
+              x: r.x0, y: row.y, width: r.w, height: row.h, rx: 1.5,
+              fill: g.popHatched ? `url(#hatch-node-${g.id})` : g.color,
+              stroke: g.color, 'stroke-width': g.popHatched ? '1.2' : '0',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, nodesLayer);
+            attachGroupEvents(rect, g);
+
+            const cx = (r.x0 + r.x1) / 2, cy = row.y + row.h / 2;
+            if (r.w >= 26) {
+              if (g.popHatched) {
+                svgEl('rect', {
+                  x: cx - 14, y: cy - 7.5, width: 28, height: 15, rx: 3,
+                  fill: CANVAS_BG, 'fill-opacity': '0.94',
+                  class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+                }, labelsLayer);
+              }
+              svgEl('text', {
+                x: cx, y: cy + 3.8, 'text-anchor': 'middle',
+                fill: g.popHatched ? g.color : '#ffffff', 'font-size': '10.8', 'font-weight': '700',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer).textContent = fmtPct(g[field]);
+            } else {
+              svgEl('text', {
+                x: cx, y: row.y - 5, 'text-anchor': 'middle',
+                fill: g.color, 'font-size': '9.5', 'font-weight': '700',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer).textContent = fmtPct(g[field]);
+            }
+
+            if (showNames && r.w >= 34) {
+              svgEl('text', {
+                x: cx, y: row.y - 7, 'text-anchor': 'middle',
+                fill: g.color, 'font-size': '10.2', 'font-weight': '700',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer).textContent = g.shortName;
+            }
+          });
+        });
+
+        // Birthplace Nodes
+        GROUPS.forEach((g, i) => {
+          const rBP = posBirthplace[i];
+          rBP.subs.forEach((sub, si) => {
+            const rect = svgEl('rect', {
+              x: sub.x0, y: rows.birthplace.y, width: Math.max(1.2, sub.w), height: rows.birthplace.h, rx: 1,
+              fill: g.color, 'fill-opacity': BIRTHPLACES[si].opacity.toFixed(2),
+              stroke: CANVAS_BG, 'stroke-width': '0.7',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, nodesLayer);
+            attachGroupEvents(rect, g, { type: 'birthplace', sub });
+
+            if (state.showBirthplaceLabels && sub.w >= 26) {
+              const cx = (sub.x0 + sub.x1) / 2;
+              const txt = `${sub.short} ${Math.round(sub.share)}%`;
+              const pillW = txt.length * 5.2 + 8;
+              const py = rows.birthplace.y + rows.birthplace.h + 7 + (si % 2) * 16;
+              svgEl('rect', {
+                x: cx - pillW / 2, y: py, width: pillW, height: 14, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.94',
+                stroke: g.color, 'stroke-opacity': '0.28', 'stroke-width': '0.7',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+              svgEl('text', {
+                x: cx, y: py + 10.2, 'text-anchor': 'middle',
+                fill: '#1f2937', 'font-size': '9.2', 'font-weight': '600',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer).textContent = txt;
+            }
+          });
+        });
+
+        // Income Nodes
+        GROUPS.forEach((g, i) => {
+          const r = posIncome[i];
+          const pc = getPerCapita(g);
+          const rect = svgEl('rect', {
+            x: r.x0, y: rows.income.y, width: r.w, height: rows.income.h, rx: 1.5,
+            fill: g.incomeHatched ? `url(#hatch-node-${g.id})` : g.color,
+            stroke: g.color, 'stroke-width': g.incomeHatched ? '1.2' : '0',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, nodesLayer);
+          attachGroupEvents(rect, g);
+
+          let ix = r.x0;
+          BIRTHPLACES.forEach((bp, si) => {
+            const iw = r.w * (g.birthplaceIncome[bp.id] / 100);
+            if (si > 0 && r.w >= 20) {
+              svgEl('line', {
+                x1: ix, y1: rows.income.y + 1, x2: ix, y2: rows.income.y + rows.income.h - 1,
+                stroke: CANVAS_BG, 'stroke-width': '0.9', 'stroke-opacity': '0.82',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, nodesLayer);
+            }
+            ix += iw;
+          });
+
+          const cx = (r.x0 + r.x1) / 2, cy = rows.income.y + rows.income.h / 2;
+          if (r.w >= 38) {
+            if (g.incomeHatched) {
+              svgEl('rect', {
+                x: cx - 19, y: cy - 13, width: 38, height: 26, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.95',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+            }
+            svgEl('text', {
+              x: cx, y: cy - 1.5, 'text-anchor': 'middle',
+              fill: g.incomeHatched ? g.color : '#ffffff', 'font-size': '10.4', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.income);
+            svgEl('text', {
+              x: cx, y: cy + 9.8, 'text-anchor': 'middle',
+              fill: g.incomeHatched ? '#374151' : '#e5e7eb', 'font-size': '8.8', 'font-weight': '600',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = pc.short;
+          } else {
+            const py = rows.income.y - (i % 2 === 0 ? 16 : 5);
+            svgEl('text', {
+              x: cx, y: py, 'text-anchor': 'middle',
+              fill: g.color, 'font-size': '8.8', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = `${fmtPct(g.income)} ${pc.short}`;
+          }
+        });
+
+        // Net wealth Nodes
+        GROUPS.forEach((g, i) => {
+          const r = posWealth[i];
+          const rect = svgEl('rect', {
+            x: r.x0, y: rows.wealth.y, width: r.w, height: rows.wealth.h, rx: 1.5,
+            fill: `url(#hatch-node-${g.id})`,
+            stroke: g.color, 'stroke-width': '1.2',
+            class: 'sankey-el clickable', 'data-group': g.id
+          }, nodesLayer);
+          attachGroupEvents(rect, g);
+
+          let wx = r.x0;
+          BIRTHPLACES.forEach((bp, si) => {
+            const ww = r.w * (g.birthplaceWealth[bp.id] / 100);
+            if (si > 0 && r.w >= 20) {
+              svgEl('line', {
+                x1: wx, y1: rows.wealth.y + 1, x2: wx, y2: rows.wealth.y + rows.wealth.h - 1,
+                stroke: CANVAS_BG, 'stroke-width': '0.9', 'stroke-opacity': '0.85',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, nodesLayer);
+            }
+            wx += ww;
+          });
+
+          const cx = (r.x0 + r.x1) / 2, cy = rows.wealth.y + rows.wealth.h / 2;
+          if (r.w >= 28) {
+            svgEl('rect', {
+              x: cx - 14, y: cy - 7.5, width: 28, height: 15, rx: 3,
+              fill: CANVAS_BG, 'fill-opacity': '0.95',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer);
+            svgEl('text', {
+              x: cx, y: cy + 3.8, 'text-anchor': 'middle',
+              fill: g.color, 'font-size': '10.8', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.wealth);
+          } else {
+            svgEl('text', {
+              x: cx, y: rows.wealth.y - 5, 'text-anchor': 'middle',
+              fill: g.color, 'font-size': '9.2', 'font-weight': '700',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.wealth);
+          }
+        });
+
+        // Pillars Nodes
+        GROUPS.forEach((g, i) => {
+          const rPil = posPillars[i];
+          rPil.subs.forEach((sub, pi) => {
+            const shade = getPillarShade(sub.share);
+            const wVal = Math.max(0.9, sub.w);
+
+            svgEl('rect', {
+              x: sub.x0, y: rows.pillars.y, width: wVal, height: rows.pillars.h, rx: 1,
+              fill: g.color, 'fill-opacity': shade.colorOpacity,
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, nodesLayer);
+            svgEl('rect', {
+              x: sub.x0, y: rows.pillars.y, width: wVal, height: rows.pillars.h, rx: 1,
+              fill: '#0f172a', 'fill-opacity': shade.darkOpacity,
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, nodesLayer);
+
+            const rect = svgEl('rect', {
+              x: sub.x0, y: rows.pillars.y, width: wVal, height: rows.pillars.h, rx: 1,
+              fill: `url(#hatch-node-${g.id})`,
+              stroke: g.color, 'stroke-width': '0.85',
+              class: 'sankey-el clickable', 'data-group': g.id
+            }, nodesLayer);
+            attachGroupEvents(rect, g, { type: 'pillar', sub });
+
+            if (state.showPillarLabels && sub.w >= 34) {
+              const cx = (sub.x0 + sub.x1) / 2;
+              const shortPil = sub.id === 'realEstate' ? 'RE'
+                : sub.id === 'equities' ? 'Eq'
+                : sub.id === 'pensions' ? 'Pen'
+                : sub.id === 'privateBiz' ? 'Biz' : 'Oth';
+              const txt = `${shortPil} ${Math.round(sub.share)}%`;
+              const pillW = txt.length * 5.3 + 8;
+              const py = rows.pillars.y - 18 - (pi % 2) * 16;
+              svgEl('rect', {
+                x: cx - pillW / 2, y: py, width: pillW, height: 14, rx: 3,
+                fill: CANVAS_BG, 'fill-opacity': '0.94',
+                stroke: g.color, 'stroke-opacity': '0.28', 'stroke-width': '0.7',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer);
+              svgEl('text', {
+                x: cx, y: py + 10.2, 'text-anchor': 'middle',
+                fill: '#1f2937', 'font-size': '9', 'font-weight': '600',
+                class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+              }, labelsLayer).textContent = txt;
+            }
+          });
+        });
+
+        // Sub-Region Stacked Nodes
+        REGIONS.forEach((reg, ri) => {
+          const r = posRegions[ri];
+          const info = getRegionRanking(reg, state.regionMode);
+          const top1 = info.ranked[0];
+          const top2 = info.ranked[1];
+
+          let rx = r.x0;
+          GROUPS.forEach((g) => {
+            const rVal = g.wealth * (g.subRegions[reg.id] / 100);
+            const rw = (rVal / (regionTotals[ri] || 1)) * r.w;
+            if (rw > 0.25) {
+              svgEl('rect', {
+                x: rx, y: rows.region.y, width: rw, height: rows.region.h,
+                fill: g.color, 'fill-opacity': '0.58',
+                class: 'sankey-el', 'data-group': g.id, 'data-region': reg.id, 'pointer-events': 'none'
+              }, nodesLayer);
+
+              const slice = svgEl('rect', {
+                x: rx, y: rows.region.y, width: rw, height: rows.region.h,
+                fill: `url(#hatch-node-${g.id})`,
+                stroke: CANVAS_BG, 'stroke-width': rw > 3 ? '0.6' : '0',
+                class: 'sankey-el clickable', 'data-group': g.id, 'data-region': reg.id
+              }, nodesLayer);
+              attachRegionEvents(slice, reg, regionTotals[ri]);
+            }
+            rx += rw;
+          });
+
+          svgEl('rect', {
+            x: r.x0, y: rows.region.y, width: r.w, height: rows.region.h, rx: 2,
+            fill: 'none', stroke: '#334155', 'stroke-width': '1.2', 'pointer-events': 'none'
+          }, nodesLayer);
+
+          const cx = (r.x0 + r.x1) / 2;
+          const stagger = (ri % 2 === 1 && r.w < 105) ? 26 : 0;
+          const baseY = rows.region.y + rows.region.h + 18 + stagger;
+          if (stagger > 0) {
+            svgEl('line', {
+              x1: cx, y1: rows.region.y + rows.region.h + 2, x2: cx, y2: baseY - 12,
+              stroke: '#475569', 'stroke-width': '1', 'stroke-dasharray': '2,2', 'pointer-events': 'none'
+            }, labelsLayer);
+          }
+          svgEl('text', {
+            x: cx, y: baseY, 'text-anchor': 'middle',
+            fill: '#111827', 'font-size': '11.4', 'font-weight': '700'
+          }, labelsLayer).textContent = `${reg.short} · ${Math.round(regionTotals[ri])}%`;
+
+          const mixLabel = svgEl('text', {
+            x: cx, y: baseY + 14, 'text-anchor': 'middle',
+            'font-size': '9.6', 'font-weight': '700'
+          }, labelsLayer);
+          svgEl('tspan', { fill: top1.group.color }, mixLabel).textContent = `${top1.group.miniName} ${Math.round(top1.pct)}%`;
+          if (top2) {
+            svgEl('tspan', { fill: '#6b7280' }, mixLabel).textContent = ' · ';
+            svgEl('tspan', { fill: top2.group.color }, mixLabel).textContent = `${top2.group.miniName} ${Math.round(top2.pct)}%`;
+          }
+        });
+
+        // Footer
+        svgEl('line', { x1: 32, y1: 1510, x2: W - 32, y2: 1510, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
+        svgEl('text', {
+          x: 32, y: 1532, fill: '#4b5563',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.2'
+        }, svg).textContent = ds.sourceLine.slice(0, 128);
+
+        svgEl('text', {
+          x: 32, y: 1550, fill: '#6b7280',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.2', 'font-style': 'italic'
+        }, svg).textContent = 'Birthplace shares drive Income, Net wealth, & Pillars (darker pillar = higher ownership %). Click any group to lock focus.';
+
+        svgEl('text', {
+          x: 32, y: 1574, fill: '#6b7280',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.2'
+        }, svg).textContent = 'Group shares are modelled estimates, not published figures.';
+
+        svgEl('text', {
+          x: W - 32, y: 1574, 'text-anchor': 'end', fill: '#4b5563',
+          'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '12.5', 'font-weight': '700'
+        }, svg).textContent = '@youngsirmuda';
+      }
+
+      // =========================================================================
+      // INTERACTIVITY & TOOLTIPS
+      // =========================================================================
+      function attachGroupEvents(node, group, detail) {
+        node.addEventListener('mouseenter', (e) => {
+          state.hoveredRegion = null;
+          state.hoveredGroup = group.id;
+          applyHighlight();
+          showGroupTooltip(e, group, detail);
+        });
+        node.addEventListener('mousemove', moveTooltip);
+        node.addEventListener('mouseleave', () => {
+          state.hoveredGroup = null;
+          applyHighlight();
+          hideTooltip();
+        });
+        node.addEventListener('click', () => {
+          state.lockedGroup = (state.lockedGroup === group.id) ? null : group.id;
+          state.hoveredRegion = null;
+          updateToolbarUI();
+          applyHighlight();
+        });
+      }
+
+      function attachRegionEvents(node, region, totalSharePct) {
+        node.addEventListener('mouseenter', (e) => {
+          state.hoveredGroup = null;
+          state.hoveredRegion = region.id;
+          applyHighlight();
+          showRegionTooltip(e, region, totalSharePct);
+        });
+        node.addEventListener('mousemove', moveTooltip);
+        node.addEventListener('mouseleave', () => {
+          state.hoveredRegion = null;
+          applyHighlight();
+          hideTooltip();
+        });
+      }
+
+      function applyHighlight() {
+        const nodes = document.querySelectorAll('.sankey-el');
+        const targetGroup = state.hoveredGroup || state.lockedGroup;
+
+        if (state.hoveredRegion) {
+          nodes.forEach((n) => {
+            const match = n.getAttribute('data-region') === state.hoveredRegion;
+            n.classList.toggle('dimmed', !match);
+            n.classList.toggle('highlighted', match);
+          });
+          return;
+        }
+        if (!targetGroup) {
+          nodes.forEach((n) => n.classList.remove('dimmed', 'highlighted'));
+          return;
+        }
+        nodes.forEach((n) => {
+          const match = n.getAttribute('data-group') === targetGroup;
+          n.classList.toggle('dimmed', !match);
+          n.classList.toggle('highlighted', match);
+        });
+      }
+
+      function showGroupTooltip(e, g, detail) {
+        const ds = state.data;
+        const bpMeta = ds.birthplaceMeta;
+        const tt = document.getElementById('tooltip');
+        const pop24M = (ds.pop2024M * g.pop2024 / 100).toFixed(2);
+        const incB = (ds.incomeTotalB * g.income / 100).toFixed(1);
+        const wealthT = (ds.wealthTotalT * g.wealth / 100).toFixed(2);
+        const pc = getPerCapita(g);
+
+        let focusHtml = '';
+        if (detail && detail.type === 'birthplace') {
+          const subM = (ds.pop2024M * (g.pop2024 / 100) * (detail.sub.share / 100)).toFixed(2);
+          focusHtml = `<div class="tt-focus">Birthplace: ${detail.sub.name} — ${Math.round(detail.sub.share)}% of ${g.name} pop (~${subM}M)</div>`;
+        } else if (detail && (detail.type === 'birthplaceFlow' || detail.type === 'birthplaceWealth')) {
+          const id = detail.sub.id;
+          const subIncB = (ds.incomeTotalB * (g.income / 100) * (g.birthplaceIncome[id] / 100)).toFixed(1);
+          const subWT = (ds.wealthTotalT * (g.wealth / 100) * (g.birthplaceWealth[id] / 100)).toFixed(2);
+          focusHtml = `<div class="tt-focus">${detail.sub.name}: ${Math.round(g.birthplace[id])}% pop → ${Math.round(g.birthplaceIncome[id])}% inc (${ds.currency}${subIncB}B) → ${Math.round(g.birthplaceWealth[id])}% wlth (~${ds.currency}${subWT}T)</div>`;
+        } else if (detail && detail.type === 'birthplacePillar') {
+          const flowT = (ds.wealthTotalT * (g.wealth / 100) * (detail.flowPctOfGroup / 100)).toFixed(2);
+          focusHtml = `<div class="tt-focus">${detail.bp.name} → ${detail.pilSub.name}: ${Math.round(detail.bpAssetShare)}% of ${detail.bp.short} wealth (~${ds.currency}${flowT}T)</div>`;
+        } else if (detail && detail.type === 'pillar') {
+          const subT = (ds.wealthTotalT * (g.wealth / 100) * (detail.sub.share / 100)).toFixed(2);
+          focusHtml = `<div class="tt-focus">Pillar: ${detail.sub.name} — ${detail.sub.share.toFixed(1)}% of ${g.name} wealth (~${ds.currency}${subT}T)</div>`;
+        } else if (detail && detail.type === 'pillarRegionLink') {
+          const valT = (ds.wealthTotalT * (g.wealth / 100) * (detail.pillar.share / 100) * (detail.share / 100)).toFixed(2);
+          focusHtml = `<div class="tt-focus">${detail.pillar.name} → ${detail.region.name}: ${Math.round(detail.share)}% of ${g.name} ${detail.pillar.name} (~${ds.currency}${valT}T)</div>`;
+        }
+
+        tt.innerHTML = `
+          <div class="tt-head">
+            <span class="pill-dot" style="background:${g.color}"></span>
+            <span class="tt-title">${g.name}</span>
+            <span class="tt-hint">Click to lock</span>
+          </div>
+          <div class="tt-row"><span class="tt-label">1980 → 2024 Pop:</span><span class="tt-val">${fmtPct(g.pop1980)} → ${fmtPct(g.pop2024)} (${pop24M}M)</span></div>
+          <div class="tt-row"><span class="tt-label">Birthplace (Pop):</span><span class="tt-val">${Math.round(g.birthplace.local)}% ${bpMeta[0].short} · ${Math.round(g.birthplace.domestic)}% ${bpMeta[1].short} · ${Math.round(g.birthplace.foreign)}% ${bpMeta[2].short}</span></div>
+          <div class="tt-row"><span class="tt-label">Income Share:</span><span class="tt-val">${fmtPct(g.income)} (${ds.currency}${incB}B)</span></div>
+          <div class="tt-row"><span class="tt-label">Income / Capita:</span><span class="tt-val">${pc.formatted} / yr</span></div>
+          <div class="tt-row"><span class="tt-label">Net Wealth:</span><span class="tt-val">${fmtPct(g.wealth)} (~${ds.currency}${wealthT}T est.)</span></div>
+          ${focusHtml}
+        `;
+        tt.style.opacity = '1';
+        moveTooltip(e);
+      }
+
+      function showRegionTooltip(e, region, totalSharePct) {
+        const ds = state.data;
+        const tt = document.getElementById('tooltip');
+        const estT = (ds.wealthTotalT * totalSharePct / 100).toFixed(2);
+        const info = getRegionRanking(region, state.regionMode);
+        const topMix = info.ranked.slice(0, 5);
+        const modeLabel = state.regionMode === 'wealth' ? 'Wealth mix' : '2024 Pop mix';
+
+        tt.innerHTML = `
+          <div class="tt-head">
+            <span class="pill-dot" style="background:${info.ranked[0].group.color}"></span>
+            <span class="tt-title">${region.name}</span>
+            <span class="tt-hint">${modeLabel}</span>
+          </div>
+          <div class="tt-row"><span class="tt-label">Metro Wealth Share:</span><span class="tt-val">~${totalSharePct.toFixed(1)}% (~${ds.currency}${estT}T)</span></div>
+          <div class="tt-focus" style="color:#e5e7eb;font-weight:500;">
+            ${topMix.map((t, idx) => `<div class="tt-row"><span>#${idx + 1} <span class="pill-dot" style="background:${t.group.color};margin:0 5px;"></span>${t.group.name}</span><span class="tt-val">${t.pct.toFixed(1)}%</span></div>`).join('')}
+          </div>
+        `;
+        tt.style.opacity = '1';
+        moveTooltip(e);
+      }
+
+      function moveTooltip(e) {
+        const tt = document.getElementById('tooltip');
+        const pad = 16;
+        let x = e.clientX + pad, y = e.clientY + pad;
+        const rect = tt.getBoundingClientRect();
+        if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
+        if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
+        tt.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
+      }
+
+      function hideTooltip() {
+        document.getElementById('tooltip').style.opacity = '0';
+      }
+
+      // =========================================================================
+      // DATA & MATH AUDIT MODAL
+      // =========================================================================
+      function openAuditModal() {
+        const ds = state.data;
+        document.getElementById('auditModalTitle').textContent = `${ds.cityName} — Closed-System Accounting Table`;
+        const avgMult = (ds.wealthTotalT * 1000) / ds.incomeTotalB;
+
+        const rowsHtml = ds.groups.map((g) => {
+          const pc = getPerCapita(g);
+          const mult = ((ds.wealthTotalT * 1000 * (g.wealth / 100)) / (ds.incomeTotalB * (g.income / 100))).toFixed(1);
+          return `
+            <tr>
+              <td><span class="pill-dot" style="background:${g.color};margin-right:7px;"></span><strong>${g.name}</strong></td>
+              <td>${g.pop1980.toFixed(1)}%</td>
+              <td>${g.pop2024.toFixed(1)}%</td>
+              <td>${g.income.toFixed(1)}%</td>
+              <td>${pc.formatted}</td>
+              <td>${g.wealth.toFixed(1)}%</td>
+              <td>${mult}×</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('auditModalBody').innerHTML = `
+          <div class="math-note">
+            <strong>Closed-System Parametric Accounting Model:</strong> Every column is strictly conserved to <strong>100.0%</strong> across mutually exclusive demographic groups.
+            Annual income flows (<em>Y<sub>g</sub> = N<sub>g</sub> · ȳ<sub>g</sub></em>) are bridged to net wealth via stock-to-flow wealth-to-income multipliers (<em>W<sub>g</sub> = Y<sub>g</sub> · M<sub>g</sub></em>),
+            decomposed by birthplace into five asset pillars (<em>&Sigma;<sub>b</sub> w<sub>g,b</sub> · &pi;<sub>g,b,p</sub></em>), and contracted onto the five sub-regions (<em>S<sub>r</sub> = &Sigma;<sub>g</sub> s<sub>g</sub><sup>W</sup> · &beta;<sub>g,r</sub></em>).
+          </div>
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>1980 Pop</th>
+                <th>2024 Pop</th>
+                <th>Income Share</th>
+                <th>Income / Capita</th>
+                <th>Est. Net Wealth</th>
+                <th>Implied M<sub>g</sub> (W/I)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr style="background:#f8fafc;font-weight:700;">
+                <td>Metro Total (${ds.pop2024M.toFixed(2)}M)</td>
+                <td>100.0%</td>
+                <td>100.0%</td>
+                <td>100.0% (${ds.currency}${Math.round(ds.incomeTotalB)}B)</td>
+                <td>${ds.currency}${Math.round((ds.incomeTotalB * 1e9) / (ds.pop2024M * 1e6)).toLocaleString('en-US')}</td>
+                <td>100.0% (${ds.currency}${ds.wealthTotalT.toFixed(2)}T)</td>
+                <td>${avgMult.toFixed(1)}×</td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+        document.getElementById('auditModal').classList.add('open');
+      }
+
+      // =========================================================================
+      // TOAST & SVG / 2x PNG EXPORT
+      // =========================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function getSerializedSvg() {
+        const dims = getCanvasDims();
+        const svg = document.getElementById('sankeySvg');
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        clone.setAttribute('width', String(dims.W));
+        clone.setAttribute('height', String(dims.H));
+        const styleNode = document.createElementNS(SVG_NS, 'style');
+        styleNode.textContent = '.dimmed { opacity: 0.14; } .highlighted { opacity: 1; }';
+        clone.insertBefore(styleNode, clone.firstChild);
+        return new XMLSerializer().serializeToString(clone);
+      }
+
+      async function exportSvg() {
+        try {
+          const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + getSerializedSvg();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try { await navigator.clipboard.writeText(source); } catch (_) {}
+          }
+          const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = `${state.data.slug}-sankey-${state.orientation}.svg`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('SVG downloaded & copied to clipboard');
+        } catch (err) {
+          showToast('SVG export failed');
+        }
+      }
+
+      function exportPng() {
+        try {
+          const dims = getCanvasDims();
+          const source = getSerializedSvg();
+          const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = dims.exportW;
+            canvas.height = dims.exportH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = CANVAS_BG;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            const pngUrl = canvas.toDataURL('image/png');
+            state.lastPngDataUrl = pngUrl;
+
+            document.getElementById('exportPreviewImg').src = pngUrl;
+            document.getElementById('btnDirectDownloadPng').href = pngUrl;
+            document.getElementById('exportModal').classList.add('open');
+
+            const a = document.createElement('a');
+            a.href = pngUrl;
+            a.download = `${state.data.slug}-sankey-${state.orientation}-2x.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          };
+          img.onerror = function () { showToast('Could not rasterize SVG to PNG'); };
+          img.src = svgDataUrl;
+        } catch (err) {
+          showToast('PNG export failed');
+        }
+      }
+
+      async function copyPngToClipboard() {
+        if (!state.lastPngDataUrl) return;
+        try {
+          const res = await fetch(state.lastPngDataUrl);
+          const blob = await res.blob();
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('Full-res PNG copied to clipboard!');
+        } catch (_) {
+          showToast('Right-click or long-press the image to save/copy');
+        }
+      }
+
+      // Boot with Klang Valley, Malaysia as the default showcase
+      initUI();
+      updateApiKeyBtn();
+      loadSavedCities();
+      loadCity('Klang Valley, Malaysia');
+    })();
+  </script>
+</body>
+</html>

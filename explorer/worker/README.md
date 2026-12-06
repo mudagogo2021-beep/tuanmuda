@@ -2,7 +2,7 @@
 
 A Cloudflare Worker + KV store that builds the explorer's city database as people search.
 
-- A city that is not built into the page is generated once (Gemini, server-side), saved in KV and served to everyone.
+- A city that is not built into the page is generated once (Gemini `gemini-3-flash-preview`, about 15 s, server-side), saved in KV and served to everyone.
 - A saved city is served from cache for 365 days (`MAX_AGE_DAYS`). The first search after that regenerates it; the previous version is kept under `history:<key>:v<n>`.
 - If regeneration fails, the old version keeps being served (`stale: true`).
 - Fresh generations are limited to 10 per IP per hour. Cache hits are unlimited.
@@ -27,13 +27,19 @@ npx wrangler deploy                      # prints https://tuanmuda-city-cache.<a
 curl "https://tuanmuda-city-cache.<account>.workers.dev/city?q=Chicago,%20IL"
 ```
 
-Then set `CITY_BACKEND_URL` at the top of `explorer/index.html` to the printed URL and push.
+Then set `const CACHE_URL = '';` (search for `TM-ADD` near the top of the script in `explorer/index.html`) to the printed URL and push.
 
-## Keep the prompt in sync
+## Prompt and sanitizer
 
-`src/city-schema.js` must hold the same Gemini prompt and sanitizer as `explorer/index.html`, so cached cities and cities generated with a visitor's own key have the same shape.
+`src/city-schema.js` is generated from `explorer/index.html` (prompt, response schema, post-processing and sanitizer copied verbatim), so cached cities and cities generated with a visitor's own key have the same shape. The Worker returns the already-sanitised dataset; the page sanitises it again.
+
+Model note: `gemini-2.5-flash` returns 404 for new keys (retired); `gemini-flash-latest` works but took about 150 s; `gemini-3-flash-preview` took about 15 s. If Google retires the preview, change `GEMINI_MODEL` in `wrangler.toml`.
 
 ## Page search order
 
 built-in city → this backend → (backend unreachable) the visitor's own Gemini key, if they saved one.
 Generated cities show "Generated <date> · modelled by AI, refreshes after 365 days". A "Saved cities" chip row is filled from `/cities`.
+
+## Local smoke test
+
+`GEMINI_API_KEY=... node smoke-test.mjs` (run in this folder; in-memory KV, key read from the environment, never printed). Tested 6 Dec 2026 with Penang, Malaysia: generated in about 14 s, all four share columns sum to 100.0, second request served from cache.
