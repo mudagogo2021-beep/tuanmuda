@@ -37,7 +37,7 @@ Model note: `gemini-2.5-flash` returns 404 for new keys (retired); `gemini-flash
 
 ## Ethnic colour palette
 
-Group colours are forced to the canonical palette in `explorer/ethnic-palette.json` during sanitize (`applyEthnicPalette`). Chinese is always crimson `#B0182F`, Malay green, Indian purple, non-Malay Bumiputera indigo, and so on, whether the colour came from a built-in city, a saved city file, the Worker, or a visitor's own Gemini key. A copy of the same file lives at `/workspace/maps/house-style/ethnic-palette.json` for future maps.
+Group colours are forced to the canonical palette in `explorer/ethnic-palette.json` during sanitize (`applyEthnicPalette`). Chinese is always crimson `#B0182F`, Malay green, Indian purple (with Tamil, North Indian and Pakistani/Bangladeshi sub-shades), non-Malay Bumiputera indigo (with Indigenous-family earthy sub-shades), and so on, whether the colour came from a built-in city, a saved city file, the Worker, or a visitor's own Gemini key. A copy of the same file lives at `/workspace/maps/house-style/ethnic-palette.json` for future maps.
 
 ## Page search order
 
