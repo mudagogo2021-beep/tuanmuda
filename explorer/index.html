@@ -128,6 +128,9 @@
     .reddit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .reddit-meta { font-size: 11.5px; color: var(--ink-subtle); margin: 0 0 8px; }
     .reddit-foot { font-size: 12px; color: var(--ink-subtle); margin-top: 8px; }
+    #generatedNote .device-note { color: #57534e; }
+    .preset-chip.device-saved { border-style: dashed; }
+    .preset-chip .device-mark { font-weight: 500; opacity: 0.75; font-size: 11px; }
     .preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -740,7 +743,7 @@
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const CANVAS_BG = '#F7F8FA';
       // TM-ADD: shared city cache (Cloudflare Worker, see explorer/worker/). Empty = cache skipped.
-      // Lookup order: built-in, then explorer/cities/ (static), then Worker if CACHE_URL is set, then the visitor's own key.
+      // Lookup order: built-in, then explorer/cities/ (static), then this browser's tm_saved_cities, then Worker if CACHE_URL is set, then the visitor's own key.
       const CACHE_URL = '';
       const STATIC_CITIES_URL = new URL('cities/', document.baseURI);
       const apiKey = ''; // Automatically injected by runtime environment (leave blank for GitHub)
@@ -2384,6 +2387,23 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           } catch (_) { /* fall through */ }
         }
 
+        // 2b. TM-ADD: cities saved in this browser (localStorage tm_saved_cities)
+        if (!refresh) {
+          const dev = findDeviceCity(query) || (entry && findDeviceCity(entry.slug));
+          if (dev && dev.city && Array.isArray(dev.city.groups)) {
+            const ds = sanitizeDataset(dev.city);
+            ds.generatedAt = dev.generatedAt || ds.generatedAt;
+            ds.refreshAfter = dev.refreshAfter || add365(ds.generatedAt);
+            ds.status = 'AI-modelled';
+            ds.savedOnDevice = true;
+            ds.slug = dev.slug || ds.slug;
+            remember(ds);
+            applyCityData(ds);
+            showToast('Loaded saved Sankey for ' + ds.cityName + ' (this device)');
+            return;
+          }
+        }
+
         // 3. Shared Worker cache, once deployed
         if (CACHE_URL) {
           startWait('Looking up ' + query + '...');
@@ -2395,6 +2415,8 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
               ds.refreshAfter = rec.refreshAfter || add365(rec.generatedAt);
               ds.status = 'AI-modelled';
               remember(ds);
+              ds.savedOnDevice = true;
+              saveCityToDevice(ds);
               applyCityData(ds);
               showToast(rec.cached && !refresh ? ('Loaded saved Sankey for ' + ds.cityName) : ('Generated and saved Sankey for ' + ds.cityName));
               loadSavedCities();
@@ -2418,8 +2440,11 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           generated.refreshAfter = add365(generated.generatedAt);
           generated.status = 'AI-modelled';
           remember(generated);
+          generated.savedOnDevice = true;
+          saveCityToDevice(generated);
           applyCityData(generated);
           showToast('Generated closed-system Sankey for ' + generated.cityName);
+          loadSavedCities();
         } catch (err) {
           if (err && err.message === 'API_KEY_REQUIRED') {
             openApiKeyModal();
@@ -2493,6 +2518,52 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         return rec;
       }
 
+      // TM-ADD: persist generated cities in this browser until the shared cache is deployed.
+      const DEVICE_CITIES_KEY = 'tm_saved_cities';
+      function readDeviceCities() {
+        try {
+          const raw = localStorage.getItem(DEVICE_CITIES_KEY);
+          const map = raw ? JSON.parse(raw) : {};
+          return (map && typeof map === 'object' && !Array.isArray(map)) ? map : {};
+        } catch (_) { return {}; }
+      }
+      function writeDeviceCities(map) {
+        try { localStorage.setItem(DEVICE_CITIES_KEY, JSON.stringify(map)); } catch (_) {}
+      }
+      function saveCityToDevice(ds) {
+        if (!ds || ds.status === 'built-in' || !Array.isArray(ds.groups)) return;
+        const slug = ds.slug || normCityKey(ds.cityName);
+        if (!slug) return;
+        const generatedAt = ds.generatedAt || new Date().toISOString();
+        const copy = JSON.parse(JSON.stringify(ds));
+        copy.slug = slug;
+        copy.generatedAt = generatedAt;
+        copy.refreshAfter = ds.refreshAfter || add365(generatedAt);
+        const map = readDeviceCities();
+        map[slug] = {
+          slug: slug,
+          cityName: ds.cityName,
+          generatedAt: generatedAt,
+          refreshAfter: copy.refreshAfter,
+          status: 'device',
+          city: copy
+        };
+        writeDeviceCities(map);
+      }
+      function findDeviceCity(query) {
+        const map = readDeviceCities();
+        const qNorm = normCityKey(query);
+        const qLower = String(query || '').trim().toLowerCase();
+        if (qNorm && map[qNorm]) return map[qNorm];
+        const values = Object.keys(map).map((k) => map[k]);
+        for (let i = 0; i < values.length; i++) {
+          const rec = values[i];
+          if (!rec) continue;
+          if ((rec.slug && rec.slug === qNorm) || normCityKey(rec.cityName) === qNorm || String(rec.cityName || '').toLowerCase() === qLower) return rec;
+        }
+        return null;
+      }
+
       function updateGeneratedNote(ds) {
         const el = document.getElementById('generatedNote');
         if (!el) return;
@@ -2505,6 +2576,12 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         const span = document.createElement('span');
         span.textContent = 'Generated ' + fmtCityDate(ds.generatedAt) + ' \u00b7 modelled by AI, refreshes after 365 days';
         el.appendChild(span);
+        if (ds.savedOnDevice) {
+          const dev = document.createElement('span');
+          dev.className = 'device-note';
+          dev.textContent = ' \u00b7 Saved on this device';
+          el.appendChild(dev);
+        }
         if (due) {
           const note = document.createElement('span');
           note.className = 'due-note';
@@ -2539,6 +2616,19 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
             }
           } catch (_) { /* optional */ }
         }
+        const deviceMap = readDeviceCities();
+        Object.keys(deviceMap).forEach((slug) => {
+          const rec = deviceMap[slug];
+          if (!rec || seen.has(slug) || seen.has(rec.slug)) return;
+          seen.set(rec.slug || slug, {
+            slug: rec.slug || slug,
+            cityName: rec.cityName,
+            generatedAt: rec.generatedAt,
+            refreshAfter: rec.refreshAfter,
+            status: 'device',
+            device: true
+          });
+        });
         const wrap = document.getElementById('savedChips');
         const row = document.getElementById('savedRow');
         if (!wrap || !row) return;
@@ -2547,10 +2637,19 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         list.forEach((c) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'preset-chip';
+          b.className = 'preset-chip' + (c.device ? ' device-saved' : '');
           b.dataset.city = c.cityName;
+          b.dataset.slug = c.slug || '';
           b.textContent = c.cityName;
-          b.title = c.generatedAt ? ('Generated ' + String(c.generatedAt).slice(0, 10)) : (c.status || '');
+          if (c.device) {
+            const mark = document.createElement('span');
+            mark.className = 'device-mark';
+            mark.textContent = ' · this device';
+            b.appendChild(mark);
+            b.title = 'Saved on this device' + (c.generatedAt ? (' · Generated ' + String(c.generatedAt).slice(0, 10)) : '');
+          } else {
+            b.title = c.generatedAt ? ('Generated ' + String(c.generatedAt).slice(0, 10)) : (c.status || '');
+          }
           b.addEventListener('click', () => loadCity(c.cityName));
           wrap.appendChild(b);
         });

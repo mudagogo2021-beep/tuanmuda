@@ -40,6 +40,13 @@
     .colour-key .row.child .swatch{width:16px;height:16px;flex-basis:16px;border-radius:3px}
     .colour-key .meta{display:flex;flex-direction:column;gap:1px;min-width:0}
     .colour-key .hex{color:var(--mu);font:12px/1.2 var(--sans);letter-spacing:.02em}
+    .device-wrap{margin:8px 0 32px}
+    .device-wrap table{margin-top:10px}
+    .device-empty{font:15px/1.45 var(--sans);color:var(--mu);font-style:italic;margin:8px 0 0}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .actions a, .actions button{font:600 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px 9px;color:var(--ink);cursor:pointer;text-decoration:none}
+    .actions a:hover, .actions button:hover{background:#f3efe6;text-decoration:none}
+    .status.device{color:#57534e}
   </style>
 </head>
 <body>
@@ -69,6 +76,23 @@
     </table>
     <p class="empty" id="empty" hidden>No cities match that search.</p>
     <p class="note">A new search in the explorer is added to this list when the city is saved into the repository (or, once the shared cache is deployed, when it is generated for the first time). Past versions of a researched-again city are kept under <code>history/</code>.</p>
+    <div class="device-wrap" id="deviceWrap">
+      <h2>Saved on this device</h2>
+      <p class="lead" style="font-size:1rem">Cities generated in this browser are saved here until the shared public cache is on. They stay on this device for 365 days, then can be researched again. Use “Send to public index” to download the city JSON so it can be added to the site later.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>City</th>
+            <th>Generated</th>
+            <th>Refresh after</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="deviceRows"></tbody>
+      </table>
+      <p class="device-empty" id="deviceEmpty" hidden>No cities are saved on this device yet. Generate a city in the explorer and it will appear here.</p>
+    </div>
     <div class="colour-key-wrap" id="colourKeyWrap">
       <h2>Colour key</h2>
       <p class="lead" style="font-size:1rem">Every chart uses the same colour for the same group. Chinese is crimson in Penang, the Klang Valley, New York, Singapore and every city added later. When a dataset splits a family, the sub-group shades (indented below) stay inside that family; otherwise the parent colour is used.</p>
@@ -111,7 +135,64 @@
         render('');
       })
       .catch(() => { empty.hidden = false; empty.textContent = 'Could not load the city index.'; });
-    document.getElementById('q').addEventListener('input', (e) => render(e.target.value));
+    document.getElementById('q').addEventListener('input', (e) => { render(e.target.value); renderDevice(e.target.value); });
+
+    const DEVICE_CITIES_KEY = 'tm_saved_cities';
+    function readDeviceCities() {
+      try {
+        const raw = localStorage.getItem(DEVICE_CITIES_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        return (map && typeof map === 'object' && !Array.isArray(map)) ? map : {};
+      } catch (_) { return {}; }
+    }
+    function downloadDeviceCity(rec) {
+      const payload = rec.city || rec;
+      const slug = rec.slug || 'city';
+      const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = slug + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    let deviceCities = [];
+    function renderDevice(filter) {
+      const q = (filter || '').trim().toLowerCase();
+      const tbody = document.getElementById('deviceRows');
+      const empty = document.getElementById('deviceEmpty');
+      tbody.replaceChildren();
+      const list = deviceCities.filter((c) => !q || (c.cityName || '').toLowerCase().includes(q) || (c.slug || '').includes(q));
+      empty.hidden = list.length > 0;
+      list.forEach((c) => {
+        const due = c.refreshAfter && Date.now() > Date.parse(c.refreshAfter);
+        const tr = document.createElement('tr');
+        const name = (c.cityName || c.slug || 'City').replace(/</g, '');
+        const slug = encodeURIComponent(c.slug || '');
+        tr.innerHTML = `<td><a href="../?city=${slug}">${name}</a></td>
+          <td>${fmt(c.generatedAt)}</td>
+          <td>${fmt(c.refreshAfter)}${due ? ' · due' : ''}</td>
+          <td class="status device">${due ? 'Saved on this device · due for refresh' : 'Saved on this device'}</td>
+          <td class="actions"></td>`;
+        const actions = tr.querySelector('.actions');
+        const open = document.createElement('a');
+        open.href = '../?city=' + slug;
+        open.textContent = 'Open';
+        const send = document.createElement('button');
+        send.type = 'button';
+        send.textContent = 'Send to public index';
+        send.title = 'Download this city’s JSON so it can be added to the public index later';
+        send.addEventListener('click', () => downloadDeviceCity(c));
+        actions.append(open, send);
+        tbody.appendChild(tr);
+      });
+    }
+    deviceCities = Object.keys(readDeviceCities()).map((k) => {
+      const rec = readDeviceCities()[k];
+      return rec;
+    }).filter(Boolean).sort((a, b) => String(a.cityName || '').localeCompare(String(b.cityName || '')));
+    renderDevice(document.getElementById('q') ? document.getElementById('q').value : '');
 
     fetch('../ethnic-palette.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((pal) => {

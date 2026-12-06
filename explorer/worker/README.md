@@ -39,6 +39,8 @@ Model note: `gemini-2.5-flash` returns 404 for new keys (retired); `gemini-flash
 
 Group colours are forced to the canonical palette in `explorer/ethnic-palette.json` during sanitize (`applyEthnicPalette`). Chinese is always crimson `#B0182F`, Malay green, Indian purple (with Tamil, North Indian and Pakistani/Bangladeshi sub-shades), non-Malay Bumiputera indigo (with Indigenous-family earthy sub-shades), and so on, whether the colour came from a built-in city, a saved city file, the Worker, or a visitor's own Gemini key. A copy of the same file lives at `/workspace/maps/house-style/ethnic-palette.json` for future maps.
 
+Until the Worker is deployed, a city generated in the browser (the visitor's own Gemini key, or the Worker once it is on) is also saved in `localStorage` under `tm_saved_cities`. Those cities reload instantly on this device, appear in the Saved cities chips marked “saved on this device”, and are listed on the city index with a “Send to public index” download. The 365-day refresh still applies.
+
 ## Page search order
 
 built-in city → this backend → (backend unreachable) the visitor's own Gemini key, if they saved one.
