@@ -475,6 +475,7 @@ def update_sitemap(repo_root: Path, items):
         f"{SITE}/",
         f"{SITE}/classic/",
         f"{SITE}/explorer/",
+        f"{SITE}/explorer/cities/",
         f"{SITE}/biography.html",
         f"{SITE}/roadtripevery/",
         f"{SITE}/ww2-dead/",

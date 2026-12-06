@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-06T18:18:05.243Z",
+  "notes": "Static saved-cities layer for the Sankey explorer. Built-in cities live in the page; AI-modelled cities have a slug.json here. A deployed Worker cache is merged into this list in the browser. Status values: built-in, AI-modelled.",
+  "cities": [
+    {
+      "cityName": "Klang Valley, Malaysia",
+      "slug": "klang-valley-malaysia",
+      "generatedAt": null,
+      "refreshAfter": null,
+      "model": null,
+      "status": "built-in"
+    },
+    {
+      "cityName": "New York City, NY",
+      "slug": "new-york-city-ny",
+      "generatedAt": null,
+      "refreshAfter": null,
+      "model": null,
+      "status": "built-in"
+    },
+    {
+      "cityName": "Penang, Malaysia",
+      "slug": "penang-malaysia",
+      "generatedAt": "2026-12-06T18:18:05.243Z",
+      "refreshAfter": "2027-12-06T18:18:05.243Z",
+      "model": "gemini-3-flash-preview",
+      "status": "AI-modelled",
+      "version": 1
+    }
+  ]
+}

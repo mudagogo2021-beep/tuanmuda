@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>City index — Universal City Demographics &amp; Wealth Sankey Explorer — Tuan Muda</title>
+  <meta name="description" content="Index of cities already built in the Tuan Muda Sankey explorer: built-in and AI-modelled datasets, with the date each was generated and when it is due to be researched again.">
+  <link rel="canonical" href="https://mudagogo2021-beep.github.io/tuanmuda/explorer/cities/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <style>
+    :root{--paper:#fbfaf6;--ink:#141414;--mu:#5b5b5b;--rule:#d9d5cb;--red:#b3261e;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif)}
+    a{color:inherit}a:hover{text-decoration:underline}
+    .w{max-width:960px;margin:auto;padding:0 20px}
+    .top{font:12px/1.4 var(--sans);color:var(--mu);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 6px;border-bottom:1px solid var(--rule)}
+    .top a{margin-left:14px;text-decoration:none}.top a:hover{text-decoration:underline}
+    .mast{text-align:center;padding:18px 0 10px}
+    .mast h1{font:900 clamp(2rem,6vw,3.4rem)/0.95 var(--serif);letter-spacing:-.02em;margin:0}
+    .mast p{font:italic 15px/1.4 var(--serif);color:var(--mu);margin:8px 0 0}
+    .ed{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:600 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;margin-top:12px}
+    h2{font:800 1.8rem/1.15 var(--serif);margin:22px 0 8px}
+    .lead{font-size:1.08rem;max-width:640px}
+    .search{width:100%;margin:16px 0 18px;padding:10px 12px;font:15px var(--sans);border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink)}
+    table{width:100%;border-collapse:collapse;font:15px/1.45 var(--sans);margin:0 0 28px}
+    th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+    th{font:700 11.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
+    tr:hover td{background:#f3efe6}
+    .status{font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+    .status.modelled{color:#0369a1}.status.builtin{color:#7c2d12}
+    .empty{color:var(--mu);font-style:italic;padding:20px 0}
+    footer{border-top:3px double var(--ink);padding:16px 0 30px;font:13px/1.6 var(--sans);color:var(--mu);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    footer a{margin-right:14px;color:inherit}
+    .note{font:13px/1.5 var(--sans);color:var(--mu);margin:0 0 22px}
+  </style>
+</head>
+<body>
+  <div class="w">
+    <div class="top">
+      <span><a href="../../">Tuan Muda</a></span>
+      <span><a href="../">Explorer</a><a href="../../library/">Library</a><a href="../../classic/">Classic site</a></span>
+    </div>
+    <header class="mast">
+      <h1>City index</h1>
+      <p>Cities already built in the Demographics &amp; Wealth Sankey Explorer</p>
+      <div class="ed"><span>Tuan Muda</span><span id="edCount">—</span><span>@youngsirmuda</span></div>
+    </header>
+    <h2>What has already been done</h2>
+    <p class="lead">Open a city to see its chart. Built-in cities ship with the explorer. AI-modelled cities were generated once, saved here, and are shown to everyone until they are due to be researched again, 365 days after they were generated. Group shares are modelled estimates, not published figures.</p>
+    <input class="search" id="q" type="search" placeholder="Search by city name…" autocomplete="off">
+    <table>
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Generated</th>
+          <th>Refresh after</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No cities match that search.</p>
+    <p class="note">A new search in the explorer is added to this list when the city is saved into the repository (or, once the shared cache is deployed, when it is generated for the first time). Past versions of a researched-again city are kept under <code>history/</code>.</p>
+    <footer>
+      <span>© Mudasir Khan · Tuan Muda · <a href="https://www.threads.com/@youngsirmuda" rel="noopener">@youngsirmuda</a></span>
+      <span><a href="../">Back to the explorer</a><a href="../../">Front page</a></span>
+    </footer>
+  </div>
+  <script>
+    const fmt = (iso) => {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
+    const rows = document.getElementById('rows');
+    const empty = document.getElementById('empty');
+    let cities = [];
+    function render(filter) {
+      const q = (filter || '').trim().toLowerCase();
+      rows.replaceChildren();
+      const list = cities.filter((c) => !q || (c.cityName || '').toLowerCase().includes(q) || (c.slug || '').includes(q));
+      empty.hidden = list.length > 0;
+      list.forEach((c) => {
+        const tr = document.createElement('tr');
+        const due = c.refreshAfter && Date.now() > Date.parse(c.refreshAfter);
+        const status = c.status === 'built-in' ? 'Built-in' : (due ? 'AI-modelled · due for refresh' : (c.status || 'AI-modelled'));
+        tr.innerHTML = `<td><a href="../?city=${encodeURIComponent(c.slug)}">${c.cityName.replace(/</g, '')}</a></td>
+          <td>${fmt(c.generatedAt)}</td>
+          <td>${fmt(c.refreshAfter)}${due ? ' · due' : ''}</td>
+          <td class="status ${c.status === 'built-in' ? 'builtin' : 'modelled'}">${status}</td>`;
+        rows.appendChild(tr);
+      });
+    }
+    fetch('index.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((data) => {
+        cities = (data.cities || []).slice().sort((a, b) => a.cityName.localeCompare(b.cityName));
+        document.getElementById('edCount').textContent = cities.length + ' ' + (cities.length === 1 ? 'city' : 'cities');
+        render('');
+      })
+      .catch(() => { empty.hidden = false; empty.textContent = 'Could not load the city index.'; });
+    document.getElementById('q').addEventListener('input', (e) => render(e.target.value));
+  </script>
+</body>
+</html>

@@ -43,3 +43,16 @@ Generated cities show "Generated <date> · modelled by AI, refreshes after 365 d
 ## Local smoke test
 
 `GEMINI_API_KEY=... node smoke-test.mjs` (run in this folder; in-memory KV, key read from the environment, never printed). Tested 6 Dec 2026 with Penang, Malaysia: generated in about 14 s, all four share columns sum to 100.0, second request served from cache.
+
+## Static saved-cities layer (works without Cloudflare)
+
+Until this Worker is deployed, already-generated cities live in the repo at `explorer/cities/`:
+
+- `explorer/cities/index.json` — the public index (name, slug, generatedAt, refreshAfter, model, status)
+- `explorer/cities/<slug>.json` — the sanitized dataset
+- `explorer/cities/index.html` — a searchable list of every city already done
+- `explorer/tools/add_city.mjs` — generate a city and add it to that folder (`GEMINI_API_KEY=… node explorer/tools/add_city.mjs "City, Country"`). If the slug already exists, the old file is copied to `explorer/cities/history/<slug>-vN.json`.
+
+The explorer's lookup order is: built-in city → this static list (by normalised name or slug) → this Worker's `/city` (when `CACHE_URL` is set) → the visitor's own Gemini key.
+
+The page merges this Worker's `GET /cities` with the static `index.json`, de-duplicated by slug, to fill the "Saved cities" chips and the city index. A deployed Worker does not replace the static list; it adds cities that have been generated since the last repo update.

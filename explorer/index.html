@@ -105,6 +105,8 @@
     }
 
     [hidden] { display: none !important; } /* TM-ADD */
+    #generatedNote { flex-basis: 100%; font-size: 12px; font-weight: 600; color: #0369a1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    #generatedNote .due-note { color: #9a3412; }
     .preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -582,8 +584,9 @@
       <div class="preset-row" id="savedRow" hidden style="flex-basis:100%">
         <span class="preset-label">Saved cities:</span>
         <span id="savedChips" style="display:contents"></span>
+        <a class="preset-chip" id="linkCityIndex" href="cities/">City index</a>
       </div>
-      <div id="generatedNote" hidden style="flex-basis:100%;font-size:12px;font-weight:600;color:#0369a1"></div>
+      <div id="generatedNote" hidden></div>
     </div>
 
     <!-- Interactive Editorial Toolbar -->
@@ -596,6 +599,7 @@
         <button type="button" id="btnBirthplaceLabels" class="toggle-btn on">Birthplace Labels: ON</button>
         <button type="button" id="btnPillarLabels" class="toggle-btn on">Pillar Labels: ON</button>
         <button type="button" id="btnRegionMode" class="toggle-btn on">District Mix: Wealth</button>
+        <a class="action-btn" id="btnCityIndex" href="cities/">City index</a>
         <button type="button" id="btnAuditModal" class="action-btn">Data & Math</button>
         <button type="button" id="btnApiKeyModal" class="action-btn">API Key</button>
         <button type="button" id="btnResetFocus" class="action-btn">Reset Focus</button>
@@ -699,7 +703,9 @@
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const CANVAS_BG = '#F7F8FA';
       // TM-ADD: shared city cache (Cloudflare Worker, see explorer/worker/). Empty = cache skipped.
+      // Lookup order: built-in, then explorer/cities/ (static), then Worker if CACHE_URL is set, then the visitor's own key.
       const CACHE_URL = '';
+      const STATIC_CITIES_URL = new URL('cities/', document.baseURI);
       const apiKey = ''; // Automatically injected by runtime environment (leave blank for GitHub)
       const STORAGE_KEY = 'city_sankey_gemini_api_key';
 
@@ -1371,48 +1377,100 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
       // =========================================================================
       // LOAD CITY CONTROLLER
       // =========================================================================
-      async function loadCity(query) {
+      async function loadCity(query, opts) {
+        const refresh = !!(opts && opts.refresh);
         const cleanKey = query.trim().toLowerCase();
         if (!cleanKey) return;
 
         document.getElementById('citySearchInput').value = query;
+        const qNorm = normCityKey(query);
         document.querySelectorAll('.preset-chip').forEach((chip) => {
-          chip.classList.toggle('active', chip.dataset.city.toLowerCase() === cleanKey);
+          const c = (chip.dataset.city || '').toLowerCase();
+          chip.classList.toggle('active', c === cleanKey || normCityKey(chip.dataset.city) === qNorm);
         });
 
-        // Check built-in or session cache first
-        if (BUILTIN_CITIES[cleanKey]) {
-          if (!CITY_CACHE[cleanKey]) CITY_CACHE[cleanKey] = sanitizeDataset(BUILTIN_CITIES[cleanKey]);
-          applyCityData(CITY_CACHE[cleanKey]);
-          return;
-        }
-        if (CITY_CACHE[cleanKey]) {
-          applyCityData(CITY_CACHE[cleanKey]);
+        const overlay = document.getElementById('loadingOverlay');
+        const btn = document.getElementById('btnGenerateCity');
+        const remember = (ds) => {
+          const slug = ds.slug || normCityKey(ds.cityName || query);
+          ds.slug = slug;
+          CITY_CACHE[cleanKey] = ds;
+          CITY_CACHE[slug] = ds;
+          if (ds.cityName) {
+            CITY_CACHE[ds.cityName.trim().toLowerCase()] = ds;
+            document.getElementById('citySearchInput').value = ds.cityName;
+          }
+          try {
+            const url = new URL(location.href);
+            url.searchParams.set('city', slug);
+            history.replaceState({}, '', url);
+          } catch (_) {}
+        };
+        const startWait = (title) => {
+          document.getElementById('loadingTitle').textContent = title;
+          overlay.classList.add('active');
+          btn.disabled = true;
+        };
+        const stopWait = () => { overlay.classList.remove('active'); btn.disabled = false; };
+
+        const entry = await findSavedEntry(query);
+        const bKey = builtinKeyFor(query) || (entry && entry.status === 'built-in' ? builtinKeyFor(entry.cityName) : null);
+
+        // 1. Built-in cities
+        if (bKey && !refresh) {
+          if (!CITY_CACHE[bKey]) CITY_CACHE[bKey] = sanitizeDataset(BUILTIN_CITIES[bKey]);
+          const ds = CITY_CACHE[bKey];
+          ds.status = 'built-in';
+          ds.slug = ds.slug || (entry && entry.slug) || normCityKey(ds.cityName);
+          remember(ds);
+          applyCityData(ds);
           return;
         }
 
-        // TM-ADD: shared cache next (generated once, saved for everyone, refreshed after 365 days)
-        const overlay = document.getElementById('loadingOverlay');
+        // Session cache (same visit), unless this is a deliberate Research again
+        const slugGuess = (entry && entry.slug) || qNorm;
+        if (!refresh && (CITY_CACHE[cleanKey] || CITY_CACHE[slugGuess])) {
+          const ds = CITY_CACHE[cleanKey] || CITY_CACHE[slugGuess];
+          remember(ds);
+          applyCityData(ds);
+          return;
+        }
+
+        // 2. Static explorer/cities/<slug>.json (saved in the repo for everyone)
+        if (!refresh && entry && entry.status !== 'built-in') {
+          try {
+            const city = await fetchStaticCity(entry);
+            const ds = sanitizeDataset(city);
+            ds.generatedAt = entry.generatedAt;
+            ds.refreshAfter = entry.refreshAfter;
+            ds.status = entry.status || 'AI-modelled';
+            ds.slug = entry.slug;
+            remember(ds);
+            applyCityData(ds);
+            showToast('Loaded saved Sankey for ' + ds.cityName);
+            return;
+          } catch (_) { /* fall through */ }
+        }
+
+        // 3. Shared Worker cache, once deployed
         if (CACHE_URL) {
-          document.getElementById('loadingTitle').textContent = `Looking up ${query}...`;
-          overlay.classList.add('active');
-          document.getElementById('btnGenerateCity').disabled = true;
+          startWait('Looking up ' + query + '...');
           try {
             const rec = await fetchFromCache(query);
-            if (rec) {
+            if (rec && rec.city) {
               const ds = sanitizeDataset(rec.city);
               ds.generatedAt = rec.generatedAt;
-              CITY_CACHE[cleanKey] = ds;
+              ds.refreshAfter = rec.refreshAfter || add365(rec.generatedAt);
+              ds.status = 'AI-modelled';
+              remember(ds);
               applyCityData(ds);
-              showToast(rec.cached ? `Loaded saved Sankey for ${ds.cityName}` : `Generated and saved Sankey for ${ds.cityName}`);
+              showToast(rec.cached && !refresh ? ('Loaded saved Sankey for ' + ds.cityName) : ('Generated and saved Sankey for ' + ds.cityName));
               loadSavedCities();
-              overlay.classList.remove('active');
-              document.getElementById('btnGenerateCity').disabled = false;
+              stopWait();
               return;
             }
-          } catch (_) { /* cache unreachable or busy: fall back to the visitor's own key */ }
-          overlay.classList.remove('active');
-          document.getElementById('btnGenerateCity').disabled = false;
+          } catch (_) { /* cache unreachable or busy */ }
+          stopWait();
           if (!getSavedUserKey()) {
             showToast('The shared city database is busy. Try again later, or add your own Gemini key.');
             openApiKeyModal();
@@ -1420,37 +1478,84 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           }
         }
 
-        // Otherwise generate dynamically via Gemini API (visitor's own key)
-        const btn = document.getElementById('btnGenerateCity');
-        document.getElementById('loadingTitle').textContent = `Modeling ${query}...`;
-        overlay.classList.add('active');
-        btn.disabled = true;
-
+        // 4. Visitor's own Gemini key
+        startWait('Modeling ' + query + '...');
         try {
           const generated = await generateCityViaGemini(query);
           generated.generatedAt = new Date().toISOString();
-          CITY_CACHE[cleanKey] = generated;
+          generated.refreshAfter = add365(generated.generatedAt);
+          generated.status = 'AI-modelled';
+          remember(generated);
           applyCityData(generated);
-          showToast(`Generated closed-system Sankey for ${generated.cityName}`);
+          showToast('Generated closed-system Sankey for ' + generated.cityName);
         } catch (err) {
           if (err && err.message === 'API_KEY_REQUIRED') {
             openApiKeyModal();
             showToast('Add a free Gemini API key to generate new cities');
           } else {
-            showToast(`Could not load "${query}". Check your API key or try again.`);
+            showToast('Could not load "' + query + '". Check your API key or try again.');
           }
         } finally {
-          overlay.classList.remove('active');
-          btn.disabled = false;
+          stopWait();
         }
       }
 
       // =========================================================================
-      // TM-ADD: SHARED CITY CACHE CLIENT, GENERATED-DATE LABEL, SAVED-CITY CHIPS
+      // TM-ADD: STATIC CITY INDEX, SHARED CACHE CLIENT, GENERATED-DATE LABEL, SAVED-CITY CHIPS
       // =========================================================================
+      function normCityKey(q) {
+        return String(q || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+          .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, '-').slice(0, 80);
+      }
+      function add365(iso) {
+        const t = Date.parse(iso);
+        return Number.isFinite(t) ? new Date(t + 365 * 86400000).toISOString() : '';
+      }
+      function fmtCityDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      function builtinKeyFor(query) {
+        const k = String(query || '').trim().toLowerCase();
+        if (BUILTIN_CITIES[k]) return k;
+        const n = normCityKey(query);
+        return Object.keys(BUILTIN_CITIES).find((key) =>
+          normCityKey(key) === n || normCityKey(BUILTIN_CITIES[key].cityName) === n
+        ) || null;
+      }
+
+      let STATIC_INDEX = null;
+      async function loadStaticIndex() {
+        if (STATIC_INDEX) return STATIC_INDEX;
+        try {
+          const r = await fetch(new URL('index.json', STATIC_CITIES_URL));
+          STATIC_INDEX = r.ok ? await r.json() : { cities: [] };
+        } catch (_) {
+          STATIC_INDEX = { cities: [] };
+        }
+        return STATIC_INDEX;
+      }
+      function findSavedEntryIn(index, query) {
+        const n = normCityKey(query);
+        return (index.cities || []).find((c) =>
+          c.slug === n || normCityKey(c.slug) === n || normCityKey(c.cityName) === n
+        ) || null;
+      }
+      async function findSavedEntry(query) {
+        return findSavedEntryIn(await loadStaticIndex(), query);
+      }
+      async function fetchStaticCity(entry) {
+        const r = await fetch(new URL(entry.slug + '.json', STATIC_CITIES_URL));
+        if (!r.ok) throw new Error('static ' + r.status);
+        const city = await r.json();
+        if (!city || !city.groups) throw new Error('bad static city');
+        return city;
+      }
+
       async function fetchFromCache(query) {
-        const r = await fetch(`${CACHE_URL.replace(/\/$/, '')}/city?q=${encodeURIComponent(query)}`);
-        if (!r.ok) throw new Error(`cache ${r.status}`);
+        const r = await fetch(CACHE_URL.replace(/\/$/, '') + '/city?q=' + encodeURIComponent(query));
+        if (!r.ok) throw new Error('cache ' + r.status);
         const rec = await r.json();
         if (!rec || !rec.city || !rec.city.groups) throw new Error('bad cache record');
         return rec;
@@ -1459,36 +1564,65 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
       function updateGeneratedNote(ds) {
         const el = document.getElementById('generatedNote');
         if (!el) return;
-        if (ds && ds.generatedAt) {
-          const d = new Date(ds.generatedAt);
-          el.textContent = `Generated ${d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })} \u00b7 modelled by AI, refreshes after 365 days`;
-          el.hidden = false;
-        } else {
+        el.replaceChildren();
+        if (!ds || ds.status === 'built-in' || !ds.generatedAt) {
           el.hidden = true;
+          return;
         }
+        const due = ds.refreshAfter && Date.now() > Date.parse(ds.refreshAfter);
+        const span = document.createElement('span');
+        span.textContent = 'Generated ' + fmtCityDate(ds.generatedAt) + ' \u00b7 modelled by AI, refreshes after 365 days';
+        el.appendChild(span);
+        if (due) {
+          const note = document.createElement('span');
+          note.className = 'due-note';
+          note.textContent = ' \u00b7 Due for refresh';
+          el.appendChild(note);
+          const again = document.createElement('button');
+          again.type = 'button';
+          again.className = 'preset-chip';
+          again.id = 'btnResearchAgain';
+          again.textContent = 'Research again';
+          again.addEventListener('click', () => loadCity(ds.cityName, { refresh: true }));
+          el.appendChild(again);
+        }
+        el.hidden = false;
       }
 
       async function loadSavedCities() {
-        if (!CACHE_URL) return;
+        const seen = new Map();
         try {
-          const r = await fetch(`${CACHE_URL.replace(/\/$/, '')}/cities`);
-          if (!r.ok) return;
-          const { cities } = await r.json();
-          const row = document.getElementById('savedRow');
-          const wrap = document.getElementById('savedChips');
-          wrap.textContent = '';
-          (cities || []).forEach((c) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'preset-chip';
-            b.dataset.city = c.cityName;
-            b.textContent = c.cityName;
-            b.title = `Generated ${String(c.generatedAt).slice(0, 10)}`;
-            b.addEventListener('click', () => loadCity(c.cityName));
-            wrap.appendChild(b);
-          });
-          row.hidden = !(cities && cities.length);
-        } catch (_) { /* optional */ }
+          const idx = await loadStaticIndex();
+          (idx.cities || []).forEach((c) => seen.set(c.slug, c));
+        } catch (_) {}
+        if (CACHE_URL) {
+          try {
+            const r = await fetch(CACHE_URL.replace(/\/$/, '') + '/cities');
+            if (r.ok) {
+              const data = await r.json();
+              (data.cities || []).forEach((c) => {
+                const slug = c.slug || normCityKey(c.cityName || c.key);
+                if (!seen.has(slug)) seen.set(slug, Object.assign({ slug: slug, cityName: c.cityName }, c));
+              });
+            }
+          } catch (_) { /* optional */ }
+        }
+        const wrap = document.getElementById('savedChips');
+        const row = document.getElementById('savedRow');
+        if (!wrap || !row) return;
+        wrap.textContent = '';
+        const list = [...seen.values()].sort((a, b) => String(a.cityName).localeCompare(String(b.cityName)));
+        list.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'preset-chip';
+          b.dataset.city = c.cityName;
+          b.textContent = c.cityName;
+          b.title = c.generatedAt ? ('Generated ' + String(c.generatedAt).slice(0, 10)) : (c.status || '');
+          b.addEventListener('click', () => loadCity(c.cityName));
+          wrap.appendChild(b);
+        });
+        row.hidden = list.length === 0;
       }
 
       function applyCityData(ds) {
@@ -3339,7 +3473,8 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
       initUI();
       updateApiKeyBtn();
       loadSavedCities();
-      loadCity('Klang Valley, Malaysia');
+      const startCity = new URLSearchParams(location.search).get('city') || 'Klang Valley, Malaysia';
+      loadCity(startCity);
     })();
   </script>
 </body>

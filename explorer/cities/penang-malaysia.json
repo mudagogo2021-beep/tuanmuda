@@ -1,0 +1,472 @@
+{
+  "cityName": "Penang, Malaysia",
+  "headline": "Demographics and Wealth Distribution in the Pearl of the Orient (1980–2024)",
+  "subtitle": "An analysis of ethnic aggregate wealth, birthplace-driven asset pillars, and the economic divide between Penang Island and Seberang Perai.",
+  "currency": "RM ",
+  "pop1980Label": "0.91M",
+  "pop2024M": 1.82,
+  "incomeTotalB": 135.4,
+  "wealthTotalT": 0.72,
+  "regionLabel": "District",
+  "regionSub": "Island & Mainland Districts",
+  "sourceLine": "Modeled based on DOSM Household Income & Expenditure Survey 2022, EPF Annual Reports, and Knight Frank Malaysia Real Estate Multipliers. AI-modelled estimates, not published figures.",
+  "birthplaceMeta": [
+    {
+      "id": "local",
+      "name": "Born in Penang State",
+      "short": "Penang-Born",
+      "opacity": 0.92
+    },
+    {
+      "id": "domestic",
+      "name": "Born in Other Malaysian States",
+      "short": "Domestic Migrant",
+      "opacity": 0.62
+    },
+    {
+      "id": "foreign",
+      "name": "Born Outside Malaysia",
+      "short": "Foreign-Born",
+      "opacity": 0.36
+    }
+  ],
+  "subRegions": [
+    {
+      "id": "timur_laut",
+      "name": "Timur Laut (N. Island)",
+      "short": "N. Island",
+      "popShares": {
+        "chinese": 46.09,
+        "malay": 13.48,
+        "indian": 13.48,
+        "non_citizen": 13.48,
+        "other_bumi": 13.47
+      }
+    },
+    {
+      "id": "barat_daya",
+      "name": "Barat Daya (S. Island)",
+      "short": "S. Island",
+      "popShares": {
+        "chinese": 20.56,
+        "malay": 25.32,
+        "indian": 18.04,
+        "non_citizen": 18.04,
+        "other_bumi": 18.04
+      }
+    },
+    {
+      "id": "spt",
+      "name": "Seberang Perai Tengah",
+      "short": "C. Mainland",
+      "popShares": {
+        "chinese": 25.25,
+        "malay": 29.45,
+        "indian": 15.1,
+        "non_citizen": 15.1,
+        "other_bumi": 15.1
+      }
+    },
+    {
+      "id": "spu",
+      "name": "Seberang Perai Utara",
+      "short": "N. Mainland",
+      "popShares": {
+        "chinese": 15.77,
+        "malay": 36.91,
+        "indian": 15.77,
+        "non_citizen": 15.77,
+        "other_bumi": 15.78
+      }
+    },
+    {
+      "id": "sps",
+      "name": "Seberang Perai Selatan",
+      "short": "S. Mainland",
+      "popShares": {
+        "chinese": 19.34,
+        "malay": 22.63,
+        "indian": 19.34,
+        "non_citizen": 19.34,
+        "other_bumi": 19.35
+      }
+    }
+  ],
+  "callouts": [
+    {
+      "groupId": "chinese",
+      "title": "Inter-Generational Real Estate",
+      "line1": "Penang-born Chinese households hold 58% of the city’s residential equity,",
+      "line2": "concentrated heavily in the Timur Laut district (George Town/Tanjung Bungah)."
+    },
+    {
+      "groupId": "malay",
+      "title": "Institutional Wealth Pillar",
+      "line1": "Malay wealth is significantly anchored in Pensions (EPF) and Unit Trusts (ASB),",
+      "line2": "representing a 12% higher reliance on institutional savings than other groups."
+    }
+  ],
+  "groups": [
+    {
+      "id": "chinese",
+      "name": "Chinese",
+      "shortName": "Chinese",
+      "miniName": "CN",
+      "color": "#1E3A8A",
+      "pop1980": 35.9,
+      "pop2024": 35.5,
+      "popHatched": false,
+      "income": 53.5,
+      "incomeHatched": false,
+      "wealth": 35.5,
+      "birthplace": {
+        "local": 72,
+        "domestic": 24,
+        "foreign": 4
+      },
+      "birthplaceIncome": {
+        "local": 65,
+        "domestic": 30,
+        "foreign": 5
+      },
+      "birthplaceWealth": {
+        "local": 78,
+        "domestic": 18,
+        "foreign": 4
+      },
+      "birthplacePillars": {
+        "local": {
+          "equities": 22,
+          "realEstate": 48,
+          "pensions": 12,
+          "privateBiz": 14,
+          "otherNet": 4
+        },
+        "domestic": {
+          "equities": 30,
+          "realEstate": 35,
+          "pensions": 18,
+          "privateBiz": 12,
+          "otherNet": 5
+        },
+        "foreign": {
+          "equities": 35,
+          "realEstate": 25,
+          "pensions": 5,
+          "privateBiz": 20,
+          "otherNet": 15
+        }
+      },
+      "subRegionShares": [
+        45,
+        15,
+        22,
+        10,
+        8
+      ],
+      "subRegions": {
+        "timur_laut": 45,
+        "barat_daya": 15,
+        "spt": 22,
+        "spu": 10,
+        "sps": 8
+      },
+      "pillars": {
+        "equities": 23.96,
+        "realEstate": 44.74,
+        "pensions": 12.8,
+        "privateBiz": 13.88,
+        "otherNet": 4.62
+      }
+    },
+    {
+      "id": "malay",
+      "name": "Malay",
+      "shortName": "Malay",
+      "miniName": "ML",
+      "color": "#047857",
+      "pop1980": 21.8,
+      "pop2024": 36.4,
+      "popHatched": false,
+      "income": 31.1,
+      "incomeHatched": false,
+      "wealth": 16.1,
+      "birthplace": {
+        "local": 78,
+        "domestic": 21,
+        "foreign": 1
+      },
+      "birthplaceIncome": {
+        "local": 70,
+        "domestic": 29,
+        "foreign": 1
+      },
+      "birthplaceWealth": {
+        "local": 75,
+        "domestic": 24,
+        "foreign": 1
+      },
+      "birthplacePillars": {
+        "local": {
+          "equities": 8,
+          "realEstate": 42,
+          "pensions": 40,
+          "privateBiz": 5,
+          "otherNet": 5
+        },
+        "domestic": {
+          "equities": 12,
+          "realEstate": 35,
+          "pensions": 45,
+          "privateBiz": 4,
+          "otherNet": 4
+        },
+        "foreign": {
+          "equities": 20,
+          "realEstate": 10,
+          "pensions": 10,
+          "privateBiz": 10,
+          "otherNet": 50
+        }
+      },
+      "subRegionShares": [
+        12,
+        18,
+        25,
+        30,
+        15
+      ],
+      "subRegions": {
+        "timur_laut": 12,
+        "barat_daya": 18,
+        "spt": 25,
+        "spu": 30,
+        "sps": 15
+      },
+      "pillars": {
+        "equities": 9.08,
+        "realEstate": 40,
+        "pensions": 40.9,
+        "privateBiz": 4.81,
+        "otherNet": 5.21
+      }
+    },
+    {
+      "id": "indian",
+      "name": "Indian",
+      "shortName": "Indian",
+      "miniName": "IN",
+      "color": "#EA580C",
+      "pop1980": 14.1,
+      "pop2024": 9.3,
+      "popHatched": false,
+      "income": 9.5,
+      "incomeHatched": false,
+      "wealth": 16.1,
+      "birthplace": {
+        "local": 82,
+        "domestic": 16,
+        "foreign": 2
+      },
+      "birthplaceIncome": {
+        "local": 75,
+        "domestic": 22,
+        "foreign": 3
+      },
+      "birthplaceWealth": {
+        "local": 80,
+        "domestic": 17,
+        "foreign": 3
+      },
+      "birthplacePillars": {
+        "local": {
+          "equities": 15,
+          "realEstate": 40,
+          "pensions": 30,
+          "privateBiz": 8,
+          "otherNet": 7
+        },
+        "domestic": {
+          "equities": 20,
+          "realEstate": 35,
+          "pensions": 25,
+          "privateBiz": 15,
+          "otherNet": 5
+        },
+        "foreign": {
+          "equities": 10,
+          "realEstate": 20,
+          "pensions": 5,
+          "privateBiz": 25,
+          "otherNet": 40
+        }
+      },
+      "subRegionShares": [
+        25,
+        15,
+        30,
+        15,
+        15
+      ],
+      "subRegions": {
+        "timur_laut": 25,
+        "barat_daya": 15,
+        "spt": 30,
+        "spu": 15,
+        "sps": 15
+      },
+      "pillars": {
+        "equities": 15.7,
+        "realEstate": 38.55,
+        "pensions": 28.4,
+        "privateBiz": 9.7,
+        "otherNet": 7.65
+      }
+    },
+    {
+      "id": "non_citizen",
+      "name": "Non-Citizen",
+      "shortName": "Non-Citizen",
+      "miniName": "NC",
+      "color": "#7C3AED",
+      "pop1980": 14.1,
+      "pop2024": 9.3,
+      "popHatched": true,
+      "income": 4.8,
+      "incomeHatched": true,
+      "wealth": 16.1,
+      "birthplace": {
+        "local": 0.1,
+        "domestic": 2,
+        "foreign": 97.9
+      },
+      "birthplaceIncome": {
+        "local": 0.1,
+        "domestic": 4,
+        "foreign": 95.9
+      },
+      "birthplaceWealth": {
+        "local": 0.1,
+        "domestic": 2,
+        "foreign": 97.9
+      },
+      "birthplacePillars": {
+        "local": {
+          "equities": 20,
+          "realEstate": 20,
+          "pensions": 20,
+          "privateBiz": 20,
+          "otherNet": 20
+        },
+        "domestic": {
+          "equities": 15,
+          "realEstate": 15,
+          "pensions": 10,
+          "privateBiz": 10,
+          "otherNet": 50
+        },
+        "foreign": {
+          "equities": 12,
+          "realEstate": 18,
+          "pensions": 2,
+          "privateBiz": 18,
+          "otherNet": 50
+        }
+      },
+      "subRegionShares": [
+        20,
+        40,
+        25,
+        5,
+        10
+      ],
+      "subRegions": {
+        "timur_laut": 20,
+        "barat_daya": 40,
+        "spt": 25,
+        "spu": 5,
+        "sps": 10
+      },
+      "pillars": {
+        "equities": 12.07,
+        "realEstate": 17.94,
+        "pensions": 2.18,
+        "privateBiz": 17.84,
+        "otherNet": 49.97
+      }
+    },
+    {
+      "id": "other_bumi",
+      "name": "Other Bumiputera",
+      "shortName": "Other Bumi",
+      "miniName": "OB",
+      "color": "#B91C1C",
+      "pop1980": 14.1,
+      "pop2024": 9.5,
+      "popHatched": false,
+      "income": 1.1,
+      "incomeHatched": false,
+      "wealth": 16.2,
+      "birthplace": {
+        "local": 15,
+        "domestic": 84,
+        "foreign": 1
+      },
+      "birthplaceIncome": {
+        "local": 12,
+        "domestic": 87,
+        "foreign": 1
+      },
+      "birthplaceWealth": {
+        "local": 10,
+        "domestic": 89,
+        "foreign": 1
+      },
+      "birthplacePillars": {
+        "local": {
+          "equities": 10,
+          "realEstate": 40,
+          "pensions": 35,
+          "privateBiz": 5,
+          "otherNet": 10
+        },
+        "domestic": {
+          "equities": 15,
+          "realEstate": 30,
+          "pensions": 45,
+          "privateBiz": 5,
+          "otherNet": 5
+        },
+        "foreign": {
+          "equities": 20,
+          "realEstate": 20,
+          "pensions": 20,
+          "privateBiz": 20,
+          "otherNet": 20
+        }
+      },
+      "subRegionShares": [
+        20,
+        30,
+        25,
+        10,
+        15
+      ],
+      "subRegions": {
+        "timur_laut": 20,
+        "barat_daya": 30,
+        "spt": 25,
+        "spu": 10,
+        "sps": 15
+      },
+      "pillars": {
+        "equities": 14.55,
+        "realEstate": 30.9,
+        "pensions": 43.75,
+        "privateBiz": 5.15,
+        "otherNet": 5.65
+      }
+    }
+  ],
+  "slug": "penang-malaysia"
+}
