@@ -47,6 +47,8 @@
     .actions a, .actions button{font:600 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px 9px;color:var(--ink);cursor:pointer;text-decoration:none}
     .actions a:hover, .actions button:hover{background:#f3efe6;text-decoration:none}
     .status.device{color:#57534e}
+    .status.shared{color:#0369a1}
+    .shared-note{font:13px/1.5 var(--sans);color:var(--mu);margin:0 0 10px}
   </style>
 </head>
 <body>
@@ -75,10 +77,10 @@
       <tbody id="rows"></tbody>
     </table>
     <p class="empty" id="empty" hidden>No cities match that search.</p>
-    <p class="note">A new search in the explorer is added to this list when the city is saved into the repository (or, once the shared cache is deployed, when it is generated for the first time). Past versions of a researched-again city are kept under <code>history/</code>.</p>
+    <p class="note">A new search in the explorer is added to this list when it is generated for the first time, and stays for 365 days. This page also reads the shared city database. Past versions of a researched-again city are kept as history.</p>
     <div class="device-wrap" id="deviceWrap">
       <h2>Saved on this device</h2>
-      <p class="lead" style="font-size:1rem">Cities generated in this browser are saved here until the shared public cache is on. They stay on this device for 365 days, then can be researched again. Use “Send to public index” to download the city JSON so it can be added to the site later.</p>
+      <p class="lead" style="font-size:1rem">Cities generated only in this browser, for example when the shared database is busy, are also saved here. They stay on this device for 365 days, then can be researched again. Use “Send to public index” to download the city JSON.</p>
       <table>
         <thead>
           <tr>
@@ -124,15 +126,74 @@
         tr.innerHTML = `<td><a href="../?city=${encodeURIComponent(c.slug)}">${c.cityName.replace(/</g, '')}</a></td>
           <td>${fmt(c.generatedAt)}</td>
           <td>${fmt(c.refreshAfter)}${due ? ' · due' : ''}</td>
-          <td class="status ${c.status === 'built-in' ? 'builtin' : 'modelled'}">${status}</td>`;
+          <td class="status ${c.status === 'built-in' ? 'builtin' : (c.source === 'shared' ? 'shared' : 'modelled')}">${status}</td>`;
         rows.appendChild(tr);
       });
     }
-    fetch('index.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((data) => {
-        cities = (data.cities || []).slice().sort((a, b) => a.cityName.localeCompare(b.cityName));
-        document.getElementById('edCount').textContent = cities.length + ' ' + (cities.length === 1 ? 'city' : 'cities');
-        render('');
+    const CACHE_URL = 'https://tuanmuda-city-cache.tuanmuda.workers.dev';
+    const MAX_AGE_MS = 365 * 24 * 3600 * 1000;
+    function refreshAfterFrom(iso) {
+      const t = Date.parse(iso);
+      if (!iso || Number.isNaN(t)) return '';
+      return new Date(t + MAX_AGE_MS).toISOString();
+    }
+    function mergeShared(staticCities, sharedCities) {
+      const bySlug = new Map();
+      (staticCities || []).forEach((c) => {
+        const slug = c.slug || c.key;
+        if (slug) bySlug.set(slug, Object.assign({}, c));
+      });
+      (sharedCities || []).forEach((s) => {
+        const slug = s.key || s.slug;
+        if (!slug) return;
+        const existing = bySlug.get(slug);
+        const refreshAfter = s.refreshAfter || refreshAfterFrom(s.generatedAt);
+        if (existing) {
+          if (existing.status !== 'built-in') {
+            if (s.generatedAt) existing.generatedAt = s.generatedAt;
+            if (refreshAfter) existing.refreshAfter = refreshAfter;
+            if (s.version) existing.version = s.version;
+            existing.source = 'shared';
+          }
+        } else {
+          bySlug.set(slug, {
+            slug: slug,
+            cityName: s.cityName || slug,
+            generatedAt: s.generatedAt,
+            refreshAfter: refreshAfter,
+            version: s.version,
+            status: 'AI-modelled',
+            source: 'shared'
+          });
+        }
+      });
+      return Array.from(bySlug.values()).sort((a, b) => String(a.cityName || '').localeCompare(String(b.cityName || '')));
+    }
+    function setCities(list, sharedOk) {
+      cities = list;
+      const n = cities.length;
+      document.getElementById('edCount').textContent = n + ' ' + (n === 1 ? 'city' : 'cities');
+      let note = document.getElementById('sharedNote');
+      if (!note) {
+        note = document.createElement('p');
+        note.id = 'sharedNote';
+        note.className = 'shared-note';
+        const table = document.querySelector('table');
+        if (table && table.parentNode) table.parentNode.insertBefore(note, table);
+      }
+      note.textContent = sharedOk
+        ? 'Includes cities from the shared database, which anyone can open without generating them again.'
+        : 'Could not reach the shared city database just now. Showing the copy saved on this site.';
+      render(document.getElementById('q') ? document.getElementById('q').value : '');
+    }
+    const staticLoad = fetch('index.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const sharedLoad = fetch(CACHE_URL + '/cities').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => null);
+    Promise.all([staticLoad, sharedLoad])
+      .then(([data, shared]) => {
+        const staticCities = (data && data.cities) || [];
+        const sharedCities = shared && (shared.cities || shared);
+        const list = Array.isArray(sharedCities) ? mergeShared(staticCities, sharedCities) : staticCities.slice().sort((a, b) => a.cityName.localeCompare(b.cityName));
+        setCities(list, !!(shared && sharedCities));
       })
       .catch(() => { empty.hidden = false; empty.textContent = 'Could not load the city index.'; });
     document.getElementById('q').addEventListener('input', (e) => { render(e.target.value); renderDevice(e.target.value); });

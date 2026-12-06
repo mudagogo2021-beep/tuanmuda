@@ -7,7 +7,7 @@ compatibility_date = "2026-12-01"
 # then paste the id it prints below.
 [[kv_namespaces]]
 binding = "CITIES"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "084679b39b8b4f49951dfc87c8017311"
 
 [vars]
 ALLOWED_ORIGIN = "https://mudagogo2021-beep.github.io"

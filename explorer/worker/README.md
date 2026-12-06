@@ -27,7 +27,7 @@ npx wrangler deploy                      # prints https://tuanmuda-city-cache.<a
 curl "https://tuanmuda-city-cache.<account>.workers.dev/city?q=Chicago,%20IL"
 ```
 
-Then set `const CACHE_URL = '';` (search for `TM-ADD` near the top of the script in `explorer/index.html`) to the printed URL and push.
+The live Worker is at `https://tuanmuda-city-cache.tuanmuda.workers.dev`. `build_explorer.py` sets `const CACHE_URL` in `explorer/index.html` to that URL.
 
 ## Prompt and sanitizer
 

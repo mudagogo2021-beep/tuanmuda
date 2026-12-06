@@ -496,6 +496,52 @@
       background: #dfe4ec;
     }
 
+    /* TM-ADD: API key helper, readable at 390px */
+    #apiKeyModal .api-key-box { max-width: 540px; }
+    #apiKeyModal .api-key-box .modal-body { flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+    #apiKeyModal .api-key-get {
+      display: block;
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      text-align: center;
+      text-decoration: none;
+      font: 700 13.5px/1.3 system-ui, -apple-system, sans-serif;
+      color: #fff;
+      background: #0284c7;
+      border-radius: 9px;
+    }
+    #apiKeyModal .api-key-get:hover { filter: brightness(1.05); }
+    #apiKeyModal .api-key-help {
+      margin: 14px 0 0;
+      padding: 12px 12px 14px;
+      background: #f7f8fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    #apiKeyModal .api-key-help-title { font-weight: 700; margin-bottom: 4px; }
+    #apiKeyModal .api-key-help ol { margin: 8px 0 12px 1.2em; padding: 0; }
+    #apiKeyModal .api-key-help li { margin: 0 0 6px; }
+    #apiKeyModal .api-key-open { display: inline-flex; text-decoration: none; }
+    #apiKeyModal #apiKeyForm { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    #apiKeyModal .api-key-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+    #apiKeyModal .api-key-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    #apiKeyModal .api-key-actions > * { flex: 1 1 auto; }
+    #apiKeyModal #apiKeyTestStatus { font-size: 13px; font-weight: 600; min-height: 1.25em; }
+    #apiKeyModal #apiKeyTestStatus.ok { color: #047857; }
+    #apiKeyModal #apiKeyTestStatus.err { color: #b91c1c; }
+    #apiKeyModal #apiKeyTestStatus.wait { color: #0369a1; }
+    #apiKeyModal .api-key-notes { margin-top: 14px; font-size: 12px; line-height: 1.45; color: var(--ink-muted); display: flex; flex-direction: column; gap: 8px; }
+    #apiKeyModal .api-key-notes p { margin: 0; }
+    @media (max-width: 420px) {
+      #apiKeyModal.modal-backdrop { padding: 0; align-items: flex-end; }
+      #apiKeyModal .api-key-box { max-height: 96vh; border-radius: 14px 14px 0 0; }
+      #apiKeyModal .modal-head { padding: 12px; }
+      #apiKeyModal .modal-body { padding: 12px 12px 20px; }
+      #apiKeyModal .api-key-actions > * { flex: 1 1 calc(50% - 8px); }
+      #apiKeyModal .api-key-actions .search-btn { flex-basis: 100%; }
+    }
     .modal-body.light {
       background: #ffffff;
     }
@@ -683,24 +729,33 @@
   </div>
 
   <!-- Gemini API Key Modal (for GitHub Pages / static hosting; stored only in browser localStorage) -->
+  <!-- TM-ADD: get-a-key helper, test button, optional-key intro when CACHE_URL is set -->
   <div id="apiKeyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Gemini API Key Settings">
-    <div class="modal-box" style="max-width:540px;">
+    <div class="modal-box api-key-box">
       <div class="modal-head">
         <div>
-          <div class="modal-title">Gemini API Key (For Generating New Cities)</div>
-          <div class="modal-sub">Stored only in your browser's localStorage — never committed to GitHub.</div>
+          <div class="modal-title">Gemini API Key</div>
+          <div class="modal-sub" id="apiKeyModalSub">Stored only in this browser, and sent only to Google.</div>
         </div>
         <div class="modal-actions">
           <button type="button" id="btnCloseApiKeyModal" class="action-btn">Close</button>
         </div>
       </div>
       <div class="modal-body light">
-        <div class="math-note">
-          <strong>Klang Valley, Malaysia</strong> and <strong>New York City, NY</strong> work instantly with no key.
-          To search and generate any other U.S. city on GitHub Pages, paste a free Gemini API key from
-          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-weight:700;">Google AI Studio</a>.
+        <div class="math-note" id="apiKeyIntro"></div>
+        <a class="api-key-get" id="linkGetApiKey" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Don't have an API key? Get one free</a>
+        <div class="api-key-help">
+          <div class="api-key-help-title">How to get a key</div>
+          <ol>
+            <li>Open Google AI Studio (button below, new tab).</li>
+            <li>Sign in with a Google account.</li>
+            <li>Click <strong>Create API key</strong> and copy it.</li>
+            <li>Paste it here and press <strong>Save</strong>.</li>
+          </ol>
+          <a class="search-btn api-key-open" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Open Google AI Studio</a>
         </div>
-        <form id="apiKeyForm" style="display:flex;flex-direction:column;gap:10px;">
+        <form id="apiKeyForm">
+          <label class="api-key-label" for="apiKeyInput">Your key</label>
           <input
             type="password"
             id="apiKeyInput"
@@ -708,11 +763,19 @@
             placeholder="Paste your Gemini API key (AIza...)"
             autocomplete="off"
           />
-          <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button type="button" id="btnClearApiKey" class="action-btn">Clear Saved Key</button>
-            <button type="submit" class="search-btn">Save Key</button>
+          <div class="api-key-actions">
+            <button type="button" id="btnTestApiKey" class="action-btn">Test key</button>
+            <button type="button" id="btnClearApiKey" class="action-btn">Clear saved key</button>
+            <button type="submit" class="search-btn">Save</button>
           </div>
+          <div id="apiKeyTestStatus" role="status"></div>
         </form>
+        <div class="api-key-notes">
+          <p>A key is free for normal use.</p>
+          <p>It is stored only in this browser (localStorage). It is sent only to Google, when you generate a city or press Test key — never to this site.</p>
+          <p>Some Google accounts are refused, for example after age-verification or with an “account not supported” message. If that happens, try another Google account.</p>
+          <p>To remove the key, press <strong>Clear saved key</strong>, or clear this site’s data in your browser settings.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -744,7 +807,7 @@
       const CANVAS_BG = '#F7F8FA';
       // TM-ADD: shared city cache (Cloudflare Worker, see explorer/worker/). Empty = cache skipped.
       // Lookup order: built-in, then explorer/cities/ (static), then this browser's tm_saved_cities, then Worker if CACHE_URL is set, then the visitor's own key.
-      const CACHE_URL = '';
+      const CACHE_URL = 'https://tuanmuda-city-cache.tuanmuda.workers.dev';
       const STATIC_CITIES_URL = new URL('cities/', document.baseURI);
       const apiKey = ''; // Automatically injected by runtime environment (leave blank for GitHub)
       const STORAGE_KEY = 'city_sankey_gemini_api_key';
@@ -761,8 +824,62 @@
         btn.textContent = hasKey ? 'API Key: Set' : 'API Key';
       }
 
+      // TM-ADD: optional-key intro + Test key
+      function setApiKeyIntro() {
+        const intro = document.getElementById('apiKeyIntro');
+        const sub = document.getElementById('apiKeyModalSub');
+        if (!intro) return;
+        if (typeof CACHE_URL === 'string' && CACHE_URL) {
+          intro.innerHTML = '<strong>Klang Valley, Malaysia</strong> and <strong>New York City, NY</strong>, and any city already in the shared list, open with no key. A Gemini API key is optional — you only need one if the shared city service is busy, or if you want to generate a city on this device.';
+          if (sub) sub.textContent = 'Optional. Stored only in this browser, and sent only to Google.';
+        } else {
+          intro.innerHTML = '<strong>Klang Valley, Malaysia</strong> and <strong>New York City, NY</strong> work instantly with no key. To generate any other city, paste a free Gemini API key from Google AI Studio.';
+          if (sub) sub.textContent = 'Stored only in this browser, and sent only to Google.';
+        }
+      }
+      function explainGeminiKeyError(status, message) {
+        const m = String(message || '').toLowerCase();
+        const clean = String(message || '').replace(/AIza[0-9A-Za-z_\-]{8,}/g, '[key]').slice(0, 200);
+        if (status === 400 || m.includes('api key not valid') || m.includes('invalid api key') || m.includes('api_key_invalid')) {
+          return 'That key looks invalid. Check you copied the whole key, with no extra spaces.';
+        }
+        if (status === 401 || status === 403) {
+          if (m.includes('not supported') || m.includes('failed precondition') || m.includes('age')) {
+            return 'Google refused this account (for example age-verification or “account not supported”). Try another Google account.';
+          }
+          if (m.includes('permission') || m.includes('blocked') || m.includes('disabled')) {
+            return 'Google refused this key. The API may be disabled on this account, or the account may not be supported. Try another Google account.';
+          }
+          return 'Google refused this key. Try creating a new key, or use a different Google account.';
+        }
+        if (status === 429) return 'Google says this key has been used too much right now. Try again in a minute.';
+        if (status >= 500) return 'Google’s API is having a problem. Try again in a minute.';
+        return clean ? ('Google said: ' + clean) : ('Google returned an error (' + status + ').');
+      }
+      async function testGeminiApiKey() {
+        const statusEl = document.getElementById('apiKeyTestStatus');
+        const set = (cls, msg) => { if (!statusEl) return; statusEl.className = cls; statusEl.textContent = msg; };
+        const raw = ((document.getElementById('apiKeyInput') && document.getElementById('apiKeyInput').value) || getSavedUserKey() || '').trim();
+        if (!raw) { set('err', 'Paste a key first.'); return; }
+        set('wait', 'Testing…');
+        try {
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key=' + encodeURIComponent(raw));
+          let msg = '';
+          try {
+            const data = await r.json();
+            msg = (data && data.error && data.error.message) ? String(data.error.message) : '';
+          } catch (_) {}
+          if (r.ok) set('ok', 'OK — this key works.');
+          else set('err', explainGeminiKeyError(r.status, msg));
+        } catch (_) {
+          set('err', 'Could not reach Google. Check your connection and try again.');
+        }
+      }
       function openApiKeyModal() {
         document.getElementById('apiKeyInput').value = getSavedUserKey();
+        const st = document.getElementById('apiKeyTestStatus');
+        if (st) { st.className = ''; st.textContent = ''; }
+        setApiKeyIntro();
         document.getElementById('apiKeyModal').classList.add('open');
       }
 
@@ -3118,9 +3235,13 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         document.getElementById('btnClearApiKey').addEventListener('click', () => {
           try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
           document.getElementById('apiKeyInput').value = '';
+          const st = document.getElementById('apiKeyTestStatus');
+          if (st) { st.className = ''; st.textContent = ''; }
           updateApiKeyBtn();
           showToast('Saved API key cleared');
         });
+        const btnTestApiKey = document.getElementById('btnTestApiKey');
+        if (btnTestApiKey) btnTestApiKey.addEventListener('click', () => { testGeminiApiKey(); });
 
         document.getElementById('btnResetFocus').addEventListener('click', () => {
           state.lockedGroup = null;
