@@ -36,6 +36,7 @@
     .colour-key > li{display:flex;flex-direction:column;gap:2px;padding:4px 0}
     .colour-key .row{display:flex;align-items:center;gap:10px;padding:4px 0}
     .colour-key .row.child{padding-left:22px}
+    .colour-key .row.grandchild{padding-left:40px}
     .colour-key .swatch{width:22px;height:22px;border-radius:4px;flex:0 0 22px;border:1px solid rgba(0,0,0,.14)}
     .colour-key .row.child .swatch{width:16px;height:16px;flex-basis:16px;border-radius:3px}
     .colour-key .meta{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -97,7 +98,7 @@
     </div>
     <div class="colour-key-wrap" id="colourKeyWrap">
       <h2>Colour key</h2>
-      <p class="lead" style="font-size:1rem">Every chart uses the same colour for the same group. Chinese is crimson in Penang, the Klang Valley, New York, Singapore and every city added later. When a dataset splits a family, the sub-group shades (indented below) stay inside that family; otherwise the parent colour is used.</p>
+      <p class="lead" style="font-size:1rem">Every chart uses the same colour for the same group. Chinese is crimson in Penang, the Klang Valley, New York, Singapore and every city added later. When a dataset splits a family, the sub-group shades (indented below) stay inside that family; otherwise the parent colour is used. Grey is only for a tiny labelled Other remainder — never for a named people. All White Europeans share one steel-slate family, with a lighter or darker shade for each language family and nationality. The Pakistani family (Punjabi, Pashtun, Sindhi, Muhajir, Saraiki, Baloch, Hindko, Kashmiri) is a wine/berry set related to but distinct from Indian purple; Tamil and North Indian shades are unchanged, and Bengali, Sinhalese and Nepali have their own related colours. East and Southeast Asian groups sit inside Other Asian olive; Turkic, Iranian/Persian, Arab (Levantine, Gulf, Egyptian), Hispanic, African and Indigenous families also have sub-shades. Maghrebi stays Mediterranean terracotta. Jewish stays blue, split into White Jewish and Non-White Jewish. Inside European cities a generic White or Other EU group takes the European family base; outside Europe, White stays navy. In Denmark and Germany the native majority is drawn in the national flag colour (Danish red, German red) so it never blends into the other groups.</p>
       <ul class="colour-key" id="colourKey"></ul>
     </div>
     <footer>
@@ -287,7 +288,14 @@
           if (g.parentId) return;
           const li = document.createElement('li');
           li.appendChild(rowFor(g, false));
-          (children[g.id] || []).forEach((c) => li.appendChild(rowFor(c, true)));
+          (children[g.id] || []).forEach((c) => {
+            li.appendChild(rowFor(c, true));
+            (children[c.id] || []).forEach((gc) => {
+            const r = rowFor(gc, true);
+            r.className = 'row child grandchild';
+            li.appendChild(r);
+          });
+          });
           ul.appendChild(li);
         });
       })

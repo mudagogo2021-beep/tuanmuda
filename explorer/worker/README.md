@@ -41,6 +41,16 @@ Group colours are forced to the canonical palette in `explorer/ethnic-palette.js
 
 Until the Worker is deployed, a city generated in the browser (the visitor's own Gemini key, or the Worker once it is on) is also saved in `localStorage` under `tm_saved_cities`. Those cities reload instantly on this device, appear in the Saved cities chips marked “saved on this device”, and are listed on the city index with a “Send to public index” download. The 365-day refresh still applies.
 
+### Europe as one steel-slate family, Jewish split, flag colours (v5 palette)
+
+- Europeans are split by linguistic family the way India is split (parent family colour + a sub-shade per language/nationality): Germanic, Nordic, Romance, Slavic (West / East / South), Baltic, Finno-Ugric, Celtic, Greek (Hellenic), Albanian. Turkish/Turkic and Kurdish are their own colours outside the European families. Generic `White / European` blue is now only used for undivided or mixed-European groups (e.g. "White (British, Irish & European)").
+- Greek moved from Mediterranean to Hellenic, Sicilian / Southern Italian moved to Romance > Italian. Mediterranean now means Maghreb / North African and Maltese.
+- Jewish has two sub-shades: White Jewish (Ashkenazi) and Non-White Jewish (Mizrahi, Sephardi of color, Ethiopian Jewish...). Plain "Jewish" keeps the parent colour.
+- `nativeMajority` in `ethnic-palette.json` is a scoped nation-state rule: in Denmark and Germany the largest group, if it is the native group, takes the national flag colour (Danish red `#C8102E`, German red `#DD0000`). If that colour is within deltaE 14 of another group in the same city it falls back to the next `altColors` entry. Other cities are untouched.
+- `europeScope` in `ethnic-palette.json`: inside a European city (matched on the city name / region label; US-state and Canadian-province names are excluded) a generic White group and any EU / Western expat group take the European family base (steel-slate `#273B63`), so all White Europeans in Europe share one steel-slate family. Outside Europe `White` stays navy `#0C4A6E`.
+- After editing `ethnic-palette.json` run `python3 explorer/tools/sync_palette.py` to re-embed it in `index.html` and `worker/src/city-schema.js` (`--check` verifies they match).
+- Tests: `node explorer/tools/test_ethnic_palette.mjs`.
+
 ## Page search order
 
 built-in city → this backend → (backend unreachable) the visitor's own Gemini key, if they saved one.

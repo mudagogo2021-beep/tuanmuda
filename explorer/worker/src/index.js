@@ -54,6 +54,38 @@ export async function generate(env, q) {
   throw lastErr;
 }
 
+
+async function resolveKey(env, key, maxHops = 4) {
+  const seen = new Set();
+  let k = key;
+  for (let i = 0; i < maxHops && k && !seen.has(k); i++) {
+    seen.add(k);
+    const rec = await env.CITIES.get(`city:${k}`, "json");
+    if (!rec) return k;
+    if (rec.aliasOf && rec.aliasOf !== k) { k = rec.aliasOf; continue; }
+    return k;
+  }
+  return key;
+}
+
+async function resolveCity(env, key) {
+  const seen = new Set();
+  let k = key;
+  let aliasOf = null;
+  for (let i = 0; i < 4 && k && !seen.has(k); i++) {
+    seen.add(k);
+    const rec = await env.CITIES.get(`city:${k}`, "json");
+    if (!rec) return { rec: null, aliasOf };
+    if (rec.aliasOf && rec.aliasOf !== k) {
+      aliasOf = rec.aliasOf;
+      k = rec.aliasOf;
+      continue;
+    }
+    return { rec, aliasOf };
+  }
+  return { rec: null, aliasOf };
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(env) });
@@ -62,7 +94,9 @@ export default {
 
     if (url.pathname === "/cities") {
       const idx = JSON.parse((await env.CITIES.get("index")) || "{}");
-      const cities = Object.entries(idx).map(([key, v]) => ({ key, ...v }))
+      const cities = Object.entries(idx)
+        .filter(([, v]) => !v || !v.aliasOf)
+        .map(([key, v]) => ({ key, ...v }))
         .sort((a, b) => a.cityName.localeCompare(b.cityName));
       return json(env, { cities }, 200, { "Cache-Control": "public, max-age=300" });
     }
@@ -72,15 +106,17 @@ export default {
     if (!key) return json(env, { error: "missing q" }, 400);
 
     if (url.pathname === "/history") {
-      const meta = JSON.parse((await env.CITIES.get(`meta:${key}`)) || '{"versions":[]}');
+      const resolvedKey = await resolveKey(env, key);
+      const meta = JSON.parse((await env.CITIES.get(`meta:${resolvedKey || key}`)) || '{"versions":[]}');
       return json(env, meta);
     }
     if (url.pathname !== "/city") return json(env, { error: "not found" }, 404);
 
     const maxAge = Number(env.MAX_AGE_DAYS || 365) * DAY;
-    const cur = await env.CITIES.get(`city:${key}`, "json");
+    const { rec: cur, aliasOf } = await resolveCity(env, key);
     if (cur && Date.now() - Date.parse(cur.generatedAt) < maxAge) {
-      return json(env, { ...cur, cached: true });
+      const extra = aliasOf ? { aliasOf, query: q } : { cached: true };
+      return json(env, { ...cur, cached: true, ...extra });
     }
     if (!env.GEMINI_API_KEY) return cur ? json(env, { ...cur, cached: true, stale: true }) : json(env, { error: "generator not configured" }, 503);
     const ip = req.headers.get("CF-Connecting-IP") || "anon";
