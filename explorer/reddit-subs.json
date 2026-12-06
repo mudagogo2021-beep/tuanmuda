@@ -1,0 +1,152 @@
+{
+  "updated": "2026-12-06",
+  "timezone": "America/New_York",
+  "method": "Reddit's about.json and about/rules.json returned HTTP 403 from this box (and from curl with a browser user-agent, and from old.reddit.com). Subscriber counts and rules were read from public Reddit HTML/about pages, official wikis, and third-party stats sites on 6 Dec 2026. Rounded counts are marked approximate.",
+  "subs": {
+    "KualaLumpur": {
+      "name": "KualaLumpur",
+      "subscribers": 43000,
+      "subscribersApproximate": true,
+      "subscribersSource": "reddit.com/r/KualaLumpur sidebar showed 43K members (also seen as 44K on the same day), checked 6 Dec 2026",
+      "requiresOC": false,
+      "requiresCitedData": false,
+      "prefersImage": true,
+      "selfPromoWarning": true,
+      "keyRule": "Stay on topic (Kuala Lumpur / Greater KL). No self-promotion or commercial posts.",
+      "rulesUrl": "https://www.reddit.com/r/KualaLumpur/about/"
+    },
+    "penang": {
+      "name": "penang",
+      "subscribers": 69241,
+      "subscribersApproximate": false,
+      "subscribersSource": "Official subreddit about page (subscribers: 69241), checked 6 Dec 2026 via a public web index of https://www.reddit.com/r/penang/about",
+      "requiresOC": false,
+      "requiresCitedData": false,
+      "prefersImage": true,
+      "keyRule": "Posts must be about Penang. Off-topic posts belong in r/penangites.",
+      "rulesUrl": "https://www.reddit.com/r/penang/about/rules"
+    },
+    "malaysia": {
+      "name": "malaysia",
+      "subscribers": 1351061,
+      "subscribersApproximate": false,
+      "subscribersSource": "FreeSubStats listed 1,351,061 members (RedPulse had 1,319,124 as of 26 Sep 2026). Rules from reddit.com/r/malaysia/about and the r/malaysia wiki, checked 6 Dec 2026",
+      "requiresOC": false,
+      "requiresCitedData": false,
+      "prefersImage": true,
+      "aiMondayOnly": true,
+      "keyRule": "English or Malay. Follow the title format on the submit page. Low-effort and AI-generated posts are only allowed on Mondays or Malaysian public holidays. Avoid looking like self-promotion.",
+      "rulesUrl": "https://www.reddit.com/r/malaysia/wiki/rules"
+    },
+    "nyc": {
+      "name": "nyc",
+      "subscribers": 961000,
+      "subscribersApproximate": true,
+      "subscribersSource": "i.reddit.com/r/nyc/ sidebar showed 961K members, checked 6 Dec 2026. Rules from reddit.com/r/nyc/about and the r/nyc wiki",
+      "requiresOC": false,
+      "requiresCitedData": true,
+      "prefersImage": true,
+      "keyRule": "Must be about NYC. No uncited infographics. Questions go in r/AskNYC. No spam or social-media promo links; don't use shortened or mobile-only links.",
+      "rulesUrl": "https://www.reddit.com/r/nyc/about/"
+    },
+    "newyorkcity": {
+      "name": "newyorkcity",
+      "subscribers": 303000,
+      "subscribersApproximate": true,
+      "subscribersSource": "reddit.com/r/newyorkcity/about sidebar showed 303K members, checked 6 Dec 2026",
+      "requiresOC": false,
+      "requiresCitedData": false,
+      "prefersImage": true,
+      "selfPromoWarning": true,
+      "accountAgeHours": 24,
+      "keyRule": "Posts must be related to New York City (all five boroughs). No blatant self-promotion. Accounts must be older than 24 hours to post.",
+      "rulesUrl": "https://www.reddit.com/r/newyorkcity/about/"
+    },
+    "dataisbeautiful": {
+      "name": "dataisbeautiful",
+      "subscribers": 21800000,
+      "subscribersApproximate": true,
+      "subscribersSource": "Reddifier listed 21,792,401 members; the old.reddit sidebar showed 22M on 6 Dec 2026. Rules from the official r/dataisbeautiful wiki (rule 3 / index)",
+      "requiresOC": true,
+      "requiresCitedData": true,
+      "prefersImage": true,
+      "keyRule": "Put [OC] in the title if you made the chart. The first comment must name the data sources and the tools. Titles must describe the data plainly — no clickbait.",
+      "rulesUrl": "https://www.reddit.com/r/dataisbeautiful/wiki/index"
+    }
+  },
+  "cities": {
+    "klang-valley-malaysia": {
+      "titleHook": "Where household income and wealth flow in Klang Valley, Malaysia (1980–2024)",
+      "suggestions": [
+        {
+          "sub": "KualaLumpur",
+          "reason": "The city's own sub — readers here already care about Greater KL, and a Klang Valley chart is on-topic."
+        },
+        {
+          "sub": "malaysia",
+          "reason": "The national sub has the largest Malaysian audience, and this is a Malaysia-wide conversation about income and wealth."
+        },
+        {
+          "sub": "dataisbeautiful",
+          "reason": "The largest data-visualisation audience, but it expects cited sources and a tools comment. Group shares in this chart are modelled estimates."
+        }
+      ],
+      "aliases": [
+        "klang-valley-my",
+        "klang-valley"
+      ]
+    },
+    "new-york-city-ny": {
+      "titleHook": "Where New York City household income and wealth flow, by background (1980–2024)",
+      "suggestions": [
+        {
+          "sub": "nyc",
+          "reason": "The main NYC sub has the largest local audience. Cite sources: uncited infographics are not allowed."
+        },
+        {
+          "sub": "newyorkcity",
+          "reason": "A second, active NYC community that takes city-related posts; keep the post about the city, not a promo."
+        },
+        {
+          "sub": "dataisbeautiful",
+          "reason": "The largest data-visualisation audience, but it expects cited sources and a tools comment. Group shares in this chart are modelled estimates."
+        }
+      ],
+      "aliases": [
+        "nyc-ny",
+        "new-york-city",
+        "nyc"
+      ]
+    },
+    "penang-malaysia": {
+      "titleHook": "Where household income and wealth flow in Penang, Malaysia (1980–2024)",
+      "suggestions": [
+        {
+          "sub": "penang",
+          "reason": "The city's own sub — a Penang chart is on-topic here, and the audience is local."
+        },
+        {
+          "sub": "malaysia",
+          "reason": "The national sub reaches far more people, and Penang income and wealth is a Malaysia story."
+        },
+        {
+          "sub": "dataisbeautiful",
+          "reason": "The largest data-visualisation audience, but this city's figures were generated by AI and are modelled, not published statistics."
+        }
+      ],
+      "aliases": [
+        "penang"
+      ]
+    }
+  },
+  "topicSubs": [
+    "dataisbeautiful"
+  ],
+  "countrySubs": {
+    "malaysia": "malaysia",
+    "singapore": "singapore",
+    "united states": "nyc",
+    "usa": "nyc",
+    "us": "nyc"
+  }
+}

@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Universal City Demographics &amp; Wealth Sankey Explorer — Tuan Muda" />
+  <meta property="og:description" content="Who lives in a city, by background and birthplace, and how that population's income and wealth flow into assets and districts. Group shares are modelled estimates, not published figures." />
+  <meta property="og:image" content="https://mudagogo2021-beep.github.io/tuanmuda/explorer/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mudagogo2021-beep.github.io/tuanmuda/explorer/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mudagogo2021-beep.github.io/tuanmuda/explorer/og-image.png" />
   <title>Universal City Demographics & Wealth Sankey Explorer</title>
   <style>
     :root {
@@ -107,6 +116,18 @@
     [hidden] { display: none !important; } /* TM-ADD */
     #generatedNote { flex-basis: 100%; font-size: 12px; font-weight: 600; color: #0369a1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     #generatedNote .due-note { color: #9a3412; }
+    .reddit-list { display: flex; flex-direction: column; gap: 12px; }
+    .reddit-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: #fff; }
+    .reddit-card.best { border-color: #7dd3fc; background: #f0f9ff; }
+    .reddit-card.warn { border-color: #fdba74; }
+    .reddit-rank { font: 700 11px/1 system-ui,sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-subtle); margin-bottom: 4px; }
+    .reddit-card h4 { margin: 0 0 4px; font-size: 15px; }
+    .reddit-card p { margin: 0 0 6px; font-size: 13px; color: var(--ink-muted); }
+    .reddit-rule { font-size: 12.5px; color: var(--ink); margin: 0 0 8px; }
+    .reddit-warn { font-size: 12.5px; color: #9a3412; margin: 0 0 8px; font-weight: 600; }
+    .reddit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reddit-meta { font-size: 11.5px; color: var(--ink-subtle); margin: 0 0 8px; }
+    .reddit-foot { font-size: 12px; color: var(--ink-subtle); margin-top: 8px; }
     .preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -600,6 +621,7 @@
         <button type="button" id="btnPillarLabels" class="toggle-btn on">Pillar Labels: ON</button>
         <button type="button" id="btnRegionMode" class="toggle-btn on">District Mix: Wealth</button>
         <a class="action-btn" id="btnCityIndex" href="cities/">City index</a>
+        <button type="button" id="btnPostReddit" class="action-btn">Post to Reddit</button>
         <button type="button" id="btnAuditModal" class="action-btn">Data & Math</button>
         <button type="button" id="btnApiKeyModal" class="action-btn">API Key</button>
         <button type="button" id="btnResetFocus" class="action-btn">Reset Focus</button>
@@ -694,6 +716,21 @@
 
   <!-- Floating Tooltip & Status Toast -->
   <div id="tooltip"></div>
+  <!-- TM-ADD: Post to Reddit (never posts itself; only opens Reddit's submit page) -->
+  <div id="redditModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Post to a subreddit">
+    <div class="modal-box" style="max-width:720px">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Post to a subreddit</div>
+          <div class="modal-sub">This does not post anything. It only opens Reddit's own submit page, with a title and link filled in, for you to review and press Post.</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCloseRedditModal" class="action-btn">Close</button>
+        </div>
+      </div>
+      <div class="modal-body light" id="redditModalBody"></div>
+    </div>
+  </div>
   <div id="toast"></div>
 
   <script>
@@ -1392,7 +1429,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         const overlay = document.getElementById('loadingOverlay');
         const btn = document.getElementById('btnGenerateCity');
         const remember = (ds) => {
-          const slug = ds.slug || normCityKey(ds.cityName || query);
+          const slug = (entry && entry.slug) || normCityKey(ds.cityName || query) || ds.slug;
           ds.slug = slug;
           CITY_CACHE[cleanKey] = ds;
           CITY_CACHE[slug] = ds;
@@ -1414,6 +1451,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         const stopWait = () => { overlay.classList.remove('active'); btn.disabled = false; };
 
         const entry = await findSavedEntry(query);
+        // Prefer the public index slug over a short built-in slug (e.g. klang-valley-my).
         const bKey = builtinKeyFor(query) || (entry && entry.status === 'built-in' ? builtinKeyFor(entry.cityName) : null);
 
         // 1. Built-in cities
@@ -1811,6 +1849,213 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
       // =========================================================================
       // TOOLBAR & SEARCH WIRING
       // =========================================================================
+
+      // =========================================================================
+      // TM-ADD: POST TO REDDIT (opens Reddit's submit page only; never posts)
+      // =========================================================================
+      let REDDIT_SUBS = null;
+      async function loadRedditSubs() {
+        if (REDDIT_SUBS) return REDDIT_SUBS;
+        try {
+          const r = await fetch(new URL('reddit-subs.json', document.baseURI));
+          REDDIT_SUBS = r.ok ? await r.json() : { subs: {}, cities: {} };
+        } catch (_) {
+          REDDIT_SUBS = { subs: {}, cities: {} };
+        }
+        return REDDIT_SUBS;
+      }
+      function explorerCityUrl(ds) {
+        const slug = (ds && ds.slug) || normCityKey((ds && ds.cityName) || '');
+        return 'https://mudagogo2021-beep.github.io/tuanmuda/explorer/?city=' + encodeURIComponent(slug);
+      }
+      function formatSubscribers(n, approx) {
+        if (n == null) return '';
+        const x = Number(n);
+        const s = x >= 1e6 ? (Math.round(x / 1e5) / 10) + 'M' : x >= 1000 ? Math.round(x / 1000) + 'K' : String(x);
+        return (approx ? 'about ' : '') + s + ' members';
+      }
+      function isModelledCity(ds) {
+        return !ds || ds.status === 'AI-modelled' || ds.status !== 'built-in';
+      }
+      function isAiGeneratedCity(ds) {
+        return !!(ds && ds.status === 'AI-modelled');
+      }
+      function redditTitle(hook, subMeta) {
+        let t = hook || '';
+        if (subMeta && subMeta.requiresOC && !/\[OC\]/i.test(t)) t = t.replace(/\s+$/, '') + ' [OC]';
+        return t.slice(0, 300);
+      }
+      function redditSubmitUrl(sub, title, url) {
+        const u = new URL('https://www.reddit.com/r/' + encodeURIComponent(sub) + '/submit');
+        u.searchParams.set('title', title);
+        u.searchParams.set('url', url);
+        return u.toString();
+      }
+      function sourcesComment(ds) {
+        const url = explorerCityUrl(ds);
+        const src = (ds && ds.sourceLine) ? ds.sourceLine.replace(/\s+/g, ' ').trim() : '';
+        const ai = isAiGeneratedCity(ds);
+        const lines = [];
+        lines.push('This chart is from the Universal City Demographics & Wealth Sankey Explorer by Tuan Muda (@youngsirmuda).');
+        lines.push('');
+        if (ai) {
+          lines.push('Data note: this city\'s group population, income and wealth shares were generated by AI. They are modelled estimates, not published census or survey figures, and should not be cited as official statistics.');
+        } else {
+          lines.push('Data note: group population, income and wealth shares are modelled estimates, not published figures. The chart footer names the tables used as context, but the shares are not copied from them.');
+        }
+        if (src) { lines.push(''); lines.push(src); }
+        lines.push('');
+        lines.push('Tool: ' + url);
+        lines.push('@youngsirmuda');
+        return lines.join('\n');
+      }
+      function guessRedditSuggestions(ds, catalog) {
+        const name = (ds && ds.cityName) || '';
+        const slug = (ds && ds.slug) || normCityKey(name);
+        const lower = name.toLowerCase();
+        const out = [];
+        const seen = new Set();
+        const add = (sub, reason, unverified) => {
+          const key = String(sub || '').replace(/^r\//i, '');
+          if (!key || seen.has(key.toLowerCase())) return;
+          seen.add(key.toLowerCase());
+          out.push({ sub: key, reason: reason, unverified: !!unverified });
+        };
+        if (/malaysia/.test(lower) && catalog.subs && catalog.subs.malaysia) {
+          add('malaysia', 'The national sub for Malaysia, suggested from the city name.');
+        }
+        const token = slug.split('-').filter((w) => w && !['the','and','of','city','metro','greater'].includes(w))[0];
+        if (token && token.length >= 4) {
+          add(token, 'Guessed from the city name — unverified sub, check it exists.', true);
+        }
+        add('dataisbeautiful', 'A large data-visualisation community. It requires cited sources and an [OC] title if you made the chart.');
+        return out.slice(0, 4);
+      }
+
+      function findCatalogCity(ds, catalog) {
+        const cities = (catalog && catalog.cities) || {};
+        const keys = [(ds && ds.slug) || '', normCityKey((ds && ds.cityName) || '')].filter(Boolean);
+        for (const k of keys) {
+          if (cities[k]) return cities[k];
+        }
+        for (const rec of Object.values(cities)) {
+          const aliases = rec.aliases || [];
+          if (keys.some((k) => aliases.indexOf(k) !== -1 || rec.slug === k)) return rec;
+        }
+        return null;
+      }
+      function rankRedditSuggestions(ds, catalog) {
+        const curated = findCatalogCity(ds, catalog);
+        let list;
+        if (curated && curated.suggestions && curated.suggestions.length) {
+          list = curated.suggestions.map((s) => Object.assign({ unverified: false }, s));
+        } else {
+          list = guessRedditSuggestions(ds, catalog);
+        }
+        const ai = isAiGeneratedCity(ds);
+        const decorated = list.map((item, i) => {
+          const meta = (catalog.subs && catalog.subs[item.sub]) || (catalog.subs && catalog.subs[item.sub.toLowerCase()]) || {};
+          const name = meta.name || item.sub;
+          let score = (list.length - i) * 10;
+          if (item.unverified) score -= 20;
+          if (ai && meta.requiresCitedData) score -= 15;
+          return Object.assign({}, item, { meta: meta, name: name, score: score });
+        });
+        decorated.sort((a, b) => b.score - a.score);
+        return { hook: (curated && curated.titleHook) || ('Where household income and wealth flow in ' + ((ds && ds.cityName) || 'this city')), list: decorated.slice(0, 4), curated: !!curated };
+      }
+      async function openRedditPanel() {
+        const ds = state.data;
+        if (!ds) { showToast('Load a city first'); return; }
+        const catalog = await loadRedditSubs();
+        const ranked = rankRedditSuggestions(ds, catalog);
+        const url = explorerCityUrl(ds);
+        const body = document.getElementById('redditModalBody');
+        body.replaceChildren();
+        const intro = document.createElement('p');
+        intro.className = 'reddit-foot';
+        intro.textContent = 'Suggestions for ' + ds.cityName + ', best first. Ranked by how well the community fits this chart, then by reach. You still have to press Post on Reddit yourself.';
+        body.appendChild(intro);
+        const list = document.createElement('div');
+        list.className = 'reddit-list';
+        ranked.list.forEach((item, idx) => {
+          const meta = item.meta || {};
+          const title = redditTitle(ranked.hook, meta);
+          const submit = item.unverified ? ('https://www.reddit.com/r/' + encodeURIComponent(item.name) + '/') : redditSubmitUrl(item.name, title, url);
+          const card = document.createElement('article');
+          const warnCited = !!(meta.requiresCitedData && (isAiGeneratedCity(ds) || true));
+          card.className = 'reddit-card' + (idx === 0 ? ' best' : '') + (warnCited || item.unverified ? ' warn' : '');
+          const rank = document.createElement('div');
+          rank.className = 'reddit-rank';
+          rank.textContent = (idx === 0 ? 'Best fit  ·  ' : '') + 'Suggestion ' + (idx + 1);
+          card.appendChild(rank);
+          const h = document.createElement('h4');
+          h.textContent = 'r/' + item.name;
+          card.appendChild(h);
+          const members = formatSubscribers(meta.subscribers, meta.subscribersApproximate);
+          if (members || item.unverified) {
+            const m = document.createElement('p');
+            m.className = 'reddit-meta';
+            m.textContent = item.unverified ? 'Unverified sub, check it exists' : (members + (meta.subscribersSource ? ' · count checked 6 Dec 2026' : ''));
+            card.appendChild(m);
+          }
+          const reason = document.createElement('p');
+          reason.textContent = item.reason;
+          card.appendChild(reason);
+          const rule = document.createElement('p');
+          rule.className = 'reddit-rule';
+          rule.textContent = 'Key rule: ' + (meta.keyRule || (item.unverified ? 'Confirm the subreddit exists and read its rules before posting.' : 'Read the subreddit rules before posting.'));
+          card.appendChild(rule);
+          if (warnCited) {
+            const w = document.createElement('p');
+            w.className = 'reddit-warn';
+            w.textContent = isAiGeneratedCity(ds)
+              ? 'Warning: this community expects cited, real data. This city was generated by AI; group shares are modelled estimates, not published figures.'
+              : 'Warning: this community expects cited sources. Group shares in this chart are modelled estimates, not published figures.';
+            card.appendChild(w);
+          }
+          const actions = document.createElement('div');
+          actions.className = 'reddit-actions';
+          const openBtn = document.createElement('a');
+          openBtn.className = 'action-btn primary';
+          openBtn.href = submit;
+          openBtn.target = '_blank';
+          openBtn.rel = 'noopener';
+          openBtn.textContent = item.unverified ? 'Open r/' + item.name : 'Open Reddit post page';
+          actions.appendChild(openBtn);
+          if (meta.prefersImage !== false) {
+            const png = document.createElement('button');
+            png.type = 'button';
+            png.className = 'action-btn';
+            png.textContent = 'Download PNG';
+            png.addEventListener('click', () => exportPng());
+            actions.appendChild(png);
+          }
+          const copy = document.createElement('button');
+          copy.type = 'button';
+          copy.className = 'action-btn';
+          copy.textContent = 'Copy sources comment';
+          copy.addEventListener('click', async () => {
+            const text = sourcesComment(ds);
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast('Sources comment copied');
+            } catch (_) {
+              showToast('Could not copy — select and copy the comment yourself');
+            }
+          });
+          actions.appendChild(copy);
+          card.appendChild(actions);
+          list.appendChild(card);
+        });
+        body.appendChild(list);
+        const foot = document.createElement('p');
+        foot.className = 'reddit-foot';
+        foot.textContent = 'Member counts were checked on 6 Dec 2026. Reddit blocked automated about.json requests from our server, so counts come from public Reddit pages and stats sites (sources are in reddit-subs.json). This tool never submits the post.';
+        body.appendChild(foot);
+        document.getElementById('redditModal').classList.add('open');
+      }
+
       function initUI() {
         document.getElementById('citySearchForm').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -1895,6 +2140,13 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
         document.getElementById('btnExportSvg').addEventListener('click', exportSvg);
         document.getElementById('btnExportPng').addEventListener('click', exportPng);
+        // TM-ADD
+        const btnPostReddit = document.getElementById('btnPostReddit');
+        if (btnPostReddit) btnPostReddit.addEventListener('click', () => openRedditPanel());
+        const btnCloseRedditModal = document.getElementById('btnCloseRedditModal');
+        if (btnCloseRedditModal) btnCloseRedditModal.addEventListener('click', () => document.getElementById('redditModal').classList.remove('open'));
+        const redditModal = document.getElementById('redditModal');
+        if (redditModal) redditModal.addEventListener('click', (e) => { if (e.target.id === 'redditModal') e.target.classList.remove('open'); });
 
         document.getElementById('btnCloseExportModal').addEventListener('click', () => {
           document.getElementById('exportModal').classList.remove('open');

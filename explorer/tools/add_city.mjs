@@ -81,3 +81,7 @@ index.updated = generatedAt;
 writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
 const groups = (city.groups || []).length;
 console.log(`Wrote cities/${slug}.json (${groups} groups, v${rec.version}). Refresh after ${rec.refreshAfter.slice(0, 10)}.`);
+
+// Optional: render a preview PNG into explorer/cities/img/<slug>.png after adding a city.
+// Run separately if this file is generated on a machine with Playwright:
+//   python3 explorer/tools/render_city_png.py <slug>
