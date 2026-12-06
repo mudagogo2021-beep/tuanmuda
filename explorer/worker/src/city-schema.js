@@ -186,8 +186,8 @@ export const PILLARS = [
     {
       "id": "white",
       "label": "White / European",
-      "color": "#A16207",
-      "description": "Ochre. White, European, Caucasian, and Non-Jewish White.",
+      "color": "#0C4A6E",
+      "description": "Dark sky blue. White, European, Caucasian, and Non-Jewish White.",
       "aliases": [
         "White",
         "European",
@@ -287,8 +287,8 @@ export const PILLARS = [
     {
       "id": "arab",
       "label": "Arab / Middle Eastern",
-      "color": "#0C4A6E",
-      "description": "Dark sky blue. Arab, Middle Eastern, MENA and Persian / Iranian.",
+      "color": "#A16207",
+      "description": "Ochre. Arab, Middle Eastern, MENA and Persian / Iranian.",
       "aliases": [
         "Arab",
         "Middle Eastern",
@@ -653,7 +653,7 @@ export function buildPayload(cityQuery) {
 Generate a realistic, closed-system parametric demographic & wealth dataset for the requested city/metro area, following the exact methodology of our NYC/Bay Area/Klang Valley Sankey charts:
 - Identify 5 to 7 mutually exclusive majority/minority racial or ethnic groups relevant to that specific city (for US cities, use ACS 2024 categories such as White, Hispanic, Black, Asian [or Chinese/Indian/Other Asian if large], Multiracial/Other; for international metros, use that country's official census ethnic/nationality groups).
 - Order groups with the largest or economically dominant groups near the top.
-- Assign each group's color from the Tuan Muda canonical ethnic palette, not a new hex: Chinese #B0182F, Malay #047857, Indian/South Asian #7C3AED, Pakistani/Bangladeshi (only if split from Indian) #5B21B6, non-Malay Bumiputera/Orang Asli/Dayak/Kadazan #312E81, White/European #A16207, Black/African #1C1917, Hispanic/Latino #EA580C, Jewish #0369A1, Arab/Middle Eastern #0C4A6E, Other Asian (Korean, Japanese, Filipino, Vietnamese, etc.) #365314, Indigenous American/Native #9A3412, Pacific Islander #0F766E, Mixed/Multiracial #78716C, Eurasian #A21CAF, Foreigners/Expats/Non-citizens #2563EB, Others #6B7280. The sanitizer will override any other colour to this palette.
+- Assign each group's color from the Tuan Muda canonical ethnic palette, not a new hex: Chinese #B0182F, Malay #047857, Indian/South Asian #7C3AED, Pakistani/Bangladeshi (only if split from Indian) #5B21B6, non-Malay Bumiputera/Orang Asli/Dayak/Kadazan #312E81, White/European #0C4A6E, Black/African #1C1917, Hispanic/Latino #EA580C, Jewish #0369A1, Arab/Middle Eastern #A16207, Other Asian (Korean, Japanese, Filipino, Vietnamese, etc.) #365314, Indigenous American/Native #9A3412, Pacific Islander #0F766E, Mixed/Multiracial #78716C, Eurasian #A21CAF, Foreigners/Expats/Non-citizens #2563EB, Others #6B7280. The sanitizer will override any other colour to this palette.
 - Anchor 1980 Population vs. 2024 Population (in millions), Aggregate Annual Income (in billions of local currency, or USD '$' for US cities), and Modeled Net Wealth (in trillions, scaled by Federal Reserve DFA / national wealth-to-income multipliers).
 - For every group, model realistic birthplace shares (local state/metro born vs. domestic out-of-state migrant vs. foreign born) across Population, Income, and Net Wealth, AND birthplace-specific asset pillar mixes (local-born higher Real estate & Pensions; domestic transplants higher Equities).
 - Choose 5 real, recognizable sub-regions (boroughs, counties, districts, or city quadrants) for that metro area, and distribute each group's wealth across those 5 sub-regions.

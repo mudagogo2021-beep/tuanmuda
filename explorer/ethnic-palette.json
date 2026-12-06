@@ -172,8 +172,8 @@
     {
       "id": "white",
       "label": "White / European",
-      "color": "#A16207",
-      "description": "Ochre. White, European, Caucasian, and Non-Jewish White.",
+      "color": "#0C4A6E",
+      "description": "Dark sky blue. White, European, Caucasian, and Non-Jewish White.",
       "aliases": [
         "White",
         "European",
@@ -273,8 +273,8 @@
     {
       "id": "arab",
       "label": "Arab / Middle Eastern",
-      "color": "#0C4A6E",
-      "description": "Dark sky blue. Arab, Middle Eastern, MENA and Persian / Iranian.",
+      "color": "#A16207",
+      "description": "Ochre. Arab, Middle Eastern, MENA and Persian / Iranian.",
       "aliases": [
         "Arab",
         "Middle Eastern",
