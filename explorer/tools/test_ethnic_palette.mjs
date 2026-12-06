@@ -1,4 +1,4 @@
-import { applyEthnicPalette, resolveEthnicColor, ETHNIC_PALETTE } from '../worker/src/city-schema.js';
+import { applyEthnicPalette, resolveEthnicColor, resolveEthnicEntry, ETHNIC_PALETTE } from '../worker/src/city-schema.js';
 
 const expect = (group, id) => {
   const color = resolveEthnicColor(group);
@@ -98,7 +98,44 @@ const cases = [
   [{ name: 'Italian' }, 'white'],
 ];
 
+
+const table = [
+  [{ name: 'White (Non-Hispanic)' }, 'white'],
+  [{ name: 'Non-Hispanic White' }, 'white'],
+  [{ id: 'white', name: 'White (Non-Hispanic)' }, 'white'],
+  [{ name: 'Hispanic or Latino (any race)' }, 'hispanic'],
+  [{ name: 'Asian / Pacific Islander' }, 'other_asian'],
+  [{ id: 'asian', name: 'Asian / Pacific Islander' }, 'other_asian'],
+  [{ name: 'Native Hawaiian & Pacific Islander' }, 'pacific_islander'],
+  [{ name: 'Black / African American' }, 'black'],
+  [{ id: 'black', name: 'African American' }, 'african_american'],
+  [{ name: 'Non-Malay Bumiputera' }, 'other_bumiputera'],
+  [{ name: 'Other Bumiputera' }, 'other_bumiputera'],
+  [{ name: 'Malay' }, 'malay'],
+  [{ name: 'Chinese' }, 'chinese'],
+  [{ name: 'Indian' }, 'indian'],
+  [{ name: 'Tamil' }, 'tamil'],
+  [{ name: 'White Jewish' }, 'jewish'],
+  [{ name: 'Non-Jewish White' }, 'white'],
+  [{ name: 'Middle Eastern / North African' }, 'arab'],
+  [{ name: 'Arab American' }, 'arab'],
+  [{ name: 'American Indian / Alaska Native' }, 'indigenous_american'],
+  [{ name: 'Two or more races' }, 'mixed'],
+  [{ name: 'Non-Citizen' }, 'foreigner'],
+  [{ id: 'non_citizen', name: 'Non-Citizen' }, 'foreigner'],
+];
+for (const [g, id] of table) cases.push([g, id]);
+
 for (const [g, id] of cases) expect(g, id);
+
+console.log("--- required table ---");
+for (const [g, id] of table) {
+  const entry = resolveEthnicEntry(g);
+  const ok = entry && entry.id === id;
+  const label = [g.id, g.name].filter(Boolean).join(" | ");
+  console.log((ok ? "PASS" : "FAIL"), label, "->", entry && entry.id, entry && entry.color, "(want " + id + ")");
+}
+
 
 // Apply to a fake city and ensure overrides
 const ds = applyEthnicPalette({

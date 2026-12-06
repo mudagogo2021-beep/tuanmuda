@@ -131,6 +131,30 @@
     #generatedNote .device-note { color: #57534e; }
     .preset-chip.device-saved { border-style: dashed; }
     .preset-chip .device-mark { font-weight: 500; opacity: 0.75; font-size: 11px; }
+    .toolbar-quiet { font-size: 11.5px; font-weight: 600; color: var(--ink-subtle); text-decoration: none; padding: 4px 2px; }
+    .toolbar-quiet:hover { text-decoration: underline; color: var(--ink); }
+    .city-index { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .city-index-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .city-index-more { font-size: 11.5px; font-weight: 600; color: var(--ink-subtle); text-decoration: none; }
+    .city-index-more:hover { text-decoration: underline; }
+    .city-bubbles { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+    .city-bubble {
+      appearance: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      gap: 2px; padding: 10px 14px; min-width: 138px; max-width: 230px; text-align: left;
+      background: #fff; border: 1.5px solid var(--border); border-radius: 18px; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(17,24,39,0.05); transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .city-bubble:hover { border-color: var(--border-strong); box-shadow: 0 2px 8px rgba(17,24,39,0.08); }
+    .city-bubble .bubble-name { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .city-bubble .bubble-meta { font-size: 11px; font-weight: 600; color: var(--ink-subtle); line-height: 1.3; }
+    .city-bubble.active { background: #e0f2fe; border-color: #7dd3fc; }
+    .city-bubble.active .bubble-name { color: #0369a1; }
+    .city-bubble.device { border-style: dashed; }
+    .city-bubble .due { color: #9a3412; }
+    @media (max-width: 420px) {
+      .city-bubbles { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 8px; scrollbar-width: thin; }
+      .city-bubble { flex: 0 0 auto; min-width: 148px; max-width: 200px; padding: 9px 12px; }
+    }
     .preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -642,6 +666,13 @@
         />
         <button type="submit" id="btnGenerateCity" class="search-btn">Generate Sankey</button>
       </form>
+      <div class="city-index" id="cityIndex">
+        <div class="city-index-head">
+          <span class="preset-label">Cities</span>
+          <a class="city-index-more" id="linkCityIndex" href="cities/">Full list</a>
+        </div>
+        <div class="city-bubbles" id="cityBubbles"></div>
+      </div>
       <div class="preset-row" id="presetRow">
         <span class="preset-label">Try:</span>
         <button type="button" class="preset-chip active" data-city="Klang Valley, Malaysia">Klang Valley, MY</button>
@@ -650,11 +681,6 @@
         <button type="button" class="preset-chip" data-city="Atlanta, GA">Atlanta</button>
         <button type="button" class="preset-chip" data-city="Houston, TX">Houston</button>
         <button type="button" class="preset-chip" data-city="Seattle, WA">Seattle</button>
-      </div>
-      <div class="preset-row" id="savedRow" hidden style="flex-basis:100%">
-        <span class="preset-label">Saved cities:</span>
-        <span id="savedChips" style="display:contents"></span>
-        <a class="preset-chip" id="linkCityIndex" href="cities/">City index</a>
       </div>
       <div id="generatedNote" hidden></div>
     </div>
@@ -669,7 +695,7 @@
         <button type="button" id="btnBirthplaceLabels" class="toggle-btn on">Birthplace Labels: ON</button>
         <button type="button" id="btnPillarLabels" class="toggle-btn on">Pillar Labels: ON</button>
         <button type="button" id="btnRegionMode" class="toggle-btn on">District Mix: Wealth</button>
-        <a class="action-btn" id="btnCityIndex" href="cities/">City index</a>
+        <a class="toolbar-quiet" id="btnCityIndex" href="cities/">City index</a>
         <button type="button" id="btnPostReddit" class="action-btn">Post to Reddit</button>
         <button type="button" id="btnAuditModal" class="action-btn">Data & Math</button>
         <button type="button" id="btnApiKeyModal" class="action-btn">API Key</button>
@@ -2065,17 +2091,30 @@
           .replace(/\s+/g, ' ')
           .trim();
       }
-      function ethnicBlob(group) {
-        return [group && group.id, group && group.name, group && group.shortName]
-          .filter(Boolean)
-          .map(foldEthnic)
-          .filter(Boolean)
-          .join(' | ');
+      // Only strip negations of ethnic/group words, so "Non-Citizen" stays intact.
+      const ETHNIC_NEGATABLE = 'hispanic|latino|latinx|latina|malay|jewish|white|black|asian|indian|chinese|arab|european|african|bumipute?ra|bumi';
+      function stripNegatedTerms(s) {
+        return String(s || '')
+          .replace(new RegExp('\\b(?:non|not)\\s+(?:' + ETHNIC_NEGATABLE + ')\\b', 'g'), ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+      function ethnicSegments(group) {
+        const raw = [group && group.name, group && group.shortName].filter(Boolean).join(' / ');
+        return String(raw || '')
+          .split(/[\/|&,;]+/)
+          .map((p) => stripNegatedTerms(foldEthnic(p)))
+          .filter(Boolean);
       }
       function paletteEntry(id) {
         return ETHNIC_PALETTE.groups.find((g) => g.id === id) || null;
       }
+      function paletteFamilyId(entry) {
+        if (!entry) return '';
+        return entry.family || entry.parentId || entry.id;
+      }
       function matchesEthnicEntry(entry, blob) {
+        if (!blob) return false;
         if (entry.excludePatterns) {
           for (let i = 0; i < entry.excludePatterns.length; i++) {
             if (new RegExp(entry.excludePatterns[i], 'i').test(blob)) return false;
@@ -2092,16 +2131,43 @@
         }
         return false;
       }
-      function resolveEthnicEntry(group) {
-        const blob = ethnicBlob(group || {});
+      function firstMatchingEntry(blob, pred) {
         const order = ETHNIC_PALETTE.matchOrder || ETHNIC_PALETTE.groups.map((g) => g.id);
         for (let i = 0; i < order.length; i++) {
           const entry = paletteEntry(order[i]);
-          if (entry && matchesEthnicEntry(entry, blob)) return entry;
+          if (entry && (!pred || pred(entry)) && matchesEthnicEntry(entry, blob)) return entry;
         }
-        const idKey = foldEthnic(group && group.id).replace(/ /g, '_');
-        const exact = paletteEntry(idKey) || ETHNIC_PALETTE.groups.find((g) => foldEthnic(g.id).replace(/ /g, '_') === idKey);
-        if (exact) return exact;
+        return null;
+      }
+      function resolveByExactId(group) {
+        const raw = String((group && group.id) || '').trim();
+        if (!raw) return null;
+        if (paletteEntry(raw)) return paletteEntry(raw);
+        const idKey = foldEthnic(raw).replace(/ /g, '_');
+        if (!idKey) return null;
+        return paletteEntry(idKey) || ETHNIC_PALETTE.groups.find((g) => foldEthnic(g.id).replace(/ /g, '_') === idKey) || null;
+      }
+      function resolveEthnicEntry(group) {
+        const exact = resolveByExactId(group || {});
+        const segments = ethnicSegments(group || {});
+        const fromId = stripNegatedTerms(foldEthnic(group && group.id));
+        const text = segments.join(' ') || fromId;
+        const primary = segments[0] || text;
+        const isSubshade = (e) => !!(e && e.parentId);
+        const specificPrimary = primary ? firstMatchingEntry(primary, isSubshade) : null;
+        const anyPrimary = primary ? firstMatchingEntry(primary, null) : null;
+        if (exact) {
+          if (specificPrimary && paletteFamilyId(specificPrimary) === paletteFamilyId(exact)) return specificPrimary;
+          return exact;
+        }
+        if (specificPrimary) return specificPrimary;
+        if (anyPrimary) return anyPrimary;
+        if (text && text !== primary) {
+          const specificFull = firstMatchingEntry(text, isSubshade);
+          if (specificFull) return specificFull;
+          const anyFull = firstMatchingEntry(text, null);
+          if (anyFull) return anyFull;
+        }
         return paletteEntry(ETHNIC_PALETTE.fallbackId || 'others');
       }
       function resolveEthnicColor(group) {
@@ -2435,9 +2501,10 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
         document.getElementById('citySearchInput').value = query;
         const qNorm = normCityKey(query);
-        document.querySelectorAll('.preset-chip').forEach((chip) => {
+        document.querySelectorAll('.preset-chip, .city-bubble').forEach((chip) => {
           const c = (chip.dataset.city || '').toLowerCase();
-          chip.classList.toggle('active', c === cleanKey || normCityKey(chip.dataset.city) === qNorm);
+          const slug = (chip.dataset.slug || '').toLowerCase();
+          chip.classList.toggle('active', c === cleanKey || slug === cleanKey || slug === qNorm || normCityKey(chip.dataset.city) === qNorm);
         });
 
         const overlay = document.getElementById('loadingOverlay');
@@ -2536,7 +2603,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
               saveCityToDevice(ds);
               applyCityData(ds);
               showToast(rec.cached && !refresh ? ('Loaded saved Sankey for ' + ds.cityName) : ('Generated and saved Sankey for ' + ds.cityName));
-              loadSavedCities();
+              loadSavedCities(ds);
               stopWait();
               return;
             }
@@ -2561,7 +2628,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           saveCityToDevice(generated);
           applyCityData(generated);
           showToast('Generated closed-system Sankey for ' + generated.cityName);
-          loadSavedCities();
+          loadSavedCities(generated);
         } catch (err) {
           if (err && err.message === 'API_KEY_REQUIRED') {
             openApiKeyModal();
@@ -2715,62 +2782,165 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         el.hidden = false;
       }
 
-      async function loadSavedCities() {
+      let CITY_INDEX_ITEMS = [];
+      let cityIndexFilterBound = false;
+      function sortCityIndex(list) {
+        return list.slice().sort((a, b) => {
+          const aBuilt = a.status === 'built-in';
+          const bBuilt = b.status === 'built-in';
+          if (aBuilt !== bBuilt) return aBuilt ? 1 : -1;
+          const at = Date.parse(a.generatedAt || '') || 0;
+          const bt = Date.parse(b.generatedAt || '') || 0;
+          if (bt !== at) return bt - at;
+          return String(a.cityName || '').localeCompare(String(b.cityName || ''));
+        });
+      }
+      function bubbleMeta(c) {
+        if (c.status === 'built-in') return 'built-in';
+        const due = c.refreshAfter && Date.now() > Date.parse(c.refreshAfter);
+        const date = c.generatedAt ? fmtCityDate(c.generatedAt) : '';
+        const bits = [];
+        if (date) bits.push(date);
+        if (c.device) bits.push('this device');
+        if (due) bits.push('due for refresh');
+        return bits.join(' · ') || 'AI-modelled';
+      }
+      function highlightCityBubbles() {
+        const input = document.getElementById('citySearchInput');
+        const q = ((input && input.value) || '').trim().toLowerCase();
+        const qNorm = normCityKey(q);
+        document.querySelectorAll('.city-bubble').forEach((chip) => {
+          const c = (chip.dataset.city || '').toLowerCase();
+          const slug = (chip.dataset.slug || '').toLowerCase();
+          chip.classList.toggle('active', !!(q && (c === q || slug === q || slug === qNorm || normCityKey(chip.dataset.city) === qNorm)));
+        });
+      }
+      function applyCityIndexFilter() {
+        const input = document.getElementById('citySearchInput');
+        const q = ((input && input.value) || '').trim().toLowerCase();
+        const exact = CITY_INDEX_ITEMS.some((c) => String(c.cityName || '').toLowerCase() === q || String(c.slug || '').toLowerCase() === q);
+        const needle = exact ? '' : q;
+        document.querySelectorAll('.city-bubble').forEach((b) => {
+          const hay = ((b.dataset.city || '') + ' ' + (b.dataset.slug || '')).toLowerCase();
+          b.hidden = !!(needle && hay.indexOf(needle) === -1);
+        });
+      }
+      function renderCityBubbles() {
+        const wrap = document.getElementById('cityBubbles');
+        if (!wrap) return;
+        wrap.replaceChildren();
+        const list = sortCityIndex(CITY_INDEX_ITEMS);
+        let genRank = 0;
+        list.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'city-bubble' + (c.device ? ' device' : '');
+          b.dataset.city = c.cityName || '';
+          b.dataset.slug = c.slug || '';
+          if (c.status !== 'built-in') {
+            const scale = Math.max(0.92, 1 - genRank * 0.03);
+            genRank += 1;
+            b.style.transform = 'scale(' + scale + ')';
+            b.style.transformOrigin = 'left center';
+          }
+          const name = document.createElement('span');
+          name.className = 'bubble-name';
+          name.textContent = c.cityName || c.slug || 'City';
+          const meta = document.createElement('span');
+          meta.className = 'bubble-meta';
+          const due = c.refreshAfter && Date.now() > Date.parse(c.refreshAfter);
+          if (due) {
+            const dueEl = document.createElement('span');
+            dueEl.className = 'due';
+            dueEl.textContent = bubbleMeta(c);
+            meta.appendChild(dueEl);
+          } else {
+            meta.textContent = bubbleMeta(c);
+          }
+          b.append(name, meta);
+          b.title = (c.cityName || '') + ' · ' + bubbleMeta(c);
+          b.addEventListener('click', () => loadCity(c.cityName || c.slug));
+          wrap.appendChild(b);
+        });
+        highlightCityBubbles();
+        applyCityIndexFilter();
+      }
+      function upsertCityIndex(rec) {
+        if (!rec || !(rec.cityName || rec.slug)) return;
+        const slug = rec.slug || normCityKey(rec.cityName);
+        const next = {
+          slug: slug,
+          cityName: rec.cityName || slug,
+          generatedAt: rec.generatedAt || null,
+          refreshAfter: rec.refreshAfter || (rec.generatedAt ? add365(rec.generatedAt) : null),
+          status: rec.status || (rec.generatedAt ? 'AI-modelled' : 'built-in'),
+          device: !!rec.device || !!rec.savedOnDevice
+        };
+        const i = CITY_INDEX_ITEMS.findIndex((c) => c.slug === slug || normCityKey(c.cityName) === normCityKey(next.cityName));
+        if (i >= 0) {
+          const prev = CITY_INDEX_ITEMS[i];
+          CITY_INDEX_ITEMS[i] = Object.assign({}, prev, next, { device: prev.device || next.device });
+        } else {
+          CITY_INDEX_ITEMS.push(next);
+        }
+        renderCityBubbles();
+      }
+      async function loadSavedCities(extra) {
         const seen = new Map();
+        const put = (c) => {
+          if (!c) return;
+          const slug = c.slug || c.key || normCityKey(c.cityName);
+          if (!slug) return;
+          const rec = Object.assign({}, c, { slug: slug, cityName: c.cityName || slug });
+          const prev = seen.get(slug);
+          if (!prev) { seen.set(slug, rec); return; }
+          if (prev.status === 'built-in') return;
+          if (rec.generatedAt && (!prev.generatedAt || Date.parse(rec.generatedAt) >= Date.parse(prev.generatedAt))) {
+            seen.set(slug, Object.assign({}, prev, rec, { device: !!(prev.device || rec.device) }));
+          } else if (rec.device) {
+            prev.device = true;
+          }
+        };
         try {
           const idx = await loadStaticIndex();
-          (idx.cities || []).forEach((c) => seen.set(c.slug, c));
+          (idx.cities || []).forEach(put);
         } catch (_) {}
         if (CACHE_URL) {
           try {
-            const r = await fetch(CACHE_URL.replace(/\/$/, '') + '/cities');
+            const r = await fetch(CACHE_URL.replace(/\/$/, '') + '/cities', { cache: 'no-store' });
             if (r.ok) {
               const data = await r.json();
-              (data.cities || []).forEach((c) => {
-                const slug = c.slug || normCityKey(c.cityName || c.key);
-                if (!seen.has(slug)) seen.set(slug, Object.assign({ slug: slug, cityName: c.cityName }, c));
-              });
+              (data.cities || []).forEach((c) => put(Object.assign({ slug: c.slug || c.key || normCityKey(c.cityName) }, c)));
             }
           } catch (_) { /* optional */ }
         }
         const deviceMap = readDeviceCities();
         Object.keys(deviceMap).forEach((slug) => {
           const rec = deviceMap[slug];
-          if (!rec || seen.has(slug) || seen.has(rec.slug)) return;
-          seen.set(rec.slug || slug, {
-            slug: rec.slug || slug,
+          if (!rec) return;
+          const key = rec.slug || slug;
+          if (seen.has(key) || seen.has(slug)) {
+            const existing = seen.get(key) || seen.get(slug);
+            if (existing && existing.status !== 'built-in') existing.device = true;
+            return;
+          }
+          put({
+            slug: key,
             cityName: rec.cityName,
             generatedAt: rec.generatedAt,
             refreshAfter: rec.refreshAfter,
-            status: 'device',
+            status: 'AI-modelled',
             device: true
           });
         });
-        const wrap = document.getElementById('savedChips');
-        const row = document.getElementById('savedRow');
-        if (!wrap || !row) return;
-        wrap.textContent = '';
-        const list = [...seen.values()].sort((a, b) => String(a.cityName).localeCompare(String(b.cityName)));
-        list.forEach((c) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'preset-chip' + (c.device ? ' device-saved' : '');
-          b.dataset.city = c.cityName;
-          b.dataset.slug = c.slug || '';
-          b.textContent = c.cityName;
-          if (c.device) {
-            const mark = document.createElement('span');
-            mark.className = 'device-mark';
-            mark.textContent = ' · this device';
-            b.appendChild(mark);
-            b.title = 'Saved on this device' + (c.generatedAt ? (' · Generated ' + String(c.generatedAt).slice(0, 10)) : '');
-          } else {
-            b.title = c.generatedAt ? ('Generated ' + String(c.generatedAt).slice(0, 10)) : (c.status || '');
-          }
-          b.addEventListener('click', () => loadCity(c.cityName));
-          wrap.appendChild(b);
-        });
-        row.hidden = list.length === 0;
+        if (extra) put(extra);
+        CITY_INDEX_ITEMS = [...seen.values()];
+        renderCityBubbles();
+        if (!cityIndexFilterBound) {
+          const input = document.getElementById('citySearchInput');
+          if (input) input.addEventListener('input', applyCityIndexFilter);
+          cityIndexFilterBound = true;
+        }
       }
 
       function applyCityData(ds) {

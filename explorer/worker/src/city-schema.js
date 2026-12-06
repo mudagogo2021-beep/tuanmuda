@@ -851,17 +851,30 @@ export const PILLARS = [
           .replace(/\s+/g, ' ')
           .trim();
       }
-      function ethnicBlob(group) {
-        return [group && group.id, group && group.name, group && group.shortName]
-          .filter(Boolean)
-          .map(foldEthnic)
-          .filter(Boolean)
-          .join(' | ');
+      // Only strip negations of ethnic/group words, so "Non-Citizen" stays intact.
+      const ETHNIC_NEGATABLE = 'hispanic|latino|latinx|latina|malay|jewish|white|black|asian|indian|chinese|arab|european|african|bumipute?ra|bumi';
+      function stripNegatedTerms(s) {
+        return String(s || '')
+          .replace(new RegExp('\\b(?:non|not)\\s+(?:' + ETHNIC_NEGATABLE + ')\\b', 'g'), ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+      function ethnicSegments(group) {
+        const raw = [group && group.name, group && group.shortName].filter(Boolean).join(' / ');
+        return String(raw || '')
+          .split(/[\/|&,;]+/)
+          .map((p) => stripNegatedTerms(foldEthnic(p)))
+          .filter(Boolean);
       }
       function paletteEntry(id) {
         return ETHNIC_PALETTE.groups.find((g) => g.id === id) || null;
       }
+      function paletteFamilyId(entry) {
+        if (!entry) return '';
+        return entry.family || entry.parentId || entry.id;
+      }
       function matchesEthnicEntry(entry, blob) {
+        if (!blob) return false;
         if (entry.excludePatterns) {
           for (let i = 0; i < entry.excludePatterns.length; i++) {
             if (new RegExp(entry.excludePatterns[i], 'i').test(blob)) return false;
@@ -878,16 +891,43 @@ export const PILLARS = [
         }
         return false;
       }
-      function resolveEthnicEntry(group) {
-        const blob = ethnicBlob(group || {});
+      function firstMatchingEntry(blob, pred) {
         const order = ETHNIC_PALETTE.matchOrder || ETHNIC_PALETTE.groups.map((g) => g.id);
         for (let i = 0; i < order.length; i++) {
           const entry = paletteEntry(order[i]);
-          if (entry && matchesEthnicEntry(entry, blob)) return entry;
+          if (entry && (!pred || pred(entry)) && matchesEthnicEntry(entry, blob)) return entry;
         }
-        const idKey = foldEthnic(group && group.id).replace(/ /g, '_');
-        const exact = paletteEntry(idKey) || ETHNIC_PALETTE.groups.find((g) => foldEthnic(g.id).replace(/ /g, '_') === idKey);
-        if (exact) return exact;
+        return null;
+      }
+      function resolveByExactId(group) {
+        const raw = String((group && group.id) || '').trim();
+        if (!raw) return null;
+        if (paletteEntry(raw)) return paletteEntry(raw);
+        const idKey = foldEthnic(raw).replace(/ /g, '_');
+        if (!idKey) return null;
+        return paletteEntry(idKey) || ETHNIC_PALETTE.groups.find((g) => foldEthnic(g.id).replace(/ /g, '_') === idKey) || null;
+      }
+      export function resolveEthnicEntry(group) {
+        const exact = resolveByExactId(group || {});
+        const segments = ethnicSegments(group || {});
+        const fromId = stripNegatedTerms(foldEthnic(group && group.id));
+        const text = segments.join(' ') || fromId;
+        const primary = segments[0] || text;
+        const isSubshade = (e) => !!(e && e.parentId);
+        const specificPrimary = primary ? firstMatchingEntry(primary, isSubshade) : null;
+        const anyPrimary = primary ? firstMatchingEntry(primary, null) : null;
+        if (exact) {
+          if (specificPrimary && paletteFamilyId(specificPrimary) === paletteFamilyId(exact)) return specificPrimary;
+          return exact;
+        }
+        if (specificPrimary) return specificPrimary;
+        if (anyPrimary) return anyPrimary;
+        if (text && text !== primary) {
+          const specificFull = firstMatchingEntry(text, isSubshade);
+          if (specificFull) return specificFull;
+          const anyFull = firstMatchingEntry(text, null);
+          if (anyFull) return anyFull;
+        }
         return paletteEntry(ETHNIC_PALETTE.fallbackId || 'others');
       }
       export function resolveEthnicColor(group) {
