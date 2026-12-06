@@ -304,14 +304,19 @@
         "O.Bumi",
         "Pribumi",
         "Native Sabahan",
-        "Native Sarawakian"
+        "Native Sarawakian",
+        "Bumi"
       ],
       "patterns": [
         "\\bbumipute?ra\\b",
         "\\bpribumi\\b",
         "\\bnative sabah",
         "\\bnative sarawak",
-        "\\bother bumi"
+        "\\bother bumi",
+        "\\bnon[- ]malay bumi\\b",
+        "\\bbumi non[- ]malay\\b",
+        "\\bother bumi\\b",
+        "\\bbumi\\b"
       ]
     },
     {
@@ -1661,12 +1666,14 @@
       "aliases": [
         "Eurasian",
         "Kristang",
-        "Serani"
+        "Serani",
+        "Eurasians"
       ],
       "patterns": [
         "\\beurasian\\b",
         "\\bkristang\\b",
-        "\\bserani\\b"
+        "\\bserani\\b",
+        "\\beurasians?\\b"
       ]
     },
     {

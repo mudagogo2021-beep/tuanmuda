@@ -318,14 +318,19 @@ export const PILLARS = [
         "O.Bumi",
         "Pribumi",
         "Native Sabahan",
-        "Native Sarawakian"
+        "Native Sarawakian",
+        "Bumi"
       ],
       "patterns": [
         "\\bbumipute?ra\\b",
         "\\bpribumi\\b",
         "\\bnative sabah",
         "\\bnative sarawak",
-        "\\bother bumi"
+        "\\bother bumi",
+        "\\bnon[- ]malay bumi\\b",
+        "\\bbumi non[- ]malay\\b",
+        "\\bother bumi\\b",
+        "\\bbumi\\b"
       ]
     },
     {
@@ -1675,12 +1680,14 @@ export const PILLARS = [
       "aliases": [
         "Eurasian",
         "Kristang",
-        "Serani"
+        "Serani",
+        "Eurasians"
       ],
       "patterns": [
         "\\beurasian\\b",
         "\\bkristang\\b",
-        "\\bserani\\b"
+        "\\bserani\\b",
+        "\\beurasians?\\b"
       ]
     },
     {
@@ -3221,7 +3228,7 @@ export const PILLARS = [
       function ethnicSegments(group) {
         const raw = [group && group.name, group && group.shortName].filter(Boolean).join(' / ');
         return String(raw || '')
-          .split(/[\/|&,;]+/)
+          .split(/[\/|&,;()]+/)
           .map((p) => stripNegatedTerms(foldEthnic(p)))
           .filter(Boolean);
       }

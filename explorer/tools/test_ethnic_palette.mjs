@@ -325,6 +325,9 @@ const more = [
   [{ name: 'Maya' }, 'mesoamerican'],
   [{ name: 'Ghanaian' }, 'ghanaian'],
   [{ name: 'Others / Eurasian' }, 'eurasian'],
+  [{ id: 'others', name: 'Others (Bumi non-Malay/Eurasians)' }, 'other_bumiputera'],
+  [{ name: 'Others & Non-Malay Bumi' }, 'other_bumiputera'],
+
   [{ id: 'others', name: 'Others / Eurasian' }, 'eurasian'],
   [{ name: 'Other origins' }, 'others'],
   [{ name: 'Unspecified' }, 'others'],
