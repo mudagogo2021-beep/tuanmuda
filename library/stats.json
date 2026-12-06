@@ -3,9 +3,9 @@
   "timezone": "America/New_York",
   "totals": {
     "public_items": 229,
-    "unpublished_private": 0,
-    "unlisted_private": 0,
-    "full_database": 229
+    "unpublished_private": 65,
+    "unlisted_private": 2,
+    "full_database": 293
   },
   "by_category": {
     "books": 6,
@@ -77,9 +77,9 @@
     "reproducibility_full_or_partial": 0.2227
   },
   "storage": {
-    "library_bytes": 4916306,
+    "library_bytes": 4967331,
     "recipes_bytes": 687634,
-    "items_json_bytes": 689787
+    "items_json_bytes": 689857
   },
   "link_health": {
     "checked": 0,
@@ -144,13 +144,13 @@
       {
         "id": "coverage",
         "name": "Coverage vs inventory",
-        "score": 100.0,
+        "score": 101.3,
         "how": "Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.",
         "detail": {
           "public_items": 229,
-          "unpublished_in_private_index": 0,
-          "unlisted_in_private_index": 0,
-          "full_database_items": 229
+          "unpublished_in_private_index": 65,
+          "unlisted_in_private_index": 2,
+          "full_database_items": 293
         }
       },
       {
@@ -203,7 +203,7 @@
       }
     ],
     "composite": {
-      "score": 76.3,
+      "score": 76.5,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -3846,7 +3846,7 @@
       "category": "apps",
       "type": "game",
       "date": "2026-11-29",
-      "updated": "2026-11-29",
+      "updated": "2026-12-06",
       "platforms": [
         "github-pages"
       ],
@@ -3878,7 +3878,7 @@
       "category": "apps",
       "type": "app",
       "date": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-06",
       "platforms": [
         "github-pages"
       ],

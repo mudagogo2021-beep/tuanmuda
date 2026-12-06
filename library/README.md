@@ -55,3 +55,7 @@ Small build scripts and source notes are copied into `library/recipes/<id>/`. La
 ## Bots
 
 Bots should research from this library (and the private index, for unpublished work) rather than the open web. If something is missing, ask in Mudasir’s chat. See the draft rule in the private folder, which still needs Muda’s approval.
+
+## Front page
+
+The site's front page (`/index.html`) is a newspaper-style front page generated from `items.json` by `library/tools/build_frontpage.py`; it also rebuilds at the end of every `libctl.py regenerate/add/update`. Newest items lead; shorts, shop listings and write-ups never take the lead slot. Optional hand-written kicker/headline/dek per item, and a pinned lead, go in `library/frontpage.json` — facts there must come from the item's own record. The previous portfolio front page lives at `/classic/`.

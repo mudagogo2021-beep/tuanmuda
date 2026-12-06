@@ -17,7 +17,7 @@ from schema import (
     youtube_id,
 )
 
-TODAY = "2026-11-29"
+TODAY = __import__("datetime").date.today().isoformat()
 NOW = "2026-11-29T12:20:00-05:00"
 
 # Paths on the shared computer (read-only sources)

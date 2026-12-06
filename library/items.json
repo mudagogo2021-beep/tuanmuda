@@ -15489,8 +15489,9 @@
         "Linked from the Tuan Muda landing page as “🗺️ Guess what's missing”."
       ],
       "added": "2026-11-29",
-      "updated": "2026-11-29",
-      "id": "apps-guess-what-s-missing"
+      "updated": "2026-12-06",
+      "id": "apps-guess-what-s-missing",
+      "image": "img/guess-whats-missing.jpg"
     },
     {
       "id": "apps-tuan-muda-globe",
@@ -15587,7 +15588,7 @@
       "title": "Malaysia Corporate & Offshore Network",
       "date": "2026-12-03",
       "added": "2026-12-03",
-      "updated": "2026-12-03",
+      "updated": "2026-12-06",
       "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included.",
       "description": "Searchable database and interactive graph of Bursa Malaysia × ICIJ Offshore Leaks by Tuan Muda (@youngsirmuda). 13,234 records and 23,773 unique edges. Name matches for 33 listed issuers are research leads, not proof of control, nominee ownership, or wrongdoing.",
       "full_text": null,
@@ -15706,7 +15707,7 @@
       "platforms": [
         "github-pages"
       ],
-      "image": "",
+      "image": "img/offshore-network.jpg",
       "transcript": null,
       "poster_text": null,
       "related_ids": [],

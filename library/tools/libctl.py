@@ -42,7 +42,7 @@ LIB = REPO / "library"
 PUBLIC_DB = LIB / "items.json"
 PRIVATE_DIR = Path("/workspace/tuanmuda-library-private")
 PRIVATE_DB = PRIVATE_DIR / "items.json"
-TODAY_S = "2026-11-29"
+TODAY_S = date.today().isoformat()
 
 # Paths that must never appear on a cleanup list
 NEVER_CLEAN = (
@@ -76,7 +76,7 @@ def upsert_public(item: dict):
         items[by[item["id"]]] = item
     else:
         items.append(item)
-    db["updated"] = TODAY_S + "T12:20:00-05:00"
+    db["updated"] = __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds")
     save_public(db)
     return db
 

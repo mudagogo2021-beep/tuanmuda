@@ -473,6 +473,7 @@ def update_sitemap(repo_root: Path, items):
     path = repo_root / "sitemap.xml"
     urls = [
         f"{SITE}/",
+        f"{SITE}/classic/",
         f"{SITE}/biography.html",
         f"{SITE}/roadtripevery/",
         f"{SITE}/ww2-dead/",
@@ -523,4 +524,9 @@ def render_all(repo_root: Path, db: dict, stats: dict):
         (items_dir / f"{item['id']}.html").write_text(item_page(item), encoding="utf-8")
     update_sitemap(repo_root, items)
     patch_index_nav(repo_root)
+    try:  # newspaper front page, generated from the same items.json
+        from build_frontpage import build as build_frontpage
+        build_frontpage()
+    except Exception as exc:  # never block the library build on the front page
+        print(f"front page not rebuilt: {exc}")
     return len(items)

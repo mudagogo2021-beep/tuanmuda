@@ -1,0 +1,71 @@
+{
+  "_note": "Optional front-page overrides. Facts must come from the item's own library entry (items.json). Any library item without an entry here still appears, using its title and summary. 'lead' pins the lead story; leave null to use the newest notable item.",
+  "lead": null,
+  "stories": {
+    "apps-malaysia-corporate-offshore-network": {
+      "kicker": "Investigation · Data",
+      "headline": "Tuan Muda maps Malaysia's listed companies against the offshore leaks",
+      "dek": "A new searchable graph links 33 Bursa-listed issuers to 52 exact name matches in the ICIJ offshore records, inside a network of 13,234 nodes and 23,773 edges. The 3 December expansion to ICIJ's full Malaysia search left those matches unchanged. A name match is a research lead, not proof of control or wrongdoing."
+    },
+    "apps-tuan-muda-globe": {
+      "kicker": "Apps",
+      "headline": "A 3D globe of the planet goes public on Tuan Muda",
+      "dek": "Tuan Muda Globe, a public web edition of Bilawal Sidhu's open-source God's Eye View, puts satellite imagery, terrain, earthquakes, satellites and launches on one 3D globe. Live flights, ships and cameras stay on the local app."
+    },
+    "apps-guess-what-s-missing": {
+      "kicker": "Games",
+      "headline": "Guess what's missing: the Asia map game that fills in as you name it",
+      "dek": "Every country is on the map; tap an empty outline and type its name. Right answers fill with colour, wrong ones stay blank. Classic mode follows the meme, with Easy, Medium, Hard and Expert rounds."
+    },
+    "maps-what-s-t20-for-a-chinese-household-in-each-state": {
+      "kicker": "Maps · Income",
+      "headline": "What it takes to be T20 in each Malaysian state, for Chinese households",
+      "dek": "An estimated top-20% income line for Chinese households in every state, set beside the Malay/Bumiputera line and calibrated to DOSM HIES 2024 national figures, with Singapore for comparison."
+    },
+    "maps-what-s-b40-for-a-malay-household-in-each-state": {
+      "kicker": "Maps · Income",
+      "headline": "Where the B40 line falls for Malay households, state by state",
+      "dek": "An estimated bottom-40% line for Malay households (Bumiputera in Sabah, Sarawak and Labuan) in each state, with the Chinese line beside it and Singapore set against southern Johor. Calibrated to DOSM HIES 2024."
+    },
+    "maps-where-do-chinese-malaysian-households-earn-the-most": {
+      "kicker": "Maps · Income",
+      "headline": "Where Chinese Malaysian households earn the most",
+      "dek": "A modelled district estimate of Chinese household income across Malaysia and Singapore, built from DOSM HIES 2024 and SingStat GHS 2025."
+    },
+    "maps-where-do-malay-households-earn-the-most": {
+      "kicker": "Maps · Income",
+      "headline": "Where Malay households earn the most",
+      "dek": "A modelled district estimate: Peninsular Malay incomes back-calculated from DOSM HIES 2024 Bumiputera data, East Malaysian Bumiputera where 5,000+ Malays live, plus Singapore and Brunei."
+    },
+    "shorts-how-fast-can-you-visit-every-jollibee-in-the-philippines": {
+      "kicker": "Road Trip Every",
+      "headline": "1,083 Jollibees, 17 ferries, one very long drive",
+      "dek": "One route through every Jollibee in the Philippines: 10,870 km of road, 17 ferries and 2 flights, about 17 days 9 hours non-stop, and ₱98,553 in Chickenjoy."
+    },
+    "short-Nl9SeOV45Mg": {
+      "kicker": "Road Trip Every · Malaysia",
+      "headline": "Every toll in Malaysia in one drive costs RM363.48",
+      "dek": "Every expressway toll plaza in a single trip, and which company collects each ringgit. RM195.73 of the total is estimated where no rate is published."
+    },
+    "map-melaka_election": {
+      "kicker": "Politics · Atlas",
+      "headline": "Melaka 2026 vs 2021: BN holds 21, three seats change hands",
+      "dek": "An interactive atlas of all 28 Melaka state seats across both elections, with a year slider."
+    },
+    "app-road-trip-every": {
+      "kicker": "Apps",
+      "headline": "Make your own every-store road-trip map",
+      "dek": "Road Trip Every's free Map Maker lets anyone pick a chain or paste a list, get an estimated route and download a watermarked poster."
+    },
+    "app-ww2-dead": {
+      "kicker": "History · Maps",
+      "headline": "World War II, one dot for every ten lives",
+      "dek": "A Muda's Atlas film that plots every death of the Second World War at one dot per ten people."
+    },
+    "app-cybercab": {
+      "kicker": "Business",
+      "headline": "A plan for locally owned Cybercab branches",
+      "dek": "An independent proposal by Mudasir Khan for local ownership of a national Cybercab branch network, starting in Hartford-area suburbs and suburban New Jersey."
+    }
+  }
+}

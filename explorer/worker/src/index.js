@@ -1,0 +1,104 @@
+// Tuan Muda city cache: a searched city is generated once with Gemini, saved for
+// everyone, served from cache for MAX_AGE_DAYS (365), then regenerated on the next
+// search; earlier versions are kept under history keys.
+//   GET /city?q=<name>   -> { city, generatedAt, version, cached }
+//   GET /cities          -> { cities: [{ key, cityName, generatedAt, version }] }
+//   GET /history?q=<name>-> { versions: [{ version, generatedAt }] }
+import { buildPrompt, sanitizeCity } from "./city-schema.js";
+
+const DAY = 86400000;
+const normKey = (q) =>
+  String(q || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, "-").slice(0, 80);
+
+function cors(env) {
+  return {
+    "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
+  };
+}
+const json = (env, body, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...cors(env), ...extra } });
+
+// Light per-IP limit on fresh generations: 10 per hour (cache hits are not limited).
+async function allowGeneration(env, ip) {
+  const k = `rl:${ip}:${Math.floor(Date.now() / 3600000)}`;
+  const n = Number((await env.CITIES.get(k)) || 0);
+  if (n >= 10) return false;
+  await env.CITIES.put(k, String(n + 1), { expirationTtl: 3700 });
+  return true;
+}
+
+async function generate(env, q) {
+  const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+  const r = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: buildPrompt(q) }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.4 },
+      }),
+    }
+  );
+  if (!r.ok) throw new Error(`gemini ${r.status}`);
+  const data = await r.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
+  return sanitizeCity(JSON.parse(text.replace(/^```json\s*|\s*```$/g, "")));
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors(env) });
+    if (req.method !== "GET") return json(env, { error: "GET only" }, 405);
+    const url = new URL(req.url);
+
+    if (url.pathname === "/cities") {
+      const idx = JSON.parse((await env.CITIES.get("index")) || "{}");
+      const cities = Object.entries(idx).map(([key, v]) => ({ key, ...v }))
+        .sort((a, b) => a.cityName.localeCompare(b.cityName));
+      return json(env, { cities }, 200, { "Cache-Control": "public, max-age=300" });
+    }
+
+    const q = (url.searchParams.get("q") || "").trim();
+    const key = normKey(q);
+    if (!key) return json(env, { error: "missing q" }, 400);
+
+    if (url.pathname === "/history") {
+      const meta = JSON.parse((await env.CITIES.get(`meta:${key}`)) || '{"versions":[]}');
+      return json(env, meta);
+    }
+    if (url.pathname !== "/city") return json(env, { error: "not found" }, 404);
+
+    const maxAge = Number(env.MAX_AGE_DAYS || 365) * DAY;
+    const cur = await env.CITIES.get(`city:${key}`, "json");
+    if (cur && Date.now() - Date.parse(cur.generatedAt) < maxAge) {
+      return json(env, { ...cur, cached: true });
+    }
+    if (!env.GEMINI_API_KEY) return json(env, { error: "generator not configured" }, 503);
+    const ip = req.headers.get("CF-Connecting-IP") || "anon";
+    if (!(await allowGeneration(env, ip))) return json(env, { error: "rate limited, try later" }, 429);
+
+    let city;
+    try { city = await generate(env, q); }
+    catch (err) {
+      if (cur) return json(env, { ...cur, cached: true, stale: true }); // keep serving the old one
+      return json(env, { error: `generation failed: ${err.message}` }, 502);
+    }
+
+    const meta = JSON.parse((await env.CITIES.get(`meta:${key}`)) || '{"versions":[]}');
+    if (cur) await env.CITIES.put(`history:${key}:v${cur.version}`, JSON.stringify(cur)); // keep old version
+    const version = (cur?.version || 0) + 1;
+    const rec = { city, generatedAt: new Date().toISOString(), version, query: q };
+    await env.CITIES.put(`city:${key}`, JSON.stringify(rec));
+    meta.versions.push({ version, generatedAt: rec.generatedAt });
+    await env.CITIES.put(`meta:${key}`, JSON.stringify(meta));
+    const idx = JSON.parse((await env.CITIES.get("index")) || "{}");
+    idx[key] = { cityName: city.cityName, generatedAt: rec.generatedAt, version };
+    await env.CITIES.put("index", JSON.stringify(idx));
+    return json(env, { ...rec, cached: false });
+  },
+};
