@@ -7,7 +7,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildPayload, finishCity } from '../worker/src/city-schema.js';
+import { buildPayload, finishCity, applyEthnicPalette } from '../worker/src/city-schema.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = join(ROOT, 'cities');
@@ -51,7 +51,7 @@ async function generate(q) {
   throw lastErr;
 }
 
-const city = await generate(query);
+const city = applyEthnicPalette(await generate(query));
 const slug = city.slug || normKey(city.cityName);
 const generatedAt = new Date().toISOString();
 mkdirSync(HISTORY, { recursive: true });
@@ -81,6 +81,7 @@ index.updated = generatedAt;
 writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
 const groups = (city.groups || []).length;
 console.log(`Wrote cities/${slug}.json (${groups} groups, v${rec.version}). Refresh after ${rec.refreshAfter.slice(0, 10)}.`);
+for (const g of city.groups || []) console.log(`  ${g.paletteId || '?'}  ${g.color}  ${g.name}`);
 
 // Optional: render a preview PNG into explorer/cities/img/<slug>.png after adding a city.
 // Run separately if this file is generated on a machine with Playwright:

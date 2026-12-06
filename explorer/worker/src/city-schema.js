@@ -11,7 +11,556 @@ export const PILLARS = [
         { id: 'otherNet', name: 'Other net' }
       ];
 
-function normalizeObj(obj, keys) {
+// TM-ADD: canonical ethnic colour palette (explorer/ethnic-palette.json)
+      export const ETHNIC_PALETTE = {
+  "version": 1,
+  "title": "Tuan Muda canonical ethnic colour palette",
+  "note": "One colour per demographic group, used on every city chart. The explorer sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. Unknown groups use Others. Pakistani and Bangladeshi use a separate South Asian shade only when the dataset splits them from Indian.",
+  "fallbackId": "others",
+  "matchOrder": [
+    "jewish",
+    "chinese",
+    "eurasian",
+    "indigenous_american",
+    "south_asian_other",
+    "indian",
+    "malay",
+    "other_bumiputera",
+    "hispanic",
+    "black",
+    "arab",
+    "pacific_islander",
+    "other_asian",
+    "mixed",
+    "foreigner",
+    "white",
+    "others"
+  ],
+  "groups": [
+    {
+      "id": "chinese",
+      "label": "Chinese",
+      "color": "#B0182F",
+      "description": "Crimson. Used for Chinese, Tionghoa, Han, Chinese American, Chinese Malaysian, Chinese Singaporean, and Peranakan Chinese.",
+      "aliases": [
+        "Chinese",
+        "Tionghoa",
+        "Han",
+        "Han Chinese",
+        "Chinese American",
+        "Chinese Malaysian",
+        "Chinese Singaporean",
+        "Peranakan Chinese",
+        "Peranakan",
+        "Huaqiao",
+        "Taiwanese",
+        "Sino",
+        "Chin"
+      ],
+      "patterns": [
+        "\\bchinese\\b",
+        "\\btionghoa\\b",
+        "\\bhan chinese\\b",
+        "\\bhuaqiao\\b",
+        "\\bperanakan\\b",
+        "\\btaiwanese\\b",
+        "\\bsino[- ]?(?:ethnic|malaysian|singaporean|american)?\\b",
+        "\\bprc chinese\\b"
+      ]
+    },
+    {
+      "id": "malay",
+      "label": "Malay",
+      "color": "#047857",
+      "description": "Teal green. Malay / Melayu, including Malay Singaporean and Malay Malaysian.",
+      "aliases": [
+        "Malay",
+        "Melayu",
+        "Malay Singaporean",
+        "Malay Malaysian",
+        "Malay Bumiputera"
+      ],
+      "patterns": [
+        "\\bmalay\\b",
+        "\\bmelayu\\b"
+      ],
+      "excludePatterns": [
+        "\\bnon[- ]malay\\b"
+      ]
+    },
+    {
+      "id": "indian",
+      "label": "Indian / South Asian",
+      "color": "#7C3AED",
+      "description": "Purple. Indian, Tamil and other South Asian groups, including Indian American, Indian Malaysian and Indian Singaporean. Use Pakistani / Bangladeshi only when the dataset splits them out.",
+      "aliases": [
+        "Indian",
+        "South Asian",
+        "Tamil",
+        "Indian American",
+        "Indian Malaysian",
+        "Indian Singaporean",
+        "Punjabi",
+        "Gujarati",
+        "Malayalee",
+        "Malayali",
+        "Telugu",
+        "Sikh",
+        "Desi",
+        "Indo"
+      ],
+      "patterns": [
+        "\\bindian\\b",
+        "\\bsouth asian\\b",
+        "\\btamil\\b",
+        "\\bpunjabi\\b",
+        "\\bgujarati\\b",
+        "\\bmalayal(?:ee|i)\\b",
+        "\\btelugu\\b",
+        "\\bdesi\\b"
+      ],
+      "excludePatterns": [
+        "\\bamerican indian\\b",
+        "\\bwest indian\\b"
+      ]
+    },
+    {
+      "id": "south_asian_other",
+      "label": "Pakistani / Bangladeshi",
+      "color": "#5B21B6",
+      "description": "Deeper plum. Only when the dataset splits Pakistani or Bangladeshi from Indian.",
+      "aliases": [
+        "Pakistani",
+        "Bangladeshi",
+        "Pakistani American",
+        "Bangladeshi American",
+        "Pakistan",
+        "Bangladesh"
+      ],
+      "patterns": [
+        "\\bpakistani\\b",
+        "\\bbangladeshi\\b"
+      ]
+    },
+    {
+      "id": "other_bumiputera",
+      "label": "Non-Malay Bumiputera",
+      "color": "#312E81",
+      "description": "Indigo. Non-Malay Bumiputera, Orang Asli, Dayak, Kadazan, Dusun, Iban, Bidayuh and other Indigenous groups of Malaysia.",
+      "aliases": [
+        "Other Bumiputera",
+        "Non-Malay Bumiputera",
+        "Other Bumi",
+        "O.Bumi",
+        "Orang Asli",
+        "Dayak",
+        "Iban",
+        "Kadazan",
+        "Dusun",
+        "Kadazan-Dusun",
+        "Murut",
+        "Bidayuh",
+        "Orang Ulu",
+        "Melanau",
+        "Pribumi",
+        "Native Sabahan",
+        "Native Sarawakian"
+      ],
+      "patterns": [
+        "\\bbumipute?ra\\b",
+        "\\borang asli\\b",
+        "\\bdayak\\b",
+        "\\biban\\b",
+        "\\bkadazan\\b",
+        "\\bdusun\\b",
+        "\\bmurut\\b",
+        "\\bbidayuh\\b",
+        "\\borang ulu\\b",
+        "\\bmelanau\\b",
+        "\\bpribumi\\b",
+        "\\bnative sabah",
+        "\\bnative sarawak",
+        "\\bother bumi"
+      ]
+    },
+    {
+      "id": "white",
+      "label": "White / European",
+      "color": "#A16207",
+      "description": "Ochre. White, European, Caucasian, and Non-Jewish White.",
+      "aliases": [
+        "White",
+        "European",
+        "Caucasian",
+        "Non-Hispanic White",
+        "Non-Jewish White",
+        "Anglo",
+        "White American",
+        "White British",
+        "Non-J. White",
+        "NJW"
+      ],
+      "patterns": [
+        "\\bwhite\\b",
+        "\\beuropean\\b",
+        "\\bcaucasian\\b",
+        "\\banglo\\b",
+        "\\bnon hispanic white\\b",
+        "\\bnon jewish white\\b"
+      ]
+    },
+    {
+      "id": "black",
+      "label": "Black / African",
+      "color": "#1C1917",
+      "description": "Espresso. Black, African American, African and Afro-Caribbean.",
+      "aliases": [
+        "Black",
+        "African",
+        "African American",
+        "Afro-Caribbean",
+        "Black British",
+        "Black African",
+        "Afro-American"
+      ],
+      "patterns": [
+        "\\bblack\\b",
+        "\\bafrican american\\b",
+        "\\bafro[- ]caribbean\\b",
+        "\\bafro[- ]american\\b",
+        "\\bblack british\\b",
+        "\\bsub[- ]saharan\\b"
+      ]
+    },
+    {
+      "id": "hispanic",
+      "label": "Hispanic / Latino",
+      "color": "#EA580C",
+      "description": "Orange. Hispanic, Latino, Latina, Latinx and Latin American.",
+      "aliases": [
+        "Hispanic",
+        "Latino",
+        "Latina",
+        "Latinx",
+        "Latin American",
+        "Puerto Rican",
+        "Mexican",
+        "Cuban",
+        "Dominican",
+        "Hisp"
+      ],
+      "patterns": [
+        "\\bhispanic\\b",
+        "\\blatin[oax]\\b",
+        "\\blatin american\\b",
+        "\\bpuerto rican\\b",
+        "\\bmexican\\b",
+        "\\bcuban\\b",
+        "\\bdominican\\b"
+      ]
+    },
+    {
+      "id": "jewish",
+      "label": "Jewish",
+      "color": "#0369A1",
+      "description": "Cerulean. Jewish, including White Jewish and Non-White Jewish.",
+      "aliases": [
+        "Jewish",
+        "White Jewish",
+        "Non-White Jewish",
+        "Ashkenazi",
+        "Sephardi",
+        "Mizrahi",
+        "W. Jewish",
+        "NW Jewish"
+      ],
+      "patterns": [
+        "\\bjewish\\b",
+        "\\bashkenazi\\b",
+        "\\bsephardic?\\b",
+        "\\bmizrahi\\b"
+      ],
+      "excludePatterns": [
+        "\\bnon[- ]jewish\\b"
+      ]
+    },
+    {
+      "id": "arab",
+      "label": "Arab / Middle Eastern",
+      "color": "#0C4A6E",
+      "description": "Dark sky blue. Arab, Middle Eastern, MENA and Persian / Iranian.",
+      "aliases": [
+        "Arab",
+        "Middle Eastern",
+        "MENA",
+        "Levantine",
+        "Persian",
+        "Iranian",
+        "North African",
+        "Maghrebi"
+      ],
+      "patterns": [
+        "\\barab\\b",
+        "\\bmiddle eastern\\b",
+        "\\bmena\\b",
+        "\\blevantine\\b",
+        "\\bpersian\\b",
+        "\\biranian\\b",
+        "\\bmaghrebi\\b"
+      ]
+    },
+    {
+      "id": "other_asian",
+      "label": "Other Asian",
+      "color": "#365314",
+      "description": "Dark olive. Korean, Japanese, Filipino, Vietnamese and other East or Southeast Asian groups that are not Chinese, Malay or Indian.",
+      "aliases": [
+        "Other Asian",
+        "Oth. Asian",
+        "O.Asn",
+        "Korean",
+        "Japanese",
+        "Filipino",
+        "Vietnamese",
+        "Thai",
+        "Cambodian",
+        "Laotian",
+        "Burmese",
+        "Indonesian",
+        "Mongolian",
+        "Hmong",
+        "East Asian",
+        "Southeast Asian",
+        "Asian"
+      ],
+      "patterns": [
+        "\\bother asian\\b",
+        "\\bkorean\\b",
+        "\\bjapanese\\b",
+        "\\bfilipin[oa]\\b",
+        "\\bvietnamese\\b",
+        "\\bthai\\b",
+        "\\bcambodian\\b",
+        "\\blaotian\\b",
+        "\\bburmese\\b",
+        "\\bindonesian\\b",
+        "\\bmongolian\\b",
+        "\\bhmong\\b",
+        "\\beast asian\\b",
+        "\\bsoutheast asian\\b",
+        "\\basian\\b"
+      ]
+    },
+    {
+      "id": "indigenous_american",
+      "label": "Indigenous American / Native",
+      "color": "#9A3412",
+      "description": "Rust. Native American, American Indian, Alaska Native and First Nations.",
+      "aliases": [
+        "Indigenous American",
+        "Native American",
+        "American Indian",
+        "Alaska Native",
+        "First Nations",
+        "Indigenous",
+        "Aboriginal"
+      ],
+      "patterns": [
+        "\\bnative american\\b",
+        "\\bindigenous american\\b",
+        "\\bamerican indian\\b",
+        "\\balaska native\\b",
+        "\\bfirst nations\\b",
+        "\\baboriginal\\b",
+        "\\bfirst peoples\\b"
+      ],
+      "excludePatterns": [
+        "\\bnative hawaiian\\b",
+        "\\bnative sabah",
+        "\\bnative sarawak"
+      ]
+    },
+    {
+      "id": "pacific_islander",
+      "label": "Pacific Islander",
+      "color": "#0F766E",
+      "description": "Ocean teal. Pacific Islander, Native Hawaiian, Samoan, Māori and Pasifika.",
+      "aliases": [
+        "Pacific Islander",
+        "Native Hawaiian",
+        "Samoan",
+        "Tongan",
+        "Guamanian",
+        "Chamorro",
+        "Maori",
+        "Māori",
+        "Pasifika",
+        "NHPI"
+      ],
+      "patterns": [
+        "\\bpacific islander\\b",
+        "\\bnative hawaiian\\b",
+        "\\bsamoan\\b",
+        "\\btongan\\b",
+        "\\bchamorro\\b",
+        "\\bguamanian\\b",
+        "\\bmaori\\b",
+        "\\bpasifika\\b",
+        "\\bnhpi\\b"
+      ]
+    },
+    {
+      "id": "mixed",
+      "label": "Mixed / Multiracial",
+      "color": "#78716C",
+      "description": "Warm stone. Mixed, multiracial, biracial and two or more races.",
+      "aliases": [
+        "Mixed",
+        "Multiracial",
+        "Mixed Race",
+        "Two or more races",
+        "Biracial"
+      ],
+      "patterns": [
+        "\\bmixed\\b",
+        "\\bmultiracial\\b",
+        "\\bmulti racial\\b",
+        "\\btwo or more\\b",
+        "\\bbiracial\\b",
+        "\\bmore races\\b"
+      ]
+    },
+    {
+      "id": "eurasian",
+      "label": "Eurasian",
+      "color": "#A21CAF",
+      "description": "Magenta. Eurasian, Kristang and Serani.",
+      "aliases": [
+        "Eurasian",
+        "Kristang",
+        "Serani"
+      ],
+      "patterns": [
+        "\\beurasian\\b",
+        "\\bkristang\\b",
+        "\\bserani\\b"
+      ]
+    },
+    {
+      "id": "foreigner",
+      "label": "Foreigners / Expats / Non-citizens",
+      "color": "#2563EB",
+      "description": "Royal blue. Foreigners, expats, non-citizens and migrant workers shown as their own group.",
+      "aliases": [
+        "Foreigner",
+        "Foreigners",
+        "Expat",
+        "Expats",
+        "Non-Citizen",
+        "Non-Citizens",
+        "Non-Citizen (Expat/Migrant)",
+        "Non-Malaysian",
+        "Migrant",
+        "Non-Cit"
+      ],
+      "patterns": [
+        "\\bnon[- ]citizens?\\b",
+        "\\bforeigners?\\b",
+        "\\bexpats?\\b",
+        "\\bnon[- ]malaysian\\b",
+        "\\bmigrant worker",
+        "\\bnon[- ]residents?\\b"
+      ]
+    },
+    {
+      "id": "others",
+      "label": "Others",
+      "color": "#6B7280",
+      "description": "Neutral grey. Other, unspecified, remainder, and any group that does not match another entry.",
+      "aliases": [
+        "Other",
+        "Others",
+        "Other Malaysian",
+        "Remainder",
+        "Unspecified"
+      ],
+      "patterns": [
+        "^other$",
+        "^others$",
+        "\\bother malaysian\\b",
+        "\\bunspecified\\b",
+        "\\bremainder\\b"
+      ]
+    }
+  ]
+};
+      function foldEthnic(s) {
+        return String(s || '')
+          .replace(/([a-z])([A-Z])/g, '$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+          .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[_./-]+/g, ' ')
+          .replace(/[^\w\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+      function ethnicBlob(group) {
+        return [group && group.id, group && group.name, group && group.shortName]
+          .filter(Boolean)
+          .map(foldEthnic)
+          .filter(Boolean)
+          .join(' | ');
+      }
+      function paletteEntry(id) {
+        return ETHNIC_PALETTE.groups.find((g) => g.id === id) || null;
+      }
+      function matchesEthnicEntry(entry, blob) {
+        if (entry.excludePatterns) {
+          for (let i = 0; i < entry.excludePatterns.length; i++) {
+            if (new RegExp(entry.excludePatterns[i], 'i').test(blob)) return false;
+          }
+        }
+        const aliases = entry.aliases || [];
+        for (let i = 0; i < aliases.length; i++) {
+          const fa = foldEthnic(aliases[i]);
+          if (fa && new RegExp('\\b' + fa.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(blob)) return true;
+        }
+        const patterns = entry.patterns || [];
+        for (let i = 0; i < patterns.length; i++) {
+          if (new RegExp(patterns[i], 'i').test(blob)) return true;
+        }
+        return false;
+      }
+      function resolveEthnicEntry(group) {
+        const blob = ethnicBlob(group || {});
+        const order = ETHNIC_PALETTE.matchOrder || ETHNIC_PALETTE.groups.map((g) => g.id);
+        for (let i = 0; i < order.length; i++) {
+          const entry = paletteEntry(order[i]);
+          if (entry && matchesEthnicEntry(entry, blob)) return entry;
+        }
+        const idKey = foldEthnic(group && group.id).replace(/ /g, '_');
+        const exact = paletteEntry(idKey) || ETHNIC_PALETTE.groups.find((g) => foldEthnic(g.id).replace(/ /g, '_') === idKey);
+        if (exact) return exact;
+        return paletteEntry(ETHNIC_PALETTE.fallbackId || 'others');
+      }
+      export function resolveEthnicColor(group) {
+        const entry = resolveEthnicEntry(group);
+        return (entry && entry.color) || '#6B7280';
+      }
+      export function applyEthnicPalette(ds) {
+        if (!ds || !Array.isArray(ds.groups)) return ds;
+        ds.groups.forEach((g) => {
+          const entry = resolveEthnicEntry(g);
+          if (entry) {
+            g.color = entry.color;
+            g.paletteId = entry.id;
+          }
+        });
+        return ds;
+      }
+
+      function normalizeObj(obj, keys) {
         const sum = keys.reduce((s, k) => s + Math.max(0.1, Number(obj[k]) || 0), 0) || 1;
         const out = {};
         let running = 0;
@@ -94,7 +643,7 @@ function normalizeObj(obj, keys) {
           }
         });
 
-        return ds;
+        return applyEthnicPalette(ds);
       }
 
 
@@ -104,7 +653,7 @@ export function buildPayload(cityQuery) {
 Generate a realistic, closed-system parametric demographic & wealth dataset for the requested city/metro area, following the exact methodology of our NYC/Bay Area/Klang Valley Sankey charts:
 - Identify 5 to 7 mutually exclusive majority/minority racial or ethnic groups relevant to that specific city (for US cities, use ACS 2024 categories such as White, Hispanic, Black, Asian [or Chinese/Indian/Other Asian if large], Multiracial/Other; for international metros, use that country's official census ethnic/nationality groups).
 - Order groups with the largest or economically dominant groups near the top.
-- Use distinct, high-contrast publication-grade hex colors (e.g., #1E3A8A, #EA580C, #047857, #B91C1C, #CA8A04, #0284C7, #7C3AED, #0D9488).
+- Assign each group's color from the Tuan Muda canonical ethnic palette, not a new hex: Chinese #B0182F, Malay #047857, Indian/South Asian #7C3AED, Pakistani/Bangladeshi (only if split from Indian) #5B21B6, non-Malay Bumiputera/Orang Asli/Dayak/Kadazan #312E81, White/European #A16207, Black/African #1C1917, Hispanic/Latino #EA580C, Jewish #0369A1, Arab/Middle Eastern #0C4A6E, Other Asian (Korean, Japanese, Filipino, Vietnamese, etc.) #365314, Indigenous American/Native #9A3412, Pacific Islander #0F766E, Mixed/Multiracial #78716C, Eurasian #A21CAF, Foreigners/Expats/Non-citizens #2563EB, Others #6B7280. The sanitizer will override any other colour to this palette.
 - Anchor 1980 Population vs. 2024 Population (in millions), Aggregate Annual Income (in billions of local currency, or USD '$' for US cities), and Modeled Net Wealth (in trillions, scaled by Federal Reserve DFA / national wealth-to-income multipliers).
 - For every group, model realistic birthplace shares (local state/metro born vs. domestic out-of-state migrant vs. foreign born) across Population, Income, and Net Wealth, AND birthplace-specific asset pillar mixes (local-born higher Real estate & Pensions; domestic transplants higher Equities).
 - Choose 5 real, recognizable sub-regions (boroughs, counties, districts, or city quadrants) for that metro area, and distribute each group's wealth across those 5 sub-regions.

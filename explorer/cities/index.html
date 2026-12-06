@@ -31,6 +31,12 @@
     footer{border-top:3px double var(--ink);padding:16px 0 30px;font:13px/1.6 var(--sans);color:var(--mu);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     footer a{margin-right:14px;color:inherit}
     .note{font:13px/1.5 var(--sans);color:var(--mu);margin:0 0 22px}
+    .colour-key-wrap{margin:8px 0 32px}
+    .colour-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;font:15px/1.35 var(--sans)}
+    .colour-key li{display:flex;align-items:center;gap:10px;padding:7px 0}
+    .colour-key .swatch{width:22px;height:22px;border-radius:4px;flex:0 0 22px;border:1px solid rgba(0,0,0,.14)}
+    .colour-key .meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+    .colour-key .hex{color:var(--mu);font:12px/1.2 var(--sans);letter-spacing:.02em}
   </style>
 </head>
 <body>
@@ -60,6 +66,11 @@
     </table>
     <p class="empty" id="empty" hidden>No cities match that search.</p>
     <p class="note">A new search in the explorer is added to this list when the city is saved into the repository (or, once the shared cache is deployed, when it is generated for the first time). Past versions of a researched-again city are kept under <code>history/</code>.</p>
+    <div class="colour-key-wrap" id="colourKeyWrap">
+      <h2>Colour key</h2>
+      <p class="lead" style="font-size:1rem">Every chart uses the same colour for the same group. Chinese is crimson in Penang, the Klang Valley, New York, Singapore and every city added later.</p>
+      <ul class="colour-key" id="colourKey"></ul>
+    </div>
     <footer>
       <span>© Mudasir Khan · Tuan Muda · <a href="https://www.threads.com/@youngsirmuda" rel="noopener">@youngsirmuda</a></span>
       <span><a href="../">Back to the explorer</a><a href="../../">Front page</a></span>
@@ -98,6 +109,29 @@
       })
       .catch(() => { empty.hidden = false; empty.textContent = 'Could not load the city index.'; });
     document.getElementById('q').addEventListener('input', (e) => render(e.target.value));
+
+    fetch('../ethnic-palette.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((pal) => {
+        const ul = document.getElementById('colourKey');
+        (pal.groups || []).forEach((g) => {
+          const li = document.createElement('li');
+          const sw = document.createElement('span');
+          sw.className = 'swatch';
+          sw.style.background = g.color;
+          sw.title = g.color;
+          const meta = document.createElement('span');
+          meta.className = 'meta';
+          const lab = document.createElement('span');
+          lab.textContent = g.label || g.id;
+          const hex = document.createElement('span');
+          hex.className = 'hex';
+          hex.textContent = (g.color || '').toUpperCase();
+          meta.append(lab, hex);
+          li.append(sw, meta);
+          ul.appendChild(li);
+        });
+      })
+      .catch(() => { document.getElementById('colourKeyWrap').hidden = true; });
   </script>
 </body>
 </html>

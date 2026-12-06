@@ -112,7 +112,7 @@
       "name": "Chinese",
       "shortName": "Chinese",
       "miniName": "CN",
-      "color": "#1E3A8A",
+      "color": "#B0182F",
       "pop1980": 35.9,
       "pop2024": 35.5,
       "popHatched": false,
@@ -177,7 +177,8 @@
         "pensions": 12.8,
         "privateBiz": 13.88,
         "otherNet": 4.62
-      }
+      },
+      "paletteId": "chinese"
     },
     {
       "id": "malay",
@@ -249,14 +250,15 @@
         "pensions": 40.9,
         "privateBiz": 4.81,
         "otherNet": 5.21
-      }
+      },
+      "paletteId": "malay"
     },
     {
       "id": "indian",
       "name": "Indian",
       "shortName": "Indian",
       "miniName": "IN",
-      "color": "#EA580C",
+      "color": "#7C3AED",
       "pop1980": 14.1,
       "pop2024": 9.3,
       "popHatched": false,
@@ -321,14 +323,15 @@
         "pensions": 28.4,
         "privateBiz": 9.7,
         "otherNet": 7.65
-      }
+      },
+      "paletteId": "indian"
     },
     {
       "id": "non_citizen",
       "name": "Non-Citizen",
       "shortName": "Non-Citizen",
       "miniName": "NC",
-      "color": "#7C3AED",
+      "color": "#2563EB",
       "pop1980": 14.1,
       "pop2024": 9.3,
       "popHatched": true,
@@ -393,14 +396,15 @@
         "pensions": 2.18,
         "privateBiz": 17.84,
         "otherNet": 49.97
-      }
+      },
+      "paletteId": "foreigner"
     },
     {
       "id": "other_bumi",
       "name": "Other Bumiputera",
       "shortName": "Other Bumi",
       "miniName": "OB",
-      "color": "#B91C1C",
+      "color": "#312E81",
       "pop1980": 14.1,
       "pop2024": 9.5,
       "popHatched": false,
@@ -465,7 +469,8 @@
         "pensions": 43.75,
         "privateBiz": 5.15,
         "otherNet": 5.65
-      }
+      },
+      "paletteId": "other_bumiputera"
     }
   ],
   "slug": "penang-malaysia"

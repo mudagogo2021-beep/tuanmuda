@@ -35,6 +35,10 @@ Then set `const CACHE_URL = '';` (search for `TM-ADD` near the top of the script
 
 Model note: `gemini-2.5-flash` returns 404 for new keys (retired); `gemini-flash-latest` works but took about 150 s; `gemini-3-flash-preview` took about 15 s. If Google retires the preview, change `GEMINI_MODEL` in `wrangler.toml`.
 
+## Ethnic colour palette
+
+Group colours are forced to the canonical palette in `explorer/ethnic-palette.json` during sanitize (`applyEthnicPalette`). Chinese is always crimson `#B0182F`, Malay green, Indian purple, non-Malay Bumiputera indigo, and so on, whether the colour came from a built-in city, a saved city file, the Worker, or a visitor's own Gemini key. A copy of the same file lives at `/workspace/maps/house-style/ethnic-palette.json` for future maps.
+
 ## Page search order
 
 built-in city → this backend → (backend unreachable) the visitor's own Gemini key, if they saved one.
