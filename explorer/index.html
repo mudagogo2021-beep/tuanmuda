@@ -128,6 +128,14 @@
     .reddit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .reddit-meta { font-size: 11.5px; color: var(--ink-subtle); margin: 0 0 8px; }
     .reddit-foot { font-size: 12px; color: var(--ink-subtle); margin-top: 8px; }
+    .reddit-steps { margin: 0 0 12px; padding: 10px 14px 10px 32px; background: #fff; border: 1px solid var(--border); border-radius: 12px; font-size: 13.5px; color: var(--ink); line-height: 1.45; }
+    .reddit-steps li { margin: 0 0 6px; }
+    .reddit-steps li:last-child { margin-bottom: 0; }
+    .reddit-share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    a.reddit-link-alt, button.reddit-link-alt { font-size: 12px; font-weight: 600; color: var(--ink-subtle); background: transparent; border: none; padding: 6px 2px; text-decoration: underline; cursor: pointer; align-self: center; }
+    a.reddit-link-alt:hover, button.reddit-link-alt:hover { color: var(--ink); }
+    #redditModal .modal-box { max-width: 720px; }
+    #redditModal .modal-body { flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
     #generatedNote .device-note { color: #57534e; }
     .preset-chip.device-saved { border-style: dashed; }
     .preset-chip .device-mark { font-weight: 500; opacity: 0.75; font-size: 11px; }
@@ -810,11 +818,11 @@
   <div id="tooltip"></div>
   <!-- TM-ADD: Post to Reddit (never posts itself; only opens Reddit's submit page) -->
   <div id="redditModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Post to a subreddit">
-    <div class="modal-box" style="max-width:720px">
+    <div class="modal-box">
       <div class="modal-head">
         <div>
           <div class="modal-title">Post to a subreddit</div>
-          <div class="modal-sub">This does not post anything. It only opens Reddit's own submit page, with a title and link filled in, for you to review and press Post.</div>
+          <div class="modal-sub">This does not post anything. Download the chart image, attach it on Reddit's image-post page, and press Post yourself.</div>
         </div>
         <div class="modal-actions">
           <button type="button" id="btnCloseRedditModal" class="action-btn">Close</button>
@@ -3171,6 +3179,16 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         u.searchParams.set('url', url);
         return u.toString();
       }
+      // New Reddit honours type=IMAGE and title on /r/<sub>/submit.
+      // A url= parameter forces a link post, so the image URL must omit it.
+      // Image files cannot be pre-attached via the query string; the user uploads the PNG.
+      // If type is ignored (old.reddit or an older app), the title still fills and the steps say to pick the Image tab.
+      function redditImageSubmitUrl(sub, title) {
+        const u = new URL('https://www.reddit.com/r/' + encodeURIComponent(sub) + '/submit');
+        u.searchParams.set('type', 'IMAGE');
+        u.searchParams.set('title', title);
+        return u.toString();
+      }
       function sourcesComment(ds) {
         const url = explorerCityUrl(ds);
         const src = (ds && ds.sourceLine) ? ds.sourceLine.replace(/\s+/g, ' ').trim() : '';
@@ -3244,6 +3262,15 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         decorated.sort((a, b) => b.score - a.score);
         return { hook: (curated && curated.titleHook) || ('Where household income and wealth flow in ' + ((ds && ds.cityName) || 'this city')), list: decorated.slice(0, 4), curated: !!curated };
       }
+      async function copySourcesComment(ds) {
+        const text = sourcesComment(ds);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('First comment copied');
+        } catch (_) {
+          showToast('Could not copy — select and copy the comment yourself');
+        }
+      }
       async function openRedditPanel() {
         const ds = state.data;
         if (!ds) { showToast('Load a city first'); return; }
@@ -3254,14 +3281,48 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         body.replaceChildren();
         const intro = document.createElement('p');
         intro.className = 'reddit-foot';
-        intro.textContent = 'Suggestions for ' + ds.cityName + ', best first. Ranked by how well the community fits this chart, then by reach. You still have to press Post on Reddit yourself.';
+        intro.textContent = 'Suggestions for ' + ds.cityName + ', best first. Ranked by how well the community fits this chart, then by reach. You still have to attach the image and press Post on Reddit yourself.';
         body.appendChild(intro);
+        const steps = document.createElement('ol');
+        steps.className = 'reddit-steps';
+        [
+          'Download the chart image.',
+          'Open the image-post page for a sub below, attach the image, and press Post.',
+          'Paste the ready-made first comment.'
+        ].forEach((t) => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          steps.appendChild(li);
+        });
+        body.appendChild(steps);
+        const share = document.createElement('div');
+        share.className = 'reddit-share-actions';
+        const dl = document.createElement('button');
+        dl.type = 'button';
+        dl.className = 'action-btn primary';
+        dl.id = 'btnDownloadChartImage';
+        dl.textContent = 'Download chart image';
+        dl.addEventListener('click', () => exportSharePng());
+        share.appendChild(dl);
+        const copyTop = document.createElement('button');
+        copyTop.type = 'button';
+        copyTop.className = 'action-btn';
+        copyTop.id = 'btnCopyFirstComment';
+        copyTop.textContent = 'Copy first comment';
+        copyTop.addEventListener('click', () => copySourcesComment(ds));
+        share.appendChild(copyTop);
+        body.appendChild(share);
         const list = document.createElement('div');
         list.className = 'reddit-list';
         ranked.list.forEach((item, idx) => {
           const meta = item.meta || {};
           const title = redditTitle(ranked.hook, meta);
-          const submit = item.unverified ? ('https://www.reddit.com/r/' + encodeURIComponent(item.name) + '/') : redditSubmitUrl(item.name, title, url);
+          const imageSubmit = item.unverified
+            ? ('https://www.reddit.com/r/' + encodeURIComponent(item.name) + '/')
+            : redditImageSubmitUrl(item.name, title);
+          const linkSubmit = item.unverified
+            ? imageSubmit
+            : redditSubmitUrl(item.name, title, url);
           const card = document.createElement('article');
           const warnCited = !!(meta.requiresCitedData && (isAiGeneratedCity(ds) || true));
           card.className = 'reddit-card' + (idx === 0 ? ' best' : '') + (warnCited || item.unverified ? ' warn' : '');
@@ -3298,40 +3359,27 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           actions.className = 'reddit-actions';
           const openBtn = document.createElement('a');
           openBtn.className = 'action-btn primary';
-          openBtn.href = submit;
+          openBtn.href = imageSubmit;
           openBtn.target = '_blank';
           openBtn.rel = 'noopener';
-          openBtn.textContent = item.unverified ? 'Open r/' + item.name : 'Open Reddit post page';
+          openBtn.textContent = item.unverified ? 'Open r/' + item.name : 'Open image post page';
           actions.appendChild(openBtn);
-          if (meta.prefersImage !== false) {
-            const png = document.createElement('button');
-            png.type = 'button';
-            png.className = 'action-btn';
-            png.textContent = 'Download PNG';
-            png.addEventListener('click', () => exportPng());
-            actions.appendChild(png);
+          if (!item.unverified) {
+            const linkBtn = document.createElement('a');
+            linkBtn.className = 'reddit-link-alt';
+            linkBtn.href = linkSubmit;
+            linkBtn.target = '_blank';
+            linkBtn.rel = 'noopener';
+            linkBtn.textContent = 'Post as a link instead';
+            actions.appendChild(linkBtn);
           }
-          const copy = document.createElement('button');
-          copy.type = 'button';
-          copy.className = 'action-btn';
-          copy.textContent = 'Copy sources comment';
-          copy.addEventListener('click', async () => {
-            const text = sourcesComment(ds);
-            try {
-              await navigator.clipboard.writeText(text);
-              showToast('Sources comment copied');
-            } catch (_) {
-              showToast('Could not copy — select and copy the comment yourself');
-            }
-          });
-          actions.appendChild(copy);
           card.appendChild(actions);
           list.appendChild(card);
         });
         body.appendChild(list);
         const foot = document.createElement('p');
         foot.className = 'reddit-foot';
-        foot.textContent = 'Member counts were checked on 6 Dec 2026. Reddit blocked automated about.json requests from our server, so counts come from public Reddit pages and stats sites (sources are in reddit-subs.json). This tool never submits the post.';
+        foot.textContent = 'Member counts were checked on 6 Dec 2026. Reddit blocked automated about.json requests from our server, so counts come from public Reddit pages and stats sites (sources are in reddit-subs.json). This tool never submits the post. Reddit cannot pre-attach a file, so you upload the downloaded PNG yourself.';
         body.appendChild(foot);
         document.getElementById('redditModal').classList.add('open');
       }
@@ -4954,6 +5002,147 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           showToast('SVG downloaded & copied to clipboard');
         } catch (err) {
           showToast('SVG export failed');
+        }
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = '';
+        words.forEach((w) => {
+          const trial = line ? (line + ' ' + w) : w;
+          if (line && ctx.measureText(trial).width > maxWidth) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = trial;
+          }
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+      function rasterizeSvgString(svgString) {
+        return new Promise((resolve, reject) => {
+          const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = function () {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error('Could not rasterize SVG'));
+          };
+          img.src = url;
+        });
+      }
+      // House-style share PNG: title, landscape chart, sources and @youngsirmuda. About 1600px wide.
+      async function exportSharePng() {
+        const ds = state.data;
+        if (!ds) { showToast('Load a city first'); return; }
+        const slug = ds.slug || normCityKey(ds.cityName || 'city');
+        const filename = slug + '-sankey.png';
+        try {
+          const off = document.createElementNS(SVG_NS, 'svg');
+          off.setAttribute('xmlns', SVG_NS);
+          off.setAttribute('viewBox', '0 0 1500 840');
+          off.setAttribute('width', '1500');
+          off.setAttribute('height', '840');
+          renderLandscape(off, ds);
+          const svgString = new XMLSerializer().serializeToString(off);
+          const img = await rasterizeSvgString(svgString);
+
+          const W = 1600;
+          const padX = 48;
+          const padTop = 36;
+          const padBottom = 32;
+          const titleSize = 36;
+          const titleLH = 44;
+          const subSize = 20;
+          const footerSize = 22;
+          const footerLH = 28;
+          const handleSize = 24;
+          const chartW = W - padX * 2;
+          const cropY = 81;
+          const cropH = 693;
+          const bodyH = Math.round(cropH * (chartW / 1500));
+
+          const measure = document.createElement('canvas').getContext('2d');
+          measure.font = '700 ' + titleSize + 'px Georgia, "Times New Roman", serif';
+          const titleLines = wrapCanvasText(measure, ds.headline || ds.cityName || '', chartW);
+          measure.font = '500 ' + subSize + 'px system-ui, -apple-system, sans-serif';
+          const subLines = ds.subtitle ? wrapCanvasText(measure, ds.subtitle, chartW) : [];
+          const src = (ds.sourceLine || '').replace(/\s+/g, ' ').trim();
+          measure.font = '500 ' + footerSize + 'px system-ui, -apple-system, sans-serif';
+          const srcLines = src ? wrapCanvasText(measure, src, chartW) : [];
+
+          let y = padTop;
+          y += titleLines.length * titleLH;
+          if (subLines.length) y += 8 + subLines.length * 26;
+          y += 20 + bodyH + 20 + 1 + 14;
+          y += srcLines.length * footerLH;
+          y += 8 + handleSize + padBottom;
+          const H = Math.ceil(y);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = CANVAS_BG;
+          ctx.fillRect(0, 0, W, H);
+
+          let cy = padTop;
+          ctx.fillStyle = '#111827';
+          ctx.font = '700 ' + titleSize + 'px Georgia, "Times New Roman", serif';
+          ctx.textBaseline = 'top';
+          titleLines.forEach((line) => {
+            ctx.fillText(line, padX, cy);
+            cy += titleLH;
+          });
+          if (subLines.length) {
+            cy += 8;
+            ctx.fillStyle = '#4b5563';
+            ctx.font = '500 ' + subSize + 'px system-ui, -apple-system, sans-serif';
+            subLines.forEach((line) => {
+              ctx.fillText(line, padX, cy);
+              cy += 26;
+            });
+          }
+          cy += 20;
+          ctx.drawImage(img, 0, cropY, 1500, cropH, padX, cy, chartW, bodyH);
+          cy += bodyH + 20;
+          ctx.strokeStyle = '#dce2ea';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padX, cy);
+          ctx.lineTo(W - padX, cy);
+          ctx.stroke();
+          cy += 14;
+          ctx.fillStyle = '#4b5563';
+          ctx.font = '500 ' + footerSize + 'px system-ui, -apple-system, sans-serif';
+          srcLines.forEach((line) => {
+            ctx.fillText(line, padX, cy);
+            cy += footerLH;
+          });
+          cy += 8;
+          ctx.fillStyle = '#4b5563';
+          ctx.font = '700 ' + handleSize + 'px system-ui, -apple-system, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('@youngsirmuda', W - padX, cy);
+          ctx.textAlign = 'left';
+
+          const pngUrl = canvas.toDataURL('image/png');
+          state.lastSharePngDataUrl = pngUrl;
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Chart image downloaded');
+        } catch (err) {
+          showToast('Could not export the chart image');
         }
       }
 
