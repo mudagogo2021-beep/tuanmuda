@@ -1,0 +1,645 @@
+{
+  "city": {
+    "cityName": "Singapore",
+    "headline": "Singapore: residents and non-residents by origin, 1980–2026",
+    "subtitle": "Official SingStat counts, June 2026, for resident Chinese, Malay, Indian and Other ethnic groups and the non-resident total. Non-resident nationality is estimated from published origin figures.",
+    "currency": "S$",
+    "pop1980Label": "2.41M",
+    "pop2024M": 6.209,
+    "incomeTotalB": 340,
+    "wealthTotalT": 2.8,
+    "regionLabel": "Region",
+    "regionSub": "5 administrative regions (mix estimated)",
+    "sourceLine": "Population official: SingStat mid-year estimates and Population in Brief 2026 (end-June 2026). Total 6,208,523; residents 4,231,524 (Chinese 3,126,446; Malays 572,788; Indians 381,873; Other Ethnic Groups 150,417); non-residents 1,976,999. 1980 official: total 2,413,945; non-residents 131,820 (nationality not published). Foreign workforce by pass type: MOM Foreign Workforce Numbers, June 2026 (EP 204,300; S Pass 177,300; Work Permit 1,243,600 including MDW 323,800 and CMP 490,700; other passes 30,700; total 1,655,900). Non-resident nationality estimated: Indian nationals 349,235 (MEA NRI 450,000, January 2026, minus 100,765 official Indian PRs at mid-2025); Filipinos about 215,000 (Philippine Embassy estimate, May 2025; may include a small PR share); Other nationalities 1,412,764 residual. UN DESA International Migrant Stock 2024 (foreign-born 2,841,665) is a cross-check only — its origin table is too incomplete to use for the split. Income, wealth, pillars and district mixes are estimated (hatched). @youngsirmuda",
+    "birthplaceMeta": [
+      {
+        "id": "local",
+        "name": "Singapore-born Citizen",
+        "short": "Local-born",
+        "opacity": 0.92
+      },
+      {
+        "id": "domestic",
+        "name": "Naturalized / Perm. Resident",
+        "short": "Naturalized",
+        "opacity": 0.62
+      },
+      {
+        "id": "foreign",
+        "name": "Non-Resident (Work Pass)",
+        "short": "Non-Resident",
+        "opacity": 0.36
+      }
+    ],
+    "subRegions": [
+      {
+        "id": "central",
+        "name": "Central Region",
+        "short": "Central",
+        "popShares": {
+          "chinese": 42.74,
+          "malay": 1.57,
+          "indian": 3.76,
+          "others": 3.29,
+          "indian_nr": 8.59,
+          "filipino": 5.28,
+          "other_nr": 34.77
+        }
+      },
+      {
+        "id": "east",
+        "name": "East Region",
+        "short": "East",
+        "popShares": {
+          "chinese": 52.6,
+          "malay": 13.5,
+          "indian": 7.07,
+          "others": 1.89,
+          "indian_nr": 4.4,
+          "filipino": 2.71,
+          "other_nr": 17.83
+        }
+      },
+      {
+        "id": "northeast",
+        "name": "North-East Region",
+        "short": "N-East",
+        "popShares": {
+          "chinese": 52.52,
+          "malay": 12.03,
+          "indian": 8.02,
+          "others": 2.52,
+          "indian_nr": 4.4,
+          "filipino": 2.71,
+          "other_nr": 17.8
+        }
+      },
+      {
+        "id": "west",
+        "name": "West Region",
+        "short": "West",
+        "popShares": {
+          "chinese": 58.08,
+          "malay": 14.37,
+          "indian": 7.09,
+          "others": 2.09,
+          "indian_nr": 3.24,
+          "filipino": 2.0,
+          "other_nr": 13.13
+        }
+      },
+      {
+        "id": "north",
+        "name": "North Region",
+        "short": "North",
+        "popShares": {
+          "chinese": 50.77,
+          "malay": 9.3,
+          "indian": 6.2,
+          "others": 1.63,
+          "indian_nr": 5.67,
+          "filipino": 3.49,
+          "other_nr": 22.94
+        }
+      }
+    ],
+    "callouts": [
+      {
+        "groupId": "indian_nr",
+        "title": "Indian nationals, not one expat block",
+        "line1": "India’s MEA counted 450,000 NRIs in Singapore in January 2026; after subtracting official Indian PRs this is about 5.6% of the total population.",
+        "line2": "These are non-resident Indian nationals, shown separately from Indian Singaporeans (citizens and PRs)."
+      },
+      {
+        "groupId": "other_nr",
+        "title": "A large residual remains",
+        "line1": "Singapore does not publish a full official nationality table for the 1.98 million non-residents.",
+        "line2": "Malaysians, PRC nationals, Indonesians, Bangladeshis, Myanmar nationals and Western expats are in Other nationalities until a sourced count is available."
+      }
+    ],
+    "groups": [
+      {
+        "id": "chinese",
+        "name": "Chinese Singaporeans",
+        "shortName": "Chinese",
+        "miniName": "CN",
+        "color": "#B0182F",
+        "pop1980": 74.06,
+        "pop2024": 50.36,
+        "popHatched": false,
+        "income": 58.8,
+        "incomeHatched": true,
+        "wealth": 65.0,
+        "birthplace": {
+          "local": 74.93,
+          "domestic": 24.98,
+          "foreign": 0.1
+        },
+        "birthplaceIncome": {
+          "local": 67.93,
+          "domestic": 31.97,
+          "foreign": 0.1
+        },
+        "birthplaceWealth": {
+          "local": 64.94,
+          "domestic": 34.97,
+          "foreign": 0.1
+        },
+        "birthplacePillars": {
+          "local": {
+            "equities": 18,
+            "realEstate": 45,
+            "pensions": 22,
+            "privateBiz": 10,
+            "otherNet": 5
+          },
+          "domestic": {
+            "equities": 25,
+            "realEstate": 35,
+            "pensions": 15,
+            "privateBiz": 18,
+            "otherNet": 7
+          },
+          "foreign": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          }
+        },
+        "subRegionShares": [
+          25,
+          20,
+          20,
+          20,
+          15
+        ],
+        "subRegions": {
+          "central": 25,
+          "east": 20,
+          "northeast": 20,
+          "west": 20,
+          "north": 15
+        },
+        "pillars": {
+          "equities": 20.45,
+          "realEstate": 41.48,
+          "pensions": 19.55,
+          "privateBiz": 12.81,
+          "otherNet": 5.71
+        },
+        "paletteId": "chinese",
+        "wealthHatched": true
+      },
+      {
+        "id": "malay",
+        "name": "Malay Singaporeans",
+        "shortName": "Malay",
+        "miniName": "MY",
+        "color": "#047857",
+        "pop1980": 13.62,
+        "pop2024": 9.23,
+        "popHatched": false,
+        "income": 7.4,
+        "incomeHatched": true,
+        "wealth": 6.7,
+        "birthplace": {
+          "local": 94.91,
+          "domestic": 5,
+          "foreign": 0.1
+        },
+        "birthplaceIncome": {
+          "local": 91.91,
+          "domestic": 7.99,
+          "foreign": 0.1
+        },
+        "birthplaceWealth": {
+          "local": 91.91,
+          "domestic": 7.99,
+          "foreign": 0.1
+        },
+        "birthplacePillars": {
+          "local": {
+            "equities": 8,
+            "realEstate": 55,
+            "pensions": 28,
+            "privateBiz": 5,
+            "otherNet": 4
+          },
+          "domestic": {
+            "equities": 12,
+            "realEstate": 45,
+            "pensions": 20,
+            "privateBiz": 15,
+            "otherNet": 8
+          },
+          "foreign": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          }
+        },
+        "subRegionShares": [
+          5,
+          28,
+          25,
+          27,
+          15
+        ],
+        "subRegions": {
+          "central": 5,
+          "east": 28,
+          "northeast": 25,
+          "west": 27,
+          "north": 15
+        },
+        "pillars": {
+          "equities": 8.33,
+          "realEstate": 54.17,
+          "pensions": 27.35,
+          "privateBiz": 5.81,
+          "otherNet": 4.34
+        },
+        "paletteId": "malay",
+        "wealthHatched": true
+      },
+      {
+        "id": "indian",
+        "name": "Indian Singaporeans",
+        "shortName": "Indian",
+        "miniName": "IN",
+        "color": "#7C3AED",
+        "pop1980": 5.94,
+        "pop2024": 6.15,
+        "popHatched": false,
+        "income": 6.5,
+        "incomeHatched": true,
+        "wealth": 6.7,
+        "birthplace": {
+          "local": 54.95,
+          "domestic": 44.96,
+          "foreign": 0.1
+        },
+        "birthplaceIncome": {
+          "local": 47.95,
+          "domestic": 51.95,
+          "foreign": 0.1
+        },
+        "birthplaceWealth": {
+          "local": 44.96,
+          "domestic": 54.95,
+          "foreign": 0.1
+        },
+        "birthplacePillars": {
+          "local": {
+            "equities": 15,
+            "realEstate": 50,
+            "pensions": 25,
+            "privateBiz": 7,
+            "otherNet": 3
+          },
+          "domestic": {
+            "equities": 35,
+            "realEstate": 30,
+            "pensions": 10,
+            "privateBiz": 20,
+            "otherNet": 5
+          },
+          "foreign": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          }
+        },
+        "subRegionShares": [
+          18,
+          22,
+          25,
+          20,
+          15
+        ],
+        "subRegions": {
+          "central": 18,
+          "east": 22,
+          "northeast": 25,
+          "west": 20,
+          "north": 15
+        },
+        "pillars": {
+          "equities": 26,
+          "realEstate": 38.99,
+          "pensions": 16.75,
+          "privateBiz": 14.16,
+          "otherNet": 4.12
+        },
+        "paletteId": "indian",
+        "wealthHatched": true
+      },
+      {
+        "id": "others",
+        "name": "Others / Eurasian",
+        "shortName": "Others",
+        "miniName": "OT",
+        "color": "#A21CAF",
+        "pop1980": 0.92,
+        "pop2024": 2.42,
+        "popHatched": false,
+        "income": 2.3,
+        "incomeHatched": true,
+        "wealth": 6.6,
+        "birthplace": {
+          "local": 49.95,
+          "domestic": 49.95,
+          "foreign": 0.1
+        },
+        "birthplaceIncome": {
+          "local": 44.96,
+          "domestic": 54.95,
+          "foreign": 0.1
+        },
+        "birthplaceWealth": {
+          "local": 39.96,
+          "domestic": 59.94,
+          "foreign": 0.1
+        },
+        "birthplacePillars": {
+          "local": {
+            "equities": 22,
+            "realEstate": 40,
+            "pensions": 20,
+            "privateBiz": 12,
+            "otherNet": 6
+          },
+          "domestic": {
+            "equities": 38,
+            "realEstate": 25,
+            "pensions": 8,
+            "privateBiz": 22,
+            "otherNet": 7
+          },
+          "foreign": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          }
+        },
+        "subRegionShares": [
+          40,
+          15,
+          20,
+          15,
+          10
+        ],
+        "subRegions": {
+          "central": 40,
+          "east": 15,
+          "northeast": 20,
+          "west": 15,
+          "north": 10
+        },
+        "pillars": {
+          "equities": 31.59,
+          "realEstate": 30.99,
+          "pensions": 12.81,
+          "privateBiz": 18,
+          "otherNet": 6.61
+        },
+        "paletteId": "eurasian",
+        "wealthHatched": true
+      },
+      {
+        "id": "indian_nr",
+        "name": "Indian Nationals (Non-Resident)",
+        "shortName": "Indian NR",
+        "miniName": "IN-NR",
+        "color": "#2563EB",
+        "pop1980": 0.0,
+        "pop2024": 5.62,
+        "popHatched": true,
+        "income": 4.41,
+        "incomeHatched": true,
+        "wealth": 2.65,
+        "birthplace": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplaceIncome": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplaceWealth": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplacePillars": {
+          "local": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          },
+          "domestic": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          },
+          "foreign": {
+            "equities": 42,
+            "realEstate": 12,
+            "pensions": 2,
+            "privateBiz": 34,
+            "otherNet": 10
+          }
+        },
+        "subRegionShares": [
+          45,
+          15,
+          15,
+          10,
+          15
+        ],
+        "subRegions": {
+          "central": 45,
+          "east": 15,
+          "northeast": 15,
+          "west": 10,
+          "north": 15
+        },
+        "pillars": {
+          "equities": 41.96,
+          "realEstate": 12.02,
+          "pensions": 2.04,
+          "privateBiz": 33.97,
+          "otherNet": 10.02
+        },
+        "paletteId": "indian_national"
+      },
+      {
+        "id": "filipino",
+        "name": "Filipino Nationals",
+        "shortName": "Filipinos",
+        "miniName": "PH",
+        "color": "#2563EB",
+        "pop1980": 0.0,
+        "pop2024": 3.46,
+        "popHatched": true,
+        "income": 2.72,
+        "incomeHatched": true,
+        "wealth": 1.63,
+        "birthplace": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplaceIncome": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplaceWealth": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplacePillars": {
+          "local": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          },
+          "domestic": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          },
+          "foreign": {
+            "equities": 42,
+            "realEstate": 12,
+            "pensions": 2,
+            "privateBiz": 34,
+            "otherNet": 10
+          }
+        },
+        "subRegionShares": [
+          45,
+          15,
+          15,
+          10,
+          15
+        ],
+        "subRegions": {
+          "central": 45,
+          "east": 15,
+          "northeast": 15,
+          "west": 10,
+          "north": 15
+        },
+        "pillars": {
+          "equities": 41.96,
+          "realEstate": 12.02,
+          "pensions": 2.04,
+          "privateBiz": 33.97,
+          "otherNet": 10.02
+        },
+        "paletteId": "filipino"
+      },
+      {
+        "id": "other_nr",
+        "name": "Other Nationalities",
+        "shortName": "Other nationalities",
+        "miniName": "OthNat",
+        "color": "#2563EB",
+        "pop1980": 5.46,
+        "pop2024": 22.76,
+        "popHatched": true,
+        "income": 17.87,
+        "incomeHatched": true,
+        "wealth": 10.72,
+        "birthplace": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplaceIncome": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplaceWealth": {
+          "local": 0.1,
+          "domestic": 0.1,
+          "foreign": 99.8
+        },
+        "birthplacePillars": {
+          "local": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          },
+          "domestic": {
+            "equities": 20,
+            "realEstate": 20,
+            "pensions": 20,
+            "privateBiz": 20,
+            "otherNet": 20
+          },
+          "foreign": {
+            "equities": 42,
+            "realEstate": 12,
+            "pensions": 2,
+            "privateBiz": 34,
+            "otherNet": 10
+          }
+        },
+        "subRegionShares": [
+          45,
+          15,
+          15,
+          10,
+          15
+        ],
+        "subRegions": {
+          "central": 45,
+          "east": 15,
+          "northeast": 15,
+          "west": 10,
+          "north": 15
+        },
+        "pillars": {
+          "equities": 41.96,
+          "realEstate": 12.02,
+          "pensions": 2.04,
+          "privateBiz": 33.97,
+          "otherNet": 10.02
+        },
+        "paletteId": "others"
+      }
+    ],
+    "slug": "singapore"
+  },
+  "generatedAt": "2026-12-07T14:00:00.000Z",
+  "version": 2,
+  "query": "singapore",
+  "cached": false,
+  "previewOnly": true,
+  "note": "Staged preview. Not written to KV. Official resident CMIO and non-resident total, June 2026; non-resident nationality estimated and hatched."
+}

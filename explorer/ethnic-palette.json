@@ -1,7 +1,7 @@
 {
-  "version": 6,
+  "version": 7,
   "title": "Tuan Muda canonical ethnic colour palette",
-  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark and Germany the native majority uses the national flag colour.",
+  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark and Germany the native majority uses the national flag colour. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey.",
   "fallbackId": "others",
   "matchOrder": [
     "non_white_jewish",
@@ -36,8 +36,10 @@
     "ethiopian",
     "kenyan",
     "congolese",
+    "indian_national",
     "tamil",
     "north_indian",
+    "bangladeshi",
     "south_asian_other",
     "orang_asli",
     "dayak_kadazan",
@@ -66,6 +68,7 @@
     "baloch",
     "hindko",
     "kashmiri",
+    "mainland_chinese",
     "cantonese",
     "hokkien_teochew",
     "hakka",
@@ -108,6 +111,7 @@
     "taiwanese_indigenous",
     "san_khoisan",
     "chinese",
+    "malaysian",
     "malay",
     "indian",
     "other_bumiputera",
@@ -157,8 +161,43 @@
         "\\bhuaqiao\\b",
         "\\bperanakan\\b",
         "\\btaiwanese\\b",
-        "\\bsino[- ]?(?:ethnic|malaysian|singaporean|american)?\\b",
-        "\\bprc chinese\\b"
+        "\\bsino[- ]?(?:ethnic|malaysian|singaporean|american)?\\b"
+      ],
+      "excludePatterns": [
+        "\\bmainland chinese\\b",
+        "\\bprc\\b",
+        "\\bchinese nationals?\\b"
+      ]
+    },
+    {
+      "id": "mainland_chinese",
+      "label": "Mainland Chinese / PRC nationals",
+      "color": "#7A1020",
+      "parentId": "chinese",
+      "family": "chinese",
+      "description": "Deeper crimson in the Chinese family. People’s Republic of China nationals and Mainland Chinese, kept separate from Chinese Singaporeans (and from Taiwanese / Hong Kong when those are split).",
+      "aliases": [
+        "Mainland Chinese",
+        "PRC",
+        "PRC Nationals",
+        "PRC Chinese",
+        "Chinese Nationals",
+        "Chinese (PRC)",
+        "China Nationals",
+        "People's Republic of China"
+      ],
+      "patterns": [
+        "\\bmainland chinese\\b",
+        "\\bprc\\b",
+        "\\bprc chinese\\b",
+        "\\bchinese nationals?\\b",
+        "\\bchina nationals?\\b",
+        "\\bpeople\\'?s republic of china\\b"
+      ],
+      "excludePatterns": [
+        "\\bchinese singaporeans?\\b",
+        "\\bchinese malaysian\\b",
+        "\\bchinese american\\b"
       ]
     },
     {
@@ -180,7 +219,32 @@
         "\\bmelayu\\b"
       ],
       "excludePatterns": [
-        "\\bnon[- ]malay\\b"
+        "\\bnon[- ]malay\\b",
+        "\\bmalaysians?\\b"
+      ]
+    },
+    {
+      "id": "malaysian",
+      "label": "Malaysian nationals",
+      "color": "#B45309",
+      "family": "malaysian",
+      "description": "Amber-bronze, distinct from Malay teal and from Chinese/Indian Malaysian ethnic shades. Use for Malaysian nationals / Malaysia-born foreigners when a city splits expats by origin country, not for Malay ethnicity.",
+      "aliases": [
+        "Malaysian",
+        "Malaysians",
+        "Malaysian Nationals",
+        "Malaysian nationals",
+        "Malaysia Nationals"
+      ],
+      "patterns": [
+        "\\bmalaysians?\\b",
+        "\\bmalaysia nationals?\\b",
+        "\\bmalaysian nationals?\\b"
+      ],
+      "excludePatterns": [
+        "\\b(?:chinese|indian|malay|tamil|punjabi) malaysian\\b",
+        "\\bother malaysian\\b",
+        "\\bnon[- ]malaysian\\b"
       ]
     },
     {
@@ -213,7 +277,37 @@
       ],
       "excludePatterns": [
         "\\bamerican indian\\b",
-        "\\bwest indian\\b"
+        "\\bwest indian\\b",
+        "\\bindian nationals?\\b",
+        "\\bindian \\(non[- ]resident\\)\\b"
+      ]
+    },
+    {
+      "id": "indian_national",
+      "label": "Indian nationals",
+      "color": "#6D28D9",
+      "parentId": "indian",
+      "family": "indian",
+      "description": "Violet in the Indian family, slightly deeper than Indian Singaporean purple. Use for Indian nationals / India-born non-residents when expats are split by origin, not for Indian Singaporeans or Indian Malaysians.",
+      "aliases": [
+        "Indian Nationals",
+        "Indian nationals",
+        "Indian (Non-Resident)",
+        "Indian Nationals (Non-Resident)",
+        "NRI",
+        "NRIs",
+        "India Nationals"
+      ],
+      "patterns": [
+        "\\bindian nationals?\\b",
+        "\\bindia nationals?\\b",
+        "\\bindian \\(non[- ]resident\\)\\b",
+        "\\bnris?\\b"
+      ],
+      "excludePatterns": [
+        "\\bindian singaporeans?\\b",
+        "\\bindian malaysian\\b",
+        "\\bindian american\\b"
       ]
     },
     {
@@ -289,6 +383,25 @@
         "\\bbangladeshi\\b",
         "\\bbangladesh\\b",
         "\\bbangla\\b"
+      ]
+    },
+    {
+      "id": "bangladeshi",
+      "label": "Bangladeshi",
+      "color": "#5B21B6",
+      "parentId": "indian",
+      "family": "indian",
+      "description": "Deep violet, same shade as the Bengali / Bangladeshi family sub-shade. Bangladeshi nationals when a city splits South Asians or expats by origin country.",
+      "aliases": [
+        "Bangladeshi",
+        "Bangladeshis",
+        "Bangladeshi Nationals",
+        "Bangladeshi American",
+        "Bangladesh"
+      ],
+      "patterns": [
+        "\\bbangladeshis?\\b",
+        "\\bbangladesh\\b"
       ]
     },
     {
@@ -1720,14 +1833,19 @@
         "Others",
         "Other Malaysian",
         "Remainder",
-        "Unspecified"
+        "Unspecified",
+        "Other Nationalities",
+        "Other nationalities",
+        "Other Nationality"
       ],
       "patterns": [
         "^other$",
         "^others$",
         "\\bother malaysian\\b",
         "\\bunspecified\\b",
-        "\\bremainder\\b"
+        "\\bremainder\\b",
+        "\\bother nationalit",
+        "^other nationalities$"
       ]
     },
     {
