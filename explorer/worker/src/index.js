@@ -34,7 +34,7 @@ async function allowGeneration(env, ip) {
 // Fallback chain: primary model first, then env.GEMINI_FALLBACK_MODELS (comma list).
 export function modelChain(env) {
   const primary = env.GEMINI_MODEL || "gemini-3-flash-preview";
-  const rest = String(env.GEMINI_FALLBACK_MODELS || "gemini-2.5-flash,gemini-2.5-flash-lite")
+  const rest = String(env.GEMINI_FALLBACK_MODELS || "gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3.5-flash-lite,gemini-2.5-flash,gemini-2.5-flash-lite")
     .split(",").map((m) => m.trim()).filter(Boolean);
   return [...new Set([primary, ...rest])];
 }
@@ -45,7 +45,7 @@ const FALL_THROUGH = new Set([429, 500, 502, 503, 504, 404]);
 export async function generate(env, q) {
   const payload = buildPayload(q.slice(0, 80)); // prompt + response schema copied from the page
   const tried = [];
-  let quota = 0;
+  let quota = 0, gone = 0; // gone = model retired/unavailable for this key (404)
   for (const model of modelChain(env)) {
     let status = 0, detail = "";
     for (let attempt = 0, delay = 1000; attempt < 2; attempt++, delay *= 2) {
@@ -70,13 +70,14 @@ export async function generate(env, q) {
     }
     tried.push(`${model}:${status || detail}`);
     if (status === 429) quota++;
+    else if (status === 404) gone++;
   }
   const err = new Error(
-    quota === tried.length
+    quota > 0 && quota + gone === tried.length
       ? `Gemini quota exhausted on every model in the chain (${tried.join(", ")}). Try again after the daily quota resets.`
       : `generation failed on every model (${tried.join(", ")})`
   );
-  err.quotaExhausted = quota > 0 && quota === tried.length;
+  err.quotaExhausted = quota > 0 && quota + gone === tried.length;
   err.tried = tried;
   throw err;
 }

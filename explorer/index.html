@@ -886,7 +886,7 @@
           }
           return 'Google refused this key. Try creating a new key, or use a different Google account.';
         }
-        if (status === 429) return 'Google says this key is out of quota (per-minute or daily). Generation tries gemini-3-flash-preview, then gemini-2.5-flash, then gemini-2.5-flash-lite, each with its own quota; if all say this, wait for the daily reset or use a key from another Google project.';
+        if (status === 429) return 'Google says this key is out of quota (per-minute or daily). Generation tries several Gemini models in turn (gemini-3-flash-preview, 3.5-flash, 3.1-flash-lite, 3.5-flash-lite, then the 2.5 models), each with its own quota; if all say this, wait for the daily reset or use a key from another Google project.';
         if (status >= 500) return 'Google’s API is having a problem. Try again in a minute.';
         return clean ? ('Google said: ' + clean) : ('Google returned an error (' + status + ').');
       }
@@ -5472,10 +5472,10 @@
 
       // TM-ADD: model fallback chain. Quota is per model, so when one is out of quota
       // (429), overloaded (5xx) or retired (404) the next one is tried. Same order as the Worker.
-      const GEMINI_MODEL_CHAIN = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+      const GEMINI_MODEL_CHAIN = ['gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
       async function fetchGeminiWithFallback(activeKey, payload) {
         const tried = [];
-        let quota = 0;
+        let quota = 0, gone = 0;
         for (const modelName of GEMINI_MODEL_CHAIN) {
           const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${activeKey}`;
           let status = 0;
@@ -5489,10 +5489,11 @@
             if (attempt === 0) await new Promise((r) => setTimeout(r, delay));
           }
           tried.push(modelName + ' (' + status + ')');
-          if (status === 429) quota++;
+          if (status === 429) quota++; else if (status === 404) gone++;
         }
-        const err = new Error(quota === tried.length ? 'QUOTA_EXHAUSTED' : 'API error: ' + tried.join(', '));
-        err.quotaExhausted = quota === tried.length;
+        const exhausted = quota > 0 && quota + gone === tried.length;
+        const err = new Error(exhausted ? 'QUOTA_EXHAUSTED' : 'API error: ' + tried.join(', '));
+        err.quotaExhausted = exhausted;
         err.tried = tried;
         throw err;
       }
