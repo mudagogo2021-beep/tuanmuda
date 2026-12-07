@@ -86,6 +86,8 @@ export const PILLARS = [
     "saraiki",
     "baloch",
     "hindko",
+    "mewati",
+    "y1981",
     "kashmiri",
     "mainland_chinese",
     "cantonese",
@@ -2198,6 +2200,37 @@ export const PILLARS = [
         "\\bhindkowans?\\b"
       ],
       "parentId": "pakistani"
+    },
+    {
+      "id": "mewati",
+      "label": "Mewati",
+      "color": "#8A2750",
+      "family": "pakistani",
+      "description": "Wine rose. Mewati, counted separately in PBS Census 2023.",
+      "aliases": [
+        "Mewati",
+        "Mewat"
+      ],
+      "patterns": [
+        "\\bmewati\\b",
+        "\\bmewat\\b"
+      ],
+      "parentId": "pakistani"
+    },
+    {
+      "id": "y1981",
+      "label": "1981 census (language not split)",
+      "color": "#6A5A3A",
+      "family": "pakistani",
+      "description": "Olive brown. A single earlier-census total when the language split is not published, as on the Lahore 1981 bar. Not a grey Other.",
+      "aliases": [
+        "1981 census (language not split)",
+        "1981 (unsplit)"
+      ],
+      "patterns": [
+        "\\b1981 census \\(language not split\\)\\b",
+        "\\b1981 \\(unsplit\\)\\b"
+      ]
     },
     {
       "id": "kashmiri",
