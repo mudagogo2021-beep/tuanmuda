@@ -146,11 +146,11 @@ const cases = [
   [{ name: 'Romanian' }, 'romanian'],
   [{ name: 'Polish' }, 'west_slavic'],
   [{ name: 'Czech' }, 'west_slavic'],
-  [{ name: 'Russian' }, 'east_slavic'],
-  [{ name: 'Ukrainian' }, 'east_slavic'],
+  [{ name: 'Russian' }, 'russian'],
+  [{ name: 'Ukrainian' }, 'ukrainian'],
   [{ name: 'Serbian' }, 'south_slavic'],
   [{ name: 'Croatian' }, 'south_slavic'],
-  [{ name: 'Bulgarian' }, 'south_slavic'],
+  [{ name: 'Bulgarian' }, 'bulgarian'],
   [{ name: 'Slavic' }, 'slavic'],
   [{ name: 'Lithuanian' }, 'lithuanian'],
   [{ name: 'Latvian' }, 'latvian'],
@@ -283,7 +283,7 @@ check('Bremen Other foreign nationals = foreigner blue (not grey)', col(syr, 'of
 check('Bremen Turkish citizens = turkic', col(syr, 'tr') === '#115E59');
 check('Bremen German citizens still get flag red', col(syr, 'ger') === '#DD0000');
 const ukr = eu('Bremen, Germany', [['u', 'Ukrainian citizens', 10], ['p', 'Polish citizens', 10], ['o', 'Other', 80]]);
-check('Ukrainian citizens -> east_slavic', ukr.groups[0].paletteId === 'east_slavic');
+check('Ukrainian citizens -> ukrainian', ukr.groups[0].paletteId === 'ukrainian');
 check('Polish citizens -> west_slavic', ukr.groups[1].paletteId === 'west_slavic');
 
 // ---- Global palette: Lahore-type names, new families, no grey except explicit Other ----

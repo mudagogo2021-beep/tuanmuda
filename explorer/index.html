@@ -1282,7 +1282,10 @@
     "iberian",
     "romanian",
     "west_slavic",
+    "ukrainian",
+    "russian",
     "east_slavic",
+    "bulgarian",
     "south_slavic",
     "lithuanian",
     "latvian",
@@ -2336,6 +2339,49 @@
       ]
     },
     {
+      "id": "russian",
+      "label": "Russian",
+      "color": "#2F4556",
+      "parentId": "east_slavic",
+      "family": "european",
+      "aliases": [
+        "Russian",
+        "Russians",
+        "Russian citizens"
+      ],
+      "patterns": [
+        "\\brussians?\\b",
+        "\\brussia\\b",
+        "\\brussian federation\\b"
+      ],
+      "region": "europe",
+      "description": "Darker steel-slate, East Slavic sub-shade. Russians when split from Ukrainians.",
+      "excludePatterns": [
+        "\\b(?:black|african|asian|caribbean|indian|pakistani|bangladeshi|chinese|arab|hispanic|latino|jewish|turkish|kurdish|mixed|multiracial)\\b"
+      ]
+    },
+    {
+      "id": "ukrainian",
+      "label": "Ukrainian",
+      "color": "#5B8A9A",
+      "parentId": "east_slavic",
+      "family": "european",
+      "aliases": [
+        "Ukrainian",
+        "Ukrainians",
+        "Ukrainian citizens"
+      ],
+      "patterns": [
+        "\\bukrainians?\\b",
+        "\\bukraine\\b"
+      ],
+      "region": "europe",
+      "description": "Lighter steel-slate, East Slavic sub-shade. Ukrainians when split from Russians.",
+      "excludePatterns": [
+        "\\b(?:black|african|asian|caribbean|indian|pakistani|bangladeshi|chinese|arab|hispanic|latino|jewish|turkish|kurdish|mixed|multiracial)\\b"
+      ]
+    },
+    {
       "id": "south_slavic",
       "label": "South Slavic (Serbian, Croatian, Bulgarian...)",
       "color": "#7E96A6",
@@ -2372,6 +2418,27 @@
         "\\bbulgaria\\b"
       ],
       "region": "europe",
+      "excludePatterns": [
+        "\\b(?:black|african|asian|caribbean|indian|pakistani|bangladeshi|chinese|arab|hispanic|latino|jewish|turkish|kurdish|mixed|multiracial)\\b"
+      ]
+    },
+    {
+      "id": "bulgarian",
+      "label": "Bulgarian",
+      "color": "#4E7380",
+      "parentId": "south_slavic",
+      "family": "european",
+      "aliases": [
+        "Bulgarian",
+        "Bulgarians",
+        "Bulgarian citizens"
+      ],
+      "patterns": [
+        "\\bbulgarians?\\b",
+        "\\bbulgaria\\b"
+      ],
+      "region": "europe",
+      "description": "Teal-slate, South Slavic sub-shade. Bulgarians when split from Serbs and other South Slavs.",
       "excludePatterns": [
         "\\b(?:black|african|asian|caribbean|indian|pakistani|bangladeshi|chinese|arab|hispanic|latino|jewish|turkish|kurdish|mixed|multiracial)\\b"
       ]
@@ -6302,7 +6369,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
         const cols = {
           pop1980:    { x: 76,   w: 42, title: '1980 Population', sub: ds.pop1980Label },
-          pop2024:    { x: 248,  w: 44, title: '2024 Population', sub: `${ds.pop2024M.toFixed(2)}M` },
+          pop2024:    { x: 248,  w: 44, title: `${Number(ds.popYear) || 2024} Population`, sub: `${ds.pop2024M.toFixed(2)}M` },
           birthplace: { x: 442,  w: 36, title: 'Birthplace',      sub: 'each thread split' },
           income:     { x: 672,  w: 52, title: 'Income',          sub: `${ds.currency}${Math.round(ds.incomeTotalB)}B · /cap` },
           wealth:     { x: 904,  w: 46, title: 'Net wealth',      sub: `${ds.currency}${ds.wealthTotalT.toFixed(2)}T` },
