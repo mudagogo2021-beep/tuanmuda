@@ -31,27 +31,54 @@ async function allowGeneration(env, ip) {
   return true;
 }
 
+// Fallback chain: primary model first, then env.GEMINI_FALLBACK_MODELS (comma list).
+export function modelChain(env) {
+  const primary = env.GEMINI_MODEL || "gemini-3-flash-preview";
+  const rest = String(env.GEMINI_FALLBACK_MODELS || "gemini-2.5-flash,gemini-2.5-flash-lite")
+    .split(",").map((m) => m.trim()).filter(Boolean);
+  return [...new Set([primary, ...rest])];
+}
+
+// Statuses that mean "this model is out of quota / overloaded / gone": try the next one.
+const FALL_THROUGH = new Set([429, 500, 502, 503, 504, 404]);
+
 export async function generate(env, q) {
-  const model = env.GEMINI_MODEL || "gemini-3-flash-preview";
   const payload = buildPayload(q.slice(0, 80)); // prompt + response schema copied from the page
-  let lastErr;
-  for (let attempt = 0, delay = 1000; attempt < 3; attempt++, delay *= 2) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify(payload),
-    });
-    if (r.ok) {
-      const data = await r.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error("empty model response");
-      return finishCity(JSON.parse(text)); // same post-processing + sanitizer as the page
+  const tried = [];
+  let quota = 0;
+  for (const model of modelChain(env)) {
+    let status = 0, detail = "";
+    for (let attempt = 0, delay = 1000; attempt < 2; attempt++, delay *= 2) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: JSON.stringify(payload),
+      });
+      status = r.status;
+      if (r.ok) {
+        try {
+          const data = await r.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("empty model response");
+          const city = finishCity(JSON.parse(text)); // same post-processing + sanitizer as the page
+          return { city, model };
+        } catch (e) { status = 0; detail = e.message; break; } // bad output: try the next model
+      }
+      if (status === 429) break; // quota is per model: do not wait, move on
+      if (!FALL_THROUGH.has(status)) break;
+      if (attempt === 0) await new Promise((res) => setTimeout(res, delay));
     }
-    lastErr = new Error(`gemini ${r.status}`);
-    if ([400, 401, 403].includes(r.status)) break;
-    await new Promise((res) => setTimeout(res, delay));
+    tried.push(`${model}:${status || detail}`);
+    if (status === 429) quota++;
   }
-  throw lastErr;
+  const err = new Error(
+    quota === tried.length
+      ? `Gemini quota exhausted on every model in the chain (${tried.join(", ")}). Try again after the daily quota resets.`
+      : `generation failed on every model (${tried.join(", ")})`
+  );
+  err.quotaExhausted = quota > 0 && quota === tried.length;
+  err.tried = tried;
+  throw err;
 }
 
 
@@ -122,17 +149,17 @@ export default {
     const ip = req.headers.get("CF-Connecting-IP") || "anon";
     if (!(await allowGeneration(env, ip))) return json(env, { error: "rate limited, try later" }, 429);
 
-    let city;
-    try { city = await generate(env, q); }
+    let city, model;
+    try { ({ city, model } = await generate(env, q)); }
     catch (err) {
       if (cur) return json(env, { ...cur, cached: true, stale: true }); // keep serving the old one
-      return json(env, { error: `generation failed: ${err.message}` }, 502);
+      return json(env, { error: err.quotaExhausted ? err.message : `generation failed: ${err.message}`, quotaExhausted: !!err.quotaExhausted, tried: err.tried || [] }, err.quotaExhausted ? 503 : 502);
     }
 
     const meta = JSON.parse((await env.CITIES.get(`meta:${key}`)) || '{"versions":[]}');
     if (cur) await env.CITIES.put(`history:${key}:v${cur.version}`, JSON.stringify(cur)); // keep old version
     const version = (cur?.version || 0) + 1;
-    const rec = { city, generatedAt: new Date().toISOString(), version, query: q };
+    const rec = { city, generatedAt: new Date().toISOString(), version, query: q, model };
     await env.CITIES.put(`city:${key}`, JSON.stringify(rec));
     meta.versions.push({ version, generatedAt: rec.generatedAt });
     await env.CITIES.put(`meta:${key}`, JSON.stringify(meta));

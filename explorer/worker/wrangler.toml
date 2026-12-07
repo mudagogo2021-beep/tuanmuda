@@ -12,5 +12,6 @@ id = "084679b39b8b4f49951dfc87c8017311"
 [vars]
 ALLOWED_ORIGIN = "https://mudagogo2021-beep.github.io"
 GEMINI_MODEL = "gemini-3-flash-preview"
+GEMINI_FALLBACK_MODELS = "gemini-2.5-flash,gemini-2.5-flash-lite"
 MAX_AGE_DAYS = "365"
 # Secret (never commit): npx wrangler secret put GEMINI_API_KEY

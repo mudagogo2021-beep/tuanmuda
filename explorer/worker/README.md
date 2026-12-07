@@ -33,6 +33,8 @@ The live Worker is at `https://tuanmuda-city-cache.tuanmuda.workers.dev`. `build
 
 `src/city-schema.js` is generated from `explorer/index.html` (prompt, response schema, post-processing and sanitizer copied verbatim), so cached cities and cities generated with a visitor's own key have the same shape. The Worker returns the already-sanitised dataset; the page sanitises it again.
 
+Model fallback chain: the Worker tries `GEMINI_MODEL` (gemini-3-flash-preview), then `GEMINI_FALLBACK_MODELS` (gemini-2.5-flash, gemini-2.5-flash-lite). Quota is per model, so a 429 (or 5xx/404) moves straight to the next one. The record stores which model generated it (`model`). If every model returns 429 the Worker answers 503 `{ error: "Gemini quota exhausted on every model ...", quotaExhausted: true, tried: [...] }`. The page's own-key path uses the same chain. Tests: `node worker/fallback-test.mjs`, `node tools/test_gemini_fallback.mjs` (no key needed).
+
 Model note: `gemini-2.5-flash` returns 404 for new keys (retired); `gemini-flash-latest` works but took about 150 s; `gemini-3-flash-preview` took about 15 s. If Google retires the preview, change `GEMINI_MODEL` in `wrangler.toml`.
 
 ## Ethnic colour palette

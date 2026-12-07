@@ -886,7 +886,7 @@
           }
           return 'Google refused this key. Try creating a new key, or use a different Google account.';
         }
-        if (status === 429) return 'Google says this key has been used too much right now. Try again in a minute.';
+        if (status === 429) return 'Google says this key is out of quota (per-minute or daily). Generation tries gemini-3-flash-preview, then gemini-2.5-flash, then gemini-2.5-flash-lite, each with its own quota; if all say this, wait for the daily reset or use a key from another Google project.';
         if (status >= 500) return 'Google’s API is having a problem. Try again in a minute.';
         return clean ? ('Google said: ' + clean) : ('Google returned an error (' + status + ').');
       }
@@ -5470,6 +5470,33 @@
         }
       }
 
+      // TM-ADD: model fallback chain. Quota is per model, so when one is out of quota
+      // (429), overloaded (5xx) or retired (404) the next one is tried. Same order as the Worker.
+      const GEMINI_MODEL_CHAIN = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+      async function fetchGeminiWithFallback(activeKey, payload) {
+        const tried = [];
+        let quota = 0;
+        for (const modelName of GEMINI_MODEL_CHAIN) {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${activeKey}`;
+          let status = 0;
+          for (let attempt = 0, delay = 1000; attempt < 2; attempt++, delay *= 2) {
+            const resp = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            status = resp.status;
+            if (resp.ok) return { response: resp, model: modelName };
+            if (status === 400 || status === 401 || status === 403) throw new Error('API_KEY_REQUIRED');
+            if (status === 429) break; // quota is per model: move straight to the next
+            if (!(status === 404 || status >= 500)) break;
+            if (attempt === 0) await new Promise((r) => setTimeout(r, delay));
+          }
+          tried.push(modelName + ' (' + status + ')');
+          if (status === 429) quota++;
+        }
+        const err = new Error(quota === tried.length ? 'QUOTA_EXHAUSTED' : 'API error: ' + tried.join(', '));
+        err.quotaExhausted = quota === tried.length;
+        err.tried = tried;
+        throw err;
+      }
+
       async function generateCityViaGemini(cityQuery) {
         const userKey = getSavedUserKey();
         const activeKey = userKey || apiKey;
@@ -5617,13 +5644,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
             }
           }
         };
-        const modelName = userKey ? 'gemini-3-flash-preview' : 'gemini-3-flash-preview';
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${activeKey}`;
-        const response = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        const { response, model: usedModel } = await fetchGeminiWithFallback(activeKey, payload);
 
         const result = await response.json();
         const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -5652,7 +5673,9 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
         // TM-ADD: generated cities are AI-modelled
         parsed.sourceLine = String(parsed.sourceLine || '').slice(0, 300) + ' AI-modelled estimates, not published figures.';
-        return sanitizeDataset(parsed);
+        const out = sanitizeDataset(parsed);
+        out.model = usedModel;
+        return out;
       }
 
       // =========================================================================
@@ -5753,6 +5776,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         }
 
         // 3. Shared Worker cache, once deployed
+        let cacheQuota = false;
         if (CACHE_URL) {
           startWait('Looking up ' + query + '...');
           try {
@@ -5771,10 +5795,10 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
               stopWait();
               return;
             }
-          } catch (_) { /* cache unreachable or busy */ }
+          } catch (cacheErr) { cacheQuota = !!(cacheErr && cacheErr.quotaExhausted); /* cache unreachable or busy */ }
           stopWait();
           if (!getSavedUserKey()) {
-            showToast('The shared city database is busy. Try again later, or add your own Gemini key.');
+            showToast(cacheQuota ? 'The shared city service has used up its Gemini quota on every model for today. Try again after the daily reset, or add your own Gemini key.' : 'The shared city database is busy. Try again later, or add your own Gemini key.');
             openApiKeyModal();
             return;
           }
@@ -5797,6 +5821,8 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           if (err && err.message === 'API_KEY_REQUIRED') {
             openApiKeyModal();
             showToast('Add a free Gemini API key to generate new cities');
+          } else if (err && err.quotaExhausted) {
+            showToast('Gemini quota is used up on every model (' + (err.tried || []).join(', ') + '). Try again after the daily reset, or use a key from another Google project. Cities already generated on this device still open with no quota.');
           } else {
             showToast('Could not load "' + query + '". Check your API key or try again.');
           }
@@ -5860,7 +5886,13 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
       async function fetchFromCache(query) {
         const r = await fetch(CACHE_URL.replace(/\/$/, '') + '/city?q=' + encodeURIComponent(query));
-        if (!r.ok) throw new Error('cache ' + r.status);
+        if (!r.ok) {
+          let body = null;
+          try { body = await r.json(); } catch (_) {}
+          const e = new Error('cache ' + r.status);
+          e.quotaExhausted = !!(body && body.quotaExhausted);
+          throw e;
+        }
         const rec = await r.json();
         if (!rec || !rec.city || !rec.city.groups) throw new Error('bad cache record');
         return rec;
