@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-06T13:18:53-05:00",
+  "updated": "2026-12-07T18:19:35-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -15869,8 +15869,82 @@
       "added": "2026-12-06",
       "updated": "2026-12-07",
       "id": "apps-universal-city-demographics-wealth-sankey-explorer"
+    },
+    {
+      "id": "apps-nyc-population-wealth-chart",
+      "status": "published",
+      "visibility": "public",
+      "category": "apps",
+      "type": "app",
+      "title": "NYC Population vs. Estimated Wealth Chart (1980 vs. 2024)",
+      "date": "2026-12-06",
+      "added": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "Interactive alluvial chart by Tuan Muda (@youngsirmuda) of New York City's five boroughs: each group's share of the 1980 and 2024 population, birthplace, income, estimated net wealth, asset mix (equities, real estate, pensions, private business) and borough. Groups: Non-Jewish White, White Jewish, Non-White Jewish, Hispanic, Black, Chinese, Indian, Other Asian, Other. The chart's headline reads: \"Non-Jewish White (21%) & Jewish (12%, split by race) hold ~70% of NYC wealth\". Hatched areas are estimates, as the chart's own legend says.",
+      "description": "Interactive chart of NYC population (1980 vs. 2024), birthplace, income and estimated net wealth by group, with landscape and portrait layouts and SVG/PNG export.",
+      "key_numbers": [],
+      "sources": [
+        {
+          "name": "Chart footer (verbatim): \"Sources: ACS 2024 1-year NYC counties (B03002, C02015, B06004, B19025); Fed DFA 2025 Q2; 1980 NY Census; UJA-Federation of NY & Pew (cross-race Jewish residuals). Solid = published; hatched = estimated.\"",
+          "url": ""
+        }
+      ],
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/nyc-chart/",
+        "reddit": "https://www.reddit.com/r/Brooklyn/comments/1yemdfj/who_holds_new_yorks_wealth_nyc_population_vs/",
+        "png": "https://mudagogo2021-beep.github.io/tuanmuda/nyc-chart/preview.png"
+      },
+      "platforms": [
+        "github-pages",
+        "reddit"
+      ],
+      "image": "img/nyc-population-wealth-chart.jpg",
+      "related_ids": [
+        "apps-universal-city-demographics-wealth-sankey-explorer"
+      ],
+      "recipe": {
+        "completeness": "partial",
+        "data_sources": [
+          "US Census Bureau ACS 2024 1-year, NYC counties: B03002, C02015, B06004, B19025 (named in the chart footer).",
+          "Federal Reserve Distributional Financial Accounts (DFA), 2025 Q2 (named in the chart footer).",
+          "1980 New York Census (named in the chart footer).",
+          "UJA-Federation of NY and Pew, used for cross-race Jewish residuals (named in the chart footer)."
+        ],
+        "steps": [
+          "Muda's single-file chart nyc_population_wealth.html was published unchanged as nyc-chart/index.html in commit 3cac4f0 on 6 Dec 2026 (5:16 PM ET); nyc_chart.png was published as nyc-chart/preview.png. Both are byte-identical to the sources.",
+          "No build step: the page is HTML, JavaScript and SVG. Controls: orientation (landscape/portrait), birthplace labels, pillar labels, borough mix, reset focus, Copy/Save SVG, and a full-resolution PNG export (3000x1680).",
+          "Muda chose to publish the chart as-is, without the corrections suggested in a 6 Dec 2026 fact-check kept locally in /workspace/nyc-chart/factcheck.md.",
+          "It was posted to r/Brooklyn as \"Who holds New York's wealth? NYC population vs. estimated wealth by group (1980 vs. today)\", with a link to the interactive version. That post was awaiting moderator approval as of 7 Dec 2026."
+        ],
+        "scripts": [
+          {
+            "path": "library/recipes/apps-nyc-population-wealth-chart/README.md",
+            "copied": true
+          },
+          "nyc-chart/index.html"
+        ],
+        "tools": [
+          "Single-file HTML, JavaScript and SVG",
+          "GitHub Pages"
+        ],
+        "settings": {
+          "layouts": "landscape and portrait",
+          "export": "SVG and full-resolution PNG (3000x1680)",
+          "preview_png": "3080x1920"
+        },
+        "style_rules": [
+          "Introduce the maker only as Tuan Muda (@youngsirmuda).",
+          "Keep the chart's own 'Solid = published; hatched = estimated' legend."
+        ],
+        "music_credits": "n/a"
+      },
+      "local_files": [],
+      "notes": [
+        "Added in the library-update-2026-12-07 preview on 7 Dec 2026. Not live in the library until Muda approves.",
+        "The r/Brooklyn post's approval status was not re-checked on 7 Dec 2026 because Reddit blocked automated requests from the box."
+      ]
     }
   ],
-  "item_count": 229,
+  "item_count": 231,
   "scope": "public-published-only"
 }

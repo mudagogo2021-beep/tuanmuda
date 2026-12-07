@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 230
-Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 5, "posters": 1}
+Published items: 231
+Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 6, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -2757,5 +2757,16 @@ Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop"
 - key number: built-in cities: 2 (Klang Valley, Malaysia; New York City) (no note)
 - key number: group population, income and wealth shares: modelled [estimate] (Estimates written into the code, not taken from a published table.)
 - sources: unknown
+- recipe: partial
+
+## NYC Population vs. Estimated Wealth Chart (1980 vs. 2024)
+- id: apps-nyc-population-wealth-chart
+- category: apps / type: app
+- date: 2026-12-06
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-nyc-population-wealth-chart.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/nyc-chart/
+- summary: Interactive alluvial chart by Tuan Muda (@youngsirmuda) of New York City's five boroughs: each group's share of the 1980 and 2024 population, birthplace, income, estimated net wealth, asset mix (equities, real estate, pensions, private business) and borough. Groups: Non-Jewish White, White Jewish, Non-White Jewish, Hispanic, Black, Chinese, Indian, Other Asian, Other. The chart's headline reads: "Non-Jewish White (21%) & Jewish (12%, split by race) hold ~70% of NYC wealth". Hatched areas are estimates, as the chart's own legend says.
+- key numbers: unknown
+- source: Chart footer (verbatim): "Sources: ACS 2024 1-year NYC counties (B03002, C02015, B06004, B19025); Fed DFA 2025 Q2; 1980 NY Census; UJA-Federation of NY & Pew (cross-race Jewish residuals). Solid = published; hatched = estimated." URL unknown
 - recipe: partial
 

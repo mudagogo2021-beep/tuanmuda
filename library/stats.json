@@ -2,7 +2,7 @@
   "generated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
   "totals": {
-    "public_items": 230,
+    "public_items": 231,
     "unpublished_private": 65,
     "unlisted_private": 2,
     "full_database": 293
@@ -15,14 +15,14 @@
     "maps": 41,
     "shop": 5,
     "writeups": 3,
-    "apps": 5,
+    "apps": 6,
     "posters": 1
   },
   "by_type": {
     "book": 6,
     "youtube-video": 7,
     "youtube-short": 161,
-    "app": 5,
+    "app": 6,
     "interactive-map": 34,
     "map": 1,
     "shop-listing": 5,
@@ -35,20 +35,20 @@
     "amazon": 6,
     "youtube": 167,
     "ko-fi": 9,
-    "github-pages": 46,
+    "github-pages": 47,
     "threads": 2,
-    "reddit": 4
+    "reddit": 5
   },
   "added_by_month": {
     "2026-11": 228,
-    "2026-12": 2
+    "2026-12": 3
   },
   "published_by_month": {
     "2026": 11,
     "unknown": 187,
     "2026-11": 29,
     "2026-10": 1,
-    "2026-12": 2
+    "2026-12": 3
   },
   "freshness": {
     "stale_days_threshold": 90,
@@ -57,39 +57,45 @@
     "publication_date_unknown": 187
   },
   "completeness": {
-    "average": 0.3513,
+    "average": 0.3532,
     "components": {
-      "summary": 0.2913,
-      "key_numbers": 0.0652,
-      "sources": 0.1696,
+      "summary": 0.2944,
+      "key_numbers": 0.0649,
+      "sources": 0.1732,
       "live_link": 1.0,
-      "recipe_scripts": 0.2304
+      "recipe_scripts": 0.2338
     }
   },
-  "source_coverage": 0.1696,
+  "source_coverage": 0.1732,
   "source_backed_rate": 0.9333,
   "recipe": {
     "levels": {
       "unknown": 178,
-      "partial": 52
+      "partial": 53
     },
     "reproducibility_full": 0.0,
-    "reproducibility_full_or_partial": 0.2261
+    "reproducibility_full_or_partial": 0.2294
   },
   "storage": {
-    "library_bytes": 4998243,
-    "recipes_bytes": 687634,
-    "items_json_bytes": 698740
+    "library_bytes": 5023114,
+    "recipes_bytes": 689443,
+    "items_json_bytes": 703113
   },
   "link_health": {
-    "checked": 0,
-    "ok": 0,
-    "broken": 0,
-    "unknown": 0,
-    "unchecked": 230,
-    "broken_urls": [],
-    "note": "Link check not run in this stats object.",
-    "rate": null
+    "checked": 231,
+    "ok": 229,
+    "broken": 1,
+    "unknown": 1,
+    "unchecked": 0,
+    "broken_urls": [
+      {
+        "url": "https://www.amazon.com/stores/Tuan-Muda/author/B0HJT7F5G6",
+        "status": 503,
+        "error": "HTTP 503"
+      }
+    ],
+    "rate": 0.9957,
+    "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
   },
   "duplicates": {
     "groups": {
@@ -108,14 +114,14 @@
       {
         "id": "completeness",
         "name": "Completeness",
-        "score": 35.1,
+        "score": 35.3,
         "how": "For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.",
         "detail": {
-          "summary": 0.2913,
-          "key_numbers": 0.0652,
-          "sources": 0.1696,
+          "summary": 0.2944,
+          "key_numbers": 0.0649,
+          "sources": 0.1732,
           "live_link": 1.0,
-          "recipe_scripts": 0.2304
+          "recipe_scripts": 0.2338
         }
       },
       {
@@ -125,8 +131,8 @@
         "how": "Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.",
         "detail": {
           "items_with_key_numbers": 15,
-          "items_without_key_numbers": 215,
-          "source_coverage_any_source": 0.1696
+          "items_without_key_numbers": 216,
+          "source_coverage_any_source": 0.1732
         }
       },
       {
@@ -138,16 +144,16 @@
           "stale_items": 0,
           "stale_days_threshold": 90,
           "publication_date_unknown": 187,
-          "publication_date_unknown_share": 0.813
+          "publication_date_unknown_share": 0.8095
         }
       },
       {
         "id": "coverage",
         "name": "Coverage vs inventory",
-        "score": 101.8,
+        "score": 102.2,
         "how": "Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.",
         "detail": {
-          "public_items": 230,
+          "public_items": 231,
           "unpublished_in_private_index": 65,
           "unlisted_in_private_index": 2,
           "full_database_items": 293
@@ -160,25 +166,25 @@
         "how": "Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.",
         "detail": {
           "full": 0,
-          "partial": 52,
+          "partial": 53,
           "unknown": 178,
-          "full_or_partial_rate": 0.2261,
-          "scripts_copied_count": 15
+          "full_or_partial_rate": 0.2294,
+          "scripts_copied_count": 16
         }
       },
       {
         "id": "link_health",
         "name": "Link health",
-        "score": null,
+        "score": 99.6,
         "how": "Among live URLs that were checked and returned a definite result, the share with HTTP 2xx or 3xx. Timeouts and blocked requests are unknown, not broken, and are excluded from the denominator. Not every URL is checked in every build (cap applied).",
         "detail": {
-          "checked": 0,
-          "ok": 0,
-          "broken": 0,
-          "unknown": 0,
-          "unchecked": 230,
-          "note": "Link check not run in this stats object.",
-          "rate": null
+          "checked": 231,
+          "ok": 229,
+          "broken": 1,
+          "unknown": 1,
+          "unchecked": 0,
+          "rate": 0.9957,
+          "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
         }
       },
       {
@@ -203,7 +209,7 @@
       }
     ],
     "composite": {
-      "score": 75.7,
+      "score": 78.8,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -211,12 +217,11 @@
         "freshness",
         "coverage",
         "reproducibility",
+        "link_health",
         "duplicates",
         "schema"
       ],
-      "omitted": [
-        "link_health"
-      ]
+      "omitted": []
     }
   },
   "item_rows": [
@@ -3903,6 +3908,23 @@
       "has_sources": true,
       "has_live": true,
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/explorer/"
+    },
+    {
+      "id": "apps-nyc-population-wealth-chart",
+      "title": "NYC Population vs. Estimated Wealth Chart (1980 vs. 2024)",
+      "category": "apps",
+      "type": "app",
+      "date": "2026-12-06",
+      "updated": "2026-12-07",
+      "platforms": [
+        "github-pages",
+        "reddit"
+      ],
+      "completeness": 0.8,
+      "recipe": "partial",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/nyc-chart/"
     }
   ]
 }

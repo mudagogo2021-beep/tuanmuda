@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 230,
+  "item_count": 231,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -7360,6 +7360,30 @@
         }
       ],
       "sources": [],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "apps-nyc-population-wealth-chart",
+      "title": "NYC Population vs. Estimated Wealth Chart (1980 vs. 2024)",
+      "category": "apps",
+      "type": "app",
+      "date": "2026-12-06",
+      "added": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "Interactive alluvial chart by Tuan Muda (@youngsirmuda) of New York City's five boroughs: each group's share of the 1980 and 2024 population, birthplace, income, estimated net wealth, asset mix (equities, real estate, pensions, private business) and borough. Groups: Non-Jewish White, White Jewish, Non-White Jewish, Hispanic, Black, Chinese, Indian, Other Asian, Other. The chart's headline reads: \"Non-Jewish White (21%) & Jewish (12%, split by race) hold ~70% of NYC wealth\". Hatched areas are estimates, as the chart's own legend says.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-nyc-population-wealth-chart.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/nyc-chart/",
+      "platforms": [
+        "github-pages",
+        "reddit"
+      ],
+      "key_numbers": [],
+      "sources": [
+        {
+          "name": "Chart footer (verbatim): \"Sources: ACS 2024 1-year NYC counties (B03002, C02015, B06004, B19025); Fed DFA 2025 Q2; 1980 NY Census; UJA-Federation of NY & Pew (cross-race Jewish residuals). Solid = published; hatched = estimated.\"",
+          "url": ""
+        }
+      ],
       "recipe_completeness": "partial"
     }
   ]
