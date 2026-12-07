@@ -118,6 +118,11 @@ const cases = [
   [{ name: 'Jamaican' }, 'afro_caribbean'],
   [{ name: 'West Indian' }, 'afro_caribbean'],
   [{ name: 'Afro-Caribbean' }, 'afro_caribbean'],
+  [{ name: 'Surinamese' }, 'surinamese'],
+  [{ name: 'Suriname' }, 'surinamese'],
+  [{ name: 'Dutch Caribbean' }, 'dutch_caribbean'],
+  [{ name: 'Nederlandse Cariben' }, 'dutch_caribbean'],
+  [{ name: 'Antillean' }, 'dutch_caribbean'],
   [{ name: 'Orang Asli' }, 'orang_asli'],
   [{ name: 'Kadazan-Dusun' }, 'dayak_kadazan'],
   [{ name: 'Iban' }, 'dayak_kadazan'],
@@ -235,7 +240,7 @@ for (const g of ds.groups) {
 if (!process.exitCode) console.log('all tests passed');
 
 
-// ---- native majority = national flag colour (Denmark, Germany) ----
+// ---- native majority = national flag colour (Denmark, Germany, the Netherlands) ----
 const mk = (cityName, sourceLine, groups) => ({ cityName, sourceLine, groups: groups.map(([id, name, pop2024]) => ({ id, name, pop2024, color: '#000000' })) });
 const col = (ds, id) => ds.groups.find((g) => g.id === id).color;
 const check = (label, ok) => { console.log((ok ? 'ok ' : 'FAIL ') + label); if (!ok) process.exitCode = 1; };
@@ -285,6 +290,19 @@ check('Bremen German citizens still get flag red', col(syr, 'ger') === '#DD0000'
 const ukr = eu('Bremen, Germany', [['u', 'Ukrainian citizens', 10], ['p', 'Polish citizens', 10], ['o', 'Other', 80]]);
 check('Ukrainian citizens -> ukrainian', ukr.groups[0].paletteId === 'ukrainian');
 check('Polish citizens -> west_slavic', ukr.groups[1].paletteId === 'west_slavic');
+
+const ams = applyEthnicPalette(mk('Amsterdam, Netherlands', 'CBS 85458NED', [
+  ['nl', 'Dutch origin', 39.29],
+  ['ma', 'Moroccan origin', 8.45],
+  ['sr', 'Surinamese origin', 6.57],
+  ['car', 'Dutch Caribbean origin', 1.35],
+  ['cn', 'Chinese origin', 1.08],
+  ['o', 'Other origin countries', 20.00],
+]));
+check('Amsterdam Dutch origin uses orange-red #C43C14 (flag vermilion too close to Chinese)', col(ams, 'nl') === '#C43C14' && ams.nativeMajority.country === 'the Netherlands');
+check('Amsterdam Surinamese = gold #C9A227', col(ams, 'sr') === '#C9A227');
+check('Amsterdam Dutch Caribbean = blue #1E3A8A, not Afro-Caribbean', col(ams, 'car') === '#1E3A8A' && ams.groups.find((g) => g.id === 'car').paletteId === 'dutch_caribbean');
+check('Amsterdam Chinese stays crimson', col(ams, 'cn') === '#B0182F');
 
 // ---- Global palette: Lahore-type names, new families, no grey except explicit Other ----
 const la = applyEthnicPalette(mk('Lahore, Pakistan', 'PBS 2023', [

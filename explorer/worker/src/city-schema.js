@@ -15,7 +15,7 @@ export const PILLARS = [
       export const ETHNIC_PALETTE = {
   "version": 7,
   "title": "Tuan Muda canonical ethnic colour palette",
-  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark and Germany the native majority uses the national flag colour. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey. US and Australian nationals have their own navy/slate shades, distinct from Native American, Aboriginal Australian, and generic White.",
+  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark, Germany and the Netherlands the native majority uses the national flag colour. Official Netherlands flag vermilion is #AE1C28; when that sits too close to another group on the same chart (notably Chinese crimson #B0182F), the rule uses Dutch orange-red #C43C14 instead. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey. US and Australian nationals have their own navy/slate shades, distinct from Native American, Aboriginal Australian, and generic White.",
   "fallbackId": "others",
   "matchOrder": [
     "non_white_jewish",
@@ -76,7 +76,9 @@ export const PILLARS = [
     "east_african",
     "southern_central_african",
     "african_american",
+    "dutch_caribbean",
     "afro_caribbean",
+    "surinamese",
     "punjabi",
     "pashtun",
     "sindhi",
@@ -1852,6 +1854,60 @@ export const PILLARS = [
         "\\bbarbadian\\b",
         "\\bbajan\\b",
         "\\bcaribbean\\b"
+      ],
+      "excludePatterns": [
+        "\\bdutch caribbean\\b",
+        "\\bnederlandse cariben\\b",
+        "\\bnetherlands antilles\\b",
+        "\\bcaribbean netherlands\\b",
+        "\\bnl cariben\\b"
+      ]
+    },
+    {
+      "id": "surinamese",
+      "label": "Surinamese",
+      "color": "#C9A227",
+      "family": "surinamese",
+      "description": "Suriname-flag gold (from the flag star), distinct from Malaysian amber, Gulf gold, and Dutch orange-red. Use for people of Surinamese origin (herkomstland Suriname), not for generic South American or Hindustani Indian groups.",
+      "aliases": [
+        "Surinamese",
+        "Suriname",
+        "Surinamer",
+        "Surinamers",
+        "Surinaams"
+      ],
+      "patterns": [
+        "\\bsurinamese\\b",
+        "\\bsuriname\\b",
+        "\\bsurinamers?\\b",
+        "\\bsurinaams\\b"
+      ]
+    },
+    {
+      "id": "dutch_caribbean",
+      "label": "Dutch Caribbean",
+      "color": "#1E3A8A",
+      "family": "dutch_caribbean",
+      "description": "Curaçao/Aruba blue, distinct from US navy, British teal-navy, and Afro-Caribbean burgundy. Use for Nederlandse Cariben / Dutch Caribbean / Antillean / Aruban origin in Dutch statistics.",
+      "aliases": [
+        "Dutch Caribbean",
+        "Nederlandse Cariben",
+        "Netherlands Antilles",
+        "Antillean",
+        "Aruban",
+        "Curaçaoan",
+        "Curacaoan",
+        "Caribbean Netherlands"
+      ],
+      "patterns": [
+        "\\bdutch caribbean\\b",
+        "\\bnederlandse cariben\\b",
+        "\\bnetherlands antilles\\b",
+        "\\bantilleans?\\b",
+        "\\barubans?\\b",
+        "\\bcura(?:ç|c)aoans?\\b",
+        "\\bcaribbean netherlands\\b",
+        "\\bnl cariben\\b"
       ]
     },
     {
@@ -3443,6 +3499,46 @@ export const PILLARS = [
         ],
         "nativePatterns": [
           "\\bgermans?\\b"
+        ]
+      },
+      {
+        "id": "netherlands",
+        "country": "the Netherlands",
+        "flag": "Dutch flag orange-red (official vermilion #AE1C28 is too close to Chinese crimson, so the working swatch is orange-red)",
+        "color": "#AE1C28",
+        "altColors": [
+          "#C43C14",
+          "#C2410C"
+        ],
+        "countryPatterns": [
+          "\\bnetherlands\\b",
+          "\\bnederland\\b",
+          "\\bholland\\b",
+          "\\bamsterdam\\b",
+          "\\brotterdam\\b",
+          "\\butrecht\\b",
+          "\\bthe hague\\b",
+          "\\bden haag\\b",
+          "\\b's-gravenhage\\b",
+          "\\beindhoven\\b",
+          "\\bgroningen\\b",
+          "\\btilburg\\b",
+          "\\bbreda\\b",
+          "\\bnijmegen\\b",
+          "\\barnhem\\b",
+          "\\bhaarlem\\b",
+          "\\bcentraal bureau voor de statistiek\\b",
+          "\\bcbs statline\\b",
+          "\\bonderzoek en statistiek\\b",
+          "\\bstatistics netherlands\\b"
+        ],
+        "nativePatterns": [
+          "\\bdutch origin\\b",
+          "\\bdutch\\b",
+          "\\bdutchmen\\b",
+          "\\bnetherlanders?\\b",
+          "\\bnederlanders?\\b",
+          "\\bnederlandse herkomst\\b"
         ]
       }
     ],
