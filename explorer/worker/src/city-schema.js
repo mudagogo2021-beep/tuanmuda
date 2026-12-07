@@ -1955,9 +1955,9 @@ export const PILLARS = [
     {
       "id": "mixed",
       "label": "Mixed / Multiracial",
-      "color": "#78716C",
+      "color": "#C026D3",
       "family": "mixed",
-      "description": "Warm stone. Mixed, multiracial, biracial and two or more races.",
+      "description": "Magenta-violet, distinct from Eurasian #A21CAF. Mixed, multiracial, biracial and two or more races. Not grey.",
       "aliases": [
         "Mixed",
         "Multiracial",
