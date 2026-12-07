@@ -99,6 +99,13 @@ export const PILLARS = [
     "thai",
     "vietnamese",
     "filipino",
+    "betawi",
+    "sundanese",
+    "batak",
+    "minangkabau",
+    "madurese",
+    "south_sumatran",
+    "bugis",
     "javanese_indonesian",
     "burmese",
     "khmer",
@@ -156,6 +163,7 @@ export const PILLARS = [
     "american",
     "australian",
     "white",
+    "y1980",
     "others"
   ],
   "groups": [
@@ -2661,23 +2669,153 @@ export const PILLARS = [
       "label": "Javanese / Indonesian",
       "color": "#2C4A12",
       "family": "other_asian",
-      "description": "Forest olive. Javanese, Sundanese and generic Indonesian (not Malay).",
+      "description": "Forest olive. Javanese and generic Indonesian (not Malay). Sundanese has its own lighter olive shade (sundanese).",
       "aliases": [
         "Javanese",
         "Indonesian",
-        "Sundanese",
         "Indonesia"
       ],
       "patterns": [
         "\\bjavanese\\b",
         "\\bindonesians?\\b",
-        "\\bindonesia\\b",
-        "\\bsundanese\\b"
+        "\\bindonesia\\b"
       ],
       "parentId": "other_asian",
       "hintPatterns": [
         "\\bjakarta\\b",
         "\\bjava\\b"
+      ]
+    },
+    {
+      "id": "betawi",
+      "label": "Betawi",
+      "color": "#249DA8",
+      "family": "betawi",
+      "description": "Cyan teal. Betawi, the native ethnic group of Jakarta (BPS 2010 ethnicity table). Distinct from the olive Indonesian shades and from Malay teal green.",
+      "aliases": [
+        "Betawi",
+        "Orang Betawi",
+        "Suku Betawi"
+      ],
+      "patterns": [
+        "\\bbetawi\\b"
+      ]
+    },
+    {
+      "id": "sundanese",
+      "label": "Sundanese",
+      "color": "#7DA832",
+      "family": "other_asian",
+      "description": "Mid olive, lighter than Javanese #2C4A12. Sundanese / Suku Sunda (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Sundanese",
+        "Sunda",
+        "Suku Sunda",
+        "Orang Sunda"
+      ],
+      "patterns": [
+        "\\bsundanese\\b",
+        "\\bsuku sunda\\b",
+        "\\borang sunda\\b"
+      ],
+      "parentId": "javanese_indonesian"
+    },
+    {
+      "id": "batak",
+      "label": "Batak",
+      "color": "#A9CC63",
+      "family": "other_asian",
+      "description": "Light olive. Batak (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Batak",
+        "Suku Batak"
+      ],
+      "patterns": [
+        "\\bbatak\\b"
+      ],
+      "parentId": "javanese_indonesian"
+    },
+    {
+      "id": "minangkabau",
+      "label": "Minangkabau",
+      "color": "#C3DC8C",
+      "family": "other_asian",
+      "description": "Pale olive. Minangkabau / Minang (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Minangkabau",
+        "Minang",
+        "Suku Minang",
+        "Padang"
+      ],
+      "patterns": [
+        "\\bminangkabau\\b",
+        "\\bminang\\b"
+      ],
+      "parentId": "javanese_indonesian"
+    },
+    {
+      "id": "madurese",
+      "label": "Madurese",
+      "color": "#5E8C6A",
+      "family": "other_asian",
+      "description": "Grey-green. Madurese / Madura (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Madurese",
+        "Madura",
+        "Suku Madura"
+      ],
+      "patterns": [
+        "\\bmadurese\\b",
+        "\\bmadura\\b"
+      ]
+    },
+    {
+      "id": "south_sumatran",
+      "label": "South Sumatran",
+      "color": "#3E7C5A",
+      "family": "other_asian",
+      "description": "Deep green. Groups from South Sumatra / asal Sumsel (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "South Sumatran",
+        "South Sumatra",
+        "Asal Sumsel",
+        "Sumsel",
+        "Palembang"
+      ],
+      "patterns": [
+        "\\bsouth sumatra",
+        "\\basal sumsel\\b",
+        "\\bsumsel\\b",
+        "\\bpalembang\\b"
+      ]
+    },
+    {
+      "id": "bugis",
+      "label": "Bugis",
+      "color": "#2A6F62",
+      "family": "other_asian",
+      "description": "Deep teal-green. Bugis (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Bugis",
+        "Suku Bugis"
+      ],
+      "patterns": [
+        "\\bbugis\\b"
+      ]
+    },
+    {
+      "id": "y1980",
+      "label": "1980 census (ethnicity not split)",
+      "color": "#6A5A3A",
+      "family": "other_asian",
+      "description": "Olive brown, same as the Lahore 1981-unsplit bar. A single earlier-census total when no ethnicity split is published, as on the Jakarta 1980 bar. Not a grey Other.",
+      "aliases": [
+        "1980 census (ethnicity not split)",
+        "1980 (unsplit)"
+      ],
+      "patterns": [
+        "\\b1980 census \\(ethnicity not split\\)\\b",
+        "\\b1980 \\(unsplit\\)\\b"
       ]
     },
     {
