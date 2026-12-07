@@ -15,7 +15,7 @@ export const PILLARS = [
       export const ETHNIC_PALETTE = {
   "version": 7,
   "title": "Tuan Muda canonical ethnic colour palette",
-  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark and Germany the native majority uses the national flag colour. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey.",
+  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark and Germany the native majority uses the national flag colour. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey. US and Australian nationals have their own navy/slate shades, distinct from Native American, Aboriginal Australian, and generic White.",
   "fallbackId": "others",
   "matchOrder": [
     "non_white_jewish",
@@ -143,6 +143,8 @@ export const PILLARS = [
     "mixed",
     "foreigner",
     "european",
+    "american",
+    "australian",
     "white",
     "others"
   ],
@@ -248,7 +250,8 @@ export const PILLARS = [
         "Malaysians",
         "Malaysian Nationals",
         "Malaysian nationals",
-        "Malaysia Nationals"
+        "Malaysia Nationals",
+        "Malaysian Nationals (Non-Resident)"
       ],
       "patterns": [
         "\\bmalaysians?\\b",
@@ -520,7 +523,9 @@ export const PILLARS = [
       "excludePatterns": [
         "\\bnative hawaiian\\b",
         "\\bnative sabah",
-        "\\bnative sarawak"
+        "\\bnative sarawak",
+        "\\bamerican nationals?\\b",
+        "\\bus nationals?\\b"
       ]
     },
     {
@@ -542,6 +547,34 @@ export const PILLARS = [
         "\\baboriginal\\b",
         "\\bindigenous australian\\b",
         "\\btorres strait\\b"
+      ],
+      "excludePatterns": [
+        "\\baustralian nationals?\\b",
+        "^australians?$"
+      ]
+    },
+    {
+      "id": "australian",
+      "label": "Australian nationals",
+      "color": "#2A4A6E",
+      "family": "white",
+      "description": "Steel slate, related to the European steel family, not Aboriginal Australian brown and not EU gold. Use for Australian nationals when expats are split by origin.",
+      "aliases": [
+        "Australian",
+        "Australians",
+        "Australian Nationals",
+        "Australian nationals",
+        "Australia Nationals"
+      ],
+      "patterns": [
+        "\\baustralians?\\b",
+        "\\baustralia nationals?\\b",
+        "\\baustralian nationals?\\b"
+      ],
+      "excludePatterns": [
+        "\\baboriginal australian\\b",
+        "\\bindigenous australian\\b",
+        "\\bfirst nations australian\\b"
       ]
     },
     {
@@ -1690,6 +1723,40 @@ export const PILLARS = [
         "\\bafrican american\\b",
         "\\bafro[- ]american\\b",
         "\\bblack american\\b"
+      ]
+    },
+    {
+      "id": "american",
+      "label": "US / American nationals",
+      "color": "#185A8C",
+      "family": "white",
+      "description": "Mid navy, slightly brighter than generic White navy and distinct from British teal-navy. Use for US / American nationals when expats are split by origin, not for Native American, African American, or hyphenated Asian American groups.",
+      "aliases": [
+        "American Nationals",
+        "American nationals",
+        "Americans",
+        "US Nationals",
+        "US nationals",
+        "U.S. Nationals",
+        "US Nationals (Non-Resident)",
+        "United States Nationals",
+        "USA Nationals"
+      ],
+      "patterns": [
+        "\\bamerican nationals?\\b",
+        "\\bamericans\\b",
+        "\\bus nationals?\\b",
+        "\\bu\\.s\\. nationals?\\b",
+        "\\bunited states nationals?\\b",
+        "\\busa nationals?\\b"
+      ],
+      "excludePatterns": [
+        "\\bamerican indian\\b",
+        "\\bnative american\\b",
+        "\\bindigenous american\\b",
+        "\\bafrican american\\b",
+        "\\basian american\\b",
+        "\\blatin american\\b"
       ]
     },
     {
