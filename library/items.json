@@ -15824,7 +15824,8 @@
       "recipe": {
         "completeness": "partial",
         "data_sources": [
-          "Group population, income and wealth shares are modelled estimates written into the page code; the footer names census and survey tables as context, but the shares are not copied from them. Generated cities are created by Gemini."
+          "Group population, income and wealth shares are modelled estimates written into the page code; the footer names census and survey tables as context, but the shares are not copied from them. Generated cities are created by Gemini.",
+          "Singapore (June 2026): official SingStat mid-year population and resident ethnicity; non-resident nationality estimated from embassy, foreign-ministry and published media counts, with a labelled residual. See the explorer source line and the city record in the Worker cache."
         ],
         "steps": [
           "Muda pasted a single-file HTML app, built with Google Gemini, into chat on 6 Dec 2026 (t626u).",
@@ -15833,7 +15834,8 @@
           "explorer/worker/ is a Cloudflare Worker + KV cache: a city is generated once, saved for everyone, served for 365 days, then regenerated on the next search with the old version kept as history. Its prompt, response schema and sanitizer are copied verbatim from the page by build script.",
           "Tested in headless Chrome: Klang Valley and New York City, landscape and portrait, no console errors. Worker generation smoke-tested locally with Penang, Malaysia (about 14 s); the Worker is deployed at tuanmuda-city-cache.tuanmuda.workers.dev.",
           "A static saved-cities layer was added at explorer/cities/: Penang, Malaysia is stored as a sanitized JSON file; Klang Valley and New York City are listed as built-in. The explorer loads a saved city from that folder (no Gemini call), shows a city index at /explorer/cities/, and honours ?city=<slug>. Cities can be added with explorer/tools/add_city.mjs. The Cloudflare Worker merges with this list.",
-          "A global ethnic palette (explorer/ethnic-palette.json) assigns one colour per named group across every city, with flag colours for nation-state majorities (Danish red, German red) and a single European family shaded by language. Grey is reserved for a group actually labelled Other. Official Statistics Denmark and Destatis/Statistisches Landesamt Bremen figures were used for Copenhagen and Bremen; other saved cities were recoloured in place. Live on 6 Dec 2026 after Muda approved the preview."
+          "A global ethnic palette (explorer/ethnic-palette.json) assigns one colour per named group across every city, with flag colours for nation-state majorities (Danish red, German red) and a single European family shaded by language. Grey is reserved for a group actually labelled Other. Official Statistics Denmark and Destatis/Statistisches Landesamt Bremen figures were used for Copenhagen and Bremen; other saved cities were recoloured in place. Live on 6 Dec 2026 after Muda approved the preview.",
+          "On 7 Dec 2026, after Muda approved the preview, Singapore was rebuilt so non-residents are split by country of origin (Malaysian, Indian, Filipino, Myanmar, Bangladeshi, Indonesian, Japanese, Vietnamese, Korean, US and Australian estimates, plus a labelled Other nationalities residual). Resident Chinese, Malay, Indian and Other ethnic counts are official SingStat mid-year 2026 figures. Palette v7 adds origin-country shades. Live at explorer/?city=singapore."
         ],
         "scripts": [
           "explorer/index.html",
@@ -15859,7 +15861,7 @@
         "music_credits": "n/a"
       },
       "added": "2026-12-06",
-      "updated": "2026-12-06",
+      "updated": "2026-12-07",
       "id": "apps-universal-city-demographics-wealth-sankey-explorer"
     }
   ],
