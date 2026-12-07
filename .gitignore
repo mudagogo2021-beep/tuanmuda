@@ -3,3 +3,6 @@
 library/tools/__pycache__/
 **/__pycache__/
 *.pyc
+
+# Local staging files are not part of the public explorer
+explorer/staging/
