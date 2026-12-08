@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 231
-Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop": 5, "writeups": 3, "apps": 6, "posters": 1}
+Published items: 256
+Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 181, "maps": 41, "shop": 5, "writeups": 3, "apps": 6, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -2768,5 +2768,340 @@ Categories: {"books": 6, "3d": 9, "videos": 2, "shorts": 158, "maps": 41, "shop"
 - summary: Interactive alluvial chart by Tuan Muda (@youngsirmuda) of New York City's five boroughs: each group's share of the 1980 and 2024 population, birthplace, income, estimated net wealth, asset mix (equities, real estate, pensions, private business) and borough. Groups: Non-Jewish White, White Jewish, Non-White Jewish, Hispanic, Black, Chinese, Indian, Other Asian, Other. The chart's headline reads: "Non-Jewish White (21%) & Jewish (12%, split by race) hold ~70% of NYC wealth". Hatched areas are estimates, as the chart's own legend says.
 - key numbers: unknown
 - source: Chart footer (verbatim): "Sources: ACS 2024 1-year NYC counties (B03002, C02015, B06004, B19025); Fed DFA 2025 Q2; 1980 NY Census; UJA-Federation of NY & Pew (cross-race Jewish residuals). Solid = published; hatched = estimated." URL unknown
+- recipe: partial
+
+## How Fast Could a Message Travel? 2,500 Years of Messengers on a Map (Runner to Starlink)
+- id: video-SIr9kpJ8PGI
+- category: videos / type: youtube-video
+- date: 2026-11-24
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video-SIr9kpJ8PGI.html
+- live: https://youtu.be/SIr9kpJ8PGI
+- summary: How fast could a message travel 1,000 km? 8.3 days for a runner in 490 BCE, 3.3 milliseconds by radio. This map follows 2,500 years of communication history: horse relays, Inca chasqui runners, the optical telegraph, sailing ships, the electric telegraph and Atlantic cable, Paris pneumatic tubes, siege balloons and pigeons, radio, airmail, undersea telephone cables, satellites, fibre optics, Starlink, and Voyager 1, one light-day away.
+- key numbers: unknown
+- source: https://creativecommons.org/licenses/by/4.0/ https://creativecommons.org/licenses/by/4.0/
+- source: Herodotus 6.105, 5.52–53 URL unknown
+- source: Wikipedia URL unknown
+- source: ESA URL unknown
+- source: NASA (Voyager) URL unknown
+- source: Itiner-e (doi:10.5281/zenodo.17122148, CC BY 4.0) URL unknown
+- source: © OpenStreetMap contributors URL unknown
+- source: TeleGeography URL unknown
+- recipe: partial
+
+## How Fast Is the Internet vs a Runner? 2,500 Years of Data Speed in kbps
+- id: short-xN8VS-bV7hY
+- category: shorts / type: youtube-short
+- date: 2026-11-24
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-xN8VS-bV7hY.html
+- live: https://www.youtube.com/shorts/xN8VS-bV7hY
+- summary: How fast is a message, in kbps? A runner carrying one page 1,000 km in 490 BCE: 0.000022 kbps. A single fibre cable today: 160,000,000,000 kbps (MAREA design capacity). 2,500 years of data transfer speed and communication history on one map: horse relays, Inca chasqui, optical telegraph, electric telegraph, radio, the TAT-1 phone cable, Early Bird satellite, fibre optics, Starlink and Voyager 1.
+- key numbers: unknown
+- source: http://creativecommons.org/licenses/by/4.0/ http://creativecommons.org/licenses/by/4.0/
+- source: Herodotus URL unknown
+- source: Wikipedia (Chasqui, Chappe telegraph, Transatlantic telegraph cable, TAT-1, Early Bird, TAT-8, MAREA, Voyager 1) URL unknown
+- source: Ookla 2025 Global Satellite Broadband Performance Report via Telecompetitor (5 Feb 2026) URL unknown
+- source: NASA (Voyager) URL unknown
+- source: Itiner-e (CC BY 4.0) URL unknown
+- source: © OpenStreetMap contributors URL unknown
+- source: Natural Earth URL unknown
+- recipe: partial
+
+## How Did the World Get Wired? 200 Years of Cables & Satellites
+- id: short-jUou0AaURVU
+- category: shorts / type: youtube-short
+- date: 2026-11-24
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-jUou0AaURVU.html
+- live: https://www.youtube.com/shorts/jUou0AaURVU
+- summary: How did the world get wired? 1825: 0 bit/s across the Atlantic. Then the 1866 telegraph cable, TAT-1 (1956), the Early Bird satellite (1965), TAT-8 fibre (1988), MAREA (160 Tbit/s design, 2017) and Starlink. Communication history on one globe: undersea cables, land lines and satellites.
+- key numbers: unknown
+- source: https://creativecommons.org/licenses/by/4.0/ https://creativecommons.org/licenses/by/4.0/
+- source: TeleGeography Submarine Cable Map URL unknown
+- source: atlantic-cable.com URL unknown
+- source: Wikipedia URL unknown
+- source: J. McDowell (Starlink) URL unknown
+- source: Natural Earth URL unknown
+- source: © OpenStreetMap contributors (OSRM) URL unknown
+- recipe: partial
+
+## How Stonehenge Was Built With Stone Age Tech (Every Objection Tested)
+- id: video-M52_7-6uMIw
+- category: videos / type: youtube-video
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/video-M52_7-6uMIw.html
+- live: https://youtu.be/M52_7-6uMIw
+- summary: How did farmers with antler picks, ropes and timber build Stonehenge, with no metal and no wheels? This film rebuilds it step by step, from the first ditch around 3000 BC to the sarsen lintels around 2500 BC. At each step it tests the big objections: glaciers, aliens and "lost tech", the Merlin legend, "the stones are concrete", "too heavy without wheels" and "built in one go by a small group". It also says clearly what is still unknown.
+- key numbers: unknown
+- source: https://www.cam.ac.uk/research/news/most-complete-bronze-age-wheel-to-date-found-at-must-farm-near-peterborough https://www.cam.ac.uk/research/news/most-complete-bronze-age-wheel-to-date-found-at-must-farm-near-peterborough
+- source: https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge
+- source: https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/food-and-feasting-at-stonehenge/ https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/food-and-feasting-at-stonehenge/
+- source: https://www.livescience.com/55106-stonehenge-experiment-how-massive-stones-were-moved.html https://www.livescience.com/55106-stonehenge-experiment-how-massive-stones-were-moved.html
+- source: https://www.nature.com/articles/s41586-024-07652-1 https://www.nature.com/articles/s41586-024-07652-1
+- source: https://www.nature.com/articles/s43247-025-03105-3 https://www.nature.com/articles/s43247-025-03105-3
+- source: https://www.pbs.org/wgbh/nova/transcripts/2403stone.html https://www.pbs.org/wgbh/nova/transcripts/2403stone.html
+- source: https://www.science.org/doi/10.1126/sciadv.aau6078 https://www.science.org/doi/10.1126/sciadv.aau6078
+- recipe: partial
+
+## 38,000 Pig Bones at the Builders' Camp
+- id: short-CNJvSXYTikM
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-CNJvSXYTikM.html
+- live: https://www.youtube.com/shorts/CNJvSXYTikM
+- summary: 38,000 animal bones, mostly pig, show a well-fed workforce from across Britain.
+The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the channel.
+- key numbers: unknown
+- source: https://youtu.be/M52_7-6uMIw https://youtu.be/M52_7-6uMIw
+- recipe: partial
+
+## Aliens or Merlin? Who Built Stonehenge
+- id: short-PF4Ln-hkKpw
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-PF4Ln-hkKpw.html
+- live: https://www.youtube.com/shorts/PF4Ln-hkKpw
+- summary: The alien story is modern myth — and Merlin was written in 1136 AD.
+See every objection tested in How Stonehenge Was Built With Stone Age Tech, on the channel.
+- key numbers: unknown
+- source: https://youtu.be/M52_7-6uMIw https://youtu.be/M52_7-6uMIw
+- recipe: partial
+
+## 25 Tonnes, No Wheels: How They Moved Them
+- id: short-X71-NJNPEkQ
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-X71-NJNPEkQ.html
+- live: https://www.youtube.com/shorts/X71-NJNPEkQ
+- summary: UCL and NOVA experiments show sledges can move 25-tonne stones without wheels.
+The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the channel.
+- key numbers: unknown
+- source: https://youtu.be/M52_7-6uMIw https://youtu.be/M52_7-6uMIw
+- recipe: partial
+
+## Did Glaciers Carry the Bluestones?
+- id: short-b4nnvtndXsw
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-b4nnvtndXsw.html
+- live: https://www.youtube.com/shorts/b4nnvtndXsw
+- summary: A 2026 zircon study and Welsh quarry evidence point to people, not ice.
+Watch the full documentary, How Stonehenge Was Built With Stone Age Tech, on the channel.
+- key numbers: unknown
+- source: https://youtu.be/M52_7-6uMIw https://youtu.be/M52_7-6uMIw
+- recipe: partial
+
+## Are Stonehenge's Stones Fake Concrete?
+- id: short-yrD_AQOpyV8
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-yrD_AQOpyV8.html
+- live: https://www.youtube.com/shorts/yrD_AQOpyV8
+- summary: A core from Stone 58 is natural silcrete, not concrete.
+The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the channel.
+- key numbers: unknown
+- source: https://youtu.be/M52_7-6uMIw https://youtu.be/M52_7-6uMIw
+- recipe: partial
+
+## Malaysia's 30% Bumiputera Equity Target: Never Hit. Peak Was 23.4%.
+- id: short-acKSuoHWaKY
+- category: shorts / type: youtube-short
+- date: 2026-12-02
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-acKSuoHWaKY.html
+- live: https://www.youtube.com/shorts/acKSuoHWaKY
+- summary: The NEP's 30% Bumiputera corporate-equity target was never reached in the official series. Bumiputera equity (par value) rose from 2.4% in 1970 to 19.3% in 1990, peaked at 23.4% in 2011, then fell 7.2 percentage points to 16.2% by 2015 (the Najib / 1MDB era; period label only, no cause claimed). 2018: Bumiputera 16.9%, combined Non-Bumiputera 26.3% - both local groups fell after 2011 as foreign/nominee share grew. 2020: 18.4%* (PuTERA35 baseline, method break). No official EPU equity figure has been published for 2021-2026; the 2026 lines on the chart are trend estimates (est.): ~19-20% Bumiputera, ~23-25% Chinese*.
+- key numbers: unknown
+- source: EPU / Malaysia Plans 1969–2018 (par-value corporate equity ownership by group) URL unknown
+- source: 2020 PuTERA35 baseline, Ministry of Economy, Aug 2024 URL unknown
+- recipe: partial
+
+## Why are all US flights grounded? FAA nationwide ground stop
+- id: short-8lFrL2KpAd0
+- category: shorts / type: youtube-short
+- date: 2026-11-13
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-8lFrL2KpAd0.html
+- live: https://www.youtube.com/shorts/8lFrL2KpAd0
+- summary: Explainer short compiled as of 4:35 PM ET on 13 Nov 2026: FAA ATCSCC Advisory 111 (3:54 PM ET) ground-stopped all U.S. departures; Advisory 117 (4:21 PM ET) cited a nationwide comms failure. The cause was not confirmed.
+- key numbers: unknown
+- source: https://adsb.lol https://adsb.lol
+- source: https://nasstatus.faa.gov/list https://nasstatus.faa.gov/list
+- source: https://www.axios.com/2026/11/13/faa-nationwide-ground-stop https://www.axios.com/2026/11/13/faa-nationwide-ground-stop
+- source: https://www.cnbc.com/2026/11/13/faa-ground-stop.html https://www.cnbc.com/2026/11/13/faa-ground-stop.html
+- source: https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=117 https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=117
+- source: https://www.nbcnews.com/news/us-news/faa-orders-nationwide-ground-stop-departing-flights-reasons-safety-rcna609247 https://www.nbcnews.com/news/us-news/faa-orders-nationwide-ground-stop-departing-flights-reasons-safety-rcna609247
+- source: https://www.washingtonexaminer.com/policy/infrastructure/4802941/faa-imposes-nationwide-ground-stop-on-all-flights/ https://www.washingtonexaminer.com/policy/infrastructure/4802941/faa-imposes-nationwide-ground-stop-on-all-flights/
+- source: https://x.com/rampcheck/status/2121345153218781226 https://x.com/rampcheck/status/2121345153218781226
+- recipe: partial
+
+## Real ATC audio: the FAA nationwide ground stop (Nov 13, 2026)
+- id: short-njPXjIdcafg
+- category: shorts / type: youtube-short
+- date: 2026-11-14
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-njPXjIdcafg.html
+- live: https://www.youtube.com/shorts/njPXjIdcafg
+- summary: What pilots and controllers said on the radio as the FAA stopped every U.S. departure on Friday, Nov 13, 2026.
+- key numbers: unknown
+- source: FAA ATCSCC Advisories 111 and 117 URL unknown
+- source: LiveATC.net archives and ATC.com app recordings (credited accounts in the description) URL unknown
+- source: adsb.lol (ODbL) URL unknown
+- source: Natural Earth URL unknown
+- recipe: partial
+
+## Real ATC: Chaos at JFK, Newark & LaGuardia during the FAA nationwide ground stop (Nov 13, 2026)
+- id: short-uw8UpIgGaXM
+- category: shorts / type: youtube-short
+- date: 2026-11-14
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-uw8UpIgGaXM.html
+- live: https://www.youtube.com/shorts/uw8UpIgGaXM
+- summary: Real controller and pilot radio from New York's three big airports (JFK, Newark, LaGuardia) as the FAA's nationwide ground stop held every departure on Nov 13, 2026. "I'm as much in the dark as everybody else." "No more gates left at this airport, so everybody's just going to have to park and chill."
+- key numbers: unknown
+- source: LiveATC.net archives (KJFK, KEWR, KLGA) URL unknown
+- source: AirplanesLive YouTube livestream (LiveATC Newark feed) URL unknown
+- source: CBS New York (lift time) URL unknown
+- source: Natural Earth URL unknown
+- source: adsb.lol (ODbL) URL unknown
+- recipe: partial
+
+## Where do the Chinese live in the Malay Peninsula?
+- id: short-lHP0Aht2wAg
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-lHP0Aht2wAg.html
+- live: https://www.youtube.com/shorts/lHP0Aht2wAg
+- summary: From 912,805 in 1911 to nearly 10 million today, here's where the Chinese of the Malay Peninsula live, state by state, including Singapore, Sabah and Sarawak.
+- key numbers: unknown
+- source: DOSM Census 2020 URL unknown
+- source: SingStat Census 2020 URL unknown
+- source: 1911 Census of the FMS / Straits Settlements URL unknown
+- recipe: partial
+
+## Where do Malaysia's Indians live?
+- id: short-ZTNE6Wppfjk
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-ZTNE6Wppfjk.html
+- live: https://www.youtube.com/shorts/ZTNE6Wppfjk
+- summary: YouTube map short based on the Atlas map "Where do Malaysia's Chinese live? (by district)". On-screen/description hook: About 2.35 million Indians live on the Peninsula, including Singapore.
+- key numbers: unknown
+- source: Data (from the description): DOSM Census 2020 (OpenDOSM), SingStat Census 2020. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=mys_district_ethnicity
+- recipe: partial
+
+## The world's longest flight, every year
+- id: short-BGqt2GcSgL4
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-BGqt2GcSgL4.html
+- live: https://www.youtube.com/shorts/BGqt2GcSgL4
+- summary: YouTube map short based on the Atlas map "What was the world's longest flight each year?". On-screen/description hook: By 1936, Pan Am was flying San Francisco to Pearl Harbor.
+- key numbers: unknown
+- source: Data (from the description): Airline timetables and histories via Wikipedia; great-circle distances. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=longest_flights
+- recipe: partial
+
+## The UK's top language after English
+- id: short-a7sAs-FLtNk
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-a7sAs-FLtNk.html
+- live: https://www.youtube.com/shorts/a7sAs-FLtNk
+- summary: YouTube map short based on the Atlas map "What's the UK's most spoken language after English?". On-screen/description hook: Polish leads in a hundred ninety-eight districts.
+- key numbers: unknown
+- source: Data (from the description): ONS Census 2021 (England & Wales), NISRA 2021, Scotland’s Census 2022. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=uk_district_language
+- recipe: partial
+
+## Where are America's private schools?
+- id: short-1BNS_O1mDtU
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-1BNS_O1mDtU.html
+- live: https://www.youtube.com/shorts/1BNS_O1mDtU
+- summary: YouTube map short based on the Atlas map "How many private schools does each US county have?". On-screen/description hook: Los Angeles County alone has around nine hundred fourteen.
+- key numbers: unknown
+- source: Data (from the description): NCES Private School Universe Survey 2023–24 (weighted estimates). URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=us_county_private_schools
+- recipe: partial
+
+## Malaysia's changing ethnic mix by state
+- id: short-5iQLT0Sucr8
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-5iQLT0Sucr8.html
+- live: https://www.youtube.com/shorts/5iQLT0Sucr8
+- summary: YouTube map short based on the Atlas map "How has each Malaysian state's ethnic mix changed since 1970?". On-screen/description hook: By 2025, it's thirty-nine point three.
+- key numbers: unknown
+- source: Data (from the description): Department of Statistics Malaysia (OpenDOSM), state population by ethnicity. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=mys_state_ethnicity
+- recipe: partial
+
+## Singapore's Chinese, Malay & Indian areas
+- id: short-TbUsfTKlQ4Y
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-TbUsfTKlQ4Y.html
+- live: https://www.youtube.com/shorts/TbUsfTKlQ4Y
+- summary: YouTube map short based on the Atlas map "What share of each Singapore planning area is Chinese, Malay or Indian?". On-screen/description hook: Across planning areas, the Chinese share peaks at over ninety percent.
+- key numbers: unknown
+- source: Data (from the description): Singapore Department of Statistics, Census of Population 2020. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=sgp_planning_area_ethnicity
+- recipe: partial
+
+## America by commute, not state lines
+- id: short-qxQSNCwufn0
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-qxQSNCwufn0.html
+- live: https://www.youtube.com/shorts/qxQSNCwufn0
+- summary: YouTube map short based on the Atlas map "Where does America actually commute?". On-screen/description hook: Researchers grouped four point one six million commuter flows between census tracts.
+- key numbers: unknown
+- source: Data (from the description): Nelson & Rae (2016), PLOS ONE, ACS 2006–2010 commuting flows. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=us_megaregions
+- recipe: partial
+
+## When land ownership got written down
+- id: short-pdaaorJyiZM
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-pdaaorJyiZM.html
+- live: https://www.youtube.com/shorts/pdaaorJyiZM
+- summary: YouTube map short based on the Atlas map "When did land ownership start being recorded?". On-screen/description hook: Scotland's Register of Sasines opened in 1617.
+- key numbers: unknown
+- source: Data (from the description): National land-registry histories (cited per country); Wikidata county inception. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=land_records
+- recipe: partial
+
+## Where does the A380 still fly?
+- id: short-k_wBes0TANk
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-k_wBes0TANk.html
+- live: https://www.youtube.com/shorts/k_wBes0TANk
+- summary: YouTube map short based on the Atlas map "Where does the A380 still fly?". On-screen/description hook: Emirates flies fifty-six of them, out of Dubai.
+- key numbers: unknown
+- source: Data (from the description): AeroRoutes, MainlyMiles, ANA schedule filings; Flightradar24 reference (NW 2026/27). URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=a380_routes
+- recipe: partial
+
+## How America's roads grew, 1795–2017
+- id: short-8UfyKinvPMs
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-8UfyKinvPMs.html
+- live: https://www.youtube.com/shorts/8UfyKinvPMs
+- summary: YouTube map short based on the Atlas map "How did the U.S. road network grow?". On-screen/description hook: The federal government calls it the first long-distance stone road built to formal plans.
+- key numbers: unknown
+- source: Data (from the description): FHWA highway history; Wikipedia lists of U.S. Routes and Interstates. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=us_roads
+- recipe: partial
+
+## How the world's airline network grew
+- id: short-iBFz9O3t05w
+- category: shorts / type: youtube-short
+- date: 2026-11-11
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-iBFz9O3t05w.html
+- live: https://www.youtube.com/shorts/iBFz9O3t05w
+- summary: YouTube map short based on the Atlas map "How did the world's airline network grow?". On-screen/description hook: By 2014, the network had grown to about eighteen thousand eight hundred routes.
+- key numbers: unknown
+- source: Data (from the description): OpenFlights (ODbL), Wikidata, ICAO, OAG; modelled growth paced by fleet size. URL unknown
+- source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=airline_timeline
 - recipe: partial
 
