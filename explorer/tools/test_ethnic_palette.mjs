@@ -102,7 +102,7 @@ const cases = [
   [{ name: 'Sicilian' }, 'italian'],
   [{ name: 'Southern Italian' }, 'italian'],
   [{ name: 'Greek' }, 'hellenic'],
-  [{ name: 'Maltese' }, 'mediterranean'],
+  [{ name: 'Maltese' }, 'european'],
   [{ name: 'North African' }, 'mediterranean'],
   [{ name: 'Egyptian' }, 'egyptian'],
   [{ name: 'West African' }, 'west_african'],
@@ -171,7 +171,7 @@ const cases = [
   [{ name: 'Turkish Community' }, 'turkic'],
   [{ name: 'Turkish' }, 'turkic'],
   [{ name: 'Kurdish' }, 'kurdish'],
-  [{ name: 'Maltese' }, 'mediterranean'],
+  [{ name: 'Maltese' }, 'european'],
   // guards: mixed or non-European groups must NOT be pulled into a European family
   [{ name: 'White (British, Irish & European)' }, 'european'],
   [{ id: 'white', name: 'White (Scottish/British/Irish/European)' }, 'european'],
@@ -282,7 +282,7 @@ for (const [n, id] of [['Polish', 'west_slavic'], ['Turkish', 'turkic'], ['Itali
 }
 
 const syr = eu('Bremen, Germany', [['ger', 'German citizens', 77], ['sy', 'Syrian citizens', 3], ['af', 'Afghan citizens', 1], ['of', 'Other foreign nationals', 10], ['tr', 'Turkish citizens', 4]]);
-check('Bremen Syrian citizens = levantine ochre (not grey)', col(syr, 'sy') === '#854D0E');
+check('Bremen Syrian citizens = levantine ochre (not grey)', col(syr, 'sy') === '#A18517');
 check('Bremen Afghan citizens = afghan rust (not grey)', col(syr, 'af') === '#5C2C0E');
 check('Bremen Other foreign nationals = foreigner blue (not grey)', col(syr, 'of') === '#2563EB');
 check('Bremen Turkish citizens = turkic', col(syr, 'tr') === '#115E59');

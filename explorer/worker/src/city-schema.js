@@ -15,7 +15,7 @@ export const PILLARS = [
       export const ETHNIC_PALETTE = {
   "version": 7,
   "title": "Tuan Muda canonical ethnic colour palette",
-  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark, Germany and the Netherlands the native majority uses the national flag colour. Official Netherlands flag vermilion is #AE1C28; when that sits too close to another group on the same chart (notably Chinese crimson #B0182F), the rule uses Dutch orange-red #C43C14 instead. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey. US and Australian nationals have their own navy/slate shades, distinct from Native American, Aboriginal Australian, and generic White.",
+  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark, Germany and the Netherlands the native majority uses the national flag colour. Official Netherlands flag vermilion is #AE1C28; when that sits too close to another group on the same chart (notably Chinese crimson #B0182F), the rule uses Dutch orange-red #C43C14 instead. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey. US and Australian nationals have their own navy/slate shades, distinct from Native American, Aboriginal Australian, and generic White. Colour families (all cities): European descendants (incl. Maltese, British/UK/NZ nationals, White Australian heritage unstated) = steel-slate european family; all Chinese groups and sub-groups (incl. Hong Kong, Taiwanese, dialect and province groups, Malaysian Chinese, Chinese Indonesian) = crimson family; Southeast Asian groups (incl. Malay, Betawi, Indonesian ethnic groups, Vietnamese, Filipino, Thai, Khmer, Burmese, Lao) = one green family built around Malay teal green #047857; South Asian (Indian purple, Pakistani wine, Sri Lankan) ordered together; Middle Eastern / Arab = ochre, with Levantine mustard #A18517 kept apart from Indigenous ochre.",
   "fallbackId": "others",
   "matchOrder": [
     "non_white_jewish",
@@ -141,6 +141,17 @@ export const PILLARS = [
     "ainu",
     "taiwanese_indigenous",
     "san_khoisan",
+    "anhui",
+    "jiangsu",
+    "henan",
+    "sichuan",
+    "zhejiang",
+    "jiangxi",
+    "shandong",
+    "hubei",
+    "fujian",
+    "hunan",
+    "shanghai_hukou",
     "chinese",
     "malaysian",
     "malay",
@@ -186,7 +197,11 @@ export const PILLARS = [
         "Huaqiao",
         "Taiwanese",
         "Sino",
-        "Chin"
+        "Chin",
+        "Malaysian Chinese",
+        "Hong Kong",
+        "Hongkongers",
+        "Hong Kong nationals"
       ],
       "patterns": [
         "\\bchinese\\b",
@@ -195,7 +210,10 @@ export const PILLARS = [
         "\\bhuaqiao\\b",
         "\\bperanakan\\b",
         "\\btaiwanese\\b",
-        "\\bsino[- ]?(?:ethnic|malaysian|singaporean|american)?\\b"
+        "\\bsino[- ]?(?:ethnic|malaysian|singaporean|american)?\\b",
+        "\\bmalaysian[- ]chinese\\b",
+        "\\bhong ?kong(?:ers)?\\b",
+        "\\bhongkongers?\\b"
       ],
       "excludePatterns": [
         "\\bmainland chinese\\b",
@@ -238,7 +256,7 @@ export const PILLARS = [
       "id": "malay",
       "label": "Malay",
       "color": "#047857",
-      "family": "malay",
+      "family": "other_asian",
       "description": "Teal green. Malay / Melayu, including Malay Singaporean and Malay Malaysian.",
       "aliases": [
         "Malay",
@@ -246,10 +264,11 @@ export const PILLARS = [
         "Malay Singaporean",
         "Malay Malaysian",
         "Malay Bumiputera",
-        "Cape Malay"
+        "Cape Malay",
+        "Malays"
       ],
       "patterns": [
-        "\\bmalay\\b",
+        "\\bmalays?\\b",
         "\\bmelayu\\b"
       ],
       "excludePatterns": [
@@ -277,9 +296,10 @@ export const PILLARS = [
         "\\bmalaysian nationals?\\b"
       ],
       "excludePatterns": [
-        "\\b(?:chinese|indian|malay|tamil|punjabi) malaysian\\b",
+        "\\b(?:chinese|indian|malay|tamil|punjabi) malaysians?\\b",
         "\\bother malaysian\\b",
-        "\\bnon[- ]malaysian\\b"
+        "\\bnon[- ]malaysian\\b",
+        "\\bmalaysian[- ](?:chinese|indians?)\\b"
       ]
     },
     {
@@ -682,7 +702,8 @@ export const PILLARS = [
         "Western (EU/US/UK)",
         "Other Western (EU/US/UK)",
         "New Zealand nationals",
-        "NZ nationals"
+        "NZ nationals",
+        "Maltese"
       ],
       "patterns": [
         "\\bother europeans?\\b",
@@ -698,7 +719,8 @@ export const PILLARS = [
       "rawPatterns": [
         "\\b(?:white|anglo|european)[- ](?:australian|american|canadian|new zealander|kiwi)s?\\b",
         "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$",
-        "\\b(?:new zealand|nz|kiwi) (?:nationals?|citizens?|born)\\b"
+        "\\b(?:new zealand|nz|kiwi) (?:nationals?|citizens?|born)\\b",
+        "\\bmaltese\\b"
       ]
     },
     {
@@ -1467,7 +1489,7 @@ export const PILLARS = [
     {
       "id": "hellenic",
       "label": "Greek / Hellenic",
-      "color": "#586890",
+      "color": "#95B1C6",
       "family": "european",
       "description": "Aegean azure. Greeks / Hellenic. Moved out of Mediterranean.",
       "aliases": [
@@ -1560,8 +1582,7 @@ export const PILLARS = [
         "Moroccan",
         "Libyan",
         "Berber",
-        "Amazigh",
-        "Maltese"
+        "Amazigh"
       ],
       "patterns": [
         "\\bmediterranean\\b",
@@ -1573,8 +1594,7 @@ export const PILLARS = [
         "\\bmoroccan\\b",
         "\\blibyan\\b",
         "\\bberber\\b",
-        "\\bamazigh\\b",
-        "\\bmaltese\\b"
+        "\\bamazigh\\b"
       ]
     },
     {
@@ -2302,11 +2322,21 @@ export const PILLARS = [
       "aliases": [
         "Sinhalese",
         "Sinhala",
-        "Sinhalese Sri Lankan"
+        "Sinhalese Sri Lankan",
+        "Sri Lankan",
+        "Sri Lankans",
+        "Sri Lanka",
+        "Sri Lankan nationals"
       ],
       "patterns": [
         "\\bsinhalese\\b",
-        "\\bsinhala\\b"
+        "\\bsinhala\\b",
+        "\\bsri lankans?\\b",
+        "\\bsri lanka\\b"
+      ],
+      "excludePatterns": [
+        "\\bsri lankan tamils?\\b",
+        "\\btamil\\b"
       ]
     },
     {
@@ -2389,10 +2419,10 @@ export const PILLARS = [
     {
       "id": "anhui",
       "label": "Anhui origin",
-      "color": "#C05621",
+      "color": "#C0597E",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Burnt orange. People in a Chinese city whose hukou or origin province is Anhui.",
+      "description": "Rose crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Anhui.",
       "aliases": [
         "Anhui",
         "Anhui origin",
@@ -2426,10 +2456,10 @@ export const PILLARS = [
     {
       "id": "henan",
       "label": "Henan origin",
-      "color": "#92400E",
+      "color": "#431928",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Amber brown. People in a Chinese city whose hukou or origin province is Henan.",
+      "description": "Very dark crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Henan.",
       "aliases": [
         "Henan",
         "Henan origin",
@@ -2444,10 +2474,10 @@ export const PILLARS = [
     {
       "id": "sichuan",
       "label": "Sichuan origin",
-      "color": "#9F2D00",
+      "color": "#E96797",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Dark rust. People in a Chinese city whose hukou or origin province is Sichuan.",
+      "description": "Light pink crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Sichuan.",
       "aliases": [
         "Sichuan",
         "Sichuan origin",
@@ -2462,10 +2492,10 @@ export const PILLARS = [
     {
       "id": "zhejiang",
       "label": "Zhejiang origin",
-      "color": "#C24128",
+      "color": "#BB201B",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Red-orange. People in a Chinese city whose hukou or origin province is Zhejiang.",
+      "description": "Bright red, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Zhejiang.",
       "aliases": [
         "Zhejiang",
         "Zhejiang origin",
@@ -2498,10 +2528,10 @@ export const PILLARS = [
     {
       "id": "shandong",
       "label": "Shandong origin",
-      "color": "#D97732",
+      "color": "#DC749A",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Warm orange. People in a Chinese city whose hukou or origin province is Shandong.",
+      "description": "Soft rose crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Shandong.",
       "aliases": [
         "Shandong",
         "Shandong origin",
@@ -2727,9 +2757,9 @@ export const PILLARS = [
     {
       "id": "betawi",
       "label": "Betawi",
-      "color": "#249DA8",
-      "family": "betawi",
-      "description": "Cyan teal. Betawi, the native ethnic group of Jakarta (BPS 2010 ethnicity table). Distinct from the olive Indonesian shades and from Malay teal green.",
+      "color": "#41AA52",
+      "family": "other_asian",
+      "description": "Leaf green, a shade in the Southeast Asian green family (olive to Malay teal green). Betawi, the native ethnic group of Jakarta (BPS 2010 ethnicity table). Distinct from the olive Javanese / Sundanese shades and from Malay teal green.",
       "aliases": [
         "Betawi",
         "Orang Betawi",
@@ -2749,12 +2779,18 @@ export const PILLARS = [
         "Sundanese",
         "Sunda",
         "Suku Sunda",
-        "Orang Sunda"
+        "Orang Sunda",
+        "Balinese",
+        "Ambonese",
+        "Acehnese"
       ],
       "patterns": [
         "\\bsundanese\\b",
         "\\bsuku sunda\\b",
-        "\\borang sunda\\b"
+        "\\borang sunda\\b",
+        "\\bbalinese\\b",
+        "\\bambonese\\b",
+        "\\bacehnese\\b"
       ],
       "parentId": "javanese_indonesian"
     },
@@ -3111,7 +3147,7 @@ export const PILLARS = [
     {
       "id": "levantine",
       "label": "Levantine",
-      "color": "#854D0E",
+      "color": "#A18517",
       "family": "arab",
       "description": "Darker ochre. Levantine: Syrian, Lebanese, Jordanian, Palestinian, Iraqi when split from a generic Arab group.",
       "aliases": [
@@ -4346,6 +4382,112 @@ export const PILLARS = [
         return out;
       }
 
+      // TM-ADD (v2f): v2 stack order. Top to bottom: Indigenous groups first; then colour families from largest to
+      // smallest (family size = sum of 2024 population, foreign nationals included); inside a family the citizen groups
+      // by size, then that family's foreign-national groups by size (foreign nationals sit straight after their own
+      // family); then the citizen "Other …" remainder; then "Other foreign nationals" last. v1 records keep their order.
+      // Runs at the end of sanitizeDataset, after the rounding step (which gives the last group the remainder to 100%).
+      const V2_ORDER_INDIGENOUS_RE = /\b(aboriginal|torres strait|indigenous australians?|first nations|native americans?|american indians?|alaska natives?|m[aā]ori|orang asli|orang asal|dayak|kadazan|inuit|m[eé]tis|s[aá]mi|native hawaiians?)\b/i;
+      const V2_ORDER_INDIGENOUS_IDS = ['aboriginal_australian', 'orang_asli', 'indigenous_american', 'dayak_kadazan', 'pacific_islander', 'inuit', 'first_nations'];
+      const V2_ORDER_FAMILY = {
+        european: 'european', white: 'european',
+        chinese: 'chinese',
+        other_asian: 'southeast_asian', malay: 'southeast_asian', betawi: 'southeast_asian',
+        indian: 'south_asian', pakistani: 'south_asian', sinhalese: 'south_asian', nepali: 'south_asian',
+        arab: 'middle_eastern', levantine: 'middle_eastern', gulf: 'middle_eastern', egyptian: 'middle_eastern'
+      };
+      const V2_ORDER_EAST_ASIAN_IDS = ['japanese', 'korean', 'mongolian'];
+      function v2GroupLabel(g) { return `${g && g.name || ''} ${g && g.shortName || ''}`; }
+      function v2IsForeignGroup(g) {
+        if (g && g.residency) return g.residency === 'foreign';
+        return /\b(nationals?|foreign|expats?|non[- ]citizens?)\b/i.test(v2GroupLabel(g));
+      }
+      function v2IsOtherRemainder(g) { return /^other\b/i.test(String(g && (g.name || g.shortName) || '').trim()); }
+      function v2IsIndigenous(g) {
+        if (v2IsOtherRemainder(g)) return false;
+        return V2_ORDER_INDIGENOUS_RE.test(v2GroupLabel(g)) || V2_ORDER_INDIGENOUS_IDS.indexOf(g && g.paletteId) >= 0;
+      }
+      function v2ColourFamily(g) {
+        const pid = String(g && g.paletteId || '');
+        if (V2_ORDER_EAST_ASIAN_IDS.indexOf(pid) >= 0) return 'east_asian';
+        const entry = paletteEntry(pid);
+        const fam = entry ? (entry.family || entry.id) : pid;
+        return V2_ORDER_FAMILY[fam] || V2_ORDER_FAMILY[pid] || fam || 'unmatched';
+      }
+      // TM-ADD (v2f): foreign nationals get their own shade within their colour family when the same chart also has a
+      // citizen group of the same heritage and the two colours are closer than dE 8 (e.g. Sydney "British nationals" vs
+      // "English heritage", both english_british; "Indian nationals" vs "Indian Australians"). PRC Chinese nationals
+      // already differ from Chinese Australians (dE 20). v2 only; the hatch stays as the official/modelled marker.
+      const V2_HERITAGE_OF = { indian_national: 'indian', mainland_chinese: 'chinese' };
+      const V2_FOREIGN_SHADES = {
+        european: ['#95A5D0', '#6F84B8'],
+        south_asian: ['#9B7FE8', '#5A3FBF'],
+        chinese: ['#E96797', '#5C0C1A', '#DC749A']
+      };
+      function v2HeritageKey(g) {
+        const pid = String(g && g.paletteId || '');
+        return V2_HERITAGE_OF[pid] || pid;
+      }
+      function v2DeltaE(a, b) {
+        const p = labOf(a), q = labOf(b);
+        return Math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2);
+      }
+      function separateForeignShadesV2(ds) {
+        if (!ds || !Array.isArray(ds.groups) || !(Number(ds.schemaVersion) >= 2)) return ds;
+        const citizens = ds.groups.filter((g) => !v2IsForeignGroup(g) && !v2IsOtherRemainder(g));
+        ds.groups.forEach((f) => {
+          if (!v2IsForeignGroup(f) || v2IsOtherRemainder(f)) return;
+          const same = citizens.filter((c) => v2HeritageKey(c) === v2HeritageKey(f));
+          if (!same.length) return;
+          if (same.every((c) => v2DeltaE(c.color, f.color) >= 8)) return;
+          const fam = v2ColourFamily(f);
+          const ladder = V2_FOREIGN_SHADES[fam] || [];
+          const others = ds.groups.filter((g) => g !== f).map((g) => g.color);
+          let best = null, bestMin = -1;
+          ladder.forEach((cand) => {
+            const m = Math.min.apply(null, others.map((o) => v2DeltaE(cand, o)));
+            if (m > bestMin) { bestMin = m; best = cand; }
+          });
+          if (best && bestMin >= 8) {
+            f.baseColor = f.color;
+            f.color = best;
+            f.foreignShade = `Foreign nationals of the same heritage as a citizen group: own ${fam} shade`;
+          }
+        });
+        return ds;
+      }
+      function orderGroupsV2(ds) {
+        if (!ds || !Array.isArray(ds.groups) || !(Number(ds.schemaVersion) >= 2)) return ds;
+        const pop = (g) => Number(g.pop2024) || 0;
+        const items = ds.groups.map((g, i) => {
+          let bucket = 'family';
+          if (v2IsIndigenous(g)) bucket = 'indigenous';
+          else if (v2IsOtherRemainder(g)) bucket = v2IsForeignGroup(g) ? 'other_foreign' : 'other_citizen';
+          else if (v2IsForeignGroup(g) && (g.paletteId === 'foreigner' || g.paletteId === 'others')) bucket = 'other_foreign';
+          return { g, i, bucket, foreign: v2IsForeignGroup(g), family: v2ColourFamily(g) };
+        });
+        const famSize = {};
+        items.forEach((it) => { if (it.bucket === 'family') famSize[it.family] = (famSize[it.family] || 0) + pop(it.g); });
+        const bucketRank = { indigenous: 0, family: 1, other_citizen: 2, other_foreign: 3 };
+        items.sort((a, b) => {
+          if (bucketRank[a.bucket] !== bucketRank[b.bucket]) return bucketRank[a.bucket] - bucketRank[b.bucket];
+          if (a.bucket === 'family') {
+            if (a.family !== b.family) {
+              const d = (famSize[b.family] || 0) - (famSize[a.family] || 0);
+              if (Math.abs(d) > 1e-9) return d;
+              return a.family < b.family ? -1 : 1;
+            }
+            if (a.foreign !== b.foreign) return a.foreign ? 1 : -1;
+          }
+          const d = pop(b.g) - pop(a.g);
+          if (Math.abs(d) > 1e-9) return d;
+          return a.i - b.i;
+        });
+        ds.groups = items.map((it) => it.g);
+        ds.groupOrderRule = 'v2f: Indigenous first; colour families largest first; within a family citizens by size then that family\'s foreign nationals by size; citizen Other remainder; Other foreign nationals last';
+        return ds;
+      }
+
       function sanitizeDataset(raw) {
         const ds = JSON.parse(JSON.stringify(raw));
         const regionIds = ds.subRegions.map((r) => r.id);
@@ -4416,7 +4558,9 @@ export const PILLARS = [
           }
         });
 
-        return applyEthnicPalette(ds);
+        applyEthnicPalette(ds);
+        separateForeignShadesV2(ds);
+  return orderGroupsV2(ds);
       }
 
 
