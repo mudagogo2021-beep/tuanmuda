@@ -120,4 +120,18 @@ for (const [n, want] of [['New Zealand nationals', 'european'], ['NZ nationals',
   const id = col(n).id;
   c(id === want, `palette: ${n} -> ${id} (want ${want})`);
 }
+
+// TM-ADD (v2e): foreign country splits are hatched unless a specific published table + year is named
+{
+  const fh = (note) => {
+    const rec = JSON.parse(JSON.stringify(saved));
+    const f = rec.groups.find((x) => x.residency === 'foreign');
+    f.popOfficial = true; f.pop1980Official = true; f.sourceNote = note; delete f.foreignTable;
+    const fin = finishCityV2(rec, []);
+    return fin.groups.find((x) => x.name === f.name).popHatched;
+  };
+  c(fh('ABS 2021 Non-citizen Resident Count (China passport)') === true, 'generic "ABS 2021 Non-citizen Resident Count" -> foreign bar hatched');
+  c(fh('ABS Census 2021') === true, 'generic "ABS Census 2021" -> foreign bar hatched');
+  c(fh('ABS Census 2021 Table G09: Ancestry by Country of Birth of Person') === false, 'specific "Table G09" + 2021 -> foreign bar solid');
+}
 process.exit(ok ? 0 : 1);

@@ -6525,6 +6525,11 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
       // TM-ADD (schema v2): a v2 record gets a plain-language band under the title (city vs metro note,
       // official/modelled legend, key takeaways) and extra footer lines for method notes and flags.
+      function indigenousShortLabel(g) {
+        const t = `${g && g.name || ''} ${g && g.shortName || ''}`;
+        if (/\b(aboriginal|torres strait|indigenous australians?)\b/i.test(t)) return 'Indigenous';
+        return null;
+      }
       function isV2(ds) { return !!(ds && Number(ds.schemaVersion) >= 2); }
       // v2: when the title says 1980 (e.g. "(1980–2024)"), the earlier-population column header says 1980 too,
       // even if the nearest census is 1981 (ABS 1981); the census name stays in the source note.
@@ -6551,13 +6556,22 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
       function landscapeLayout(ds) {
         const v2 = isV2(ds);
         const tks = v2 ? (ds.keyTakeaways || []).slice(0, 4) : [];
-        const bandH = v2 ? (tks.length > 2 ? 100 : (tks.length ? 80 : 40)) : 0;
+        // TM-ADD (v2e): wrap long takeaways onto extra lines within their column (measured per character width at 13px),
+        // so a bullet never runs into the neighbouring column. The band grows by the extra lines.
+        const tkCols = tks.length > 2 ? 2 : 1;
+        const tkColW = tkCols === 2 ? 716 - 14 - 24 : 1500 - 38 - 14 - 38;
+        const tkMaxChars = Math.floor(tkColW / 6.6);
+        const tkWrapped = tks.map((t) => wrapByChars(t, tkMaxChars));
+        const tkRowLines = [];
+        tkWrapped.forEach((lines, k) => { const r = Math.floor(k / tkCols); tkRowLines[r] = Math.max(tkRowLines[r] || 0, lines.length); });
+        const tkExtraLines = tkRowLines.reduce((a, b) => a + b, 0) - tkRowLines.length;
+        const bandH = (v2 ? (tks.length > 2 ? 100 : (tks.length ? 80 : 40)) : 0) + (v2 ? tkExtraLines * 18 : 0);
         const srcLines = v2 ? wrapByChars(ds.sourceLine || '', 235).slice(0, 2) : [];
         const footNoteLines = v2 ? v2FootLines(ds) : [];
         // +12: bottom padding so the last method line is never cut by the canvas edge
         const footExtra = v2 ? Math.max(0, srcLines.length - 1) * 14 + footNoteLines.length * 14 + 12 : 0;
         const bodyH = 840 + footExtra;
-        return { bandH, bodyH, fullH: bodyH + bandH, tks, srcLines, footNoteLines };
+        return { bandH, bodyH, fullH: bodyH + bandH, tks, srcLines, footNoteLines, tkCols, tkWrapped, tkRowLines };
       }
       function wrapByChars(text, maxChars) {
         const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
@@ -7068,12 +7082,16 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           });
           if (LAY.tks.length) {
             svgEl('text', { x: 38, y: 126, fill: '#6b7280', 'font-size': '10.5', 'font-weight': '800', 'letter-spacing': '1.2' }, band).textContent = 'KEY TAKEAWAYS';
+            const tkRowTop = [];
+            LAY.tkRowLines.forEach((n, r) => { tkRowTop[r] = r === 0 ? 146 : tkRowTop[r - 1] + LAY.tkRowLines[r - 1] * 18 + 3; });
             LAY.tks.forEach((t, k) => {
-              const col = LAY.tks.length > 2 ? k % 2 : 0;
-              const row = LAY.tks.length > 2 ? Math.floor(k / 2) : k;
-              const tx = 38 + col * 716, ty = 146 + row * 21;
+              const col = k % LAY.tkCols;
+              const row = Math.floor(k / LAY.tkCols);
+              const tx = 38 + col * 716, ty = tkRowTop[row];
               svgEl('circle', { cx: tx + 4, cy: ty - 4.5, r: 3, fill: '#111827' }, band);
-              svgEl('text', { x: tx + 14, y: ty, fill: '#1f2937', 'font-size': '13', 'font-weight': '500' }, band).textContent = t;
+              const lines = LAY.tkWrapped[k] || [t];
+              const tEl = svgEl('text', { x: tx + 14, y: ty, fill: '#1f2937', 'font-size': '13', 'font-weight': '500' }, band);
+              lines.forEach((line, li) => { svgEl('tspan', { x: tx + 14, dy: li === 0 ? 0 : 18 }, tEl).textContent = line; });
             });
           }
           svgEl('line', { x1: 38, y1: 80 + LAY.bandH, x2: W - 38, y2: 80 + LAY.bandH, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
@@ -7445,7 +7463,9 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           }
 
           const lblFont = V2 ? 12.8 : 11.4, charW = V2 ? 7.1 : 6.3, maxW = V2 ? 130 : 118;
-          const lbl = V2
+          // TM-ADD (v2e): Indigenous peoples use "Indigenous" / "Aboriginal", never the model's mini-label ("First Nations").
+          const indLabel = V2 ? indigenousShortLabel(g) : null;
+          const lbl = indLabel ? indLabel : V2
             ? ([g.name, String(g.name).replace(/ nationals$/i, '').replace(/^(Other \w+) (?:nationals|citizens)$/i, '$1'), g.shortName, g.miniName].find((n) => n && n.length * charW + 12 <= maxW) || g.miniName || g.shortName)
             : (g.name.length > 20 ? g.shortName : g.name);
           const pillW = lbl.length * charW + 12;

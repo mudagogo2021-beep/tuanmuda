@@ -208,7 +208,7 @@ export function deterministicTakeaways(parsed) {
   const byWealth = groups.slice().sort((x, y) => (y.wealth || 0) - (x.wealth || 0));
   const namedW = byWealth.filter((g) => !(isRem(g) && g.residency !== "foreign"));
   const topW = namedW[0] || byWealth[0];
-  if (topW) out.push(`${topW.name} ${verb(topW.name, "hold", "holds")} the largest share of net wealth at ${pct(topW.wealth / totWl * 100)}, with ${pct(topW.pop2024 / totPop * 100)} of the population.`);
+  if (topW) out.push(`${topW.name} ${verb(topW.name, "hold", "holds")} the top net-wealth share, ${pct(topW.wealth / totWl * 100)} (${pct(topW.pop2024 / totPop * 100)} of residents).`);
   const foreign = groups.filter((g) => g.residency === "foreign");
   if (foreign.length) {
     const fp = sumBy(foreign, (g) => g.pop2024) / totPop * 100, fi = sumBy(foreign, (g) => g.income) / totInc * 100;
@@ -249,6 +249,14 @@ export function resolvePopLaterYear(parsed) {
   return { year: year || 2024, modelYear: model, rule };
 }
 
+// A foreign country split counts as official only if its note names a specific published table AND a year:
+// the word "table"/"tabel", or a table code (ABS "G09", "G 09", US "B05006", BPS "SP2020 Tabel ...").
+// A generic agency or product mention ("ABS 2021 Non-citizen Resident Count") is not enough.
+const specificPublishedTable = (t) => {
+  const s = String(t || "");
+  if (!years(s).length) return false;
+  return /\b(table|tabel)\b/i.test(s) || /\b(?:[A-Z]{1,2}\s?\d{2,5}[A-Z]?|SP\d{4})\b/.test(s);
+};
 const namedTable = (t) => {
   const s = String(t || "");
   return years(s).length > 0 && /\b(table|tabel|census|sensus|sp\d{4}|register|registry|permit|itas|kitas|immigration|imigrasi|statistics|statistik|bps|acs|ons|destatis|survey|survei|count)\b/i.test(s);
@@ -356,7 +364,7 @@ export function finishCityV2(parsed, issuesLeft = []) {
   (parsed.groups || []).forEach((g) => {
     const isForeign = g.residency === "foreign";
     // Foreign country splits are modelled unless the group names a specific published table and year.
-    const foreignCited = isForeign && g.popOfficial && namedTable(`${g.sourceNote || ""} ${g.foreignTable || ""}`);
+    const foreignCited = isForeign && g.popOfficial && specificPublishedTable(`${g.sourceNote || ""} ${g.foreignTable || ""}`);
     if (isForeign && !foreignCited) { g.popOfficial = false; g.pop1980Official = false; }
     if (isForeign && foreignHigh) g.popOfficial = false;
     g.popHatched = !g.popOfficial;
@@ -397,7 +405,9 @@ export function finishCityV2(parsed, issuesLeft = []) {
   // Takeaways are built deterministically from the finished record's own numbers, so every figure in them is on the chart.
   // The model's own bullets are kept for reference only.
   city.modelKeyTakeaways = (parsed.keyTakeaways || []).slice(0, 4).map((t) => String(t).slice(0, 120));
-  city.keyTakeaways = deterministicTakeaways(city).slice(0, 4).map((t) => String(t).slice(0, 120));
+  // The takeaway grid gives each bullet about 690px (about 95 characters at 13px): shorten the fallback group's long name.
+  const shortTk = (t) => String(t).replace(/White Australian \(European, heritage unstated\)/g, "White Australian (heritage unstated)");
+  city.keyTakeaways = deterministicTakeaways(city).slice(0, 4).map((t) => shortTk(t).slice(0, 120));
   city.methodNotes = (parsed.methodNotes || []).slice(0, 3).map((t) => String(t).slice(0, 160));
   // A modelled birthplace split always says so (the statistics office rarely publishes birthplace x ethnicity).
   if (city.groups.some((g) => g.birthplaceHatched) && !city.methodNotes.some((t) => /birth/i.test(t))) {
