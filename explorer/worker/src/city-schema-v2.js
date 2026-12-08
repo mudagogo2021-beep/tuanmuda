@@ -22,6 +22,9 @@ ADDITIONAL RULES (schema v2, these override anything above):
 - City vs metro. cityAreaName is the administrative city (e.g. "DKI Jakarta"); metroName is the wider metro area people often quote (e.g. "Jabodetabek"); metroPopM, metroYear and metroSource give its population and source. If the city has no larger metro, repeat the city figure.
 - Sources. sources: 3 to 6 entries naming the actual census years and tables used (e.g. {label:"BPS Population Census 2010", table:"Population by ethnic group, DKI Jakarta", year:2010}).
 - Key takeaways. keyTakeaways: 3 or 4 plain-language one-line bullets (each max 105 characters) a newcomer can read in 10 seconds. Each bullet = ONE concrete number (a percentage, a multiple like "3.8x" or an amount) + ONE plain claim naming the group(s), e.g. "Javanese are the largest group at 36%, Betawi second at 27%". No vague wording such as "concentrated among", "heavily", "significant", "various", "diverse", "dynamic", "high-net-worth"; do not repeat the place name twice in one bullet. Say "modelled" when a bullet uses a modelled figure.
+- Indigenous peoples. A recognised Indigenous people is always its own named citizen group, never folded into an "Other …" remainder and never merged with other groups. Use the census name: Australia "Aboriginal and Torres Strait Islander Australians" (ABS Census Indigenous status, Greater Capital City area); New Zealand "Māori"; United States "Native American" (American Indian and Alaska Native); Canada "First Nations", "Inuit", "Métis"; Malaysia "Orang Asli" (Peninsular) and the Borneo Indigenous groups (Dayak, Kadazan-Dusun) when published separately. These census compound names are ONE people, not a lump. Keep the group even when it is small (for example 1-2%) and never hide it inside "Other <country> citizens"; if an "Other" remainder would contain the Indigenous people, split it out. When the figure comes from the named census Indigenous table, set popOfficial true (solid bar). Use up to 9 citizen groups plus the foreign groups.
+- Earlier-census year. pop1980Year is the chart's baseline year 1980. If the nearest census is 1981 (for example ABS 1981), still set pop1980Year 1980 and name the census in pop1980Source (for example "ABS 1981 Census of Population and Housing").
+- Takeaway numbers. Every number in keyTakeaways must equal the chart's own figures: a group's pop2024 / income / wealth share, the sum of named groups, the foreign-nationals total, a sub-region's share of city population or wealth, a pillar share, or a per-head ratio between them. Compute them from the groups you return; do not quote outside figures that the chart does not show.
 - callouts: at most 1 callout.`;
 
 const TODAY_FN = () => new Date().toISOString().slice(0, 10);
@@ -66,6 +69,121 @@ const FOREIGN_WORDS = /\b(expats?|foreign(ers?)?|non[- ]citizens?|nationals?|wna
 const COMBINED = /\s(&|and|\/|\+)\s/i;
 const REGION_LUMP = /\b(sumatran|eastern indonesian|western indonesian|other asian|other european|other african|asian groups?|regional groups?)\b/i;
 const REMAINDER = /^other\b/i;
+
+// Recognised Indigenous peoples: census compound names ("Aboriginal and Torres Strait Islander") are one people, not a lump.
+const INDIGENOUS_RE = /\b(aboriginal|torres strait|indigenous australians?|first nations|native americans?|american indians?|alaska natives?|m[aā]ori|orang asli|orang asal|dayak|kadazan|inuit|m[eé]tis|s[aá]mi|native hawaiians?)\b/i;
+const stripIndigenousNames = (name) => String(name || "")
+  .replace(/\baboriginal\s*(?:and|&|\/)\s*torres strait islanders?\b/ig, "aboriginal")
+  .replace(/\bamerican indians?\s*(?:and|&|\/)\s*alaska natives?\b/ig, "native american")
+  .replace(/\bnative hawaiians?\s*(?:and|&|\/)\s*(?:other )?pacific islanders?\b/ig, "native hawaiian");
+const isIndigenousGroup = (g) => INDIGENOUS_RE.test(`${g && g.name || ""} ${g && g.shortName || ""}`);
+// Countries with a census-recognised Indigenous population, detected from the query and the record's place/source text.
+const INDIGENOUS_COUNTRIES = [
+  { country: "Australia", where: /\b(australia|sydney|melbourne|brisbane|perth|adelaide|canberra|hobart|darwin|gold coast|newcastle|wollongong|abs)\b/i, group: "Aboriginal and Torres Strait Islander Australians", has: /\b(aboriginal|torres strait|indigenous australians?|first nations australian)\b/i },
+  { country: "New Zealand", where: /\b(new zealand|auckland|wellington|christchurch|hamilton nz|dunedin|stats nz)\b/i, group: "Māori", has: /\bm[aā]ori\b/i },
+  { country: "United States", where: /\b(united states|u\.?s\.?a\.?|new york|los angeles|chicago|houston|phoenix|philadelphia|san antonio|san diego|dallas|san jose|austin|jacksonville|san francisco|seattle|denver|boston|atlanta|miami|manhattan|brooklyn|census bureau|acs)\b/i, group: "Native American (American Indian and Alaska Native)", has: /\b(native americans?|american indians?|alaska natives?|indigenous americans?)\b/i },
+  { country: "Canada", where: /\b(canada|toronto|vancouver|montr[eé]al|calgary|ottawa|edmonton|winnipeg|statcan|statistics canada)\b/i, group: "Indigenous peoples (First Nations, Inuit, Métis)", has: /\b(first nations?|inuit|m[eé]tis|indigenous|aboriginal)\b/i },
+  { country: "Malaysia", where: /\b(malaysia|kuala lumpur|penang|george town|ipoh|johor|kuching|kota kinabalu|dosm)\b/i, group: "Orang Asli / Borneo Indigenous (Dayak, Kadazan-Dusun)", has: /\b(orang asli|orang asal|dayak|kadazan|dusun|iban|bumiputera sabah|bumiputera sarawak)\b/i },
+];
+const placeBlob = (parsed) => [parsed.query, parsed.cityName, parsed.cityAreaName, parsed.metroName, parsed.headline, parsed.subtitle, parsed.sourceLine,
+  ...(Array.isArray(parsed.sources) ? parsed.sources.map((x) => `${x && x.label || ""} ${x && x.table || ""}`) : [])].filter(Boolean).join(" ");
+
+// ---- takeaway numbers vs the record's own numbers (simple rule) ----
+// Keep a takeaway only if EVERY number in it appears in the record: within +/-0.5 points of a share, share sum,
+// sub-region share, pillar share, birthplace share or per-head ratio, or equal to a rounded population/currency value.
+const TOL = 0.5;
+const sumBy = (arr, f) => arr.reduce((s, x) => s + (Number(f(x)) || 0), 0);
+export function recordNumbers(parsed) {
+  const groups = Array.isArray(parsed.groups) ? parsed.groups : [];
+  const regions = Array.isArray(parsed.subRegions) ? parsed.subRegions : [];
+  const shares = [], totals = [];
+  const fields = { pop: "pop2024", inc: "income", wl: "wealth", p80: "pop1980" };
+  const tot = {};
+  Object.entries(fields).forEach(([k, f]) => { tot[k] = sumBy(groups, (g) => g[f]) || 100; });
+  const sh = (g, k) => (Number(g[fields[k]]) || 0) / tot[k] * 100;
+  groups.forEach((g) => {
+    Object.keys(fields).forEach((k) => shares.push(sh(g, k)));
+    Object.values(g.pillars || {}).forEach((v) => shares.push(Number(v)));
+    // per-head ratios (income or wealth share over population share)
+    if (sh(g, "pop") > 0) { shares.push(sh(g, "inc") / sh(g, "pop")); shares.push(sh(g, "wl") / sh(g, "pop")); }
+  });
+  // the foreign-nationals total
+  const foreign = groups.filter((g) => g.residency === "foreign");
+  ["pop", "inc", "wl"].forEach((k) => shares.push(sumBy(foreign, (g) => sh(g, k))));
+  if (Number(parsed.officialForeignerSharePct) > 0) shares.push(Number(parsed.officialForeignerSharePct));
+  regions.forEach((r) => ["pop", "inc", "wl"].forEach((k) => {
+    const field = fields[k];
+    shares.push(sumBy(groups, (g) => (Number(g[field]) || 0) * (Number(g.subRegions && g.subRegions[r.id]) || 0) / 100) / tot[k] * 100);
+  }));
+  // population (millions) and currency totals, as written or rounded
+  const popM = Number(parsed.pop2024M) || 0;
+  const p80 = parseFloat(String(parsed.pop1980Label || "").replace(/[^\d.]/g, "")) || 0;
+  const metro = Number(parsed.metroPopM) || 0;
+  [popM, p80, metro].forEach((v) => { if (v > 0) totals.push(v); });
+  [Number(parsed.incomeTotalB) || 0, Number(parsed.wealthTotalT) || 0].forEach((v) => { if (v > 0) { totals.push(v); totals.push(v * 1000); } });
+  return { shares: shares.filter(Number.isFinite), totals: totals.filter(Number.isFinite) };
+}
+
+export function takeawayNumbers(text) {
+  const t = String(text || "");
+  return [...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(%|percent|x\b|-fold\b|m\b|million\b|bn?\b|billion\b|tn?\b|trillion\b)?/gi)]
+    .map((m) => ({ raw: m[0].trim(), v: Number(m[1].replace(/,/g, "")), unit: (m[2] || "").toLowerCase() }))
+    .filter((n) => Number.isFinite(n.v))
+    .filter((n) => !(Number.isInteger(n.v) && n.v >= 1800 && n.v <= 2100 && !n.unit)); // skip years
+}
+
+const near = (v, list, tol) => list.some((x) => Math.abs(x - v) <= tol + 1e-9);
+// does a written value equal a record total, allowing rounding ("5.6 million" for 5.58)?
+const matchesTotal = (n, totals) => totals.some((x) => {
+  if (Math.abs(x - n.v) <= 0.05 + 1e-9) return true;
+  const dp = (String(n.raw.match(/\d[\d,]*(?:\.\d+)?/)[0]).split(".")[1] || "").length;
+  return Math.abs(Number(x.toFixed(dp)) - n.v) < 1e-9;
+});
+
+// Returns [{ takeaway, bad: [numbers] }] for takeaways with numbers not found in the record.
+export function takeawayMismatches(parsed) {
+  const nums = recordNumbers(parsed);
+  const out = [];
+  (Array.isArray(parsed.keyTakeaways) ? parsed.keyTakeaways : []).forEach((t) => {
+    const bad = takeawayNumbers(t).filter((n) => {
+      const isMoney = /^(b|bn|billion|t|tn|trillion)$/.test(n.unit);
+      const isPop = /^(m|million)$/.test(n.unit);
+      if (isMoney || isPop) return !(matchesTotal(n, nums.totals) || near(n.v, nums.shares, TOL));
+      return !(near(n.v, nums.shares, TOL) || matchesTotal(n, nums.totals));
+    }).map((n) => n.raw);
+    if (bad.length) out.push({ takeaway: String(t), bad });
+  });
+  return out;
+}
+
+// Deterministic takeaways built only from the record's own numbers (no model prose).
+// Subject-verb agreement: "X citizens hold", "Chinese holds".
+const pluralName = (n) => /\b(citizens|nationals|peoples|islanders|australians|americans)\b/i.test(String(n)) || /(ese|ish|ch|sh|s)$/i.test(String(n).trim());
+const verb = (n, plural, singular) => (pluralName(n) ? plural : singular);
+export function deterministicTakeaways(parsed) {
+  const groups = Array.isArray(parsed.groups) ? parsed.groups : [];
+  if (!groups.length) return [];
+  const totPop = sumBy(groups, (g) => g.pop2024) || 100, totWl = sumBy(groups, (g) => g.wealth) || 100, totInc = sumBy(groups, (g) => g.income) || 100;
+  const pct = (v) => `${Number(v.toFixed(1))}%`;
+  const isRem = (g) => REMAINDER.test(String(g.name || "").trim());
+  const citizens = groups.filter((g) => g.residency !== "foreign");
+  const byPop = (citizens.length >= 2 ? citizens : groups).slice().sort((a, b) => (b.pop2024 || 0) - (a.pop2024 || 0));
+  const out = [];
+  const a = byPop[0], b = byPop[1];
+  if (a && b) out.push(`Largest citizen groups: ${a.name} ${pct(a.pop2024 / totPop * 100)}, ${b.name} ${pct(b.pop2024 / totPop * 100)}.`);
+  else if (a) out.push(`${a.name} ${verb(a.name, "are", "is")} the largest group at ${pct(a.pop2024 / totPop * 100)}.`);
+  const ind = groups.find((g) => isIndigenousGroup(g) && !isRem(g));
+  if (ind) out.push(`${ind.name} ${verb(ind.name, "are", "is")} ${pct(ind.pop2024 / totPop * 100)} of residents.`);
+  const topW = groups.slice().sort((x, y) => (y.wealth || 0) - (x.wealth || 0))[0];
+  if (topW) out.push(`${topW.name} ${verb(topW.name, "hold", "holds")} the largest share of net wealth at ${pct(topW.wealth / totWl * 100)}, with ${pct(topW.pop2024 / totPop * 100)} of the population.`);
+  const foreign = groups.filter((g) => g.residency === "foreign");
+  if (foreign.length) {
+    const fp = sumBy(foreign, (g) => g.pop2024) / totPop * 100, fi = sumBy(foreign, (g) => g.income) / totInc * 100;
+    out.push(`Foreign nationals are ${pct(fp)} of residents and ${pct(fi)} of income.`);
+  }
+  return out.slice(0, 4);
+}
+
 const VAGUE = /\b(concentrated among|heavily|significant(ly)?|various|diverse|dynamic(s)?|high[- ]net[- ]worth|notable|substantial|interesting|key trend|growing trend)\b/i;
 
 const years = (t) => (String(t || "").match(/\b(19|20)\d{2}\b/g) || []).map(Number);
@@ -116,8 +234,19 @@ export function checkV2(parsed) {
     const isRemainder = REMAINDER.test(name.trim());
     if (g.residency !== "foreign" && FOREIGN_WORDS.test(both) && !/^other foreign nationals$/i.test(name.trim()))
       issues.push(`"${name}" mixes foreigners into a citizen group; split citizens and foreign nationals`);
-    if (!isRemainder && (COMBINED.test(name) || REGION_LUMP.test(name)))
+    // Recognised Indigenous census names ("Aboriginal and Torres Strait Islander Australians") are one people: never a lump.
+    const lumpName = stripIndigenousNames(name);
+    if (!isRemainder && !isIndigenousGroup(g) && (COMBINED.test(lumpName) || REGION_LUMP.test(lumpName)))
       issues.push(`"${name}" is a combined/regional lump; split it into named census groups, or put the leftover in one remainder named "Other <country> citizens"`);
+  });
+  // Indigenous peoples must be their own group in countries whose census recognises them.
+  const blob = placeBlob(parsed);
+  INDIGENOUS_COUNTRIES.forEach((c) => {
+    if (!c.where.test(blob)) return;
+    const own = groups.some((g) => c.has.test(`${g.name || ""} ${g.shortName || ""}`) && !REMAINDER.test(String(g.name || "").trim()));
+    const folded = groups.filter((g) => REMAINDER.test(String(g.name || "").trim()) && c.has.test(`${g.name || ""} ${g.sourceNote || ""}`));
+    if (!own) issues.push(`${c.country} has a census-recognised Indigenous population but no Indigenous group${folded.length ? ` (folded into "${folded[0].name}")` : ""}; add "${c.group}" as its own named citizen group, split out of any "Other" remainder`);
+    else if (folded.length) issues.push(`"${folded[0].name}" mentions the Indigenous people; keep "${c.group}" only as its own group and remove it from the remainder`);
   });
   if (foreign.length === 1) issues.push(`foreign residents are one lumped group ("${foreign[0].name}"); split by country of citizenship`);
   foreign.forEach((g) => {
@@ -193,7 +322,10 @@ export function finishCityV2(parsed, issuesLeft = []) {
   const srcs = (parsed.sources || []).slice(0, 6).map((s) => `${s.label}${s.table ? ` (${s.table})` : ""}`).join("; ");
   city.sourceLine = `Sources: ${srcs || "see notes"}.`.slice(0, 440);
   city.legendLine = "Solid = official census/statistics; hatched = AI-modelled estimate.";
-  city.keyTakeaways = (parsed.keyTakeaways || []).slice(0, 4).map((t) => String(t).slice(0, 120));
+  // Takeaways are built deterministically from the finished record's own numbers, so every figure in them is on the chart.
+  // The model's own bullets are kept for reference only.
+  city.modelKeyTakeaways = (parsed.keyTakeaways || []).slice(0, 4).map((t) => String(t).slice(0, 120));
+  city.keyTakeaways = deterministicTakeaways(city).slice(0, 4).map((t) => String(t).slice(0, 120));
   city.methodNotes = (parsed.methodNotes || []).slice(0, 3).map((t) => String(t).slice(0, 160));
   // A modelled birthplace split always says so (the statistics office rarely publishes birthplace x ethnicity).
   if (city.groups.some((g) => g.birthplaceHatched) && !city.methodNotes.some((t) => /birth/i.test(t))) {
@@ -218,7 +350,8 @@ export function finishCityV2(parsed, issuesLeft = []) {
     (city.popNote.metroPopM && city.popNote.metroName && Math.abs(city.popNote.metroPopM - city.pop2024M) > 0.05
       ? ` · ${city.popNote.metroName} metro ≈ ${fmtM(city.popNote.metroPopM, 1)} (${city.popNote.metroSource || city.popNote.metroYear})` : "");
   city.sources = parsed.sources || [];
-  city.validation = { issues: issuesLeft, passed: issuesLeft.length === 0 };
+  city.validation = { issues: issuesLeft, passed: issuesLeft.length === 0, takeawaysSource: "deterministic from record",
+    modelTakeawayMismatches: takeawayMismatches({ ...city, keyTakeaways: city.modelKeyTakeaways }) };
   // Flag (never silently fix) foreign income that still fails the check.
   issuesLeft.forEach((msg) => {
     const m = msg.match(/^"(.+?)" income per head/);

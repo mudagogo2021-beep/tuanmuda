@@ -559,12 +559,18 @@ export const PILLARS = [
         "Indigenous Australian",
         "Torres Strait Islander",
         "Torres Strait",
-        "First Nations Australian"
+        "First Nations Australian",
+        "Indigenous Australians",
+        "Aboriginal and Torres Strait Islander Australians",
+        "Aboriginal and Torres Strait Islander peoples",
+        "Aboriginal and/or Torres Strait Islander"
       ],
       "patterns": [
         "\\baboriginal\\b",
         "\\bindigenous australian\\b",
-        "\\btorres strait\\b"
+        "\\btorres strait\\b",
+        "\\bindigenous australians?\\b",
+        "\\baboriginal and torres strait\\b"
       ],
       "excludePatterns": [
         "\\baustralian nationals?\\b",
@@ -591,8 +597,11 @@ export const PILLARS = [
       ],
       "excludePatterns": [
         "\\baboriginal australian\\b",
-        "\\bindigenous australian\\b",
-        "\\bfirst nations australian\\b"
+        "\\bindigenous australians?\\b",
+        "\\bfirst nations australian\\b",
+        "\\baboriginal\\b",
+        "\\btorres strait\\b",
+        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b"
       ]
     },
     {
@@ -790,12 +799,20 @@ export const PILLARS = [
         "English British",
         "White British",
         "Briton",
-        "Britons"
+        "Britons",
+        "UK",
+        "U.K.",
+        "United Kingdom",
+        "UK nationals",
+        "British nationals"
       ],
       "patterns": [
         "\\benglish\\b",
         "\\bbritish\\b",
-        "\\bbritons?\\b"
+        "\\bbritons?\\b",
+        "\\buk\\b",
+        "\\bu k\\b",
+        "\\bunited kingdom\\b"
       ],
       "region": "europe",
       "excludePatterns": [
@@ -2065,6 +2082,9 @@ export const PILLARS = [
         "\\bother nationalit",
         "^other nationalities$",
         "^other indonesian"
+      ],
+      "rawPatterns": [
+        "^other (?!.*\\b(foreign|nationals?|expats?|non citizens?)\\b).+\\b(citizens?|groups?|ancestr(y|ies)|peoples?)\\b"
       ]
     },
     {

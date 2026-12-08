@@ -106,12 +106,14 @@ export async function generatePreview(env, q) {
   let raw = null, model;
   const first = await generate(env, q, { payload: buildPayloadV2(query), finish: (p) => (raw = p) });
   model = first.model;
+  if (raw && !raw.query) raw.query = query;
   let issues = checkV2(raw);
   const firstIssues = issues;
   if (issues.length) {
     try {
       let raw2 = null;
       const second = await generate(env, q, { payload: buildPayloadV2(query, issues), finish: (p) => (raw2 = p) });
+      if (raw2 && !raw2.query) raw2.query = query;
       const issues2 = checkV2(raw2);
       if (issues2.length <= issues.length) { raw = raw2; issues = issues2; model = second.model; }
     } catch (_) { /* keep the first answer, its issues are flagged */ }

@@ -1807,12 +1807,18 @@
         "Indigenous Australian",
         "Torres Strait Islander",
         "Torres Strait",
-        "First Nations Australian"
+        "First Nations Australian",
+        "Indigenous Australians",
+        "Aboriginal and Torres Strait Islander Australians",
+        "Aboriginal and Torres Strait Islander peoples",
+        "Aboriginal and/or Torres Strait Islander"
       ],
       "patterns": [
         "\\baboriginal\\b",
         "\\bindigenous australian\\b",
-        "\\btorres strait\\b"
+        "\\btorres strait\\b",
+        "\\bindigenous australians?\\b",
+        "\\baboriginal and torres strait\\b"
       ],
       "excludePatterns": [
         "\\baustralian nationals?\\b",
@@ -1839,8 +1845,11 @@
       ],
       "excludePatterns": [
         "\\baboriginal australian\\b",
-        "\\bindigenous australian\\b",
-        "\\bfirst nations australian\\b"
+        "\\bindigenous australians?\\b",
+        "\\bfirst nations australian\\b",
+        "\\baboriginal\\b",
+        "\\btorres strait\\b",
+        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b"
       ]
     },
     {
@@ -2038,12 +2047,20 @@
         "English British",
         "White British",
         "Briton",
-        "Britons"
+        "Britons",
+        "UK",
+        "U.K.",
+        "United Kingdom",
+        "UK nationals",
+        "British nationals"
       ],
       "patterns": [
         "\\benglish\\b",
         "\\bbritish\\b",
-        "\\bbritons?\\b"
+        "\\bbritons?\\b",
+        "\\buk\\b",
+        "\\bu k\\b",
+        "\\bunited kingdom\\b"
       ],
       "region": "europe",
       "excludePatterns": [
@@ -3313,6 +3330,9 @@
         "\\bother nationalit",
         "^other nationalities$",
         "^other indonesian"
+      ],
+      "rawPatterns": [
+        "^other (?!.*\\b(foreign|nationals?|expats?|non citizens?)\\b).+\\b(citizens?|groups?|ancestr(y|ies)|peoples?)\\b"
       ]
     },
     {
@@ -6485,6 +6505,13 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
       // TM-ADD (schema v2): a v2 record gets a plain-language band under the title (city vs metro note,
       // official/modelled legend, key takeaways) and extra footer lines for method notes and flags.
       function isV2(ds) { return !!(ds && Number(ds.schemaVersion) >= 2); }
+      // v2: when the title says 1980 (e.g. "(1980–2024)"), the earlier-population column header says 1980 too,
+      // even if the nearest census is 1981 (ABS 1981); the census name stays in the source note.
+      function baselineYearLabel(ds) {
+        const y = (ds.popNote && Number(ds.popNote.pop1980Year)) || 1980;
+        if (isV2(ds) && /\b1980\b/.test(`${ds.headline || ''} ${ds.subtitle || ''}`)) return 1980;
+        return y;
+      }
       function v2FootNotes(ds) {
         if (!isV2(ds)) return [];
         const notes = (ds.methodNotes || []).map((t) => ({ text: 'Method: ' + t, warn: false }));
@@ -7025,7 +7052,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         }
 
         const cols = {
-          pop1980:    { x: 76,   w: 42, title: `${(ds.popNote && Number(ds.popNote.pop1980Year)) || 1980} Population`, sub: ds.pop1980Label },
+          pop1980:    { x: 76,   w: 42, title: `${baselineYearLabel(ds)} Population`, sub: ds.pop1980Label },
           pop2024:    { x: 248,  w: 44, title: `${Number(ds.popYear) || 2024} Population`, sub: `${ds.pop2024M.toFixed(2)}M` },
           birthplace: { x: 442,  w: 36, title: 'Birthplace',      sub: 'each thread split' },
           income:     { x: 672,  w: 52, title: 'Income',          sub: `${fmtMoneyB(ds, ds.incomeTotalB)} · /cap` },
@@ -7105,6 +7132,15 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         const mid = (r) => (r.y0 + r.y1) / 2;
         const bottomY = topY + totalH + 14;
         const small80Y = spreadLabels(pos1980.map((r) => (r.h >= 16 ? null : mid(r))), 13, topY, bottomY);
+        // TM-ADD (v2): outside labels for small 1980 bars. Hide them under 0.5% (a 0.3% label is noise), never stack
+        // them: keep a 14px gap, and tie a moved label back to its bar with a short leader line.
+        const small80 = {};
+        if (V2) {
+          const idx = [];
+          GROUPS.forEach((g, i) => { if (pos1980[i].h < 16 && (Number(g.pop1980) || 0) >= 0.5) idx.push(i); });
+          const ys = spreadLabels(idx.map((i) => mid(pos1980[i])), 14, topY, bottomY);
+          idx.forEach((i, k) => { small80[i] = ys[k]; });
+        }
         // big bars keep their own label; small ones are spread around them
         const fixedAware = (pos, minH, gap) => {
           const ys = pos.map((r) => mid(r));
@@ -7312,11 +7348,21 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
               'text-anchor': 'middle', fill: h80(g) ? g.color : '#ffffff', 'font-size': '11', 'font-weight': '700',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer).textContent = fmtPct(g.pop1980);
-          } else {
+          } else if (!V2) {
             svgEl('text', {
               x: cols.pop1980.x - 6, y: small80Y[i] + 3.5,
               'text-anchor': 'end', fill: g.color, 'font-size': '10.2', 'font-weight': '700',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = fmtPct(g.pop1980);
+          } else if (small80[i] != null) {
+            const ly = small80[i], tx = cols.pop1980.x - 9;
+            if (Math.abs(ly - cy) > 2) {
+              svgEl('path', { d: `M ${tx + 2} ${ly} L ${cols.pop1980.x - 1} ${cy}`, stroke: g.color, 'stroke-width': '0.9', 'stroke-opacity': '0.8', fill: 'none',
+                class: 'sankey-el small80-leader', 'data-group': g.id, 'pointer-events': 'none' }, labelsLayer);
+            }
+            svgEl('text', {
+              x: tx, y: ly + 3.5, 'text-anchor': 'end', fill: g.color, 'font-size': '10.2', 'font-weight': '700',
+              class: 'sankey-el small80-label', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer).textContent = fmtPct(g.pop1980);
           }
         });
