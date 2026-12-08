@@ -2053,7 +2053,8 @@ export const PILLARS = [
         "Unspecified",
         "Other Nationalities",
         "Other nationalities",
-        "Other Nationality"
+        "Other Nationality",
+        "Other Indonesian groups"
       ],
       "patterns": [
         "^other$",
@@ -2062,7 +2063,8 @@ export const PILLARS = [
         "\\bunspecified\\b",
         "\\bremainder\\b",
         "\\bother nationalit",
-        "^other nationalities$"
+        "^other nationalities$",
+        "^other indonesian"
       ]
     },
     {
@@ -2684,6 +2686,11 @@ export const PILLARS = [
       "hintPatterns": [
         "\\bjakarta\\b",
         "\\bjava\\b"
+      ],
+      "excludePatterns": [
+        "\\btionghoa\\b",
+        "\\bperanakan\\b",
+        "\\b(?:chinese|arab|indian|other|sundanese|sunda|batak|minangkabau|minang|betawi|madurese|bugis|balinese|ambonese|papuan|dayak) indonesians?\\b"
       ]
     },
     {
@@ -4315,14 +4322,17 @@ export const PILLARS = [
         const pilIds = PILLARS.map((p) => p.id);
 
         // Normalize 1980 pop, 2024 pop, income, wealth across groups to sum to 100.0%
+        // v2 (schemaVersion 2) records keep tiny real shares, e.g. 0.05% foreign nationals, instead of a 0.2% floor.
+        const V2 = Number(ds.schemaVersion) >= 2;
+        const MINV = V2 ? 0.01 : 0.2, DP = V2 ? 2 : 1;
         ['pop1980', 'pop2024', 'income', 'wealth'].forEach((field) => {
-          const total = ds.groups.reduce((s, g) => s + Math.max(0.2, Number(g[field]) || 0), 0) || 1;
+          const total = ds.groups.reduce((s, g) => s + Math.max(MINV, Number(g[field]) || 0), 0) || 1;
           let acc = 0;
           ds.groups.forEach((g, idx) => {
             if (idx === ds.groups.length - 1) {
-              g[field] = Number(Math.max(0.2, 100 - acc).toFixed(1));
+              g[field] = Number(Math.max(MINV, 100 - acc).toFixed(DP));
             } else {
-              const v = Number(((Math.max(0.2, Number(g[field]) || 0) / total) * 100).toFixed(1));
+              const v = Number(((Math.max(MINV, Number(g[field]) || 0) / total) * 100).toFixed(DP));
               g[field] = v;
               acc += v;
             }

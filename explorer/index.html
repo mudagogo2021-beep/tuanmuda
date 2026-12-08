@@ -3301,7 +3301,8 @@
         "Unspecified",
         "Other Nationalities",
         "Other nationalities",
-        "Other Nationality"
+        "Other Nationality",
+        "Other Indonesian groups"
       ],
       "patterns": [
         "^other$",
@@ -3310,7 +3311,8 @@
         "\\bunspecified\\b",
         "\\bremainder\\b",
         "\\bother nationalit",
-        "^other nationalities$"
+        "^other nationalities$",
+        "^other indonesian"
       ]
     },
     {
@@ -3932,6 +3934,11 @@
       "hintPatterns": [
         "\\bjakarta\\b",
         "\\bjava\\b"
+      ],
+      "excludePatterns": [
+        "\\btionghoa\\b",
+        "\\bperanakan\\b",
+        "\\b(?:chinese|arab|indian|other|sundanese|sunda|batak|minangkabau|minang|betawi|madurese|bugis|balinese|ambonese|papuan|dayak) indonesians?\\b"
       ]
     },
     {
@@ -5563,14 +5570,17 @@
         const pilIds = PILLARS.map((p) => p.id);
 
         // Normalize 1980 pop, 2024 pop, income, wealth across groups to sum to 100.0%
+        // v2 (schemaVersion 2) records keep tiny real shares, e.g. 0.05% foreign nationals, instead of a 0.2% floor.
+        const V2 = Number(ds.schemaVersion) >= 2;
+        const MINV = V2 ? 0.01 : 0.2, DP = V2 ? 2 : 1;
         ['pop1980', 'pop2024', 'income', 'wealth'].forEach((field) => {
-          const total = ds.groups.reduce((s, g) => s + Math.max(0.2, Number(g[field]) || 0), 0) || 1;
+          const total = ds.groups.reduce((s, g) => s + Math.max(MINV, Number(g[field]) || 0), 0) || 1;
           let acc = 0;
           ds.groups.forEach((g, idx) => {
             if (idx === ds.groups.length - 1) {
-              g[field] = Number(Math.max(0.2, 100 - acc).toFixed(1));
+              g[field] = Number(Math.max(MINV, 100 - acc).toFixed(DP));
             } else {
-              const v = Number(((Math.max(0.2, Number(g[field]) || 0) / total) * 100).toFixed(1));
+              const v = Number(((Math.max(MINV, Number(g[field]) || 0) / total) * 100).toFixed(DP));
               g[field] = v;
               acc += v;
             }
@@ -5978,8 +5988,8 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
               ds.refreshAfter = rec.refreshAfter || add365(rec.generatedAt);
               ds.status = 'AI-modelled';
               remember(ds);
-              ds.savedOnDevice = true;
-              saveCityToDevice(ds);
+              if (rec.preview) { ds.preview = true; }
+              else { ds.savedOnDevice = true; saveCityToDevice(ds); }
               applyCityData(ds);
               showToast(rec.cached && !refresh ? ('Loaded saved Sankey for ' + ds.cityName) : ('Generated and saved Sankey for ' + ds.cityName));
               loadSavedCities(ds);
@@ -6076,7 +6086,10 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
       }
 
       async function fetchFromCache(query) {
-        const r = await fetch(CACHE_URL.replace(/\/$/, '') + '/city?q=' + encodeURIComponent(query));
+        // TM-ADD: ?preview=1 on the page asks the Worker for a v2 preview (never cached, never saved).
+        let previewFlag = false;
+        try { previewFlag = new URL(location.href).searchParams.get('preview') === '1'; } catch (_) {}
+        const r = await fetch(CACHE_URL.replace(/\/$/, '') + '/city?q=' + encodeURIComponent(query) + (previewFlag ? '&preview=1&refresh=1' : ''));
         if (!r.ok) {
           let body = null;
           try { body = await r.json(); } catch (_) {}
@@ -6396,6 +6409,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
       function fmtPct(val) {
         if (val >= 10) return Math.round(val) + '%';
+        if (val > 0 && val < 0.1) return val.toFixed(2).replace(/0$/, '') + '%';
         return val.toFixed(1).replace(/\.0$/, '') + '%';
       }
 
@@ -6468,10 +6482,64 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         });
       }
 
+      // TM-ADD (schema v2): a v2 record gets a plain-language band under the title (city vs metro note,
+      // official/modelled legend, key takeaways) and extra footer lines for method notes and flags.
+      function isV2(ds) { return !!(ds && Number(ds.schemaVersion) >= 2); }
+      function v2FootNotes(ds) {
+        if (!isV2(ds)) return [];
+        const notes = (ds.methodNotes || []).map((t) => ({ text: 'Method: ' + t, warn: false }));
+        (ds.groups || []).filter((g) => g.plausibilityFlag).forEach((g) => notes.push({ text: `⚠ ${g.shortName || g.name}: ${g.plausibilityFlag}`, warn: true }));
+        if (ds.foreignShareFlag) notes.push({ text: `⚠ ${ds.foreignShareFlag}`, warn: true });
+        (ds.groups || []).filter((g) => g.lumpFlag).forEach((g) => notes.push({ text: `⚠ ${g.lumpFlag}`, warn: true }));
+        (ds.validation && ds.validation.issues || []).filter((m) => /takeaway/.test(m)).forEach((m) => notes.push({ text: `⚠ Takeaway check: ${m}`, warn: true }));
+        return notes;
+      }
+      function landscapeLayout(ds) {
+        const v2 = isV2(ds);
+        const tks = v2 ? (ds.keyTakeaways || []).slice(0, 4) : [];
+        const bandH = v2 ? (tks.length > 2 ? 100 : (tks.length ? 80 : 40)) : 0;
+        const srcLines = v2 ? wrapByChars(ds.sourceLine || '', 235).slice(0, 2) : [];
+        const footExtra = v2 ? Math.max(0, srcLines.length - 1) * 14 + v2FootNotes(ds).length * 14 : 0;
+        const bodyH = 840 + footExtra;
+        return { bandH, bodyH, fullH: bodyH + bandH, tks, srcLines };
+      }
+      function wrapByChars(text, maxChars) {
+        const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+        const lines = []; let cur = '';
+        words.forEach((w) => {
+          if ((cur + ' ' + w).trim().length > maxChars && cur) { lines.push(cur); cur = w; }
+          else cur = (cur + ' ' + w).trim();
+        });
+        if (cur) lines.push(cur);
+        return lines;
+      }
+      // Push overlapping label centres apart (min gap), keeping them inside [lo, hi].
+      function spreadLabels(ys, gap, lo, hi) {
+        const order = ys.map((y, i) => ({ y, i })).filter((o) => o.y != null).sort((a, b) => a.y - b.y);
+        for (let k = 0; k < order.length; k++) {
+          const prev = k ? order[k - 1].y : lo - gap;
+          order[k].y = Math.max(order[k].y, prev + gap);
+        }
+        for (let k = order.length - 1; k >= 0; k--) {
+          const next = k < order.length - 1 ? order[k + 1].y : hi + gap;
+          order[k].y = Math.min(order[k].y, next - gap);
+        }
+        const out = ys.slice();
+        order.forEach((o) => { out[o.i] = o.y; });
+        return out;
+      }
+      function fmtMoneyB(ds, billions) {
+        const cur = ds.currency || '';
+        const b = Number(billions) || 0;
+        if (!isV2(ds)) return `${cur}${Math.round(b)}B`;
+        if (b >= 1000) return `${cur}${(b / 1000).toLocaleString('en-US', { maximumFractionDigits: b >= 100000 ? 0 : 1 })}T`;
+        return `${cur}${Math.round(b)}B`;
+      }
+
       function getCanvasDims() {
-        return state.orientation === 'portrait'
-          ? { W: 900, H: 1600, exportW: 1800, exportH: 3200 }
-          : { W: 1500, H: 840, exportW: 3000, exportH: 1680 };
+        if (state.orientation === 'portrait') return { W: 900, H: 1600, exportW: 1800, exportH: 3200 };
+        const H = landscapeLayout(state.data).fullH;
+        return { W: 1500, H, exportW: 3000, exportH: H * 2 };
       }
 
       function updateExportButtonLabels() {
@@ -6880,7 +6948,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           svg.classList.add('portrait-svg');
           renderPortrait(svg, state.data);
         } else {
-          svg.setAttribute('viewBox', '0 0 1500 840');
+          svg.setAttribute('viewBox', `0 0 1500 ${landscapeLayout(state.data).fullH}`);
           svg.classList.remove('portrait-svg');
           renderLandscape(svg, state.data);
         }
@@ -6895,8 +6963,10 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         const GROUPS = ds.groups;
         const BIRTHPLACES = ds.birthplaceMeta;
         const REGIONS = ds.subRegions;
+        const V2 = isV2(ds);
+        const LAY = landscapeLayout(ds);
 
-        svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: CANVAS_BG }, svg);
+        svgEl('rect', { x: 0, y: 0, width: W, height: LAY.fullH, fill: CANVAS_BG }, svg);
         buildDefs(svg, GROUPS);
 
         // Header
@@ -6912,19 +6982,54 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '12.8', 'font-weight': '500'
         }, svg).textContent = ds.subtitle;
 
-        svgEl('text', {
+        if (!V2) svgEl('text', {
           x: W - 38, y: 65, 'text-anchor': 'end', fill: '#6b7280',
           'font-family': 'Georgia, "Times New Roman", serif', 'font-size': '12.5', 'font-style': 'italic', 'font-weight': '600'
         }, svg).textContent = 'ESTIMATED (hatched)';
 
         svgEl('line', { x1: 38, y1: 80, x2: W - 38, y2: 80, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
 
+        // TM-ADD (v2): city vs metro note, official/modelled legend and key takeaways, then the chart body below.
+        if (V2) {
+          const band = svgEl('g', { 'font-family': 'system-ui, -apple-system, sans-serif' }, svg);
+          const defs = svg.querySelector('defs');
+          const lp = svgEl('pattern', { id: 'hatch-legend', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+          svgEl('rect', { width: 6, height: 6, fill: '#475569', 'fill-opacity': '0.16' }, lp);
+          svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#475569', 'stroke-width': '2', 'stroke-opacity': '0.85' }, lp);
+          if (ds.popNote && ds.popNote.text) {
+            svgEl('text', { x: 38, y: 102, fill: '#111827', 'font-size': '13.5', 'font-weight': '700' }, band).textContent = ds.popNote.text;
+          }
+          // legend, right aligned
+          const lgY = LAY.tks.length ? 115 : 92; // on the KEY TAKEAWAYS row, clear of the population note
+          let lx = W - 38;
+          const legend = [['url(#hatch-legend)', 'AI-modelled estimate'], ['#475569', 'Official census / statistics']];
+          legend.forEach(([fill, label]) => {
+            const tw = label.length * 6.6;
+            svgEl('text', { x: lx, y: lgY + 10, 'text-anchor': 'end', fill: '#374151', 'font-size': '12', 'font-weight': '600' }, band).textContent = label;
+            lx -= tw + 6;
+            svgEl('rect', { x: lx - 22, y: lgY, width: 22, height: 13, rx: 2, fill, stroke: '#475569', 'stroke-width': '1' }, band);
+            lx -= 22 + 22;
+          });
+          if (LAY.tks.length) {
+            svgEl('text', { x: 38, y: 126, fill: '#6b7280', 'font-size': '10.5', 'font-weight': '800', 'letter-spacing': '1.2' }, band).textContent = 'KEY TAKEAWAYS';
+            LAY.tks.forEach((t, k) => {
+              const col = LAY.tks.length > 2 ? k % 2 : 0;
+              const row = LAY.tks.length > 2 ? Math.floor(k / 2) : k;
+              const tx = 38 + col * 716, ty = 146 + row * 21;
+              svgEl('circle', { cx: tx + 4, cy: ty - 4.5, r: 3, fill: '#111827' }, band);
+              svgEl('text', { x: tx + 14, y: ty, fill: '#1f2937', 'font-size': '13', 'font-weight': '500' }, band).textContent = t;
+            });
+          }
+          svgEl('line', { x1: 38, y1: 80 + LAY.bandH, x2: W - 38, y2: 80 + LAY.bandH, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
+          svg = svgEl('g', { transform: `translate(0, ${LAY.bandH})` }, svg);
+        }
+
         const cols = {
-          pop1980:    { x: 76,   w: 42, title: '1980 Population', sub: ds.pop1980Label },
+          pop1980:    { x: 76,   w: 42, title: `${(ds.popNote && Number(ds.popNote.pop1980Year)) || 1980} Population`, sub: ds.pop1980Label },
           pop2024:    { x: 248,  w: 44, title: `${Number(ds.popYear) || 2024} Population`, sub: `${ds.pop2024M.toFixed(2)}M` },
           birthplace: { x: 442,  w: 36, title: 'Birthplace',      sub: 'each thread split' },
-          income:     { x: 672,  w: 52, title: 'Income',          sub: `${ds.currency}${Math.round(ds.incomeTotalB)}B · /cap` },
-          wealth:     { x: 904,  w: 46, title: 'Net wealth',      sub: `${ds.currency}${ds.wealthTotalT.toFixed(2)}T` },
+          income:     { x: 672,  w: 52, title: 'Income',          sub: `${fmtMoneyB(ds, ds.incomeTotalB)} · /cap` },
+          wealth:     { x: 904,  w: 46, title: 'Net wealth',      sub: `${ds.currency}${isV2(ds) && ds.wealthTotalT >= 100 ? Math.round(ds.wealthTotalT).toLocaleString('en-US') : ds.wealthTotalT.toFixed(2)}T` },
           pillars:    { x: 1096, w: 38, title: 'Pillars',         sub: 'darker = higher %' },
           region:     { x: 1310, w: 34, title: ds.regionLabel,    sub: ds.regionSub }
         };
@@ -6994,6 +7099,22 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         const availHRegion = totalH - regionGap * (REGIONS.length - 1);
         const posRegions = stackColumn(regionTotals, topY, availHRegion, regionGap);
 
+        // TM-ADD: v2 per-figure flags (1980 population has its own), spread small labels so they never overlap.
+        const h80 = (g) => (g.pop1980Hatched != null ? !!g.pop1980Hatched : !!g.popHatched);
+        const hBP = (g) => !!g.birthplaceHatched;
+        const mid = (r) => (r.y0 + r.y1) / 2;
+        const bottomY = topY + totalH + 14;
+        const small80Y = spreadLabels(pos1980.map((r) => (r.h >= 16 ? null : mid(r))), 13, topY, bottomY);
+        // big bars keep their own label; small ones are spread around them
+        const fixedAware = (pos, minH, gap) => {
+          const ys = pos.map((r) => mid(r));
+          const spread = spreadLabels(ys, gap, topY, bottomY);
+          return spread.map((y, i) => (pos[i].h >= minH ? mid(pos[i]) : y));
+        };
+        const groupLblY = fixedAware(pos2024, 9999, 21);
+        const smallIncY = spreadLabels(posIncome.map((r) => (r.h >= 24 ? null : mid(r))), 16, topY, bottomY);
+        const smallWY = spreadLabels(posWealth.map((r) => (r.h >= 16 ? null : mid(r))), 16, topY, bottomY);
+
         const ribbonsLayer = svgEl('g', { id: 'ribbonsLayer' }, svg);
         const nodesLayer = svgEl('g', { id: 'nodesLayer' }, svg);
         const labelsLayer = svgEl('g', { id: 'labelsLayer', 'font-family': 'system-ui, -apple-system, sans-serif' }, svg);
@@ -7023,7 +7144,8 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
             const ph = rPop.h * (sub.share / 100);
             const path = svgEl('path', {
               d: ribbonPathH(cols.pop2024.x + cols.pop2024.w, py, py + ph, cols.birthplace.x, sub.y0, sub.y1, 0.45),
-              fill: g.color, 'fill-opacity': (0.14 + BIRTHPLACES[si].opacity * 0.24).toFixed(2),
+              fill: hBP(g) ? `url(#hatch-rib-${g.id})` : g.color,
+              'fill-opacity': hBP(g) ? (0.48 + BIRTHPLACES[si].opacity * 0.50).toFixed(2) : (0.14 + BIRTHPLACES[si].opacity * 0.24).toFixed(2),
               stroke: g.color, 'stroke-width': '0.45', 'stroke-opacity': '0.26',
               class: 'sankey-el clickable', 'data-group': g.id
             }, ribbonsLayer);
@@ -7170,15 +7292,15 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           const r = pos1980[i];
           const rect = svgEl('rect', {
             x: cols.pop1980.x, y: r.y0, width: cols.pop1980.w, height: r.h, rx: 1.5,
-            fill: g.popHatched ? `url(#hatch-node-${g.id})` : g.color,
-            stroke: g.color, 'stroke-width': g.popHatched ? '1.2' : '0',
+            fill: h80(g) ? `url(#hatch-node-${g.id})` : g.color,
+            stroke: g.color, 'stroke-width': h80(g) ? '1.2' : '0',
             class: 'sankey-el clickable', 'data-group': g.id
           }, nodesLayer);
           attachGroupEvents(rect, g);
 
           const cy = (r.y0 + r.y1) / 2;
           if (r.h >= 16) {
-            if (g.popHatched) {
+            if (h80(g)) {
               svgEl('rect', {
                 x: cols.pop1980.x + 4, y: cy - 7.5, width: cols.pop1980.w - 8, height: 15, rx: 3,
                 fill: CANVAS_BG, 'fill-opacity': '0.94',
@@ -7187,12 +7309,12 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
             }
             svgEl('text', {
               x: cols.pop1980.x + cols.pop1980.w / 2, y: cy + 3.8,
-              'text-anchor': 'middle', fill: g.popHatched ? g.color : '#ffffff', 'font-size': '11', 'font-weight': '700',
+              'text-anchor': 'middle', fill: h80(g) ? g.color : '#ffffff', 'font-size': '11', 'font-weight': '700',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer).textContent = fmtPct(g.pop1980);
           } else {
             svgEl('text', {
-              x: cols.pop1980.x - 6, y: cy + 3.5,
+              x: cols.pop1980.x - 6, y: small80Y[i] + 3.5,
               'text-anchor': 'end', fill: g.color, 'font-size': '10.2', 'font-weight': '700',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer).textContent = fmtPct(g.pop1980);
@@ -7237,17 +7359,25 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
             }, labelsLayer).textContent = fmtPct(g.pop2024);
           }
 
-          const lbl = g.name.length > 20 ? g.shortName : g.name;
-          const pillW = lbl.length * 6.3 + 12;
+          const lblFont = V2 ? 12.8 : 11.4, charW = V2 ? 7.1 : 6.3, maxW = V2 ? 130 : 118;
+          const lbl = V2
+            ? ([g.name, String(g.name).replace(/ nationals$/i, '').replace(/^(Other \w+) (?:nationals|citizens)$/i, '$1'), g.shortName, g.miniName].find((n) => n && n.length * charW + 12 <= maxW) || g.miniName || g.shortName)
+            : (g.name.length > 20 ? g.shortName : g.name);
+          const pillW = lbl.length * charW + 12;
           const lx = cols.pop2024.x - 8;
+          const ly = V2 ? groupLblY[i] : cy;
+          if (V2 && Math.abs(ly - cy) > 2) {
+            svgEl('path', { d: `M ${lx} ${ly} L ${cols.pop2024.x - 2} ${cy}`, stroke: g.color, 'stroke-width': '1', fill: 'none',
+              class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none' }, labelsLayer);
+          }
           svgEl('rect', {
-            x: lx - pillW, y: cy - 9, width: pillW, height: 18, rx: 4,
+            x: lx - pillW, y: ly - (V2 ? 10 : 9), width: pillW, height: V2 ? 20 : 18, rx: 4,
             fill: CANVAS_BG, 'fill-opacity': '0.94',
             class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
           }, labelsLayer);
           svgEl('text', {
-            x: lx - 5, y: cy + 4,
-            'text-anchor': 'end', fill: g.color, 'font-size': '11.4', 'font-weight': '700',
+            x: lx - 5, y: ly + (V2 ? 4.5 : 4),
+            'text-anchor': 'end', fill: g.color, 'font-size': String(lblFont), 'font-weight': '700',
             class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
           }, labelsLayer).textContent = lbl;
         });
@@ -7258,8 +7388,8 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           rBP.subs.forEach((sub, si) => {
             const rect = svgEl('rect', {
               x: cols.birthplace.x, y: sub.y0, width: cols.birthplace.w, height: Math.max(1.2, sub.h), rx: 1,
-              fill: g.color, 'fill-opacity': BIRTHPLACES[si].opacity.toFixed(2),
-              stroke: CANVAS_BG, 'stroke-width': '0.7',
+              fill: hBP(g) ? `url(#hatch-node-${g.id})` : g.color, 'fill-opacity': hBP(g) ? Math.min(1, 0.45 + BIRTHPLACES[si].opacity).toFixed(2) : BIRTHPLACES[si].opacity.toFixed(2),
+              stroke: hBP(g) ? g.color : CANVAS_BG, 'stroke-width': hBP(g) ? '0.8' : '0.7',
               class: 'sankey-el clickable', 'data-group': g.id
             }, nodesLayer);
             attachGroupEvents(rect, g, { type: 'birthplace', sub });
@@ -7332,14 +7462,15 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           } else {
             const txt = `${fmtPct(g.income)} · ${pc.short}`;
             const pw = txt.length * 5.4 + 8;
+            const sy = smallIncY[i];
             svgEl('rect', {
-              x: cols.income.x - pw - 6, y: cy - 7.5, width: pw, height: 15, rx: 3,
+              x: cols.income.x - pw - 6, y: sy - 7.5, width: pw, height: 15, rx: 3,
               fill: CANVAS_BG, 'fill-opacity': '0.95',
               stroke: g.color, 'stroke-opacity': '0.28', 'stroke-width': '0.7',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer);
             svgEl('text', {
-              x: cols.income.x - 10, y: cy + 3.4, 'text-anchor': 'end',
+              x: cols.income.x - 10, y: sy + 3.4, 'text-anchor': 'end',
               fill: g.color, 'font-size': '9.4', 'font-weight': '700',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer).textContent = txt;
@@ -7347,7 +7478,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         });
 
         // Micro-Callouts (placed cleanly in Income -> Wealth gap)
-        if (ds.callouts && ds.callouts.length > 0) {
+        if (!V2 && ds.callouts && ds.callouts.length > 0) {
           const cBoxX = cols.income.x + cols.income.w + 14;
           const cBoxW = 152;
           ds.callouts.slice(0, 2).forEach((co, idx) => {
@@ -7373,7 +7504,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           const r = posWealth[i];
           const rect = svgEl('rect', {
             x: cols.wealth.x, y: r.y0, width: cols.wealth.w, height: r.h, rx: 1.5,
-            fill: `url(#hatch-node-${g.id})`,
+            fill: g.wealthHatched === false ? g.color : `url(#hatch-node-${g.id})`,
             stroke: g.color, 'stroke-width': '1.2',
             class: 'sankey-el clickable', 'data-group': g.id
           }, nodesLayer);
@@ -7407,13 +7538,14 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           } else {
             const txt = fmtPct(g.wealth);
             const pw = txt.length * 6.5 + 8;
+            const sy = smallWY[i];
             svgEl('rect', {
-              x: cols.wealth.x - pw - 6, y: cy - 7.5, width: pw, height: 15, rx: 3,
+              x: cols.wealth.x - pw - 6, y: sy - 7.5, width: pw, height: 15, rx: 3,
               fill: CANVAS_BG, 'fill-opacity': '0.95',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer);
             svgEl('text', {
-              x: cols.wealth.x - 10, y: cy + 3.5, 'text-anchor': 'end',
+              x: cols.wealth.x - 10, y: sy + 3.5, 'text-anchor': 'end',
               fill: g.color, 'font-size': '10.5', 'font-weight': '700',
               class: 'sankey-el', 'data-group': g.id, 'pointer-events': 'none'
             }, labelsLayer).textContent = txt;
@@ -7447,7 +7579,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
             }, nodesLayer);
             attachGroupEvents(rect, g, { type: 'pillar', sub });
 
-            if (state.showPillarLabels && (i <= 1 || sub.h >= 15)) {
+            if (!V2 && state.showPillarLabels && (i <= 1 || sub.h >= 15)) {
               const cy = (sub.y0 + sub.y1) / 2;
               const txt = `${sub.name} ${Math.round(sub.share)}%`;
               const pillW = txt.length * 5.5 + 10;
@@ -7466,6 +7598,37 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
             }
           });
         });
+
+        // TM-ADD (v2): pillar labels are collected, spaced apart (min 16px) so they never overlap, and tied
+        // back to their pillar segment with a short leader line when moved. Segments under 6px are left unlabelled.
+        if (V2 && state.showPillarLabels) {
+          const items = [];
+          GROUPS.forEach((g, i) => {
+            posPillars[i].subs.forEach((sub) => {
+              if (i <= 1 || sub.h >= 15) items.push({ g, cy: (sub.y0 + sub.y1) / 2, txt: `${sub.name} ${Math.round(sub.share)}%` });
+            });
+          });
+          const ys = spreadLabels(items.map((it) => it.cy), 16, topY - 4, topY + totalH + 8);
+          items.forEach((it, k) => {
+            const ly = ys[k], lx = cols.pillars.x - 7;
+            const pillW = it.txt.length * 5.5 + 10;
+            if (Math.abs(ly - it.cy) > 1.5) {
+              svgEl('path', { d: `M ${lx + 1} ${ly} L ${cols.pillars.x - 1} ${it.cy}`, stroke: it.g.color, 'stroke-width': '0.8', 'stroke-opacity': '0.7', fill: 'none',
+                class: 'sankey-el', 'data-group': it.g.id, 'pointer-events': 'none' }, labelsLayer);
+            }
+            svgEl('rect', {
+              x: lx - pillW, y: ly - 7.5, width: pillW, height: 15, rx: 3,
+              fill: CANVAS_BG, 'fill-opacity': '0.94',
+              stroke: it.g.color, 'stroke-opacity': '0.28', 'stroke-width': '0.7',
+              class: 'sankey-el', 'data-group': it.g.id, 'pointer-events': 'none'
+            }, labelsLayer);
+            svgEl('text', {
+              x: lx - 5, y: ly + 3.2, 'text-anchor': 'end',
+              fill: '#1f2937', 'font-size': '9.6', 'font-weight': '600',
+              class: 'sankey-el', 'data-group': it.g.id, 'pointer-events': 'none'
+            }, labelsLayer).textContent = it.txt;
+          });
+        }
 
         // Sub-Region Nodes (stacked demographic mix aligned 1:1 with incoming ribbons)
         REGIONS.forEach((reg, ri) => {
@@ -7520,6 +7683,18 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
 
         // Footer
         svgEl('line', { x1: 38, y1: 774, x2: W - 38, y2: 774, stroke: '#dce2ea', 'stroke-width': '1' }, svg);
+        let footY = 812;
+        if (V2) {
+          LAY.srcLines.forEach((line, k) => {
+            svgEl('text', { x: 38, y: 794 + k * 14, fill: '#4b5563', 'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.3' }, svg).textContent = line;
+          });
+          footY = 794 + LAY.srcLines.length * 14 + 4;
+          svgEl('text', { x: 38, y: footY, fill: '#111827', 'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.8', 'font-weight': '700' }, svg)
+            .textContent = (ds.legendLine || 'Solid = official census/statistics; hatched = AI-modelled estimate.') + ' Birthplace shares drive Income, Net wealth & Pillars.';
+          v2FootNotes(ds).forEach((n, k) => {
+            svgEl('text', { x: 38, y: footY + 14 * (k + 1), fill: n.warn ? '#b45309' : '#6b7280', 'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.3', 'font-style': n.warn ? 'normal' : 'italic', 'font-weight': n.warn ? '700' : '400' }, svg).textContent = n.text;
+          });
+        } else {
         svgEl('text', {
           x: 38, y: 794, fill: '#4b5563',
           'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.3'
@@ -7529,6 +7704,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           x: 38, y: 812, fill: '#6b7280',
           'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.3', 'font-style': 'italic'
         }, svg).textContent = 'Birthplace shares drive Income, Net wealth, & Pillars (darker pillar = higher ownership %); all 5 pillars fan out into each district mix.';
+        }
 
         svgEl('text', {
           x: W - 38, y: 812, 'text-anchor': 'end', fill: '#4b5563',
@@ -8425,9 +8601,10 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         try {
           const off = document.createElementNS(SVG_NS, 'svg');
           off.setAttribute('xmlns', SVG_NS);
-          off.setAttribute('viewBox', '0 0 1500 840');
+          const offH = landscapeLayout(ds).fullH;
+          off.setAttribute('viewBox', `0 0 1500 ${offH}`);
           off.setAttribute('width', '1500');
-          off.setAttribute('height', '840');
+          off.setAttribute('height', String(offH));
           renderLandscape(off, ds);
           const svgString = new XMLSerializer().serializeToString(off);
           const img = await rasterizeSvgString(svgString);
@@ -8444,7 +8621,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           const handleSize = 24;
           const chartW = W - padX * 2;
           const cropY = 81;
-          const cropH = 693;
+          const cropH = 693 + landscapeLayout(ds).bandH;
           const bodyH = Math.round(cropH * (chartW / 1500));
 
           const measure = document.createElement('canvas').getContext('2d');

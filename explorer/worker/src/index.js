@@ -4,7 +4,11 @@
 //   GET /city?q=<name>    -> { city, generatedAt, version, cached }
 //   GET /cities           -> { cities: [{ key, cityName, generatedAt, version }] }
 //   GET /history?q=<name> -> { versions: [{ version, generatedAt }] }
+//   GET /city?q=<name>&preview=1 -> PREVIEW: generates with the v2 rules (city-schema-v2.js) and returns
+//                                  { city, generatedAt, preview: true, model, validation } WITHOUT reading or
+//                                  writing any KV key (cached cities, index, history and the rate limiter untouched).
 import { buildPayload, finishCity } from "./city-schema.js";
+import { buildPayloadV2, checkV2, finishCityV2 } from "./city-schema-v2.js";
 
 const DAY = 86400000;
 const normKey = (q) =>
@@ -42,8 +46,10 @@ export function modelChain(env) {
 // Statuses that mean "this model is out of quota / overloaded / gone": try the next one.
 const FALL_THROUGH = new Set([429, 500, 502, 503, 504, 404]);
 
-export async function generate(env, q) {
-  const payload = buildPayload(q.slice(0, 80)); // prompt + response schema copied from the page
+export async function generate(env, q, opts = {}) {
+  // prompt + response schema copied from the page; preview uses the v2 rules on top
+  const payload = opts.payload || buildPayload(q.slice(0, 80));
+  const finish = opts.finish || finishCity;
   const tried = [];
   let quota = 0, gone = 0; // gone = model retired/unavailable for this key (404)
   for (const model of modelChain(env)) {
@@ -60,7 +66,7 @@ export async function generate(env, q) {
           const data = await r.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (!text) throw new Error("empty model response");
-          const city = finishCity(JSON.parse(text)); // same post-processing + sanitizer as the page
+          const city = finish(JSON.parse(text)); // same post-processing + sanitizer as the page
           return { city, model };
         } catch (e) { status = 0; detail = e.message; break; } // bad output: try the next model
       }
@@ -82,6 +88,39 @@ export async function generate(env, q) {
   throw err;
 }
 
+
+// Preview limiter kept in isolate memory, so a preview never writes the KV rate-limit key.
+const previewHits = new Map();
+function allowPreview(ip) {
+  const k = `${ip}:${Math.floor(Date.now() / 3600000)}`;
+  const n = previewHits.get(k) || 0;
+  if (n >= 6) return false;
+  previewHits.set(k, n + 1);
+  if (previewHits.size > 500) previewHits.clear();
+  return true;
+}
+
+// v2 preview: generate, run the plausibility/lumping checks, and re-ask the model once with the failed checks.
+export async function generatePreview(env, q) {
+  const query = q.slice(0, 80);
+  let raw = null, model;
+  const first = await generate(env, q, { payload: buildPayloadV2(query), finish: (p) => (raw = p) });
+  model = first.model;
+  let issues = checkV2(raw);
+  const firstIssues = issues;
+  if (issues.length) {
+    try {
+      let raw2 = null;
+      const second = await generate(env, q, { payload: buildPayloadV2(query, issues), finish: (p) => (raw2 = p) });
+      const issues2 = checkV2(raw2);
+      if (issues2.length <= issues.length) { raw = raw2; issues = issues2; model = second.model; }
+    } catch (_) { /* keep the first answer, its issues are flagged */ }
+  }
+  const city = finishCityV2(raw, issues);
+  city.validation.firstPassIssues = firstIssues;
+  city.validation.rechecked = firstIssues.length > 0;
+  return { city, model };
+}
 
 async function resolveKey(env, key, maxHops = 4) {
   const seen = new Set();
@@ -139,6 +178,19 @@ export default {
       return json(env, meta);
     }
     if (url.pathname !== "/city") return json(env, { error: "not found" }, 404);
+
+    if (url.searchParams.get("preview") === "1") {
+      // Never touches KV: no cache read, no city/index/history/meta/rate-limit write.
+      if (!env.GEMINI_API_KEY) return json(env, { error: "generator not configured" }, 503);
+      if (!allowPreview(req.headers.get("CF-Connecting-IP") || "anon")) return json(env, { error: "preview rate limited, try later" }, 429);
+      try {
+        const { city, model } = await generatePreview(env, q);
+        return json(env, { city, generatedAt: new Date().toISOString(), version: null, preview: true, schemaVersion: 2, query: q, model, validation: city.validation, cached: false },
+          200, { "Cache-Control": "no-store" });
+      } catch (err) {
+        return json(env, { error: err.quotaExhausted ? err.message : `generation failed: ${err.message}`, preview: true, quotaExhausted: !!err.quotaExhausted, tried: err.tried || [] }, err.quotaExhausted ? 503 : 502);
+      }
+    }
 
     const maxAge = Number(env.MAX_AGE_DAYS || 365) * DAY;
     const { rec: cur, aliasOf } = await resolveCity(env, key);
