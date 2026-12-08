@@ -601,7 +601,7 @@ export const PILLARS = [
         "\\bfirst nations australian\\b",
         "\\baboriginal\\b",
         "\\btorres strait\\b",
-        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b",
+        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian)(?: [a-z]+){0,2} australians?\\b",
         "\\b(?:white|anglo|european)[- ]australians?\\b",
         "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
       ]
@@ -680,7 +680,9 @@ export const PILLARS = [
         "EU Migrants",
         "Western Expats & EU Nationals",
         "Western (EU/US/UK)",
-        "Other Western (EU/US/UK)"
+        "Other Western (EU/US/UK)",
+        "New Zealand nationals",
+        "NZ nationals"
       ],
       "patterns": [
         "\\bother europeans?\\b",
@@ -695,7 +697,8 @@ export const PILLARS = [
       ],
       "rawPatterns": [
         "\\b(?:white|anglo|european)[- ](?:australian|american|canadian|new zealander|kiwi)s?\\b",
-        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$",
+        "\\b(?:new zealand|nz|kiwi) (?:nationals?|citizens?|born)\\b"
       ]
     },
     {

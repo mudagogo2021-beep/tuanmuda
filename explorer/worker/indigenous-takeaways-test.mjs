@@ -13,7 +13,9 @@ const missing = (iss) => iss.some((i) => /no Indigenous group/.test(i));
 c(!lump(checkV2(syd([g('English citizens', 60), g('Aboriginal and Torres Strait Islander Australians', 2, { sourceNote: 'ABS 2021 Indigenous status' }), g('Other Australian citizens', 38)]))), '"Aboriginal and Torres Strait Islander Australians" is not a lump');
 c(!lump(checkV2(syd([g('English citizens', 60), g('Aboriginal & Torres Strait Islander people', 2)]))), '"Aboriginal & Torres Strait Islander people" is not a lump');
 c(!lump(checkV2({ ...syd([g('White', 60), g('American Indian and Alaska Native', 2)]), query: 'Los Angeles', cityName: 'Los Angeles', cityAreaName: 'Los Angeles', sourceLine: 'ACS' })), '"American Indian and Alaska Native" is not a lump');
-c(lump(checkV2(syd([g('English and British citizens', 60), g('Aboriginal and Torres Strait Islander Australians', 2)]))), '"English and British citizens" is still a lump');
+c(!lump(checkV2(syd([g('English and British citizens', 60), g('Aboriginal and Torres Strait Islander Australians', 2)]))), '"English and British citizens" is one European heritage, not a lump');
+c(!lump(checkV2(syd([g('English & British heritage Australians', 38), g('Aboriginal and Torres Strait Islander Australians', 2)]))), '"English & British heritage Australians" is one European heritage, not a lump');
+c(lump(checkV2(syd([g('English and Irish citizens', 60), g('Aboriginal and Torres Strait Islander Australians', 2)]))), '"English and Irish citizens" is still a lump');
 c(lump(checkV2(syd([g('Bugis & Eastern Indonesian', 5), g('Aboriginal and Torres Strait Islander Australians', 2)]))), '"Bugis & Eastern Indonesian" is still a lump');
 
 // missing Indigenous group -> re-ask
@@ -86,6 +88,35 @@ c(checkV2(syd([g('White Australian (European, heritage unstated)', 20, { popOffi
 }
 for (const [n, want] of [['White Australian (European, heritage unstated)', 'european'], ['Anglo-Australian', 'european'], ['Canadian', 'european'],
   ['Scottish Australians', 'scottish_gaelic'], ['Australian Nationals', 'australian']]) {
+  const id = col(n).id;
+  c(id === want, `palette: ${n} -> ${id} (want ${want})`);
+}
+c(!settler(checkV2({ query: 'Melbourne', cityName: 'Melbourne', groups: [g('New Zealand nationals', 1.7, { residency: 'foreign' })] })), 'foreign "New Zealand nationals" is a citizenship split, not flagged');
+
+// TM-ADD (v2d): Other-bucket cap, "(Citizen)" suffix, final validation flags
+{
+  const otherBig = checkV2(syd([g('English Australians', 30), g('Other Australian citizens', 41.5), ind]));
+  c(otherBig.some((m) => /"Other Australian citizens" is \d+(\.\d)?% of residents and the largest group/.test(m)), 'Other bucket 41.5% and largest -> re-ask to split into European heritages');
+  const otherMid = checkV2(syd([g('English Australians', 40), g('Irish Australians', 20), g('Other Australian citizens', 12), ind]));
+  c(otherMid.some((m) => /"Other Australian citizens" is \d+(\.\d)?% of residents/.test(m)), 'Other bucket over 10% -> re-ask');
+  const otherSmall = checkV2(syd([g('English Australians', 50), g('Irish Australians', 30), g('Other Australian citizens', 8), ind]));
+  c(!otherSmall.some((m) => /Other\" remainder must stay small/.test(m)), 'Other bucket 8% and not largest -> no Other-cap issue');
+  c(!checkV2(syd([g('English Australians', 50), g('Other foreign nationals', 30, { residency: 'foreign' }), ind])).some((m) => /remainder must stay small/.test(m)),
+    'foreign "Other foreign nationals" is not capped by the citizen Other rule');
+  const base = JSON.parse(JSON.stringify(saved));
+  base.groups[0].name = base.groups[0].name + ' (Citizen)';
+  const fin = finishCityV2(base, []);
+  c(!fin.groups.some((x) => /\(citizens?\)/i.test(`${x.name} ${x.shortName}`)) && !fin.keyTakeaways.some((t) => /\(citizens?\)/i.test(t)),
+    '"(Citizen)" suffix dropped from names and takeaways');
+  c(!/^Largest citizen groups: Other/.test(fin.keyTakeaways[0]), `Other bucket never leads the takeaways: "${fin.keyTakeaways[0]}"`);
+  const mel = JSON.parse(JSON.stringify(savedM));
+  const stale = ['"English & British heritage Australians" is a combined/regional lump; split it'];
+  mel.groups.forEach((x) => { if (/English & British/.test(x.name)) x.lumpFlag = 'stale'; });
+  const fm = finishCityV2(mel, stale);
+  c(!fm.groups.some((x) => x.lumpFlag) && !fm.validation.issues.some((m) => /combined\/regional lump/.test(m)),
+    'stale lump flag from before the whitelist is cleared by the final check');
+}
+for (const [n, want] of [['New Zealand nationals', 'european'], ['NZ nationals', 'european'], ['Chinese heritage Australians', 'chinese'], ['Indian heritage Australians', 'indian']]) {
   const id = col(n).id;
   c(id === want, `palette: ${n} -> ${id} (want ${want})`);
 }

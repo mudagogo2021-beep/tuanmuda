@@ -1849,7 +1849,7 @@
         "\\bfirst nations australian\\b",
         "\\baboriginal\\b",
         "\\btorres strait\\b",
-        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b",
+        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian)(?: [a-z]+){0,2} australians?\\b",
         "\\b(?:white|anglo|european)[- ]australians?\\b",
         "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
       ]
@@ -1928,7 +1928,9 @@
         "EU Migrants",
         "Western Expats & EU Nationals",
         "Western (EU/US/UK)",
-        "Other Western (EU/US/UK)"
+        "Other Western (EU/US/UK)",
+        "New Zealand nationals",
+        "NZ nationals"
       ],
       "patterns": [
         "\\bother europeans?\\b",
@@ -1943,7 +1945,8 @@
       ],
       "rawPatterns": [
         "\\b(?:white|anglo|european)[- ](?:australian|american|canadian|new zealander|kiwi)s?\\b",
-        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$",
+        "\\b(?:new zealand|nz|kiwi) (?:nationals?|citizens?|born)\\b"
       ]
     },
     {
@@ -6499,6 +6502,16 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           svgEl('rect', { width: 7, height: 7, fill: g.color, 'fill-opacity': '0.16' }, pNode);
           svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 7, stroke: g.color, 'stroke-width': '2.2', 'stroke-opacity': '0.86' }, pNode);
 
+          // TM-ADD (v2): line-only hatch laid over a solid palette-colour node, so a modelled bar keeps its group's colour
+          // (the old hatch-node pattern had a 16% tint background, which made modelled bars look grey).
+          const pLines = svgEl('pattern', {
+            id: `hatch-lines-${g.id}`,
+            width: 7, height: 7,
+            patternUnits: 'userSpaceOnUse',
+            patternTransform: 'rotate(45)'
+          }, defs);
+          svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 7, stroke: CANVAS_BG, 'stroke-width': '1.8', 'stroke-opacity': '0.62' }, pLines);
+
           const pRib = svgEl('pattern', {
             id: `hatch-rib-${g.id}`,
             width: 8, height: 8,
@@ -7344,11 +7357,16 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           const r = pos1980[i];
           const rect = svgEl('rect', {
             x: cols.pop1980.x, y: r.y0, width: cols.pop1980.w, height: r.h, rx: 1.5,
-            fill: h80(g) ? `url(#hatch-node-${g.id})` : g.color,
+            fill: (V2 && h80(g)) ? g.color : (h80(g) ? `url(#hatch-node-${g.id})` : g.color),
             stroke: g.color, 'stroke-width': h80(g) ? '1.2' : '0',
             class: 'sankey-el clickable', 'data-group': g.id
           }, nodesLayer);
           attachGroupEvents(rect, g);
+          if (V2 && h80(g)) {
+            svgEl('rect', { x: cols.pop1980.x, y: r.y0, width: cols.pop1980.w, height: r.h, rx: 1.5,
+              fill: `url(#hatch-lines-${g.id})`, stroke: 'none', 'pointer-events': 'none',
+              class: 'sankey-el hatch-overlay', 'data-group': g.id }, nodesLayer);
+          }
 
           const cy = (r.y0 + r.y1) / 2;
           if (r.h >= 16) {
@@ -7388,11 +7406,16 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           const r = pos2024[i];
           const rect = svgEl('rect', {
             x: cols.pop2024.x, y: r.y0, width: cols.pop2024.w, height: r.h, rx: 1.5,
-            fill: g.popHatched ? `url(#hatch-node-${g.id})` : g.color,
+            fill: (V2 && g.popHatched) ? g.color : (g.popHatched ? `url(#hatch-node-${g.id})` : g.color),
             stroke: g.color, 'stroke-width': g.popHatched ? '1.2' : '0',
             class: 'sankey-el clickable', 'data-group': g.id
           }, nodesLayer);
           attachGroupEvents(rect, g);
+          if (V2 && g.popHatched) {
+            svgEl('rect', { x: cols.pop2024.x, y: r.y0, width: cols.pop2024.w, height: r.h, rx: 1.5,
+              fill: `url(#hatch-lines-${g.id})`, stroke: 'none', 'pointer-events': 'none',
+              class: 'sankey-el hatch-overlay', 'data-group': g.id }, nodesLayer);
+          }
 
           const cy = (r.y0 + r.y1) / 2;
           if (r.h >= 15) {

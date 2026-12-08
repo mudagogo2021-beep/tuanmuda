@@ -26,6 +26,8 @@ ADDITIONAL RULES (schema v2, these override anything above):
 - Earlier-census year. pop1980Year is the chart's baseline year 1980. If the nearest census is 1981 (for example ABS 1981), still set pop1980Year 1980 and name the census in pop1980Source (for example "ABS 1981 Census of Population and Housing").
 - Takeaway numbers. Every number in keyTakeaways must equal the chart's own figures: a group's pop2024 / income / wealth share, the sum of named groups, the foreign-nationals total, a sub-region's share of city population or wealth, a pillar share, or a per-head ratio between them. Compute them from the groups you return; do not quote outside figures that the chart does not show.
 - No national "ancestry" groups. A settler-nation name is not an ethnicity. Never use "Australian", "Australians", "Australian citizens", "Australian ancestry" (or likewise "American", "Canadian", "New Zealander", "Kiwi") as a group. White people are shown as White/European and broken down by European heritage: English, Irish, Scottish, Italian, Greek, German, Dutch, Maltese, Croatian etc. (the palette's White/European steel-slate family, shaded by heritage). People the census records as "Australian ancestry" are reallocated to their likely European heritage (mostly English/British, Irish, Scottish), using ancestry counts of the earlier generations where published, and the method is stated in methodNotes. Only if that cannot be split, use ONE citizen group named exactly "White Australian (European, heritage unstated)", hatched as modelled (popOfficial false). Non-white groups keep their heritage identity, including names like "Chinese Australians", "Indian Australians", "Lebanese Australians", "Vietnamese Australians". Indigenous peoples stay their own ochre group. Short labels (shortName) follow the same rule: never a bare "Australian".
+- Other remainder cap. An "Other <country> citizens" remainder is only for small leftovers: at most 10% of residents, and never the largest group. Do not park a national ancestry (such as the old "Australian ancestry") in it. Split it into named European heritages (English, Irish, Scottish, Italian, Greek, German, Dutch, Maltese ...) or, if it cannot be split, one hatched citizen group named exactly "White Australian (European, heritage unstated)".
+- Names. Do not add "(Citizen)" or "(Citizens)" to group names or short labels.
 - callouts: at most 1 callout.`;
 
 const TODAY_FN = () => new Date().toISOString().slice(0, 10);
@@ -74,6 +76,8 @@ const REMAINDER = /^other\b/i;
 // Recognised Indigenous peoples: census compound names ("Aboriginal and Torres Strait Islander") are one people, not a lump.
 const INDIGENOUS_RE = /\b(aboriginal|torres strait|indigenous australians?|first nations|native americans?|american indians?|alaska natives?|m[aā]ori|orang asli|orang asal|dayak|kadazan|inuit|m[eé]tis|s[aá]mi|native hawaiians?)\b/i;
 const stripIndigenousNames = (name) => String(name || "")
+  .replace(/\benglish\s*(?:and|&|\/)\s*british\b/ig, "english")
+  .replace(/\bbritish\s*(?:and|&|\/)\s*english\b/ig, "english")
   .replace(/\baboriginal\s*(?:and|&|\/)\s*torres strait islanders?\b/ig, "aboriginal")
   .replace(/\bamerican indians?\s*(?:and|&|\/)\s*alaska natives?\b/ig, "native american")
   .replace(/\bnative hawaiians?\s*(?:and|&|\/)\s*(?:other )?pacific islanders?\b/ig, "native hawaiian");
@@ -191,14 +195,19 @@ export function deterministicTakeaways(parsed) {
   const pct = (v) => `${Number(v.toFixed(1))}%`;
   const isRem = (g) => REMAINDER.test(String(g.name || "").trim());
   const citizens = groups.filter((g) => g.residency !== "foreign");
-  const byPop = (citizens.length >= 2 ? citizens : groups).slice().sort((a, b) => (b.pop2024 || 0) - (a.pop2024 || 0));
+  const byPopAll = (citizens.length >= 2 ? citizens : groups).slice().sort((a, b) => (b.pop2024 || 0) - (a.pop2024 || 0));
+  // An "Other ..." remainder never leads the takeaways: rank named groups first.
+  const namedFirst = byPopAll.filter((g) => !isRem(g));
+  const byPop = namedFirst.length >= 2 ? namedFirst : byPopAll;
   const out = [];
   const a = byPop[0], b = byPop[1];
   if (a && b) out.push(`Largest citizen groups: ${a.name} ${pct(a.pop2024 / totPop * 100)}, ${b.name} ${pct(b.pop2024 / totPop * 100)}.`);
   else if (a) out.push(`${a.name} ${verb(a.name, "are", "is")} the largest group at ${pct(a.pop2024 / totPop * 100)}.`);
   const ind = groups.find((g) => isIndigenousGroup(g) && !isRem(g));
   if (ind) out.push(`${ind.name} ${verb(ind.name, "are", "is")} ${pct(ind.pop2024 / totPop * 100)} of residents.`);
-  const topW = groups.slice().sort((x, y) => (y.wealth || 0) - (x.wealth || 0))[0];
+  const byWealth = groups.slice().sort((x, y) => (y.wealth || 0) - (x.wealth || 0));
+  const namedW = byWealth.filter((g) => !(isRem(g) && g.residency !== "foreign"));
+  const topW = namedW[0] || byWealth[0];
   if (topW) out.push(`${topW.name} ${verb(topW.name, "hold", "holds")} the largest share of net wealth at ${pct(topW.wealth / totWl * 100)}, with ${pct(topW.pop2024 / totPop * 100)} of the population.`);
   const foreign = groups.filter((g) => g.residency === "foreign");
   if (foreign.length) {
@@ -265,6 +274,7 @@ export function checkV2(parsed) {
   });
   // Bare settler-national identity ("Australian ancestry", "Australian citizens") is not an ethnic group.
   groups.forEach((g) => {
+    if (g.residency === "foreign") return; // foreign groups are split by country of citizenship ("New Zealand nationals")
     for (const [field, label] of [["name", g.name], ["shortName", g.shortName]]) {
       const hit = bareSettlerNational(label);
       if (hit && !(field === "shortName" && bareSettlerNational(g.name)))
@@ -276,6 +286,18 @@ export function checkV2(parsed) {
     if (/heritage unstated/i.test(String(g.name || "")) && g.popOfficial)
       issues.push(`"${g.name}" is a modelled reallocation of a national ancestry, so popOfficial must be false (hatched)`);
   });
+  // TM-ADD: cap "Other ..." citizen remainder buckets. Over 10% of residents, or the largest group, means the model
+  // parked a real people (often the old "Australian ancestry") in Other: one re-ask to split it.
+  {
+    const cit = groups.filter((g) => g.residency !== "foreign");
+    const largest = groups.slice().sort((x, y) => (Number(y.pop2024) || 0) - (Number(x.pop2024) || 0))[0];
+    cit.forEach((g) => {
+      if (!REMAINDER.test(String(g.name || "").trim()) || /foreign/i.test(g.name || "")) return;
+      const share = (Number(g.pop2024) || 0) / totPop * 100;
+      if (share > 10 || g === largest)
+        issues.push(`"${g.name}" is ${share.toFixed(1)}% of residents${g === largest ? " and the largest group" : ""}; an "Other" remainder must stay small (max 10%) and never be the largest group. Split it into named European heritages (English, Irish, Scottish, Italian, Greek, German, Dutch, Maltese ...) or, if it cannot be split, one hatched "White Australian (European, heritage unstated)" bar, not "Other"`);
+    });
+  }
   // Indigenous peoples must be their own group in countries whose census recognises them.
   const blob = placeBlob(parsed);
   INDIGENOUS_COUNTRIES.forEach((c) => {
@@ -320,6 +342,11 @@ const fmtM = (v, dp = 2) => `${Number(v).toFixed(dp)}M`;
 // builds the source line from the named tables, then runs the normal shared post-processing + sanitizer.
 export function finishCityV2(parsed, issuesLeft = []) {
   parsed.schemaVersion = 2;
+  // TM-ADD: drop a trailing "(Citizen)" / "(Citizens)" suffix from displayed names and labels.
+  const dropCitizen = (t) => String(t || "").replace(/\s*\(\s*citizens?\s*\)\s*$/i, "").trim();
+  (parsed.groups || []).forEach((g) => {
+    ["name", "shortName", "miniName"].forEach((k) => { if (g[k]) g[k] = dropCitizen(g[k]); });
+  });
   const totPop = (parsed.groups || []).reduce((s, g) => s + (Number(g.pop2024) || 0), 0) || 100;
   const foreign = (parsed.groups || []).filter((g) => g.residency === "foreign");
   const officialF = Number(parsed.officialForeignerSharePct) || 0;
@@ -395,6 +422,16 @@ export function finishCityV2(parsed, issuesLeft = []) {
     (city.popNote.metroPopM && city.popNote.metroName && Math.abs(city.popNote.metroPopM - city.pop2024M) > 0.05
       ? ` · ${city.popNote.metroName} metro ≈ ${fmtM(city.popNote.metroPopM, 1)} (${city.popNote.metroSource || city.popNote.metroYear})` : "");
   city.sources = parsed.sources || [];
+  // TM-ADD: validation flags come from the final check on the finished record (after the lump whitelist and name
+  // clean-ups), so stale flags from before those steps are not shown.
+  (city.groups || []).forEach((g) => { delete g.lumpFlag; });
+  const finalIssues = checkV2(city);
+  const lumpFinal = finalIssues.filter((m) => /combined\/regional lump/.test(m)).map((m) => (m.match(/^"(.+?)"/) || [])[1]);
+  (city.groups || []).forEach((g) => {
+    if (lumpFinal.includes(g.name)) g.lumpFlag = `Combined group "${g.name}" was not split into named census groups: treat as a remainder`;
+  });
+  if (issuesLeft !== finalIssues && JSON.stringify(issuesLeft) !== JSON.stringify(finalIssues)) city.preFinishIssues = issuesLeft;
+  issuesLeft = finalIssues;
   city.validation = { issues: issuesLeft, passed: issuesLeft.length === 0, takeawaysSource: "deterministic from record",
     modelTakeawayMismatches: takeawayMismatches({ ...city, keyTakeaways: city.modelKeyTakeaways }) };
   // Flag (never silently fix) foreign income that still fails the check.
