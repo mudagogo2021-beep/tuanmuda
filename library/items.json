@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-07T18:19:35-05:00",
+  "updated": "2026-12-08T13:18:31-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -17775,6 +17775,57 @@
         "Summary, sources and credits are copied from the public YouTube description read on 7 Dec 2026; nothing was added that the description or local build files do not say.",
         "Duration 23 s (YouTube metadata)."
       ]
+    },
+    {
+      "id": "apps-census-flow-chart-maker",
+      "status": "published",
+      "visibility": "public",
+      "category": "apps",
+      "type": "app",
+      "title": "Census Flow Chart Maker",
+      "date": "2026-12-08",
+      "added": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "A chart maker that turns Census counts into one left-to-right flow chart: where people were born then, which ancestries they report now, where their parents were born and which sub-region they live in. Greater Sydney (ABS Census 1981 and 2021) is built in; you can load your own CSVs, or fetch a Greater Capital City from the ABS Data API in the browser (Census 2021). Colours come from the site's ethnic palette, Indigenous groups sit on top, foreigners are never lumped, and sources always print on the chart. Download as PNG or SVG.",
+      "description": "Browser tool: Census flow chart with Greater Sydney preset, CSV upload, live ABS city fetch and PNG/SVG export.",
+      "key_numbers": [
+        {
+          "label": "Greater Sydney residents born overseas",
+          "value": "26.0% in 1981, 38.6% in 2021",
+          "note": "ABS Census; 1981 is the Sydney Statistical Division, 2021 is Greater Sydney.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "ABS Census of Population and Housing 2021, tables G01 and G08, via the ABS Data API; ABS 1981 Census cat. 2401.1 p. 52. Full list in flow/data/SOURCES.md.",
+          "url": ""
+        }
+      ],
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/flow/"
+      },
+      "platforms": [
+        "github-pages"
+      ],
+      "image": "img/flow-chart-maker.jpg",
+      "related_ids": [
+        "apps-universal-city-demographics-wealth-sankey-explorer"
+      ],
+      "recipe": {
+        "completeness": "partial",
+        "data_sources": [
+          "ABS Census 2021 G01 and G08 (ABS Data API); ABS ERP; 1981 Census Sydney SD birthplace table (cat. 2401.1 p. 52). See flow/data/SOURCES.md."
+        ],
+        "steps": [
+          "Static page flow/index.html with flow.js (layout and SVG), palette.js (colour resolver copied from the explorer) and flow/ethnic-palette.json.",
+          "Preset built by flow/tools/build_preset.py from the Sydney ABS downloads."
+        ],
+        "tools": [
+          "HTML, JavaScript and SVG",
+          "GitHub Pages"
+        ]
+      }
     }
   ],
   "item_count": 256,

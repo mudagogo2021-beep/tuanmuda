@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 256,
+  "item_count": 257,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -8213,6 +8213,36 @@
         {
           "name": "Interactive map",
           "url": "https://mudagogo2021-beep.github.io/atlas-test/#ds=airline_timeline"
+        }
+      ],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "apps-census-flow-chart-maker",
+      "title": "Census Flow Chart Maker",
+      "category": "apps",
+      "type": "app",
+      "date": "2026-12-08",
+      "added": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "A chart maker that turns Census counts into one left-to-right flow chart: where people were born then, which ancestries they report now, where their parents were born and which sub-region they live in. Greater Sydney (ABS Census 1981 and 2021) is built in; you can load your own CSVs, or fetch a Greater Capital City from the ABS Data API in the browser (Census 2021). Colours come from the site's ethnic palette, Indigenous groups sit on top, foreigners are never lumped, and sources always print on the chart. Download as PNG or SVG.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-census-flow-chart-maker.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/flow/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [
+        {
+          "label": "Greater Sydney residents born overseas",
+          "value": "26.0% in 1981, 38.6% in 2021",
+          "note": "ABS Census; 1981 is the Sydney Statistical Division, 2021 is Greater Sydney.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "ABS Census of Population and Housing 2021, tables G01 and G08, via the ABS Data API; ABS 1981 Census cat. 2401.1 p. 52. Full list in flow/data/SOURCES.md.",
+          "url": ""
         }
       ],
       "recipe_completeness": "partial"

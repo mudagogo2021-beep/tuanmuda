@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <title>Census Flow Chart Maker — Tuan Muda</title>
+  <meta name="description" content="Turn Census counts into a left-to-right flow chart: birthplace then, ancestry now, parents' birthplace and sub-regions. Greater Sydney (ABS 1981 to 2021) is built in; load your own CSVs. Download as PNG or SVG." />
+  <meta property="og:title" content="Census Flow Chart Maker — Tuan Muda" />
+  <meta property="og:description" content="A flow chart maker for Census counts: then, now, parents' birthplace and sub-regions, in one left-to-right Sankey. Greater Sydney built in; bring your own CSVs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mudagogo2021-beep.github.io/tuanmuda/flow/" />
+  <style>
+    @font-face { font-family: Inter; font-weight: 400 800; font-style: normal; font-display: swap; src: url(fonts/inter-var-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'Libre Baskerville'; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/libre-baskerville-700.woff2) format('woff2'); }
+    :root { --bg:#F7F8FA; --surface:#fff; --panel:#eef1f5; --border:#d8dee6; --border-strong:#b9c3d0; --ink:#111827; --ink-muted:#4b5563; --ink-subtle:#6b7280; --accent:#0284c7; --warn:#9a3412; --err:#b91c1c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    [hidden] { display: none !important; }
+    a { color: var(--accent); }
+    .page-wrap { max-width: 1540px; margin: 0 auto; padding: 14px 18px 40px; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 2px 10px rgba(17,24,39,.04); }
+    .bar h1 { font-size: 18px; letter-spacing: -.01em; }
+    .bar p { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; max-width: 760px; }
+    .bar nav { display: flex; gap: 14px; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+    .bar nav a { color: var(--ink-muted); text-decoration: none; } .bar nav a:hover { color: var(--ink); text-decoration: underline; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tab { padding: 8px 14px; font: 700 13px system-ui, sans-serif; color: var(--ink-muted); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 9px; cursor: pointer; }
+    .tab[aria-selected=true] { color: #fff; background: var(--ink); border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; box-shadow: 0 2px 10px rgba(17,24,39,.04); }
+    .card h2 { font-size: 14px; margin-bottom: 8px; }
+    .card h3 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-subtle); margin: 12px 0 6px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin: 8px 0 3px; }
+    input[type=text], input[type=number], select, textarea { width: 100%; padding: 7px 10px; font: 500 13px system-ui, sans-serif; color: var(--ink); background: #f9fafb; border: 1px solid var(--border-strong); border-radius: 8px; outline: none; }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; min-height: 66px; resize: vertical; white-space: pre; }
+    textarea.prose { font-family: system-ui, sans-serif; font-size: 12.5px; white-space: pre-wrap; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(2,132,199,.14); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn { display: inline-block; padding: 8px 14px; font: 700 13px system-ui, sans-serif; color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 9px; cursor: pointer; text-decoration: none; }
+    .btn:hover:not(:disabled) { background: #1f2937; } .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn.alt { color: var(--ink); background: var(--surface); border-color: var(--border-strong); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .msgs { font-size: 12.5px; margin-bottom: 10px; display: grid; gap: 6px; }
+    .msg { padding: 8px 10px; border-radius: 8px; border: 1px solid; line-height: 1.4; }
+    .msg.err { color: var(--err); background: #fef2f2; border-color: #fecaca; } .msg.warn { color: var(--warn); background: #fff7ed; border-color: #fed7aa; } .msg.ok { color: #065f46; background: #ecfdf5; border-color: #a7f3d0; }
+    #chart { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    #chart svg { display: block; width: 100%; height: auto; }
+    .hint { font-size: 12px; color: var(--ink-subtle); line-height: 1.45; margin-top: 4px; }
+    .docs { margin-top: 14px; }
+    .docs h2 { font-size: 16px; margin: 0 0 6px; } .docs h3 { font-size: 13.5px; margin: 14px 0 4px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+    .docs p, .docs li { font-size: 13px; line-height: 1.5; color: var(--ink-muted); } .docs ul { margin: 4px 0 4px 18px; }
+    .docs code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    table.fmt { border-collapse: collapse; width: 100%; margin: 6px 0 8px; font-size: 12.5px; }
+    table.fmt th, table.fmt td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; } table.fmt th { background: var(--panel); }
+    .dl a { margin-right: 12px; font-size: 13px; font-weight: 600; }
+    details summary { cursor: pointer; font-size: 13px; font-weight: 700; padding: 4px 0; }
+    #palList { max-height: 220px; overflow: auto; font-size: 11.5px; columns: 3 220px; column-gap: 16px; margin-top: 6px; }
+    #palList div { display: flex; align-items: center; gap: 6px; padding: 1px 0; break-inside: avoid; }
+    #palList i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+    .check { display: flex; gap: 8px; align-items: center; margin: 8px 0 2px; } .check input { width: auto; } .check label { margin: 0; }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="bar">
+    <div>
+      <h1>Census Flow Chart Maker</h1>
+      <p>Where people were born then, which ancestries they report now, where their parents were born and where they live, as one left-to-right flow chart. Counts are drawn exactly as supplied. Greater Sydney (ABS Census) is built in.</p>
+    </div>
+    <nav><a href="../">Front page</a><a href="../explorer/">City demographics explorer</a><a href="#docs">CSV format</a></nav>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabPreset" aria-selected="true">Greater Sydney preset</button>
+    <button class="tab" role="tab" id="tabCsv" aria-selected="false">My data (CSV)</button>
+    <button class="tab" role="tab" id="tabAbs" aria-selected="false">Australian city (live ABS)</button>
+  </div>
+
+  <div class="grid">
+    <aside>
+      <div class="card" id="panelPreset">
+        <h2>Greater Sydney, ABS Census</h2>
+        <p class="hint">1981 country of birth (Sydney Statistical Division) and 2021 ancestry (Greater Sydney), with parents' birthplace and the 15 SA4 sub-regions. Every number is an ABS count or estimate; the sources are printed on the chart.</p>
+        <p style="margin-top:10px"><button class="btn alt" id="btnCopyToCsv" type="button">Edit a copy as my own data</button></p>
+        <p class="hint">Copies Sydney's CSVs and text into the My data tab so you can change them.</p>
+      </div>
+
+      <div class="card" id="panelAbs" hidden>
+        <h2>Australian city, live from the ABS</h2>
+        <label for="absCity">City (Greater Capital City Statistical Area)</label>
+        <select id="absCity"></select>
+        <p style="margin-top:10px"><button class="btn" id="btnAbs" type="button">Fetch Census 2021 from the ABS</button></p>
+        <p class="hint" id="absStatus">Reads Census 2021 tables G08 (ancestry by parents' birthplace) and G01 (population, born overseas) from data.api.abs.gov.au, straight from your browser. No key is needed or stored. The ABS API has no earlier-year ancestry table, so the Then column is left out; the fetched data opens in My data, where you can add one.</p>
+      </div>
+
+      <div class="card" id="panelCsv" hidden>
+        <h2>Your data</h2>
+        <p class="hint">Load each CSV or paste it. Formats are in <a href="#docs">CSV format</a>; templates are the Sydney data.</p>
+        <div id="csvSlots"></div>
+        <h3>Chart text</h3>
+        <label for="f_title">Title</label><input type="text" id="f_title" maxlength="90" />
+        <label for="f_subtitle">Subtitle</label><input type="text" id="f_subtitle" maxlength="230" />
+        <label for="f_areaName">Area name</label><input type="text" id="f_areaName" maxlength="60" />
+        <div class="row2"><div><label for="f_thenYear">Then year</label><input type="text" id="f_thenYear" maxlength="9" /></div><div><label for="f_nowYear">Now year</label><input type="text" id="f_nowYear" maxlength="9" /></div></div>
+        <div class="row2"><div><label for="f_thenKind">Then column is</label><input type="text" id="f_thenKind" maxlength="30" placeholder="Country of birth" /></div><div><label for="f_nowKind">Now column is</label><input type="text" id="f_nowKind" maxlength="30" placeholder="Ancestry" /></div></div>
+        <label for="f_home">Home country / place (for parents' birthplace)</label><input type="text" id="f_home" maxlength="40" placeholder="Australia" />
+        <div class="row2"><div><label for="f_thenPersons">People in Then (optional)</label><input type="number" id="f_thenPersons" min="0" /></div><div><label for="f_nowPersons">People in Now (optional)</label><input type="number" id="f_nowPersons" min="0" /></div></div>
+        <p class="hint">Blank = the sum of the rows. Fill in when the Now table is multi-response (people can give two answers), so shares are % of people.</p>
+        <div class="check"><input type="checkbox" id="f_multi" /><label for="f_multi">Now table is multi-response</label></div>
+        <label for="f_credit">Credit line</label><input type="text" id="f_credit" maxlength="40" />
+        <h3>Sources and notes (printed on the chart)</h3>
+        <label for="f_sources">Sources (required)</label><textarea class="prose" id="f_sources" placeholder="Publisher, table or dataset, year, link"></textarea>
+        <label for="f_quality">Figures are</label>
+        <select id="f_quality"><option value="official">official counts, none estimated</option><option value="estimates">partly estimates (describe below)</option></select>
+        <label for="f_estimate">Estimate note (required if estimates)</label><textarea class="prose" id="f_estimate" placeholder="Which figures are estimates, and how"></textarea>
+        <label for="f_notes">Other notes (one per line; start with "Label: " to bold the label)</label><textarea class="prose" id="f_notes"></textarea>
+        <label for="f_takeaways">Key takeaways (one per line, up to 6; blank = written from your data)</label><textarea class="prose" id="f_takeaways"></textarea>
+        <p style="margin-top:10px"><button class="btn" id="btnDraw" type="button">Draw chart</button></p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="actions">
+        <button class="btn" id="btnPng" type="button" disabled>Download PNG</button>
+        <button class="btn alt" id="btnSvg" type="button" disabled>Download SVG</button>
+        <select id="pngScale" style="width:auto"><option value="1">PNG full size</option><option value="0.5">PNG half size</option></select>
+        <span class="hint" id="sizeNote"></span>
+      </div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div id="chart"><p class="hint" style="padding:20px">Loading…</p></div>
+    </main>
+  </div>
+
+  <section class="card docs" id="docs">
+    <h2>CSV format</h2>
+    <p>Plain CSV (comma, semicolon or tab separated), first row is the header. Group names are matched between files ignoring case. Nothing is uploaded: the files stay in your browser.</p>
+    <div class="dl"><b>Templates (Greater Sydney data):</b>
+      <a href="templates/census-flow-then.csv" download>then</a><a href="templates/census-flow-now.csv" download>now</a><a href="templates/census-flow-parents.csv" download>parents</a><a href="templates/census-flow-regions.csv" download>regions</a></div>
+    <table class="fmt">
+      <tr><th>File</th><th>Columns</th><th></th></tr>
+      <tr><td><b>then</b> (optional)</td><td><code>group</code>, <code>count</code>, <code>colour_as</code></td><td>The earlier year, e.g. country of birth. <code>colour_as</code> is optional: a palette name or id (<code>Chinese</code>, <code>austrian_swiss</code>) used to colour a label the palette cannot read, such as “China-born”.</td></tr>
+      <tr><td><b>now</b> (required)</td><td><code>group</code>, <code>count</code>, <code>colour_as</code></td><td>The later year, e.g. ancestry. One row per group.</td></tr>
+      <tr><td><b>parents</b> (optional)</td><td><code>group</code>, <code>both_local</code>, <code>one_overseas</code>, <code>both_overseas</code>, <code>not_stated</code></td><td>For each now-group, where the parents were born. Rows are rescaled to the group's count.</td></tr>
+      <tr><td><b>regions</b> (optional)</td><td><code>region</code>, <code>population</code>, <code>born_overseas</code>, then one column per now-group</td><td>One row per sub-region. <code>population</code> and <code>born_overseas</code> are optional; the group columns are counts using the same names as the now file.</td></tr>
+    </table>
+    <h3>Rules the tool applies for you</h3>
+    <ul>
+      <li><b>Colours come from the palette, not the file.</b> One fixed colour per group from <code>ethnic-palette.json</code> (the same file the city explorer uses). Any colour in a CSV is ignored. A group the palette doesn't know is given a fixed colour in the closest family; grey is only for a row explicitly labelled “Other …” or “Not stated”.</li>
+      <li><b>Order:</b> Indigenous groups are always the top bar; then European (steel-slate shades), Chinese (crimson), Southeast Asian (one green family), East Asian, South Asian (purple), Middle Eastern (ochre), Pacific, African, other families, then “Other”. Largest first inside a family.</li>
+      <li><b>No national “ancestry” as an ethnic group.</b> A row called “Australian”, “American”, “Canadian” or “New Zealander” is shown as “Australian (answer; heritage not stated)” and nothing is reassigned.</li>
+      <li><b>Foreigners and expats are split by country of origin.</b> A lumped “Foreigners”, “Expats”, “Migrants” or “Overseas-born” row stops the download until you split it.</li>
+      <li><b>Sources are required</b> and always print on the chart, with any estimate note. Both population columns are drawn full height (100% to 100%), never shrunk.</li>
+    </ul>
+    <h3>Palette ids</h3>
+    <details><summary>Show the names and ids you can use in <code>colour_as</code></summary><div id="palList"></div></details>
+    <h3>About the Sydney preset</h3>
+    <p>Built from the ABS Census (2021 tables G01 and G08 via the ABS Data API, ERP 30 June, and the 1981 Census Sydney Statistical Division table, cat. 2401.1 p. 52). The 1981 Census had no ancestry question, so the 1981 column is country of birth and is linked to 2021 by colour family only. The full source list and the exact figures are in <a href="data/SOURCES.md">SOURCES.md</a>; the script that fetches the tables is <a href="data/fetch_abs.sh">fetch_abs.sh</a>.</p>
+    <p class="hint">Sub-region bars are scaled to each region's own height. Fonts: Inter and Libre Baskerville (SIL Open Font License).</p>
+  </section>
+</div>
+<script src="palette.js"></script>
+<script src="flow.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

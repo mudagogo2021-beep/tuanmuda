@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 256
-Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 181, "maps": 41, "shop": 5, "writeups": 3, "apps": 6, "posters": 1}
+Published items: 257
+Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 181, "maps": 41, "shop": 5, "writeups": 3, "apps": 7, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -3103,5 +3103,16 @@ The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the ch
 - key numbers: unknown
 - source: Data (from the description): OpenFlights (ODbL), Wikidata, ICAO, OAG; modelled growth paced by fleet size. URL unknown
 - source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=airline_timeline
+- recipe: partial
+
+## Census Flow Chart Maker
+- id: apps-census-flow-chart-maker
+- category: apps / type: app
+- date: 2026-12-08
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-census-flow-chart-maker.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/flow/
+- summary: A chart maker that turns Census counts into one left-to-right flow chart: where people were born then, which ancestries they report now, where their parents were born and which sub-region they live in. Greater Sydney (ABS Census 1981 and 2021) is built in; you can load your own CSVs, or fetch a Greater Capital City from the ABS Data API in the browser (Census 2021). Colours come from the site's ethnic palette, Indigenous groups sit on top, foreigners are never lumped, and sources always print on the chart. Download as PNG or SVG.
+- key number: Greater Sydney residents born overseas: 26.0% in 1981, 38.6% in 2021 (ABS Census; 1981 is the Sydney Statistical Division, 2021 is Greater Sydney.)
+- source: ABS Census of Population and Housing 2021, tables G01 and G08, via the ABS Data API; ABS 1981 Census cat. 2401.1 p. 52. Full list in flow/data/SOURCES.md. URL unknown
 - recipe: partial
 

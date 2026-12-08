@@ -1,0 +1,26 @@
+group,count,colour_as
+Aboriginal & Torres Strait Islander,10053,aboriginal_australian
+Born in Australia,2312140,australian
+UK & Ireland-born,246742,english_british
+Italy-born,62682,italian
+New Zealand-born,53025,austrian_swiss
+Yugoslavia-born,44351,south_slavic
+Greece-born,43628,hellenic
+Germany-born (GDR+GFR),24097,german
+Malta-born,21265,european
+Netherlands-born,16780,dutch_flemish
+Poland-born,14134,west_slavic
+Other Europe-born,75660,nordic
+China-born,13162,chinese
+Vietnam-born,15385,vietnamese
+Malaysia-born,8076,thai
+India-born,10182,indian
+Sri Lanka-born,3261,sinhalese
+Lebanon-born,36010,levantine
+Egypt-born,14862,egyptian
+Turkey-born,9480,gulf
+Other Oceania-born,12885,pacific_islander
+Other Africa-born,17844,southern_central_african
+Other: Americas-born,38852,others
+Other: Asia-born (not itemised),51871,others
+"Other: visitors, at sea, not stated",48269,not_stated

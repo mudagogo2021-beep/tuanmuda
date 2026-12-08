@@ -1,0 +1,1267 @@
+{
+ "id": "sydney",
+ "name": "Greater Sydney · ABS Census 1981 → 2021",
+ "version": 2,
+ "keepOrder": true,
+ "settings": {
+  "title": "Demographic Flow of Greater Sydney",
+  "subtitle": "Flow visualization of official ABS Census counts: where Sydney’s people were born in 1981, which ancestries they report in 2021, where their parents were born, and where they live",
+  "areaName": "Greater Sydney",
+  "areaLine": "Greater Sydney 5.23M",
+  "areaNote": "(Census 2021, ABS GCCSA 1GSYD, includes the Central Coast) · ERP 2025 5.64M",
+  "thenYear": "1981",
+  "nowYear": "2021",
+  "thenTitle": "1981 Country of birth",
+  "nowTitle": "2021 Ancestry",
+  "thenSub": "3.28M ERP · 3.20M Census count",
+  "thenNote": "100% of population · dashed = then vs now, not a flow",
+  "nowSub": "5.23M Census · 5.64M ERP 2025",
+  "nowNote": "100% of responses · labels show % of people",
+  "parentsTitle": "Parents’ Birthplace",
+  "parentsSub": "each ancestry split",
+  "parentsNote": "both / one / neither parent born in Australia",
+  "regionTitle": "Sub-Region",
+  "regionSub": "15 ABS SA4 areas",
+  "regionNote": "stacked by ancestry",
+  "home": "Australia",
+  "homeShort": "Aus.",
+  "nowPersons": 5231147,
+  "thenPersons": 3204696,
+  "multiResponse": true,
+  "dataQuality": "official",
+  "notesFull": true,
+  "legend1": "Solid = official ABS counts or estimates",
+  "legend2": "Nothing is modelled; no estimates",
+  "takeaways": [
+   "Greater Sydney has grown from 3.28M people in 1981 to 5.64M in 2025, up 72% (ABS estimated resident population).",
+   "Residents report ancestries from across the world: English 23.8%, Australian 22.3%, Chinese 10.6%, Irish 7.7%, Scottish 6.0%, Indian 4.5% (% of people; up to two answers each).",
+   "Aboriginal and Torres Strait Islander people are 1.7% of residents (90,939 people), up from 0.3% (10,053) in 1981.",
+   "52.4% of residents have both parents born overseas, 11.3% have one, and 31.0% have both parents born in Australia.",
+   "38.6% of residents were born overseas in 2021, up from 26.0% in 1981; 37.4% speak a language other than English at home.",
+   "Sub-regions differ widely: Parramatta has the highest share of residents born overseas (52%) and the Central Coast the lowest (16%)."
+  ],
+  "notes": [
+   [
+    "How to read it:",
+    "both population columns are full height and show shares of that year’s population (100% to 100%); absolute totals are in the column headers. The dashed bands compare family groups then and now; they are not literal flows. 2021 ancestry (G08) is multi-response: people could give up to two answers, so labelled ancestry shares are % of people and add to 131%; bar heights show responses (6,877,289 from 5,231,147 people). G08 names 30 ancestries; every other answer is in “Other ancestries”. “Australian” is the Census ancestry answer exactly as given (no heritage stated); nothing is reassigned. Birthplace shading shows where each ancestry’s responses say the person’s parents were born. Colours group ancestries into families."
+   ],
+   [
+    "1981 column:",
+    "1981 shows country of birth, not ancestry (the 1981 Census had no ancestry question, and no Sydney Statistical Division ancestry table from the 1986 Census was found), so its bars are not like-for-like with the 2021 ancestry bars; they are linked by colour family only. Shares are of the 3,204,696 people counted in the Sydney Statistical Division. “Born in Australia” is the printed Australian-born total (2,322,193) less the 10,053 Aboriginal and Torres Strait Islander persons (shown separately; this assumes they were Australian-born). “Other Europe-born” = Austria, Czechoslovakia, Hungary, Spain, USSR, Cyprus and Europe nei; “Americas-born” = USA, Canada and America nei. “Visitors, at sea, not stated” = 16,982 visitors + 46 at sea + 31,241 remaining after the printed totals. Egypt- and Turkey-born sit in the Middle Eastern family."
+   ],
+   [
+    "Indigenous:",
+    "the 2021 top bar is the G08 answer “Australian Aboriginal” (1.6% of people); Aboriginal and/or Torres Strait Islander status (G01) is 1.7%, 90,939 people. Torres Strait Islander ancestry is not listed separately in G08. The 1981 top bar is the Census “Aborig TSI” count."
+   ],
+   [
+    "Not shown:",
+    "Income, net wealth and asset columns are left out. Income and wealth by ancestry are not published by ABS in its free Census tables (G02 gives only overall medians; custom cross-tabs need TableBuilder), so nothing has been estimated."
+   ],
+   [
+    "Notes:",
+    "Header totals: 1981 and 2025 are ABS estimated resident population at 30 June; the 1981 bars use the 1981 Census count for the Sydney Statistical Division (Census night, 30 June 1981); 2021 bars use the Greater Sydney count on Census night, 10 August 2021. The 1981 Sydney SD and the 2021 Greater Sydney GCCSA (which includes the Central Coast) cover different areas. Sub-region bars are built from the ABS SA4 rows of the same G08 table (sum of SA4s differs from the Greater Sydney total by a few people because ABS randomly adjusts small cells) and are sorted by share of residents born overseas."
+   ]
+  ],
+  "sources": "ABS, Census of Population and Housing 2021, General Community Profile tables G01 (Selected person characteristics) and G08 (Ancestry by country of birth of parents), Greater Sydney GCCSA and SA4, via the ABS Data API (C21_G01_SA2, C21_G08_SA2) · ABS Regional population, ERP by SA2 and above (ABS_ANNUAL_ERP_ASGS2021), 30 June 2025 · ABS, “50 years of capital city population change” (Regional population 2021), Sydney ERP 1981 · ABS, 1981 Census of Population and Housing, “Characteristics of Persons and Dwellings in Local Government Areas, New South Wales, Part One: Sydney, Hunter and Illawarra Statistical Divisions”, cat. no. 2401.1 (NSW Office, February 1985), p. 52: Small Area Summary Data, 01 Sydney Statistical Division, item 1 Summary of persons and item 2 Birthplace of overseas born (persons).",
+  "credit": "@youngsirmuda"
+ },
+ "then": [
+  {
+   "code": "tsi",
+   "label": "Aboriginal & Torres Strait Islander",
+   "count": 10053,
+   "family": "Indigenous",
+   "paletteId": "aboriginal_australian"
+  },
+  {
+   "code": "aus",
+   "label": "Born in Australia",
+   "count": 2312140,
+   "family": "European",
+   "paletteId": "australian"
+  },
+  {
+   "code": "uk",
+   "label": "UK & Ireland-born",
+   "count": 246742,
+   "family": "European",
+   "paletteId": "english_british"
+  },
+  {
+   "code": "it",
+   "label": "Italy-born",
+   "count": 62682,
+   "family": "European",
+   "paletteId": "italian"
+  },
+  {
+   "code": "nz",
+   "label": "New Zealand-born",
+   "count": 53025,
+   "family": "European",
+   "paletteId": "austrian_swiss"
+  },
+  {
+   "code": "yu",
+   "label": "Yugoslavia-born",
+   "count": 44351,
+   "family": "European",
+   "paletteId": "south_slavic"
+  },
+  {
+   "code": "gr",
+   "label": "Greece-born",
+   "count": 43628,
+   "family": "European",
+   "paletteId": "hellenic"
+  },
+  {
+   "code": "de",
+   "label": "Germany-born (GDR+GFR)",
+   "count": 24097,
+   "family": "European",
+   "paletteId": "german"
+  },
+  {
+   "code": "mt",
+   "label": "Malta-born",
+   "count": 21265,
+   "family": "European",
+   "paletteId": "european"
+  },
+  {
+   "code": "nl",
+   "label": "Netherlands-born",
+   "count": 16780,
+   "family": "European",
+   "paletteId": "dutch_flemish"
+  },
+  {
+   "code": "pl",
+   "label": "Poland-born",
+   "count": 14134,
+   "family": "European",
+   "paletteId": "west_slavic"
+  },
+  {
+   "code": "oeu",
+   "label": "Other Europe-born",
+   "count": 75660,
+   "family": "European",
+   "paletteId": "nordic"
+  },
+  {
+   "code": "cn",
+   "label": "China-born",
+   "count": 13162,
+   "family": "Chinese",
+   "paletteId": "chinese"
+  },
+  {
+   "code": "vn",
+   "label": "Vietnam-born",
+   "count": 15385,
+   "family": "Southeast Asian",
+   "paletteId": "vietnamese"
+  },
+  {
+   "code": "my",
+   "label": "Malaysia-born",
+   "count": 8076,
+   "family": "Southeast Asian",
+   "paletteId": "thai"
+  },
+  {
+   "code": "in",
+   "label": "India-born",
+   "count": 10182,
+   "family": "South Asian",
+   "paletteId": "indian"
+  },
+  {
+   "code": "lk",
+   "label": "Sri Lanka-born",
+   "count": 3261,
+   "family": "South Asian",
+   "paletteId": "sinhalese"
+  },
+  {
+   "code": "lb",
+   "label": "Lebanon-born",
+   "count": 36010,
+   "family": "Middle Eastern",
+   "paletteId": "levantine"
+  },
+  {
+   "code": "eg",
+   "label": "Egypt-born",
+   "count": 14862,
+   "family": "Middle Eastern",
+   "paletteId": "egyptian"
+  },
+  {
+   "code": "tr",
+   "label": "Turkey-born",
+   "count": 9480,
+   "family": "Middle Eastern",
+   "paletteId": "gulf"
+  },
+  {
+   "code": "oc",
+   "label": "Other Oceania-born",
+   "count": 12885,
+   "family": "Pacific",
+   "paletteId": "pacific_islander"
+  },
+  {
+   "code": "af",
+   "label": "Other Africa-born",
+   "count": 17844,
+   "family": "African",
+   "paletteId": "southern_central_african"
+  },
+  {
+   "code": "am",
+   "label": "Other: Americas-born",
+   "count": 38852,
+   "family": "Other",
+   "paletteId": "others"
+  },
+  {
+   "code": "as",
+   "label": "Other: Asia-born (not itemised)",
+   "count": 51871,
+   "family": "Other",
+   "paletteId": "others"
+  },
+  {
+   "code": "ns",
+   "label": "Other: visitors, at sea, not stated",
+   "count": 48269,
+   "family": "Other",
+   "paletteId": "not_stated"
+  }
+ ],
+ "now": [
+  {
+   "code": "1102",
+   "label": "Aboriginal (ancestry answer)",
+   "count": 86188,
+   "family": "Indigenous",
+   "paletteId": "aboriginal_australian"
+  },
+  {
+   "code": "2101",
+   "label": "English",
+   "count": 1244708,
+   "family": "European",
+   "paletteId": "english_british"
+  },
+  {
+   "code": "1101",
+   "label": "Australian (answer; heritage not stated)",
+   "count": 1167625,
+   "family": "European",
+   "paletteId": "australian"
+  },
+  {
+   "code": "2201",
+   "label": "Irish",
+   "count": 401092,
+   "family": "European",
+   "paletteId": "irish"
+  },
+  {
+   "code": "2102",
+   "label": "Scottish",
+   "count": 315681,
+   "family": "European",
+   "paletteId": "scottish_gaelic"
+  },
+  {
+   "code": "3103",
+   "label": "Italian",
+   "count": 223635,
+   "family": "European",
+   "paletteId": "italian"
+  },
+  {
+   "code": "3205",
+   "label": "Greek",
+   "count": 124482,
+   "family": "European",
+   "paletteId": "hellenic"
+  },
+  {
+   "code": "2306",
+   "label": "German",
+   "count": 122915,
+   "family": "European",
+   "paletteId": "german"
+  },
+  {
+   "code": "3104",
+   "label": "Maltese",
+   "count": 63428,
+   "family": "European",
+   "paletteId": "european"
+  },
+  {
+   "code": "2303",
+   "label": "Dutch",
+   "count": 48718,
+   "family": "European",
+   "paletteId": "dutch_flemish"
+  },
+  {
+   "code": "3204",
+   "label": "Croatian",
+   "count": 44031,
+   "family": "European",
+   "paletteId": "south_slavic"
+  },
+  {
+   "code": "3307",
+   "label": "Polish",
+   "count": 42014,
+   "family": "European",
+   "paletteId": "west_slavic"
+  },
+  {
+   "code": "3106",
+   "label": "Spanish",
+   "count": 40003,
+   "family": "European",
+   "paletteId": "iberian"
+  },
+  {
+   "code": "1202",
+   "label": "New Zealander",
+   "count": 35505,
+   "family": "European",
+   "paletteId": "austrian_swiss"
+  },
+  {
+   "code": "2305",
+   "label": "French",
+   "count": 34332,
+   "family": "European",
+   "paletteId": "french"
+  },
+  {
+   "code": "3213",
+   "label": "Serbian",
+   "count": 29790,
+   "family": "European",
+   "paletteId": "slavic"
+  },
+  {
+   "code": "3308",
+   "label": "Russian",
+   "count": 29352,
+   "family": "European",
+   "paletteId": "russian"
+  },
+  {
+   "code": "3206",
+   "label": "Macedonian",
+   "count": 28916,
+   "family": "European",
+   "paletteId": "baltic"
+  },
+  {
+   "code": "2103",
+   "label": "Welsh",
+   "count": 25055,
+   "family": "European",
+   "paletteId": "welsh"
+  },
+  {
+   "code": "3304",
+   "label": "Hungarian",
+   "count": 19767,
+   "family": "European",
+   "paletteId": "hungarian"
+  },
+  {
+   "code": "6101",
+   "label": "Chinese",
+   "count": 552680,
+   "family": "Chinese",
+   "paletteId": "chinese"
+  },
+  {
+   "code": "5201",
+   "label": "Filipino",
+   "count": 130629,
+   "family": "Southeast Asian",
+   "paletteId": "filipino"
+  },
+  {
+   "code": "5107",
+   "label": "Vietnamese",
+   "count": 118645,
+   "family": "Southeast Asian",
+   "paletteId": "vietnamese"
+  },
+  {
+   "code": "6902",
+   "label": "Korean",
+   "count": 69231,
+   "family": "East Asian",
+   "paletteId": "korean"
+  },
+  {
+   "code": "7106",
+   "label": "Indian",
+   "count": 237222,
+   "family": "South Asian",
+   "paletteId": "indian"
+  },
+  {
+   "code": "7126",
+   "label": "Sri Lankan",
+   "count": 18836,
+   "family": "South Asian",
+   "paletteId": "sinhalese"
+  },
+  {
+   "code": "4106",
+   "label": "Lebanese",
+   "count": 170786,
+   "family": "Middle Eastern",
+   "paletteId": "levantine"
+  },
+  {
+   "code": "1504",
+   "label": "Samoan",
+   "count": 30501,
+   "family": "Pacific",
+   "paletteId": "samoan"
+  },
+  {
+   "code": "1201",
+   "label": "Maori",
+   "count": 28378,
+   "family": "Pacific",
+   "paletteId": "pacific_islander"
+  },
+  {
+   "code": "9215",
+   "label": "South African",
+   "count": 31159,
+   "family": "African",
+   "paletteId": "southern_central_african"
+  },
+  {
+   "code": "_O",
+   "label": "Other ancestries (not itemised by ABS)",
+   "count": 1051653,
+   "family": "Other",
+   "paletteId": "others"
+  },
+  {
+   "code": "_N",
+   "label": "Ancestry not stated",
+   "count": 310332,
+   "family": "Other",
+   "paletteId": "not_stated"
+  }
+ ],
+ "parents": {
+  "Aboriginal (ancestry answer)": [
+   74353,
+   9282,
+   1506,
+   1053
+  ],
+  "English": [
+   692564,
+   219792,
+   322630,
+   9714
+  ],
+  "Australian (answer; heritage not stated)": [
+   783384,
+   285898,
+   89579,
+   8772
+  ],
+  "Irish": [
+   260885,
+   54718,
+   83418,
+   2069
+  ],
+  "Scottish": [
+   194323,
+   51093,
+   68775,
+   1490
+  ],
+  "Italian": [
+   77238,
+   40069,
+   105141,
+   1187
+  ],
+  "Greek": [
+   36841,
+   19560,
+   67418,
+   665
+  ],
+  "German": [
+   57436,
+   19533,
+   45143,
+   797
+  ],
+  "Maltese": [
+   24001,
+   12355,
+   26746,
+   333
+  ],
+  "Dutch": [
+   13808,
+   12050,
+   22663,
+   205
+  ],
+  "Croatian": [
+   9892,
+   6843,
+   27022,
+   275
+  ],
+  "Polish": [
+   8184,
+   7281,
+   26355,
+   204
+  ],
+  "Spanish": [
+   3354,
+   3869,
+   32544,
+   232
+  ],
+  "New Zealander": [
+   3766,
+   12435,
+   19106,
+   193
+  ],
+  "French": [
+   7930,
+   5333,
+   20929,
+   142
+  ],
+  "Serbian": [
+   2942,
+   3912,
+   22801,
+   146
+  ],
+  "Russian": [
+   3481,
+   3853,
+   21846,
+   169
+  ],
+  "Macedonian": [
+   4492,
+   4177,
+   20085,
+   165
+  ],
+  "Welsh": [
+   9435,
+   4815,
+   10725,
+   80
+  ],
+  "Hungarian": [
+   3900,
+   3777,
+   11998,
+   92
+  ],
+  "Chinese": [
+   12996,
+   24309,
+   512111,
+   3268
+  ],
+  "Filipino": [
+   2465,
+   13486,
+   114213,
+   458
+  ],
+  "Vietnamese": [
+   2089,
+   5750,
+   110131,
+   677
+  ],
+  "Korean": [
+   590,
+   2741,
+   65622,
+   275
+  ],
+  "Indian": [
+   2150,
+   7275,
+   227307,
+   485
+  ],
+  "Sri Lankan": [
+   695,
+   1847,
+   16230,
+   57
+  ],
+  "Lebanese": [
+   28628,
+   35500,
+   105913,
+   739
+  ],
+  "Samoan": [
+   943,
+   4740,
+   24515,
+   304
+  ],
+  "Maori": [
+   2027,
+   6539,
+   19577,
+   235
+  ],
+  "South African": [
+   1134,
+   6112,
+   23811,
+   107
+  ],
+  "Other ancestries (not itemised by ABS)": [
+   63970,
+   110641,
+   871371,
+   5676
+  ],
+  "Ancestry not stated": [
+   12941,
+   5382,
+   46123,
+   245886
+  ]
+ },
+ "regions": [
+  {
+   "name": "Parramatta",
+   "code": "125",
+   "population": 493515,
+   "overseas": 257673,
+   "counts": {
+    "Aboriginal (ancestry answer)": 3319,
+    "English": 57833,
+    "Australian (answer; heritage not stated)": 61221,
+    "Irish": 16228,
+    "Scottish": 12273,
+    "Italian": 11549,
+    "Greek": 5035,
+    "German": 4925,
+    "Maltese": 4560,
+    "Dutch": 1696,
+    "Croatian": 3604,
+    "Polish": 2262,
+    "Spanish": 2456,
+    "New Zealander": 1606,
+    "French": 1205,
+    "Serbian": 1494,
+    "Russian": 1840,
+    "Macedonian": 616,
+    "Welsh": 888,
+    "Hungarian": 905,
+    "Chinese": 77772,
+    "Filipino": 12388,
+    "Vietnamese": 11938,
+    "Korean": 17659,
+    "Indian": 45660,
+    "Sri Lankan": 2996,
+    "Lebanese": 42626,
+    "Samoan": 2038,
+    "Maori": 2120,
+    "South African": 881,
+    "Other ancestries (not itemised by ABS)": 137792,
+    "Ancestry not stated": 39613
+   }
+  },
+  {
+   "name": "Ryde",
+   "code": "126",
+   "population": 202038,
+   "overseas": 97075,
+   "counts": {
+    "Aboriginal (ancestry answer)": 846,
+    "English": 36898,
+    "Australian (answer; heritage not stated)": 34458,
+    "Irish": 13449,
+    "Scottish": 10817,
+    "Italian": 10208,
+    "Greek": 3171,
+    "German": 3656,
+    "Maltese": 992,
+    "Dutch": 1544,
+    "Croatian": 1344,
+    "Polish": 1341,
+    "Spanish": 1172,
+    "New Zealander": 1061,
+    "French": 1016,
+    "Serbian": 622,
+    "Russian": 1239,
+    "Macedonian": 375,
+    "Welsh": 871,
+    "Hungarian": 657,
+    "Chinese": 54230,
+    "Filipino": 4558,
+    "Vietnamese": 2255,
+    "Korean": 10538,
+    "Indian": 10881,
+    "Sri Lankan": 1199,
+    "Lebanese": 3357,
+    "Samoan": 138,
+    "Maori": 357,
+    "South African": 848,
+    "Other ancestries (not itemised by ABS)": 32682,
+    "Ancestry not stated": 8668
+   }
+  },
+  {
+   "name": "South West",
+   "code": "127",
+   "population": 474430,
+   "overseas": 225072,
+   "counts": {
+    "Aboriginal (ancestry answer)": 6047,
+    "English": 51454,
+    "Australian (answer; heritage not stated)": 64623,
+    "Irish": 11304,
+    "Scottish": 9286,
+    "Italian": 27867,
+    "Greek": 7129,
+    "German": 5228,
+    "Maltese": 7255,
+    "Dutch": 1361,
+    "Croatian": 7456,
+    "Polish": 2874,
+    "Spanish": 5013,
+    "New Zealander": 1640,
+    "French": 1290,
+    "Serbian": 11033,
+    "Russian": 1674,
+    "Macedonian": 5118,
+    "Welsh": 595,
+    "Hungarian": 924,
+    "Chinese": 39876,
+    "Filipino": 11384,
+    "Vietnamese": 51190,
+    "Korean": 680,
+    "Indian": 18946,
+    "Sri Lankan": 638,
+    "Lebanese": 18891,
+    "Samoan": 6871,
+    "Maori": 2539,
+    "South African": 793,
+    "Other ancestries (not itemised by ABS)": 160439,
+    "Ancestry not stated": 35916
+   }
+  },
+  {
+   "name": "Inner South West",
+   "code": "119",
+   "population": 605118,
+   "overseas": 276008,
+   "counts": {
+    "Aboriginal (ancestry answer)": 4169,
+    "English": 75522,
+    "Australian (answer; heritage not stated)": 83673,
+    "Irish": 23644,
+    "Scottish": 16726,
+    "Italian": 24549,
+    "Greek": 44549,
+    "German": 6977,
+    "Maltese": 3918,
+    "Dutch": 1930,
+    "Croatian": 4953,
+    "Polish": 2729,
+    "Spanish": 4089,
+    "New Zealander": 2366,
+    "French": 2138,
+    "Serbian": 2879,
+    "Russian": 2192,
+    "Macedonian": 14401,
+    "Welsh": 1220,
+    "Hungarian": 1383,
+    "Chinese": 94090,
+    "Filipino": 12897,
+    "Vietnamese": 27638,
+    "Korean": 4883,
+    "Indian": 14879,
+    "Sri Lankan": 809,
+    "Lebanese": 61724,
+    "Samoan": 2458,
+    "Maori": 3380,
+    "South African": 1163,
+    "Other ancestries (not itemised by ABS)": 144309,
+    "Ancestry not stated": 45373
+   }
+  },
+  {
+   "name": "City and Inner South",
+   "code": "117",
+   "population": 331340,
+   "overseas": 150908,
+   "counts": {
+    "Aboriginal (ancestry answer)": 4909,
+    "English": 80772,
+    "Australian (answer; heritage not stated)": 60219,
+    "Irish": 36187,
+    "Scottish": 24203,
+    "Italian": 13834,
+    "Greek": 10678,
+    "German": 10113,
+    "Maltese": 2261,
+    "Dutch": 3562,
+    "Croatian": 2253,
+    "Polish": 3528,
+    "Spanish": 4122,
+    "New Zealander": 2799,
+    "French": 4063,
+    "Serbian": 1646,
+    "Russian": 3278,
+    "Macedonian": 1131,
+    "Welsh": 2280,
+    "Hungarian": 1587,
+    "Chinese": 49443,
+    "Filipino": 6282,
+    "Vietnamese": 6547,
+    "Korean": 3644,
+    "Indian": 7884,
+    "Sri Lankan": 950,
+    "Lebanese": 3660,
+    "Samoan": 530,
+    "Maori": 1777,
+    "South African": 1628,
+    "Other ancestries (not itemised by ABS)": 69861,
+    "Ancestry not stated": 23054
+   }
+  },
+  {
+   "name": "Blacktown",
+   "code": "116",
+   "population": 400997,
+   "overseas": 178836,
+   "counts": {
+    "Aboriginal (ancestry answer)": 10891,
+    "English": 67160,
+    "Australian (answer; heritage not stated)": 75942,
+    "Irish": 16673,
+    "Scottish": 14072,
+    "Italian": 9182,
+    "Greek": 3528,
+    "German": 6566,
+    "Maltese": 8505,
+    "Dutch": 2643,
+    "Croatian": 2933,
+    "Polish": 2721,
+    "Spanish": 3010,
+    "New Zealander": 2524,
+    "French": 1119,
+    "Serbian": 1410,
+    "Russian": 1097,
+    "Macedonian": 509,
+    "Welsh": 884,
+    "Hungarian": 1199,
+    "Chinese": 18022,
+    "Filipino": 35704,
+    "Vietnamese": 1933,
+    "Korean": 3116,
+    "Indian": 55109,
+    "Sri Lankan": 3108,
+    "Lebanese": 6046,
+    "Samoan": 7321,
+    "Maori": 4221,
+    "South African": 1784,
+    "Other ancestries (not itemised by ABS)": 109602,
+    "Ancestry not stated": 27066
+   }
+  },
+  {
+   "name": "Inner West",
+   "code": "120",
+   "population": 304771,
+   "overseas": 131221,
+   "counts": {
+    "Aboriginal (ancestry answer)": 2153,
+    "English": 62963,
+    "Australian (answer; heritage not stated)": 54224,
+    "Irish": 28035,
+    "Scottish": 18782,
+    "Italian": 29002,
+    "Greek": 10537,
+    "German": 6619,
+    "Maltese": 2296,
+    "Dutch": 2465,
+    "Croatian": 2789,
+    "Polish": 2581,
+    "Spanish": 2643,
+    "New Zealander": 2030,
+    "French": 1995,
+    "Serbian": 1312,
+    "Russian": 1823,
+    "Macedonian": 745,
+    "Welsh": 1581,
+    "Hungarian": 1211,
+    "Chinese": 50253,
+    "Filipino": 5684,
+    "Vietnamese": 5876,
+    "Korean": 8718,
+    "Indian": 12275,
+    "Sri Lankan": 1387,
+    "Lebanese": 9050,
+    "Samoan": 373,
+    "Maori": 897,
+    "South African": 1080,
+    "Other ancestries (not itemised by ABS)": 54469,
+    "Ancestry not stated": 15276
+   }
+  },
+  {
+   "name": "North Sydney and Hornsby",
+   "code": "121",
+   "population": 424045,
+   "overseas": 176754,
+   "counts": {
+    "Aboriginal (ancestry answer)": 1574,
+    "English": 125503,
+    "Australian (answer; heritage not stated)": 98980,
+    "Irish": 42071,
+    "Scottish": 36776,
+    "Italian": 13449,
+    "Greek": 4785,
+    "German": 13051,
+    "Maltese": 1483,
+    "Dutch": 5427,
+    "Croatian": 2643,
+    "Polish": 4294,
+    "Spanish": 2795,
+    "New Zealander": 3677,
+    "French": 4161,
+    "Serbian": 1152,
+    "Russian": 3426,
+    "Macedonian": 627,
+    "Welsh": 3005,
+    "Hungarian": 2191,
+    "Chinese": 77144,
+    "Filipino": 6809,
+    "Vietnamese": 2796,
+    "Korean": 9529,
+    "Indian": 17085,
+    "Sri Lankan": 1974,
+    "Lebanese": 3014,
+    "Samoan": 251,
+    "Maori": 804,
+    "South African": 5384,
+    "Other ancestries (not itemised by ABS)": 66133,
+    "Ancestry not stated": 14830
+   }
+  },
+  {
+   "name": "Eastern Suburbs",
+   "code": "118",
+   "population": 261410,
+   "overseas": 101760,
+   "counts": {
+    "Aboriginal (ancestry answer)": 2651,
+    "English": 76548,
+    "Australian (answer; heritage not stated)": 57408,
+    "Irish": 34437,
+    "Scottish": 20769,
+    "Italian": 13060,
+    "Greek": 10778,
+    "German": 9664,
+    "Maltese": 1766,
+    "Dutch": 2925,
+    "Croatian": 1780,
+    "Polish": 5053,
+    "Spanish": 3375,
+    "New Zealander": 2439,
+    "French": 5176,
+    "Serbian": 1076,
+    "Russian": 4538,
+    "Macedonian": 417,
+    "Welsh": 1856,
+    "Hungarian": 3145,
+    "Chinese": 19525,
+    "Filipino": 2928,
+    "Vietnamese": 1447,
+    "Korean": 1158,
+    "Indian": 3921,
+    "Sri Lankan": 544,
+    "Lebanese": 2688,
+    "Samoan": 279,
+    "Maori": 1167,
+    "South African": 5677,
+    "Other ancestries (not itemised by ABS)": 48408,
+    "Ancestry not stated": 16656
+   }
+  },
+  {
+   "name": "Baulkham Hills and Hawkesbury",
+   "code": "115",
+   "population": 264371,
+   "overseas": 97138,
+   "counts": {
+    "Aboriginal (ancestry answer)": 2657,
+    "English": 67303,
+    "Australian (answer; heritage not stated)": 65066,
+    "Irish": 19684,
+    "Scottish": 17316,
+    "Italian": 11883,
+    "Greek": 3041,
+    "German": 6676,
+    "Maltese": 6269,
+    "Dutch": 3361,
+    "Croatian": 2366,
+    "Polish": 2223,
+    "Spanish": 1564,
+    "New Zealander": 1630,
+    "French": 1269,
+    "Serbian": 921,
+    "Russian": 1271,
+    "Macedonian": 325,
+    "Welsh": 1327,
+    "Hungarian": 886,
+    "Chinese": 35322,
+    "Filipino": 6033,
+    "Vietnamese": 1357,
+    "Korean": 5426,
+    "Indian": 20477,
+    "Sri Lankan": 2614,
+    "Lebanese": 5296,
+    "Samoan": 260,
+    "Maori": 717,
+    "South African": 2559,
+    "Other ancestries (not itemised by ABS)": 42862,
+    "Ancestry not stated": 8873
+   }
+  },
+  {
+   "name": "Northern Beaches",
+   "code": "122",
+   "population": 263554,
+   "overseas": 79681,
+   "counts": {
+    "Aboriginal (ancestry answer)": 1753,
+    "English": 108673,
+    "Australian (answer; heritage not stated)": 81886,
+    "Irish": 32971,
+    "Scottish": 28545,
+    "Italian": 14565,
+    "Greek": 2934,
+    "German": 10906,
+    "Maltese": 1117,
+    "Dutch": 5303,
+    "Croatian": 2495,
+    "Polish": 2420,
+    "Spanish": 2270,
+    "New Zealander": 3378,
+    "French": 3930,
+    "Serbian": 1871,
+    "Russian": 1512,
+    "Macedonian": 343,
+    "Welsh": 2728,
+    "Hungarian": 1200,
+    "Chinese": 9028,
+    "Filipino": 2734,
+    "Vietnamese": 785,
+    "Korean": 1037,
+    "Indian": 2626,
+    "Sri Lankan": 315,
+    "Lebanese": 1070,
+    "Samoan": 356,
+    "Maori": 1132,
+    "South African": 3240,
+    "Other ancestries (not itemised by ABS)": 34956,
+    "Ancestry not stated": 9882
+   }
+  },
+  {
+   "name": "Outer South West",
+   "code": "123",
+   "population": 297292,
+   "overseas": 79795,
+   "counts": {
+    "Aboriginal (ancestry answer)": 11468,
+    "English": 84487,
+    "Australian (answer; heritage not stated)": 92576,
+    "Irish": 22052,
+    "Scottish": 19363,
+    "Italian": 11921,
+    "Greek": 3390,
+    "German": 8174,
+    "Maltese": 5000,
+    "Dutch": 2724,
+    "Croatian": 2865,
+    "Polish": 2519,
+    "Spanish": 2371,
+    "New Zealander": 2232,
+    "French": 1218,
+    "Serbian": 1783,
+    "Russian": 1036,
+    "Macedonian": 1099,
+    "Welsh": 1359,
+    "Hungarian": 1046,
+    "Chinese": 7738,
+    "Filipino": 8517,
+    "Vietnamese": 2460,
+    "Korean": 398,
+    "Indian": 12302,
+    "Sri Lankan": 653,
+    "Lebanese": 5739,
+    "Samoan": 5892,
+    "Maori": 2612,
+    "South African": 1598,
+    "Other ancestries (not itemised by ABS)": 59807,
+    "Ancestry not stated": 17256
+   }
+  },
+  {
+   "name": "Outer West and Blue Mountains",
+   "code": "124",
+   "population": 332056,
+   "overseas": 69180,
+   "counts": {
+    "Aboriginal (ancestry answer)": 14220,
+    "English": 114620,
+    "Australian (answer; heritage not stated)": 117351,
+    "Irish": 34052,
+    "Scottish": 28461,
+    "Italian": 11586,
+    "Greek": 3674,
+    "German": 11359,
+    "Maltese": 11337,
+    "Dutch": 5583,
+    "Croatian": 2992,
+    "Polish": 3267,
+    "Spanish": 1883,
+    "New Zealander": 2701,
+    "French": 1711,
+    "Serbian": 1094,
+    "Russian": 1206,
+    "Macedonian": 736,
+    "Welsh": 2036,
+    "Hungarian": 1564,
+    "Chinese": 6065,
+    "Filipino": 8770,
+    "Vietnamese": 963,
+    "Korean": 894,
+    "Indian": 9614,
+    "Sri Lankan": 969,
+    "Lebanese": 3527,
+    "Samoan": 2893,
+    "Maori": 2880,
+    "South African": 1448,
+    "Other ancestries (not itemised by ABS)": 41405,
+    "Ancestry not stated": 19842
+   }
+  },
+  {
+   "name": "Sutherland",
+   "code": "128",
+   "population": 229604,
+   "overseas": 44294,
+   "counts": {
+    "Aboriginal (ancestry answer)": 3223,
+    "English": 87211,
+    "Australian (answer; heritage not stated)": 81720,
+    "Irish": 28546,
+    "Scottish": 21938,
+    "Italian": 11261,
+    "Greek": 8594,
+    "German": 7588,
+    "Maltese": 2746,
+    "Dutch": 3081,
+    "Croatian": 2098,
+    "Polish": 1986,
+    "Spanish": 1460,
+    "New Zealander": 2054,
+    "French": 1738,
+    "Serbian": 885,
+    "Russian": 1796,
+    "Macedonian": 2269,
+    "Welsh": 1720,
+    "Hungarian": 826,
+    "Chinese": 9044,
+    "Filipino": 2262,
+    "Vietnamese": 848,
+    "Korean": 448,
+    "Indian": 2188,
+    "Sri Lankan": 299,
+    "Lebanese": 2910,
+    "Samoan": 309,
+    "Maori": 1374,
+    "South African": 1278,
+    "Other ancestries (not itemised by ABS)": 23445,
+    "Ancestry not stated": 8576
+   }
+  },
+  {
+   "name": "Central Coast",
+   "code": "102",
+   "population": 346596,
+   "overseas": 55682,
+   "counts": {
+    "Aboriginal (ancestry answer)": 16303,
+    "English": 147753,
+    "Australian (answer; heritage not stated)": 138273,
+    "Irish": 41757,
+    "Scottish": 36360,
+    "Italian": 9730,
+    "Greek": 2657,
+    "German": 11403,
+    "Maltese": 3938,
+    "Dutch": 5124,
+    "Croatian": 1458,
+    "Polish": 2228,
+    "Spanish": 1776,
+    "New Zealander": 3359,
+    "French": 2296,
+    "Serbian": 609,
+    "Russian": 1427,
+    "Macedonian": 204,
+    "Welsh": 2708,
+    "Hungarian": 1047,
+    "Chinese": 5135,
+    "Filipino": 3679,
+    "Vietnamese": 609,
+    "Korean": 1098,
+    "Indian": 3383,
+    "Sri Lankan": 375,
+    "Lebanese": 1181,
+    "Samoan": 526,
+    "Maori": 2405,
+    "South African": 1814,
+    "Other ancestries (not itemised by ABS)": 25482,
+    "Ancestry not stated": 19442
+   }
+  }
+ ]
+}
