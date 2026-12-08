@@ -77,9 +77,9 @@
     "reproducibility_full_or_partial": 0.3074
   },
   "storage": {
-    "library_bytes": 5458656,
+    "library_bytes": 5500039,
     "recipes_bytes": 689443,
-    "items_json_bytes": 793559
+    "items_json_bytes": 793942
   },
   "link_health": {
     "checked": 0,
@@ -4323,7 +4323,7 @@
     },
     {
       "id": "apps-census-flow-chart-maker",
-      "title": "Census Flow Chart Maker",
+      "title": "City Wealth Flow Chart Maker",
       "category": "apps",
       "type": "app",
       "date": "2026-12-08",

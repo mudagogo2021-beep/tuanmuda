@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Census Flow Chart Maker — Tuan Muda Library</title>
-<meta name="description" content="A chart maker that turns Census counts into one left-to-right flow chart: where people were born then, which ancestries they report now, where their parents were born and which sub-region they live in. Greater Sydney (ABS Census 1981 and 2021) is built in; you can load your own CSVs, or fetch a Grea">
+<title>City Wealth Flow Chart Maker — Tuan Muda Library</title>
+<meta name="description" content="A chart maker that draws one left-to-right Sankey chart for a city: population then and now, birthplace, income, net wealth, asset pillars and parts of the city or districts. Built-in cities are Greater Sydney, Klang Valley, New York City, Chicago, Atlanta, Houston and Seattle. Greater Sydney can be">
 <meta name="author" content="Mudasir Khan">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23070b18'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23e8c35a'/%3E%3C/svg%3E">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-census-flow-chart-maker.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tuan Muda">
-<meta property="og:title" content="Census Flow Chart Maker — Tuan Muda Library">
-<meta property="og:description" content="A chart maker that turns Census counts into one left-to-right flow chart: where people were born then, which ancestries they report now, where their parents were born and which sub-region they live in. Greater Sydney (ABS Census 1981 and 2021) is built in; you can load your own CSVs, or fetch a Grea">
+<meta property="og:title" content="City Wealth Flow Chart Maker — Tuan Muda Library">
+<meta property="og:description" content="A chart maker that draws one left-to-right Sankey chart for a city: population then and now, birthplace, income, net wealth, asset pillars and parts of the city or districts. Built-in cities are Greater Sydney, Klang Valley, New York City, Chicago, Atlanta, Houston and Seattle. Greater Sydney can be">
 <meta property="og:url" content="https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-census-flow-chart-maker.html">
 <meta property="og:image" content="https://mudagogo2021-beep.github.io/tuanmuda/img/og-image-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,8 +68,8 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="hero"><div class="c">
   <p><a href="../">← Library</a></p>
   <div class="eb">Apps · app</div>
-  <h1>Census Flow Chart Maker</h1>
-  <p class="lead">A chart maker that turns Census counts into one left-to-right flow chart: where people were born then, which ancestries they report now, where their parents were born and which sub-region they live in. Greater Sydney (ABS Census 1981 and 2021) is built in; you can load your own CSVs, or fetch a Greater Capital City from the ABS Data API in the browser (Census 2021). Colours come from the site's ethnic palette, Indigenous groups sit on top, foreigners are never lumped, and sources always print on the chart. Download as PNG or SVG.</p>
+  <h1>City Wealth Flow Chart Maker</h1>
+  <p class="lead">A chart maker that draws one left-to-right Sankey chart for a city: population then and now, birthplace, income, net wealth, asset pillars and parts of the city or districts. Built-in cities are Greater Sydney, Klang Valley, New York City, Chicago, Atlanta, Houston and Seattle. Greater Sydney can be shown in three styles: Explorer v2 with wealth columns (7 stages), Explorer v2 pure Census (4 stages: 1981 country of birth, 2021 ancestry, parents' birthplace, 15 ABS sub-regions) and Compact 7-Stage. The income, wealth and asset-pillar columns are modelled estimates (drawn hatched), not ABS figures; the Greater Sydney population columns use ABS Census counts. You can also type any city and press &quot;Generate Sankey&quot;, which asks Google Gemini in the browser using an API key you paste in and save in your own browser. Export the data as JSON/CSV, or the chart as SVG or PNG.</p>
   <p><img src="https://mudagogo2021-beep.github.io/tuanmuda/img/flow-chart-maker.jpg" alt="" style="max-width:100%;border-radius:16px;border:1px solid var(--line)"></p>
   <div class="meta">
     <div><dt>Published</dt><dd>2026-12-08</dd></div>
@@ -85,17 +85,17 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="s"><div class="c prose">
   <h2>Key numbers</h2><ul><li><b>Greater Sydney residents born overseas</b>: 26.0% in 1981, 38.6% in 2021  — ABS Census; 1981 is the Sydney Statistical Division, 2021 is Greater Sydney.</li></ul>
   
-  <h2>Sources</h2><ul><li>ABS Census of Population and Housing 2021, tables G01 and G08, via the ABS Data API; ABS 1981 Census cat. 2401.1 p. 52. Full list in flow/data/SOURCES.md. <span class="unknown">(URL unknown)</span></li></ul>
+  <h2>Sources</h2><ul><li>ABS Census of Population and Housing 2021, tables G01 and G08; ABS 1981 Census cat. 2401.1 p. 52; ABS ERP 2025. Income, net wealth and asset pillars are modelled estimates. <span class="unknown">(URL unknown)</span></li></ul>
   <h2>Links</h2><ul><li><b>live</b>: <a href="https://mudagogo2021-beep.github.io/tuanmuda/flow/" rel="noopener">https://mudagogo2021-beep.github.io/tuanmuda/flow/</a></li></ul>
   <h2>Video description / transcript</h2>
   <h3>Description</h3>
-  <pre style='white-space:pre-wrap'>Browser tool: Census flow chart with Greater Sydney preset, CSV upload, live ABS city fetch and PNG/SVG export.</pre>
+  <pre style='white-space:pre-wrap'>Browser tool: city demographics and wealth Sankey chart for built-in cities (Greater Sydney, Klang Valley, New York City and four US cities), three Greater Sydney styles, and optional Gemini-generated city charts. Income, wealth and pillar columns are modelled.</pre>
   <h3>Transcript</h3><p class="unknown">Transcript unknown — none on file.</p>
   <h2>Poster figures as text</h2><p class="unknown">No poster-as-text transcription on file.</p>
   <h2>How it was made</h2>
   <p class="note">Recipe completeness: <b>partial</b>. Missing pieces are marked unknown so a later bot can fill them in rather than guess.</p>
-  <h3>Data sources</h3><ul><li>ABS Census 2021 G01 and G08 (ABS Data API); ABS ERP; 1981 Census Sydney SD birthplace table (cat. 2401.1 p. 52). See flow/data/SOURCES.md.</li></ul>
-  <h3>Steps</h3><ul><li>Static page flow/index.html with flow.js (layout and SVG), palette.js (colour resolver copied from the explorer) and flow/ethnic-palette.json.</li><li>Preset built by flow/tools/build_preset.py from the Sydney ABS downloads.</li></ul>
+  <h3>Data sources</h3><ul><li>ABS Census 2021 G01 and G08; ABS ERP; 1981 Census Sydney SD birthplace table (cat. 2401.1 p. 52). Economic columns are modelled.</li></ul>
+  <h3>Steps</h3><ul><li>Single self-contained page flow/index.html (the owner's own explorer page), with its data and code inline.</li></ul>
   <h3>Build scripts</h3><p class="unknown">No build scripts copied for this item.</p>
   <h3>Tools &amp; settings</h3>
   <p>Tools: HTML, JavaScript and SVG, GitHub Pages</p>

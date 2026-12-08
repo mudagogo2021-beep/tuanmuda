@@ -8219,13 +8219,13 @@
     },
     {
       "id": "apps-census-flow-chart-maker",
-      "title": "Census Flow Chart Maker",
+      "title": "City Wealth Flow Chart Maker",
       "category": "apps",
       "type": "app",
       "date": "2026-12-08",
       "added": "2026-12-08",
       "updated": "2026-12-08",
-      "summary": "A chart maker that turns Census counts into one left-to-right flow chart: where people were born then, which ancestries they report now, where their parents were born and which sub-region they live in. Greater Sydney (ABS Census 1981 and 2021) is built in; you can load your own CSVs, or fetch a Greater Capital City from the ABS Data API in the browser (Census 2021). Colours come from the site's ethnic palette, Indigenous groups sit on top, foreigners are never lumped, and sources always print on the chart. Download as PNG or SVG.",
+      "summary": "A chart maker that draws one left-to-right Sankey chart for a city: population then and now, birthplace, income, net wealth, asset pillars and parts of the city or districts. Built-in cities are Greater Sydney, Klang Valley, New York City, Chicago, Atlanta, Houston and Seattle. Greater Sydney can be shown in three styles: Explorer v2 with wealth columns (7 stages), Explorer v2 pure Census (4 stages: 1981 country of birth, 2021 ancestry, parents' birthplace, 15 ABS sub-regions) and Compact 7-Stage. The income, wealth and asset-pillar columns are modelled estimates (drawn hatched), not ABS figures; the Greater Sydney population columns use ABS Census counts. You can also type any city and press \"Generate Sankey\", which asks Google Gemini in the browser using an API key you paste in and save in your own browser. Export the data as JSON/CSV, or the chart as SVG or PNG.",
       "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-census-flow-chart-maker.html",
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/flow/",
       "platforms": [
@@ -8241,7 +8241,7 @@
       ],
       "sources": [
         {
-          "name": "ABS Census of Population and Housing 2021, tables G01 and G08, via the ABS Data API; ABS 1981 Census cat. 2401.1 p. 52. Full list in flow/data/SOURCES.md.",
+          "name": "ABS Census of Population and Housing 2021, tables G01 and G08; ABS 1981 Census cat. 2401.1 p. 52; ABS ERP 2025. Income, net wealth and asset pillars are modelled estimates.",
           "url": ""
         }
       ],
