@@ -30,9 +30,14 @@ FAMKEY = lambda f: f
 A, EARLY, SEG, flow, REG, resp = ns['A'], ns['EARLY'], ns['SEG'], ns['flow'], ns['REG'], ns['resp']
 now = [dict(code=a[0], label=a[1], count=int(resp.loc[a[0], '_T']), family=a[3], paletteId=pid(a[2])) for a in A]
 then = [dict(code=e[0], label=e[1], count=int(e[4]), family=e[3], paletteId=pid(e[2])) for e in EARLY]
-parents = {a[1]: [flow[(a[0], s[0])] for s in SEG] for a in A}
+# Muda's rule: a national "ancestry" is never an ethnic group. Same label in every mode (preset, CSV, live ABS).
+RELABEL = {'New Zealander': 'New Zealander (answer; heritage not stated)'}
+for lst in (now, then):
+    for g in lst:
+        g['label'] = RELABEL.get(g['label'], g['label'])
+parents = {RELABEL.get(a[1], a[1]): [flow[(a[0], s[0])] for s in SEG] for a in A}
 # parents = [both parents born locally, one parent born overseas (either), both overseas, not stated] -- SEG order is 4, 1P, 1, _N
-regions = [dict(name=r['name'], code=r['code'], population=r['pop'], overseas=r['os'], counts={a[1]: r['v'][a[0]] for a in A}) for r in REG]
+regions = [dict(name=r['name'], code=r['code'], population=r['pop'], overseas=r['os'], counts={RELABEL.get(a[1], a[1]): r['v'][a[0]] for a in A}) for r in REG]
 ERP_1981, ERP_NOW, ERP_Y, POP, TOTR = ns['ERP_1981'], ns['ERP_NOW'], ns['ERP_Y'], ns['POP'], ns['TOTR']
 E81_TOTAL = ns['E81_TOTAL']
 notes = [[b, t] for b, t in ns['notes']]

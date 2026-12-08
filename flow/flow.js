@@ -346,7 +346,7 @@ function render(ds) {
   }
   // sub-region layout
   let RL = null, regSlot = null;
-  if (hasReg) { RL = layout(ds.regions.map((r) => r.pop), top, bot, 14, 0); }
+  if (hasReg) { RL = layout(ds.regions.map((r) => r.pop), top, bot, PAD, 0); }   // same 6 px gap as the population columns
   // ribbons: now -> parents
   const segPos = {};
   if (hasPar) {
@@ -392,13 +392,26 @@ function render(ds) {
   const labelPills = (list, pos, xBar, denom) => {
     const des = list.map((g, i) => pos[i][0] + pos[i][1] / 2);
     const ys = spread(des, top, bot + 8, 40), x1 = xBar - 44;
+    // space available to the left of this column's pills (between the 1981 bar / family brackets and this column)
+    const avail = (xBar === C2 && hasThen) ? (C2 - 44) - (C1 + NW + 40) : 1e9;
     list.forEach((g, i) => {
       const yl = ys[i], d = des[i], p = 100 * g.count / denom, col = otherCol(g);
       const ptxt = p.toFixed(1) + '%';
-      const wd = measure(g.label, 27, 700) + 12 + measure(ptxt, 27, 800) + 30;
+      let l1 = g.label, l2 = '';
+      const oneLine = measure(g.label, 27, 700) + 12 + measure(ptxt, 27, 800) + 30;
+      if (oneLine > avail) {   // too long: break the bracketed note onto a second line
+        const m = g.label.match(/^(.*?)\s*(\([^()]*\))$/);
+        if (m) { l1 = m[1]; l2 = m[2]; }
+      }
+      const wd = Math.max(measure(l1, 27, 700), measure(l2, 25, 600)) + 12 + measure(ptxt, 27, 800) + 30;
       out.push(`<path d="M${x1.toFixed(1)},${yl.toFixed(1)} L${xBar - 18},${yl.toFixed(1)} L${xBar - 6},${d.toFixed(1)} L${xBar},${d.toFixed(1)}" fill="none" stroke="#94A3B8" stroke-width="1.6"/>`);
-      out.push(`<rect x="${(x1 - wd).toFixed(1)}" y="${(yl - 18).toFixed(1)}" width="${wd.toFixed(1)}" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="1.5"/>`);
-      out.push(`<text x="${(x1 - wd + 15).toFixed(1)}" y="${(yl + 9.5).toFixed(1)}" font-family="${F}" font-size="27"><tspan font-weight="700" fill="${DARK}">${esc(g.label)}</tspan><tspan font-weight="800" fill="${col}" dx="12">${ptxt}</tspan></text>`);
+      const two = !!l2, top_ = two ? yl - 30 : yl - 18, hgt = two ? 60 : 36;
+      out.push(`<rect x="${(x1 - wd).toFixed(1)}" y="${top_.toFixed(1)}" width="${wd.toFixed(1)}" height="${hgt}" rx="${two ? 22 : 18}" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="1.5"/>`);
+      if (!two) out.push(`<text x="${(x1 - wd + 15).toFixed(1)}" y="${(yl + 9.5).toFixed(1)}" font-family="${F}" font-size="27"><tspan font-weight="700" fill="${DARK}">${esc(g.label)}</tspan><tspan font-weight="800" fill="${col}" dx="12">${ptxt}</tspan></text>`);
+      else {
+        out.push(`<text x="${(x1 - wd + 15).toFixed(1)}" y="${(yl - 3).toFixed(1)}" font-family="${F}" font-size="27"><tspan font-weight="700" fill="${DARK}">${esc(l1)}</tspan><tspan font-weight="800" fill="${col}" dx="12">${ptxt}</tspan></text>`);
+        out.push(`<text x="${(x1 - wd + 15).toFixed(1)}" y="${(yl + 23).toFixed(1)}" font-family="${F}" font-size="25" font-weight="600" fill="#334155">${esc(l2)}</text>`);
+      }
     });
   };
   labelPills(ds.now, Lpos, C2, ds.nowPersons);
@@ -420,20 +433,93 @@ function render(ds) {
       if (fam !== 'Indigenous') T(BX + 24, ly + 8, esc(fam.toUpperCase()), 21, 800, dark(c), 'start', F, 'letter-spacing="1.5"');
     });
   }
-  // sub-region labels
+  // sub-region labels: each block is centred on its own bar. Bars stay true to scale; only the text moves or shrinks.
+  // Blocks are packed top to bottom with the smallest possible shift from the bar centres (isotonic regression on
+  // desired position minus cumulative minimum spacing), so a label only moves when its neighbours leave no room.
   if (hasReg) {
-    const cys = ds.regions.map((r, i) => RL.pos[i][0] + RL.pos[i][1] / 2), lys = spread(cys, top + 24, bot - 50, 100);
+    const bars = ds.regions.map((r, i) => [RL.pos[i][0], RL.pos[i][0] + RL.pos[i][1]]);
+    const cys = bars.map((b) => (b[0] + b[1]) / 2);
     const SA_POP = ds.regions.reduce((s, r) => s + r.pop, 0);
-    ds.regions.forEach((r, i) => {
-      const cy = cys[i], ly = lys[i];
-      out.push(`<path d="M${C4 + NW + 4},${cy.toFixed(1)} L${C4 + NW + 26},${ly.toFixed(1)}" stroke="#94A3B8" stroke-width="1.6" fill="none"/>`);
+    const items = ds.regions.map((r) => {
       const top2 = ds.now.filter((g) => g.family !== 'Other').slice().sort((a, b) => r.v[b.orig] - r.v[a.orig]).slice(0, 2);
-      T(C4 + NW + 36, ly - 14, esc(r.name) + ` <tspan fill="${SLATE}" font-size="27">${pct(r.pop, SA_POP)}</tspan>`, 31, 800, DARK);
       const t2 = top2.map((g) => `<tspan fill="${g.color}" font-weight="800">\u25A0</tspan> ${esc(g.label.split(' (')[0])} ${pct(r.v[g.orig], (r.popGiven ? r.pop : r.sum) || 1, 0)}`).join('   ');
-      T(C4 + NW + 36, ly + 18, t2, 24, 600, '#334155');
       const l3 = (r.popGiven ? fmt(r.pop) + ' people' : '') + (r.overseas && r.popGiven ? ' \u00b7 born overseas ' + pct(r.overseas, r.pop, 0) : '');
-      if (l3) T(C4 + NW + 36, ly + 46, esc(l3), 23, 500, MUTE);
+      return { r: r, t2: t2, l3: l3 };
     });
+    // text extents from the browser (fonts loaded): ink top/bottom of each line relative to its baseline, per unit scale
+    const meas = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    meas.setAttribute('style', 'position:absolute;left:-9999px;top:0;width:10px;height:10px');
+    document.body.appendChild(meas);
+    const ink = (txt, size, w) => {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('font-family', F); t.setAttribute('font-size', size); t.setAttribute('font-weight', w); t.setAttribute('x', 0); t.setAttribute('y', 0);
+      t.textContent = txt; meas.appendChild(t);
+      let bb; try { bb = t.getBBox(); } catch (e) { bb = { y: -size * 0.8, height: size }; }
+      meas.removeChild(t);
+      return [bb.y, bb.y + bb.height];
+    };
+    // line layout at scale 1 (baseline offsets from the block centre reference ly, same as the v2 chart): title ly-14, mix ly+18, people ly+46
+    const BASE = { title: -14, mix: 18, people: 46 };
+    const blockOf = (it, s) => {
+      const lines = [['title', it.r.name, 31, 800], ['mix', 'x', 24, 600]];
+      if (it.l3) lines.push(['people', 'people', 23, 500]);
+      let t = 1e9, b = -1e9;
+      lines.forEach(([k, txt, size, w]) => { const e = ink(txt, size * s, w); t = Math.min(t, BASE[k] * s + e[0]); b = Math.max(b, BASE[k] * s + e[1]); });
+      return { top: t, bot: b };   // relative to ly
+    };
+    // per-block scale: every block starts at 1; while a label has to move off its bar centre by more than 3 px,
+    // shrink the blocks involved (never below 0.55), so small regions get smaller text and big ones keep full size.
+    const GAPL = 6, n = items.length;
+    const scales = items.map(() => 1);
+    let res = null;
+    for (let iter = 0; iter < 40; iter++) {
+      const bl = items.map((it, i) => blockOf(it, scales[i]));
+      const c = bl.map((b) => (b.top + b.bot) / 2);
+      const h = bl.map((b) => b.bot - b.top);
+      const des = cys.map((cy, i) => cy - c[i]);
+      const sep = []; for (let i = 0; i < n - 1; i++) sep.push((h[i] + h[i + 1]) / 2 + c[i] - c[i + 1] + GAPL);
+      const cum = [0]; for (let i = 0; i < n - 1; i++) cum.push(cum[i] + sep[i]);
+      const y = des.map((d, i) => d - cum[i]);
+      const blocks = [];
+      y.forEach((v) => {
+        blocks.push({ sum: v, cnt: 1, val: v });
+        while (blocks.length > 1 && blocks[blocks.length - 2].val > blocks[blocks.length - 1].val) {
+          const b2 = blocks.pop(), b1 = blocks.pop();
+          const cnt = b1.cnt + b2.cnt; blocks.push({ sum: b1.sum + b2.sum, cnt: cnt, val: (b1.sum + b2.sum) / cnt });
+        }
+      });
+      const z = []; blocks.forEach((b) => { for (let k = 0; k < b.cnt; k++) z.push(b.val); });
+      let ly = z.map((v, i) => v + cum[i]);
+      const shiftTop = (top - 4) - Math.min(...ly.map((v, i) => v + bl[i].top));
+      if (shiftTop > 0) ly = ly.map((v) => v + shiftTop);
+      const shiftBot = Math.max(...ly.map((v, i) => v + bl[i].bot)) - (bot + 4);
+      if (shiftBot > 0) ly = ly.map((v) => v - shiftBot);
+      const disp = ly.map((v, i) => Math.abs(v - des[i]));
+      res = { ly: ly, bl: bl, disp: disp };
+      if (Math.max(...disp) <= 3) break;
+      let changed = false;
+      for (let i = 0; i < n; i++) {
+        if (disp[i] > 3 && scales[i] > 0.55) { scales[i] = Math.max(0.55, scales[i] - 0.05); changed = true; }
+        // a neighbour that is squeezed against a moved label also yields a little
+        if (i > 0 && disp[i] > 3 && disp[i - 1] > 3 && scales[i - 1] > 0.55) { scales[i - 1] = Math.max(0.55, scales[i - 1] - 0.025); changed = true; }
+      }
+      if (!changed) break;
+    }
+    const best = res;
+    document.body.removeChild(meas);
+    items.forEach((it, i) => {
+      const ly = best.ly[i], cy = cys[i], s = scales[i];
+      const inkC = ly + (best.bl[i].top + best.bl[i].bot) / 2;
+      const moved = Math.abs(inkC - cy) > 3;
+      const x0 = C4 + NW + 4, x1 = C4 + NW + 26;
+      if (moved) out.push(`<path d="M${x0},${cy.toFixed(1)} L${(x0 + 11).toFixed(1)},${cy.toFixed(1)} L${(x1 - 8).toFixed(1)},${inkC.toFixed(1)} L${x1},${inkC.toFixed(1)}" stroke="#94A3B8" stroke-width="1.6" fill="none"/>`);
+      else out.push(`<path d="M${x0},${cy.toFixed(1)} L${x1},${cy.toFixed(1)}" stroke="#94A3B8" stroke-width="1.6" fill="none"/>`);
+      const X = C4 + NW + 36;
+      T(X, ly + BASE.title * s, esc(it.r.name) + ` <tspan fill="${SLATE}" font-size="${(27 * s).toFixed(1)}">${pct(it.r.pop, SA_POP)}</tspan>`, +(31 * s).toFixed(1), 800, DARK);
+      T(X, ly + BASE.mix * s, it.t2, +(24 * s).toFixed(1), 600, '#334155');
+      if (it.l3) T(X, ly + BASE.people * s, esc(it.l3), +(23 * s).toFixed(1), 500, MUTE);
+    });
+    ds.regionLabelScales = scales;
   }
   // ---- footer ----
   const FY = bot + 70;
