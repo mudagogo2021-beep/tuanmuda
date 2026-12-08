@@ -25,6 +25,7 @@ ADDITIONAL RULES (schema v2, these override anything above):
 - Indigenous peoples. A recognised Indigenous people is always its own named citizen group, never folded into an "Other …" remainder and never merged with other groups. Use the census name: Australia "Aboriginal and Torres Strait Islander Australians" (ABS Census Indigenous status, Greater Capital City area); New Zealand "Māori"; United States "Native American" (American Indian and Alaska Native); Canada "First Nations", "Inuit", "Métis"; Malaysia "Orang Asli" (Peninsular) and the Borneo Indigenous groups (Dayak, Kadazan-Dusun) when published separately. These census compound names are ONE people, not a lump. Keep the group even when it is small (for example 1-2%) and never hide it inside "Other <country> citizens"; if an "Other" remainder would contain the Indigenous people, split it out. When the figure comes from the named census Indigenous table, set popOfficial true (solid bar). Use up to 9 citizen groups plus the foreign groups.
 - Earlier-census year. pop1980Year is the chart's baseline year 1980. If the nearest census is 1981 (for example ABS 1981), still set pop1980Year 1980 and name the census in pop1980Source (for example "ABS 1981 Census of Population and Housing").
 - Takeaway numbers. Every number in keyTakeaways must equal the chart's own figures: a group's pop2024 / income / wealth share, the sum of named groups, the foreign-nationals total, a sub-region's share of city population or wealth, a pillar share, or a per-head ratio between them. Compute them from the groups you return; do not quote outside figures that the chart does not show.
+- No national "ancestry" groups. A settler-nation name is not an ethnicity. Never use "Australian", "Australians", "Australian citizens", "Australian ancestry" (or likewise "American", "Canadian", "New Zealander", "Kiwi") as a group. White people are shown as White/European and broken down by European heritage: English, Irish, Scottish, Italian, Greek, German, Dutch, Maltese, Croatian etc. (the palette's White/European steel-slate family, shaded by heritage). People the census records as "Australian ancestry" are reallocated to their likely European heritage (mostly English/British, Irish, Scottish), using ancestry counts of the earlier generations where published, and the method is stated in methodNotes. Only if that cannot be split, use ONE citizen group named exactly "White Australian (European, heritage unstated)", hatched as modelled (popOfficial false). Non-white groups keep their heritage identity, including names like "Chinese Australians", "Indian Australians", "Lebanese Australians", "Vietnamese Australians". Indigenous peoples stay their own ochre group. Short labels (shortName) follow the same rule: never a bare "Australian".
 - callouts: at most 1 callout.`;
 
 const TODAY_FN = () => new Date().toISOString().slice(0, 10);
@@ -85,6 +86,29 @@ const INDIGENOUS_COUNTRIES = [
   { country: "Canada", where: /\b(canada|toronto|vancouver|montr[eé]al|calgary|ottawa|edmonton|winnipeg|statcan|statistics canada)\b/i, group: "Indigenous peoples (First Nations, Inuit, Métis)", has: /\b(first nations?|inuit|m[eé]tis|indigenous|aboriginal)\b/i },
   { country: "Malaysia", where: /\b(malaysia|kuala lumpur|penang|george town|ipoh|johor|kuching|kota kinabalu|dosm)\b/i, group: "Orang Asli / Borneo Indigenous (Dayak, Kadazan-Dusun)", has: /\b(orang asli|orang asal|dayak|kadazan|dusun|iban|bumiputera sabah|bumiputera sarawak)\b/i },
 ];
+// TM-ADD: settler-national identity is not an ethnicity (Muda: "Australian? Should be white/european").
+// A bare "Australian", "Australian citizens", "Australian ancestry", "American", "Canadian", "New Zealander", "Kiwi"
+// (also as shortName) triggers one re-ask. Indigenous names, "Other ..." remainders, "White/European ..." names and
+// heritage-qualified names ("Chinese Australians", "English Australians") are allowed.
+const SETTLER_NATIONAL = new Set(["australian", "australians", "american", "americans", "canadian", "canadians",
+  "new zealander", "new zealanders", "kiwi", "kiwis", "new zealand"]);
+const SETTLER_FILLER = /^(citizens?|ancestry|ancestries|peoples?|people|residents?|born|nationals?|national|of|the|origin)$/;
+function bareSettlerNational(label) {
+  let t = String(label || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (!t) return null;
+  if (INDIGENOUS_RE.test(t)) return null;
+  if (/^other\b/.test(t)) return null;
+  if (/\b(white|european)\b/.test(t)) return null;
+  t = t.replace(/\bnew zealand(ers?)?\b/g, "new zealander");
+  const words = t.split(" ").filter((w) => !SETTLER_FILLER.test(w));
+  if (!words.length) return null;
+  // rejoin "new zealander" tokens
+  const joined = words.join(" ");
+  if (SETTLER_NATIONAL.has(joined)) return joined;
+  return words.every((w) => SETTLER_NATIONAL.has(w)) ? joined : null;
+}
+
 const placeBlob = (parsed) => [parsed.query, parsed.cityName, parsed.cityAreaName, parsed.metroName, parsed.headline, parsed.subtitle, parsed.sourceLine,
   ...(Array.isArray(parsed.sources) ? parsed.sources.map((x) => `${x && x.label || ""} ${x && x.table || ""}`) : [])].filter(Boolean).join(" ");
 
@@ -239,6 +263,19 @@ export function checkV2(parsed) {
     if (!isRemainder && !isIndigenousGroup(g) && (COMBINED.test(lumpName) || REGION_LUMP.test(lumpName)))
       issues.push(`"${name}" is a combined/regional lump; split it into named census groups, or put the leftover in one remainder named "Other <country> citizens"`);
   });
+  // Bare settler-national identity ("Australian ancestry", "Australian citizens") is not an ethnic group.
+  groups.forEach((g) => {
+    for (const [field, label] of [["name", g.name], ["shortName", g.shortName]]) {
+      const hit = bareSettlerNational(label);
+      if (hit && !(field === "shortName" && bareSettlerNational(g.name)))
+        issues.push(`"${label}"${field === "shortName" ? ` (short label of "${g.name}")` : ""} is a bare settler-national identity, not an ethnicity; show White people as White/European by heritage (English, Irish, Scottish, Italian, Greek, German ...) and reallocate it to their likely European heritage, or use one hatched "White Australian (European, heritage unstated)" group if it cannot be split`);
+    }
+  });
+  // The fallback "White Australian (European, heritage unstated)" is a modelled split: it must be hatched.
+  groups.forEach((g) => {
+    if (/heritage unstated/i.test(String(g.name || "")) && g.popOfficial)
+      issues.push(`"${g.name}" is a modelled reallocation of a national ancestry, so popOfficial must be false (hatched)`);
+  });
   // Indigenous peoples must be their own group in countries whose census recognises them.
   const blob = placeBlob(parsed);
   INDIGENOUS_COUNTRIES.forEach((c) => {
@@ -317,6 +354,14 @@ export function finishCityV2(parsed, issuesLeft = []) {
   });
   const city = finishCity(parsed);
   city.schemaVersion = 2;
+  // v2: the title names the city (e.g. Melbourne's "Wealth Accumulation in the World's Most Liveable City").
+  {
+    const cn = String(city.cityName || "").replace(/^DKI\s+/i, "").replace(/^Greater\s+/i, "").replace(/\s+(?:GCCSA|\(.*\))$/i, "").trim();
+    const head = String(city.headline || "");
+    if (cn && head && !new RegExp("\\b" + cn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(head)) {
+      city.headline = `${cn}: ${head}`;
+    }
+  }
   const yr = resolvePopLaterYear(parsed);
   city.popYear = yr.year;
   const srcs = (parsed.sources || []).slice(0, 6).map((s) => `${s.label}${s.table ? ` (${s.table})` : ""}`).join("; ");

@@ -601,7 +601,9 @@ export const PILLARS = [
         "\\bfirst nations australian\\b",
         "\\baboriginal\\b",
         "\\btorres strait\\b",
-        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b"
+        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b",
+        "\\b(?:white|anglo|european)[- ]australians?\\b",
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
       ]
     },
     {
@@ -690,6 +692,10 @@ export const PILLARS = [
       "region": "europe",
       "excludePatterns": [
         "\\b(?:black|african|asian|caribbean|indian|pakistani|bangladeshi|chinese|arab|hispanic|latino|jewish|turkish|kurdish|mixed|multiracial)\\b"
+      ],
+      "rawPatterns": [
+        "\\b(?:white|anglo|european)[- ](?:australian|american|canadian|new zealander|kiwi)s?\\b",
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
       ]
     },
     {
@@ -1441,12 +1447,14 @@ export const PILLARS = [
       "aliases": [
         "Scottish Gaelic",
         "Gaelic",
-        "Manx"
+        "Manx",
+        "Scottish"
       ],
       "patterns": [
         "\\bscottish gaelic\\b",
         "\\bgaelic\\b",
-        "\\bmanx\\b"
+        "\\bmanx\\b",
+        "\\bscottish\\b"
       ],
       "region": "europe",
       "excludePatterns": [

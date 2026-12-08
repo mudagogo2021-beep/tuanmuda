@@ -1849,7 +1849,9 @@
         "\\bfirst nations australian\\b",
         "\\baboriginal\\b",
         "\\btorres strait\\b",
-        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b"
+        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian) australians?\\b",
+        "\\b(?:white|anglo|european)[- ]australians?\\b",
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
       ]
     },
     {
@@ -1938,6 +1940,10 @@
       "region": "europe",
       "excludePatterns": [
         "\\b(?:black|african|asian|caribbean|indian|pakistani|bangladeshi|chinese|arab|hispanic|latino|jewish|turkish|kurdish|mixed|multiracial)\\b"
+      ],
+      "rawPatterns": [
+        "\\b(?:white|anglo|european)[- ](?:australian|american|canadian|new zealander|kiwi)s?\\b",
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
       ]
     },
     {
@@ -2689,12 +2695,14 @@
       "aliases": [
         "Scottish Gaelic",
         "Gaelic",
-        "Manx"
+        "Manx",
+        "Scottish"
       ],
       "patterns": [
         "\\bscottish gaelic\\b",
         "\\bgaelic\\b",
-        "\\bmanx\\b"
+        "\\bmanx\\b",
+        "\\bscottish\\b"
       ],
       "region": "europe",
       "excludePatterns": [
@@ -6521,14 +6529,22 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         (ds.validation && ds.validation.issues || []).filter((m) => /takeaway/.test(m)).forEach((m) => notes.push({ text: `⚠ Takeaway check: ${m}`, warn: true }));
         return notes;
       }
+      // v2 footer notes, each wrapped to the chart width (230 chars at 10.3px) so a long method line is never cut off.
+      function v2FootLines(ds) {
+        const out = [];
+        v2FootNotes(ds).forEach((n) => wrapByChars(n.text, 230).forEach((line) => out.push({ text: line, warn: n.warn })));
+        return out;
+      }
       function landscapeLayout(ds) {
         const v2 = isV2(ds);
         const tks = v2 ? (ds.keyTakeaways || []).slice(0, 4) : [];
         const bandH = v2 ? (tks.length > 2 ? 100 : (tks.length ? 80 : 40)) : 0;
         const srcLines = v2 ? wrapByChars(ds.sourceLine || '', 235).slice(0, 2) : [];
-        const footExtra = v2 ? Math.max(0, srcLines.length - 1) * 14 + v2FootNotes(ds).length * 14 : 0;
+        const footNoteLines = v2 ? v2FootLines(ds) : [];
+        // +12: bottom padding so the last method line is never cut by the canvas edge
+        const footExtra = v2 ? Math.max(0, srcLines.length - 1) * 14 + footNoteLines.length * 14 + 12 : 0;
         const bodyH = 840 + footExtra;
-        return { bandH, bodyH, fullH: bodyH + bandH, tks, srcLines };
+        return { bandH, bodyH, fullH: bodyH + bandH, tks, srcLines, footNoteLines };
       }
       function wrapByChars(text, maxChars) {
         const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
@@ -7132,12 +7148,12 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
         const mid = (r) => (r.y0 + r.y1) / 2;
         const bottomY = topY + totalH + 14;
         const small80Y = spreadLabels(pos1980.map((r) => (r.h >= 16 ? null : mid(r))), 13, topY, bottomY);
-        // TM-ADD (v2): outside labels for small 1980 bars. Hide them under 0.5% (a 0.3% label is noise), never stack
+        // TM-ADD (v2): outside labels for small 1980 bars. Hide them under 1% (a 0.3% label is noise), never stack
         // them: keep a 14px gap, and tie a moved label back to its bar with a short leader line.
         const small80 = {};
         if (V2) {
           const idx = [];
-          GROUPS.forEach((g, i) => { if (pos1980[i].h < 16 && (Number(g.pop1980) || 0) >= 0.5) idx.push(i); });
+          GROUPS.forEach((g, i) => { if (pos1980[i].h < 16 && (Number(g.pop1980) || 0) >= 1) idx.push(i); });
           const ys = spreadLabels(idx.map((i) => mid(pos1980[i])), 14, topY, bottomY);
           idx.forEach((i, k) => { small80[i] = ys[k]; });
         }
@@ -7737,7 +7753,7 @@ Generate a realistic, closed-system parametric demographic & wealth dataset for 
           footY = 794 + LAY.srcLines.length * 14 + 4;
           svgEl('text', { x: 38, y: footY, fill: '#111827', 'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.8', 'font-weight': '700' }, svg)
             .textContent = (ds.legendLine || 'Solid = official census/statistics; hatched = AI-modelled estimate.') + ' Birthplace shares drive Income, Net wealth & Pillars.';
-          v2FootNotes(ds).forEach((n, k) => {
+          LAY.footNoteLines.forEach((n, k) => {
             svgEl('text', { x: 38, y: footY + 14 * (k + 1), fill: n.warn ? '#b45309' : '#6b7280', 'font-family': 'system-ui, -apple-system, sans-serif', 'font-size': '10.3', 'font-style': n.warn ? 'normal' : 'italic', 'font-weight': n.warn ? '700' : '400' }, svg).textContent = n.text;
           });
         } else {

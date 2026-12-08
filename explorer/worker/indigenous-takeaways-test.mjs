@@ -33,7 +33,7 @@ c(col('Aboriginal and Torres Strait Islander Australians').id === 'aboriginal_au
 c(col('Indigenous Australians').id === 'aboriginal_australian', 'palette: Indigenous Australians -> aboriginal_australian');
 c(col('UK nationals').id === 'english_british', 'palette: UK nationals -> english_british (not hashed)');
 c(col('Other Australian citizens').color === '#6B7280', 'palette: Other Australian citizens -> grey Others');
-c(col('Australian citizens').id === 'australian', 'palette: Australian citizens stays Australian blue');
+c(col('Australian citizens').id === 'european', `palette: Australian citizens -> White/European steel-slate (${col('Australian citizens').id})`);
 c(col('Other foreign nationals').id === 'foreigner', 'palette: Other foreign nationals stays foreigner blue');
 
 // takeaway numbers (simple rule) on the saved Sydney v2 preview (normalised shares)
@@ -60,7 +60,32 @@ for (const [name, rec] of [['Sydney', saved], ['Melbourne', savedM]]) {
 }
 // TM-ADD: "<origin> Australians" names keep their own people's colour, not Australian blue
 for (const [n, want] of [['Chinese Australians', 'chinese'], ['Indian Australians', 'indian'], ['Vietnamese Australians', 'vietnamese'],
-  ['Australian citizens', 'australian'], ['Australian ancestry', 'australian']]) {
+  ['Australian citizens', 'european'], ['Australian ancestry', 'european']]) {
+  const id = col(n).id;
+  c(id === want, `palette: ${n} -> ${id} (want ${want})`);
+}
+
+// TM-ADD: settler-national identity is not an ethnicity
+const settler = (iss) => iss.some((i) => /bare settler-national identity/.test(i));
+const ind = g('Aboriginal and Torres Strait Islander Australians', 1.7);
+for (const n of ['Australian ancestry', 'Australian citizens', 'Australians', 'Australian', 'American', 'Canadian', 'New Zealander', 'Kiwi'])
+  c(settler(checkV2(syd([g('English Australians', 30), g(n, 20), ind]))), `"${n}" -> re-ask (bare settler-national identity)`);
+c(settler(checkV2(syd([g('English Australians', 30), g('White Australian (European, heritage unstated)', 20, { shortName: 'Australian' }), ind]))),
+  'short label "Australian" on the White Australian fallback -> re-ask');
+for (const n of ['Chinese Australians', 'Indian Australians', 'Lebanese Australians', 'English Australians', 'Irish Australians',
+  'Aboriginal and Torres Strait Islander Australians', 'Other Australian citizens', 'White Australian (European, heritage unstated)'])
+  c(!settler(checkV2(syd([g(n, 20), ind]))), `"${n}" is allowed (heritage-qualified, Indigenous, Other remainder or White fallback)`);
+c(checkV2(syd([g('White Australian (European, heritage unstated)', 20, { popOfficial: true }), ind])).some((i) => /heritage unstated.*hatched/.test(i)),
+  'White Australian fallback marked official -> issue (must be hatched)');
+{
+  const base = JSON.parse(JSON.stringify(savedM));
+  const fin = finishCityV2(base, []);
+  c(/melbourne/i.test(fin.headline), `v2 title names the city: "${fin.headline}"`);
+  const s2 = finishCityV2(JSON.parse(JSON.stringify(saved)), []);
+  c((s2.headline.match(/sydney/ig) || []).length === 1, `v2 title with city already named is unchanged: "${s2.headline}"`);
+}
+for (const [n, want] of [['White Australian (European, heritage unstated)', 'european'], ['Anglo-Australian', 'european'], ['Canadian', 'european'],
+  ['Scottish Australians', 'scottish_gaelic'], ['Australian Nationals', 'australian']]) {
   const id = col(n).id;
   c(id === want, `palette: ${n} -> ${id} (want ${want})`);
 }

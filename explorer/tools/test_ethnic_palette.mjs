@@ -79,7 +79,7 @@ const cases = [
   [{ name: 'US Nationals' }, 'american'],
   [{ name: 'US Nationals (Non-Resident)' }, 'american'],
   [{ name: 'Australian Nationals' }, 'australian'],
-  [{ name: 'Australians' }, 'australian'],
+  [{ name: 'Australians' }, 'european'],  // settler-national names -> White/European steel-slate (Muda: no national ancestry groups)
   [{ name: 'Other Malaysian' }, 'others'],
   [{ name: 'Non-Citizen (Expat/Migrant)' }, 'foreigner'],
   [{ id: 'nonCitizen', name: 'Non-Citizen (Expat/Migrant)' }, 'foreigner'],
