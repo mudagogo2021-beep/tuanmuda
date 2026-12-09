@@ -1,7 +1,7 @@
 {
   "version": 7,
   "title": "Tuan Muda canonical ethnic colour palette",
-  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark, Germany and the Netherlands the native majority uses the national flag colour. Official Netherlands flag vermilion is #AE1C28; when that sits too close to another group on the same chart (notably Chinese crimson #B0182F), the rule uses Dutch orange-red #C43C14 instead. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey. US and Australian nationals have their own navy/slate shades, distinct from Native American, Aboriginal Australian, and generic White.",
+  "note": "One colour per demographic group, used on every city chart. Sub-group shades stay inside their parent family so the families stay readable. The resolver picks the most specific match and falls back to the parent family colour. If a name still matches no entry, it is mapped to the closest family by a hint keyword, or given a deterministic hashed non-grey colour and logged as unmatched — never grey. Grey (Others #6B7280) is only for an explicitly labelled tiny Other / unspecified remainder. Mixed / Multiracial stays warm stone #78716C. The sanitizer overrides any colour from built-in cities, saved city files, the Worker, or a visitor's own Gemini key. All White Europeans share one steel-slate family (european), with a lighter or darker shade for each language family and nationality. The Pakistani family (wine/berry) is related to but distinct from Indian purple; Tamil and North Indian shades are unchanged. Generic White / EU inside a European city takes the family base shade; outside Europe, generic White stays navy #0C4A6E. Turkish/Turkic, Kurdish, Iranian/Persian, Mediterranean Maghrebi, Arab, Jewish (still blue), Chinese crimson, Malay, Hispanic orange, and the Black family keep their canonical anchors. In Denmark, Germany and the Netherlands the native majority uses the national flag colour. Official Netherlands flag vermilion is #AE1C28; when that sits too close to another group on the same chart (notably Chinese crimson #B0182F), the rule uses Dutch orange-red #C43C14 instead. Expat / foreigner / non-resident groups must be split by country of origin; do not map a lumped foreigner block when origin is known. Malaysian nationals, Mainland Chinese / PRC nationals, Indian nationals and Bangladeshi nationals have their own shades, distinct from Malay, Chinese Singaporean and Indian Singaporean. Other nationalities (an explicit residual) may use grey. US and Australian nationals have their own navy/slate shades, distinct from Native American, Aboriginal Australian, and generic White. Colour families (all cities): European descendants (incl. Maltese, British/UK/NZ nationals, White Australian heritage unstated) = steel-slate european family; all Chinese groups and sub-groups (incl. Hong Kong, Taiwanese, dialect and province groups, Malaysian Chinese, Chinese Indonesian) = crimson family; Southeast Asian groups (incl. Malay, Betawi, Indonesian ethnic groups, Vietnamese, Filipino, Thai, Khmer, Burmese, Lao) = one green family built around Malay teal green #047857; South Asian (Indian purple, Pakistani wine, Sri Lankan) ordered together; Middle Eastern / Arab = ochre, with Levantine mustard #A18517 kept apart from Indigenous ochre.",
   "fallbackId": "others",
   "matchOrder": [
     "non_white_jewish",
@@ -85,6 +85,13 @@
     "thai",
     "vietnamese",
     "filipino",
+    "betawi",
+    "sundanese",
+    "batak",
+    "minangkabau",
+    "madurese",
+    "south_sumatran",
+    "bugis",
     "javanese_indonesian",
     "burmese",
     "khmer",
@@ -120,6 +127,17 @@
     "ainu",
     "taiwanese_indigenous",
     "san_khoisan",
+    "anhui",
+    "jiangsu",
+    "henan",
+    "sichuan",
+    "zhejiang",
+    "jiangxi",
+    "shandong",
+    "hubei",
+    "fujian",
+    "hunan",
+    "shanghai_hukou",
     "chinese",
     "malaysian",
     "malay",
@@ -142,6 +160,7 @@
     "american",
     "australian",
     "white",
+    "y1980",
     "others"
   ],
   "groups": [
@@ -164,7 +183,11 @@
         "Huaqiao",
         "Taiwanese",
         "Sino",
-        "Chin"
+        "Chin",
+        "Malaysian Chinese",
+        "Hong Kong",
+        "Hongkongers",
+        "Hong Kong nationals"
       ],
       "patterns": [
         "\\bchinese\\b",
@@ -173,7 +196,10 @@
         "\\bhuaqiao\\b",
         "\\bperanakan\\b",
         "\\btaiwanese\\b",
-        "\\bsino[- ]?(?:ethnic|malaysian|singaporean|american)?\\b"
+        "\\bsino[- ]?(?:ethnic|malaysian|singaporean|american)?\\b",
+        "\\bmalaysian[- ]chinese\\b",
+        "\\bhong ?kong(?:ers)?\\b",
+        "\\bhongkongers?\\b"
       ],
       "excludePatterns": [
         "\\bmainland chinese\\b",
@@ -216,7 +242,7 @@
       "id": "malay",
       "label": "Malay",
       "color": "#047857",
-      "family": "malay",
+      "family": "other_asian",
       "description": "Teal green. Malay / Melayu, including Malay Singaporean and Malay Malaysian.",
       "aliases": [
         "Malay",
@@ -224,10 +250,11 @@
         "Malay Singaporean",
         "Malay Malaysian",
         "Malay Bumiputera",
-        "Cape Malay"
+        "Cape Malay",
+        "Malays"
       ],
       "patterns": [
-        "\\bmalay\\b",
+        "\\bmalays?\\b",
         "\\bmelayu\\b"
       ],
       "excludePatterns": [
@@ -255,9 +282,10 @@
         "\\bmalaysian nationals?\\b"
       ],
       "excludePatterns": [
-        "\\b(?:chinese|indian|malay|tamil|punjabi) malaysian\\b",
+        "\\b(?:chinese|indian|malay|tamil|punjabi) malaysians?\\b",
         "\\bother malaysian\\b",
-        "\\bnon[- ]malaysian\\b"
+        "\\bnon[- ]malaysian\\b",
+        "\\bmalaysian[- ](?:chinese|indians?)\\b"
       ]
     },
     {
@@ -537,12 +565,18 @@
         "Indigenous Australian",
         "Torres Strait Islander",
         "Torres Strait",
-        "First Nations Australian"
+        "First Nations Australian",
+        "Indigenous Australians",
+        "Aboriginal and Torres Strait Islander Australians",
+        "Aboriginal and Torres Strait Islander peoples",
+        "Aboriginal and/or Torres Strait Islander"
       ],
       "patterns": [
         "\\baboriginal\\b",
         "\\bindigenous australian\\b",
-        "\\btorres strait\\b"
+        "\\btorres strait\\b",
+        "\\bindigenous australians?\\b",
+        "\\baboriginal and torres strait\\b"
       ],
       "excludePatterns": [
         "\\baustralian nationals?\\b",
@@ -569,8 +603,13 @@
       ],
       "excludePatterns": [
         "\\baboriginal australian\\b",
-        "\\bindigenous australian\\b",
-        "\\bfirst nations australian\\b"
+        "\\bindigenous australians?\\b",
+        "\\bfirst nations australian\\b",
+        "\\baboriginal\\b",
+        "\\btorres strait\\b",
+        "\\b(?:chinese|indian|vietnamese|filipino|korean|greek|italian|lebanese|arab|maltese|sri lankan|nepalese|pakistani|japanese|indonesian|malaysian)(?: [a-z]+){0,2} australians?\\b",
+        "\\b(?:white|anglo|european)[- ]australians?\\b",
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$"
       ]
     },
     {
@@ -647,7 +686,10 @@
         "EU Migrants",
         "Western Expats & EU Nationals",
         "Western (EU/US/UK)",
-        "Other Western (EU/US/UK)"
+        "Other Western (EU/US/UK)",
+        "New Zealand nationals",
+        "NZ nationals",
+        "Maltese"
       ],
       "patterns": [
         "\\bother europeans?\\b",
@@ -659,6 +701,12 @@
       "region": "europe",
       "excludePatterns": [
         "\\b(?:black|african|asian|caribbean|indian|pakistani|bangladeshi|chinese|arab|hispanic|latino|jewish|turkish|kurdish|mixed|multiracial)\\b"
+      ],
+      "rawPatterns": [
+        "\\b(?:white|anglo|european)[- ](?:australian|american|canadian|new zealander|kiwi)s?\\b",
+        "^(?=.*\\b(?:australians?|americans?|canadians?|new zealanders?|kiwis?)\\b)(?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz))(?: (?:(?:australians?|americans?|canadians?|new zealanders?|kiwis?)|(?:citizens?|ancestry|ancestries|peoples?|people|residents?|born|origin|aus|au|usa|us|nz)))*$",
+        "\\b(?:new zealand|nz|kiwi) (?:nationals?|citizens?|born)\\b",
+        "\\bmaltese\\b"
       ]
     },
     {
@@ -768,12 +816,20 @@
         "English British",
         "White British",
         "Briton",
-        "Britons"
+        "Britons",
+        "UK",
+        "U.K.",
+        "United Kingdom",
+        "UK nationals",
+        "British nationals"
       ],
       "patterns": [
         "\\benglish\\b",
         "\\bbritish\\b",
-        "\\bbritons?\\b"
+        "\\bbritons?\\b",
+        "\\buk\\b",
+        "\\bu k\\b",
+        "\\bunited kingdom\\b"
       ],
       "region": "europe",
       "excludePatterns": [
@@ -1402,12 +1458,14 @@
       "aliases": [
         "Scottish Gaelic",
         "Gaelic",
-        "Manx"
+        "Manx",
+        "Scottish"
       ],
       "patterns": [
         "\\bscottish gaelic\\b",
         "\\bgaelic\\b",
-        "\\bmanx\\b"
+        "\\bmanx\\b",
+        "\\bscottish\\b"
       ],
       "region": "europe",
       "excludePatterns": [
@@ -1417,7 +1475,7 @@
     {
       "id": "hellenic",
       "label": "Greek / Hellenic",
-      "color": "#586890",
+      "color": "#95B1C6",
       "family": "european",
       "description": "Aegean azure. Greeks / Hellenic. Moved out of Mediterranean.",
       "aliases": [
@@ -1510,8 +1568,7 @@
         "Moroccan",
         "Libyan",
         "Berber",
-        "Amazigh",
-        "Maltese"
+        "Amazigh"
       ],
       "patterns": [
         "\\bmediterranean\\b",
@@ -1523,8 +1580,7 @@
         "\\bmoroccan\\b",
         "\\blibyan\\b",
         "\\bberber\\b",
-        "\\bamazigh\\b",
-        "\\bmaltese\\b"
+        "\\bamazigh\\b"
       ]
     },
     {
@@ -2031,7 +2087,8 @@
         "Unspecified",
         "Other Nationalities",
         "Other nationalities",
-        "Other Nationality"
+        "Other Nationality",
+        "Other Indonesian groups"
       ],
       "patterns": [
         "^other$",
@@ -2040,7 +2097,11 @@
         "\\bunspecified\\b",
         "\\bremainder\\b",
         "\\bother nationalit",
-        "^other nationalities$"
+        "^other nationalities$",
+        "^other indonesian"
+      ],
+      "rawPatterns": [
+        "^other (?!.*\\b(foreign|nationals?|expats?|non citizens?)\\b).+\\b(citizens?|groups?|ancestr(y|ies)|peoples?)\\b"
       ]
     },
     {
@@ -2247,11 +2308,21 @@
       "aliases": [
         "Sinhalese",
         "Sinhala",
-        "Sinhalese Sri Lankan"
+        "Sinhalese Sri Lankan",
+        "Sri Lankan",
+        "Sri Lankans",
+        "Sri Lanka",
+        "Sri Lankan nationals"
       ],
       "patterns": [
         "\\bsinhalese\\b",
-        "\\bsinhala\\b"
+        "\\bsinhala\\b",
+        "\\bsri lankans?\\b",
+        "\\bsri lanka\\b"
+      ],
+      "excludePatterns": [
+        "\\bsri lankan tamils?\\b",
+        "\\btamil\\b"
       ]
     },
     {
@@ -2334,10 +2405,10 @@
     {
       "id": "anhui",
       "label": "Anhui origin",
-      "color": "#C05621",
+      "color": "#C0597E",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Burnt orange. People in a Chinese city whose hukou or origin province is Anhui.",
+      "description": "Rose crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Anhui.",
       "aliases": [
         "Anhui",
         "Anhui origin",
@@ -2371,10 +2442,10 @@
     {
       "id": "henan",
       "label": "Henan origin",
-      "color": "#92400E",
+      "color": "#431928",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Amber brown. People in a Chinese city whose hukou or origin province is Henan.",
+      "description": "Very dark crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Henan.",
       "aliases": [
         "Henan",
         "Henan origin",
@@ -2389,10 +2460,10 @@
     {
       "id": "sichuan",
       "label": "Sichuan origin",
-      "color": "#9F2D00",
+      "color": "#E96797",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Dark rust. People in a Chinese city whose hukou or origin province is Sichuan.",
+      "description": "Light pink crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Sichuan.",
       "aliases": [
         "Sichuan",
         "Sichuan origin",
@@ -2407,10 +2478,10 @@
     {
       "id": "zhejiang",
       "label": "Zhejiang origin",
-      "color": "#C24128",
+      "color": "#BB201B",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Red-orange. People in a Chinese city whose hukou or origin province is Zhejiang.",
+      "description": "Bright red, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Zhejiang.",
       "aliases": [
         "Zhejiang",
         "Zhejiang origin",
@@ -2443,10 +2514,10 @@
     {
       "id": "shandong",
       "label": "Shandong origin",
-      "color": "#D97732",
+      "color": "#DC749A",
       "family": "chinese",
       "parentId": "chinese",
-      "description": "Warm orange. People in a Chinese city whose hukou or origin province is Shandong.",
+      "description": "Soft rose crimson, a shade in the Chinese crimson family. People in a Chinese city whose hukou or origin province is Shandong.",
       "aliases": [
         "Shandong",
         "Shandong origin",
@@ -2647,23 +2718,164 @@
       "label": "Javanese / Indonesian",
       "color": "#2C4A12",
       "family": "other_asian",
-      "description": "Forest olive. Javanese, Sundanese and generic Indonesian (not Malay).",
+      "description": "Forest olive. Javanese and generic Indonesian (not Malay). Sundanese has its own lighter olive shade (sundanese).",
       "aliases": [
         "Javanese",
         "Indonesian",
-        "Sundanese",
         "Indonesia"
       ],
       "patterns": [
         "\\bjavanese\\b",
         "\\bindonesians?\\b",
-        "\\bindonesia\\b",
-        "\\bsundanese\\b"
+        "\\bindonesia\\b"
       ],
       "parentId": "other_asian",
       "hintPatterns": [
         "\\bjakarta\\b",
         "\\bjava\\b"
+      ],
+      "excludePatterns": [
+        "\\btionghoa\\b",
+        "\\bperanakan\\b",
+        "\\b(?:chinese|arab|indian|other|sundanese|sunda|batak|minangkabau|minang|betawi|madurese|bugis|balinese|ambonese|papuan|dayak) indonesians?\\b"
+      ]
+    },
+    {
+      "id": "betawi",
+      "label": "Betawi",
+      "color": "#41AA52",
+      "family": "other_asian",
+      "description": "Leaf green, a shade in the Southeast Asian green family (olive to Malay teal green). Betawi, the native ethnic group of Jakarta (BPS 2010 ethnicity table). Distinct from the olive Javanese / Sundanese shades and from Malay teal green.",
+      "aliases": [
+        "Betawi",
+        "Orang Betawi",
+        "Suku Betawi"
+      ],
+      "patterns": [
+        "\\bbetawi\\b"
+      ]
+    },
+    {
+      "id": "sundanese",
+      "label": "Sundanese",
+      "color": "#7DA832",
+      "family": "other_asian",
+      "description": "Mid olive, lighter than Javanese #2C4A12. Sundanese / Suku Sunda (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Sundanese",
+        "Sunda",
+        "Suku Sunda",
+        "Orang Sunda",
+        "Balinese",
+        "Ambonese",
+        "Acehnese"
+      ],
+      "patterns": [
+        "\\bsundanese\\b",
+        "\\bsuku sunda\\b",
+        "\\borang sunda\\b",
+        "\\bbalinese\\b",
+        "\\bambonese\\b",
+        "\\bacehnese\\b"
+      ],
+      "parentId": "javanese_indonesian"
+    },
+    {
+      "id": "batak",
+      "label": "Batak",
+      "color": "#A9CC63",
+      "family": "other_asian",
+      "description": "Light olive. Batak (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Batak",
+        "Suku Batak"
+      ],
+      "patterns": [
+        "\\bbatak\\b"
+      ],
+      "parentId": "javanese_indonesian"
+    },
+    {
+      "id": "minangkabau",
+      "label": "Minangkabau",
+      "color": "#C3DC8C",
+      "family": "other_asian",
+      "description": "Pale olive. Minangkabau / Minang (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Minangkabau",
+        "Minang",
+        "Suku Minang",
+        "Padang"
+      ],
+      "patterns": [
+        "\\bminangkabau\\b",
+        "\\bminang\\b"
+      ],
+      "parentId": "javanese_indonesian"
+    },
+    {
+      "id": "madurese",
+      "label": "Madurese",
+      "color": "#5E8C6A",
+      "family": "other_asian",
+      "description": "Grey-green. Madurese / Madura (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Madurese",
+        "Madura",
+        "Suku Madura"
+      ],
+      "patterns": [
+        "\\bmadurese\\b",
+        "\\bmadura\\b"
+      ]
+    },
+    {
+      "id": "south_sumatran",
+      "label": "South Sumatran",
+      "color": "#3E7C5A",
+      "family": "other_asian",
+      "description": "Deep green. Groups from South Sumatra / asal Sumsel (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "South Sumatran",
+        "South Sumatra",
+        "Asal Sumsel",
+        "Sumsel",
+        "Palembang"
+      ],
+      "patterns": [
+        "\\bsouth sumatra",
+        "\\basal sumsel\\b",
+        "\\bsumsel\\b",
+        "\\bpalembang\\b"
+      ]
+    },
+    {
+      "id": "bugis",
+      "label": "Bugis",
+      "color": "#2A6F62",
+      "family": "other_asian",
+      "description": "Deep teal-green. Bugis (BPS 2010 ethnicity table, DKI Jakarta).",
+      "aliases": [
+        "Bugis",
+        "Suku Bugis"
+      ],
+      "patterns": [
+        "\\bbugis\\b"
+      ]
+    },
+    {
+      "id": "y1980",
+      "label": "1980 census (ethnicity not split)",
+      "color": "#6A5A3A",
+      "family": "other_asian",
+      "description": "Olive brown, same as the Lahore 1981-unsplit bar. A single earlier-census total when no ethnicity split is published, as on the Jakarta 1980 bar. Not a grey Other.",
+      "aliases": [
+        "1980 census (ethnicity not split)",
+        "1980 (unsplit)"
+      ],
+      "patterns": [
+        "\\b1980 census \\(ethnicity not split\\)\\b",
+        "\\b1980 \\(unsplit\\)\\b"
       ]
     },
     {
@@ -2921,7 +3133,7 @@
     {
       "id": "levantine",
       "label": "Levantine",
-      "color": "#854D0E",
+      "color": "#A18517",
       "family": "arab",
       "description": "Darker ochre. Levantine: Syrian, Lebanese, Jordanian, Palestinian, Iraqi when split from a generic Arab group.",
       "aliases": [
