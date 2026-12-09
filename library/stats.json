@@ -67,7 +67,7 @@
     }
   },
   "source_coverage": 0.2625,
-  "source_backed_rate": 0.9375,
+  "source_backed_rate": 1.0,
   "recipe": {
     "levels": {
       "unknown": 178,
@@ -78,9 +78,9 @@
     "reproducibility_full_or_partial": 0.3127
   },
   "storage": {
-    "library_bytes": 5536876,
+    "library_bytes": 5537291,
     "recipes_bytes": 689443,
-    "items_json_bytes": 799445
+    "items_json_bytes": 799860
   },
   "link_health": {
     "checked": 0,
@@ -122,7 +122,7 @@
       {
         "id": "source_backed",
         "name": "Accuracy / source-backed rate",
-        "score": 93.8,
+        "score": 100.0,
         "how": "Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.",
         "detail": {
           "items_with_key_numbers": 16,
@@ -204,7 +204,7 @@
       }
     ],
     "composite": {
-      "score": 78.4,
+      "score": 79.3,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
