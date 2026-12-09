@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use the City Demographics &amp; Wealth Sankey Explorer — Tuan Muda</title>
+<meta name="description" content="A step-by-step guide to the City Demographics &amp; Wealth Sankey Explorer, with Sydney and Singapore worked through, and where its figures come from.">
+<link rel="canonical" href="https://mudagogo2021-beep.github.io/tuanmuda/explorer/how-to/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="How to use the City Demographics &amp; Wealth Sankey Explorer">
+<meta property="og:description" content="A step-by-step guide to the City Demographics &amp; Wealth Sankey Explorer, with Sydney and Singapore worked through, and where its figures come from.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mudagogo2021-beep.github.io/tuanmuda/img/explorer-how-to.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+    :root{--paper:#fbfaf6;--ink:#141414;--mu:#5b5b5b;--rule:#d9d5cb;--red:#b3261e;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif)}
+    a{color:inherit}a:hover{text-decoration:underline}
+    .w{max-width:900px;margin:auto;padding:0 20px}
+    .top{font:12px/1.4 var(--sans);color:var(--mu);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 6px;border-bottom:1px solid var(--rule)}
+    .top a{margin-left:14px;text-decoration:none}.top a:hover{text-decoration:underline}.top span a:first-child{margin-left:0}
+    .mast{text-align:center;padding:18px 0 10px}
+    .mast h1{font:900 clamp(1.9rem,5.4vw,3.1rem)/1.02 var(--serif);letter-spacing:-.02em;margin:0}
+    .mast p{font:italic 16px/1.4 var(--serif);color:var(--mu);margin:10px auto 0;max-width:640px}
+    .ed{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:600 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;margin-top:16px}
+    .kick{font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:26px 0 6px}
+    h2{font:800 1.7rem/1.15 var(--serif);margin:30px 0 8px}
+    h2 .n{font:700 .8rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px}
+    .lead{font-size:1.2rem;line-height:1.55}
+    p{margin:0 0 14px}
+    ul,ol{padding-left:22px;margin:0 0 16px}li{margin:0 0 6px}
+    figure{margin:18px 0 26px}
+    figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+    figcaption{font:13px/1.5 var(--sans);color:var(--mu);margin-top:7px}
+    .box{border:1px solid var(--rule);border-left:4px solid var(--ink);background:#fff;padding:12px 16px;margin:18px 0;font:15px/1.55 var(--sans)}
+    .box b{font-family:var(--serif)}
+    .quote{font:15px/1.55 var(--sans);border-left:3px solid var(--rule);padding:2px 0 2px 14px;margin:0 0 14px;color:#2b2b2b}
+    .quote span{display:block;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:5px}
+    table{width:100%;border-collapse:collapse;font:15px/1.45 var(--sans);margin:0 0 22px}
+    th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+    th{font:700 11.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
+    .cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+    .cta a{font:700 13px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:6px;padding:11px 14px;text-decoration:none}
+    .cta a.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+    .cta a:hover{opacity:.88;text-decoration:none}
+    footer{border-top:3px double var(--ink);margin-top:34px;padding:16px 0 30px;font:13px/1.6 var(--sans);color:var(--mu);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    footer a{margin-right:14px;color:inherit}
+    code{font:0.9em ui-monospace,Menlo,Consolas,monospace;background:#f1ede2;padding:1px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><span><a href="../../">Tuan Muda</a></span><span><a href="../">Explorer</a><a href="../../flow/">Flow chart maker</a><a href="../../library/">Library</a><a href="../../classic/">Classic site</a></span></div>
+<header class="mast"><h1>How to use the City Demographics &amp; Wealth Sankey Explorer</h1><p>A walk-through with Sydney and Singapore: pick a city, read the chart, follow one group, check the numbers and save the result.</p><div class="ed"><span>How-to guide</span><span>Explorer</span><span>@youngsirmuda</span></div></header>
+<p class="kick">What it is</p><p class="lead">The City Demographics &amp; Wealth Sankey Explorer draws one chart for a city. Reading from left to right, it follows each group from its share of the 1980 population to its share in 2024, then through birthplace, income, net wealth and asset types, and ends in the districts where that wealth sits. A group keeps the same colour all the way across, so you can follow it with your eye.</p>
+<div class="box"><b>Good to know before you start.</b> Nothing needs installing, and nothing needs a login. Cities already in the shared list open straight away. Every chart prints its own source line and marks estimated parts with hatching, so you can see which figures are published and which are modelled.</div>
+<div class="cta"><a href="../">Open the explorer</a><a class="alt" href="../cities/">City index</a><a class="alt" href="../../flow/how-to/">Guide to the flow chart maker</a></div>
+<h2><span class="n">Step 1</span>Choose a city</h2>
+<p>At the top of the page is a search box, a <b>Cities</b> list and a row of <b>Try</b> buttons. Click any city in the list to open it. Sydney and Singapore, used in this guide, are in the shared list. The <b>Full list</b> link shows every city with the date it was generated.</p><p>To open a city by typing, enter its name in the box and press <b>Generate Sankey</b>. If the city is already in the shared list, it loads at once.</p><figure><a href="img/01-choose-a-city.jpg" title="Open full size"><img src="img/01-choose-a-city.jpg" alt="The explorer search box, the Cities list and the Try buttons" loading="lazy"></a><figcaption>The search box, the shared Cities list and the Try buttons, as they look on the live page. (click for full size)</figcaption></figure>
+<h2><span class="n">Step 2</span>Read the chart from left to right</h2>
+<p>Here is Sydney. The title and subtitle say what the chart shows. The label at the top right reads <i>Estimated (hatched)</i>. A line under the first column adds: <i>100% share scale · dashed = then vs now, not a flow</i>.</p><figure><a href="img/02-sydney-chart.jpg" title="Open full size"><img src="img/02-sydney-chart.jpg" alt="Sankey chart for Sydney Metro, 1980 to 2024" loading="lazy"></a><figcaption>The Sydney chart as the explorer draws it. (click for full size)</figcaption></figure><table><thead><tr><th>Column</th><th>What it shows</th></tr></thead><tbody><tr><td><b>1980 Population</b></td><td>Each group’s share of the city in 1980, on a 100% scale. The total is printed under the heading.</td></tr><tr><td><b>2024 Population</b></td><td>Each group’s share now. The dashed bands show where a group sat then and now. They are a comparison, not a literal flow of people.</td></tr><tr><td><b>Birthplace</b></td><td>Each group’s thread is split by where its members were born, for example local, interstate or overseas.</td></tr><tr><td><b>Income</b></td><td>The group’s share of the city’s income, with the total and the figure per head underneath.</td></tr><tr><td><b>Net wealth</b></td><td>The group’s share of net wealth, with the total underneath.</td></tr><tr><td><b>Pillars</b></td><td>The kinds of asset that wealth is held in, such as real estate and pensions. A darker block means a higher share.</td></tr><tr><td><b>Districts</b></td><td>The parts of the city, each stacked by the groups living there. The heading names the kind of area used.</td></tr></tbody></table><p><b>Solid and hatched.</b> Solid blocks are published counts. Hatched blocks are estimates. When you read the chart, treat hatched figures as estimates, not published numbers.</p>
+<h2><span class="n">Step 3</span>Follow one group</h2>
+<p>The coloured buttons above the chart name each group. Click one and the chart dims everything else, so you can trace that group from 1980 through to its districts. Here it is for Chinese. Click again, or press <b>Reset Focus</b>, to bring everything back.</p><figure><a href="img/04-focus-one-group.jpg" title="Open full size"><img src="img/04-focus-one-group.jpg" alt="Sydney chart with one group highlighted" loading="lazy"></a><figcaption>One group highlighted. Its bars, labels and threads stay in colour while the rest fade. (click for full size)</figcaption></figure>
+<h2><span class="n">Step 4</span>Change how it looks</h2>
+<p>The toolbar buttons change the view without changing any numbers:</p><ul><li><b>Orientation</b> switches between landscape and portrait.</li><li><b>Birthplace Labels</b> and <b>Pillar Labels</b> switch those small labels on or off for a cleaner chart.</li><li><b>Metro Quad Mix</b> (the name follows the area type for that city) flips the last column between a mix by <b>Wealth</b> and a mix by <b>Pop</b>ulation.</li></ul><figure><a href="img/03-toolbar.jpg" title="Open full size"><img src="img/03-toolbar.jpg" alt="The explorer toolbar" loading="lazy"></a><figcaption>The toolbar for Sydney: group buttons on the top row, view controls below. (click for full size)</figcaption></figure><figure><a href="img/05-population-mix.jpg" title="Open full size"><img src="img/05-population-mix.jpg" alt="Sydney chart with the district mix set to population" loading="lazy"></a><figcaption>The same chart with the last column set to a population mix. (click for full size)</figcaption></figure>
+<h2><span class="n">Step 5</span>Check the numbers</h2>
+<p>Press <b>Data &amp; Math</b> to open a table of the figures behind the chart. It lists each group’s 1980 and 2024 share, income share, income per head, estimated net wealth and the implied wealth-to-income ratio. Each column adds to 100.0%, with the city total in the last row.</p><figure><a href="img/06-data-and-math.jpg" title="Open full size"><img src="img/06-data-and-math.jpg" alt="The Data and Math table for Sydney" loading="lazy"></a><figcaption>The closed-system accounting table for Sydney. Close it with the Close button. (click for full size)</figcaption></figure>
+<h2><span class="n">Step 6</span>Try a second city: Singapore</h2>
+<p>Click <b>Singapore</b> in the Cities list. The chart keeps the same layout, so what you learned for Sydney carries over. The subtitle for this one says it uses official SingStat counts and that non-resident nationality is estimated, so expect more hatching on the right.</p><figure><a href="img/07-singapore-chart.jpg" title="Open full size"><img src="img/07-singapore-chart.jpg" alt="Sankey chart for Singapore" loading="lazy"></a><figcaption>Singapore, with the same columns as Sydney. (click for full size)</figcaption></figure>
+<h2><span class="n">Step 7</span>Save or share the chart</h2>
+<p>Three buttons at the end of the toolbar export what you see:</p><ul><li><b>SVG</b> downloads a sharp, scalable version.</li><li><b>Full-Res PNG (3000×1680)</b> opens a preview. Right-click it (or long-press on a phone) and choose Save Image, or use <b>Copy Image</b> or <b>Download PNG</b>.</li><li><b>Post to Reddit</b> does not post anything. As the tool explains, you download the image, attach it on Reddit’s image-post page yourself, and press Post yourself.</li></ul><figure><a href="img/08-save-png.jpg" title="Open full size"><img src="img/08-save-png.jpg" alt="The full resolution PNG preview window" loading="lazy"></a><figcaption>The PNG preview window. (click for full size)</figcaption></figure>
+<h2><span class="n">Step 8</span>Add a city that is not in the list</h2>
+<p>If you type a city that is not in the list, the explorer can build a chart for it with Google’s Gemini. This needs a free Gemini API key. Press <b>API Key</b>, follow the four short steps in the window, paste your key and press Save.</p><p>The window explains that the key is stored only in your browser and is sent only to Google, never to this site. You can remove it at any time with <b>Clear saved key</b>. Cities that are already in the shared list never need a key.</p><figure><a href="img/09-api-key.jpg" title="Open full size"><img src="img/09-api-key.jpg" alt="The Gemini API Key window" loading="lazy"></a><figcaption>The API Key window, with its short guide to getting a key. (click for full size)</figcaption></figure>
+<h2>Where the data comes from</h2><p>This guide adds no figures of its own. Each chart prints its own source line, shown here exactly as the explorer shows it:</p><div class="quote"><span>Sydney, as printed on the chart</span>Based on ABS Census data, RBA household balance sheets, and modeled 2024 demographic projections. AI-modelled estimates, not published figures.</div><div class="quote"><span>Singapore, as printed on the chart</span>Population official: SingStat mid-year estimates and Population in Brief 2026 (end-June 2026). Total 6,208,523; residents 4,231,524; non-residents 1,976,999. Non-resident nationality estimated from embassy, foreign-ministry and published media counts (hatched); residual Other nationalities 130,735. Income, wealth, pillars and district mixes are estimated (hatched).</div><p>The explorer’s own city list also states that group shares in its modelled cities are estimates, not published figures, and gives the date each city was generated. Klang Valley and New York City are built in and carry their own source lines on the chart.</p>
+<h2>Keep exploring</h2><div class="cta"><a href="../">Open the explorer</a><a class="alt" href="../cities/">City index</a><a class="alt" href="../../flow/">City wealth flow chart maker</a><a class="alt" href="../../flow/how-to/">How to use the flow chart maker</a><a class="alt" href="../../library/items/apps-explorer-how-to-guide.html">Library record</a></div>
+<footer><span><a href="../">Explorer</a><a href="../cities/">City index</a><a href="../../flow/how-to/">Flow chart maker guide</a></span><span>Screenshots taken on the live explorer. Tuan Muda</span></footer>
+</div>
+</body>
+</html>

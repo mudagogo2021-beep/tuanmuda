@@ -2,7 +2,7 @@
   "generated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
   "totals": {
-    "public_items": 256,
+    "public_items": 259,
     "unpublished_private": 65,
     "unlisted_private": 2,
     "full_database": 293
@@ -15,40 +15,40 @@
     "maps": 41,
     "shop": 5,
     "writeups": 3,
-    "apps": 6,
+    "apps": 9,
     "posters": 1
   },
   "by_type": {
     "book": 6,
     "youtube-video": 9,
     "youtube-short": 184,
-    "app": 6,
+    "app": 7,
     "interactive-map": 34,
     "map": 1,
     "shop-listing": 5,
     "static-poster": 5,
     "writeup": 2,
-    "website": 3,
+    "website": 5,
     "game": 1
   },
   "by_platform": {
     "amazon": 6,
     "youtube": 192,
     "ko-fi": 9,
-    "github-pages": 47,
+    "github-pages": 50,
     "threads": 2,
     "reddit": 5
   },
   "added_by_month": {
     "2026-11": 228,
-    "2026-12": 28
+    "2026-12": 31
   },
   "published_by_month": {
     "2026": 11,
     "unknown": 187,
     "2026-11": 53,
     "2026-10": 1,
-    "2026-12": 4
+    "2026-12": 7
   },
   "freshness": {
     "stale_days_threshold": 90,
@@ -57,39 +57,40 @@
     "publication_date_unknown": 187
   },
   "completeness": {
-    "average": 0.3969,
+    "average": 0.4023,
     "components": {
-      "summary": 0.3633,
-      "key_numbers": 0.0586,
-      "sources": 0.2539,
+      "summary": 0.3707,
+      "key_numbers": 0.0618,
+      "sources": 0.2625,
       "live_link": 1.0,
-      "recipe_scripts": 0.3086
+      "recipe_scripts": 0.3166
     }
   },
-  "source_coverage": 0.2539,
-  "source_backed_rate": 0.9333,
+  "source_coverage": 0.2625,
+  "source_backed_rate": 0.9375,
   "recipe": {
     "levels": {
       "unknown": 178,
-      "partial": 78
+      "partial": 79,
+      "full": 2
     },
-    "reproducibility_full": 0.0,
-    "reproducibility_full_or_partial": 0.3047
+    "reproducibility_full": 0.0077,
+    "reproducibility_full_or_partial": 0.3127
   },
   "storage": {
-    "library_bytes": 5480914,
+    "library_bytes": 5536876,
     "recipes_bytes": 689443,
-    "items_json_bytes": 791138
+    "items_json_bytes": 799445
   },
   "link_health": {
-    "checked": 256,
-    "ok": 256,
+    "checked": 0,
+    "ok": 0,
     "broken": 0,
     "unknown": 0,
-    "unchecked": 0,
+    "unchecked": 259,
     "broken_urls": [],
-    "rate": 1.0,
-    "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
+    "note": "Link check not run in this stats object.",
+    "rate": null
   },
   "duplicates": {
     "groups": {
@@ -108,25 +109,25 @@
       {
         "id": "completeness",
         "name": "Completeness",
-        "score": 39.7,
+        "score": 40.2,
         "how": "For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.",
         "detail": {
-          "summary": 0.3633,
-          "key_numbers": 0.0586,
-          "sources": 0.2539,
+          "summary": 0.3707,
+          "key_numbers": 0.0618,
+          "sources": 0.2625,
           "live_link": 1.0,
-          "recipe_scripts": 0.3086
+          "recipe_scripts": 0.3166
         }
       },
       {
         "id": "source_backed",
         "name": "Accuracy / source-backed rate",
-        "score": 93.3,
+        "score": 93.8,
         "how": "Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.",
         "detail": {
-          "items_with_key_numbers": 15,
-          "items_without_key_numbers": 241,
-          "source_coverage_any_source": 0.2539
+          "items_with_key_numbers": 16,
+          "items_without_key_numbers": 243,
+          "source_coverage_any_source": 0.2625
         }
       },
       {
@@ -138,16 +139,16 @@
           "stale_items": 0,
           "stale_days_threshold": 90,
           "publication_date_unknown": 187,
-          "publication_date_unknown_share": 0.7305
+          "publication_date_unknown_share": 0.722
         }
       },
       {
         "id": "coverage",
         "name": "Coverage vs inventory",
-        "score": 113.3,
+        "score": 114.6,
         "how": "Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.",
         "detail": {
-          "public_items": 256,
+          "public_items": 259,
           "unpublished_in_private_index": 65,
           "unlisted_in_private_index": 2,
           "full_database_items": 293
@@ -156,29 +157,29 @@
       {
         "id": "reproducibility",
         "name": "Reproducibility",
-        "score": 0.0,
+        "score": 0.8,
         "how": "Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.",
         "detail": {
-          "full": 0,
-          "partial": 78,
+          "full": 2,
+          "partial": 79,
           "unknown": 178,
-          "full_or_partial_rate": 0.3047,
+          "full_or_partial_rate": 0.3127,
           "scripts_copied_count": 34
         }
       },
       {
         "id": "link_health",
         "name": "Link health",
-        "score": 100.0,
+        "score": null,
         "how": "Among live URLs that were checked and returned a definite result, the share with HTTP 2xx or 3xx. Timeouts and blocked requests are unknown, not broken, and are excluded from the denominator. Not every URL is checked in every build (cap applied).",
         "detail": {
-          "checked": 256,
-          "ok": 256,
+          "checked": 0,
+          "ok": 0,
           "broken": 0,
           "unknown": 0,
-          "unchecked": 0,
-          "rate": 1.0,
-          "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
+          "unchecked": 259,
+          "note": "Link check not run in this stats object.",
+          "rate": null
         }
       },
       {
@@ -203,7 +204,7 @@
       }
     ],
     "composite": {
-      "score": 80.7,
+      "score": 78.4,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -211,11 +212,12 @@
         "freshness",
         "coverage",
         "reproducibility",
-        "link_health",
         "duplicates",
         "schema"
       ],
-      "omitted": []
+      "omitted": [
+        "link_health"
+      ]
     }
   },
   "item_rows": [
@@ -3893,7 +3895,7 @@
       "category": "apps",
       "type": "app",
       "date": "2026-12-06",
-      "updated": "2026-12-07",
+      "updated": "2026-12-09",
       "platforms": [
         "github-pages"
       ],
@@ -4319,6 +4321,54 @@
       "has_sources": true,
       "has_live": true,
       "live": "https://www.youtube.com/shorts/iBFz9O3t05w"
+    },
+    {
+      "id": "apps-census-flow-chart-maker",
+      "title": "City Wealth Flow Chart Maker",
+      "category": "apps",
+      "type": "app",
+      "date": "2026-12-08",
+      "updated": "2026-12-09",
+      "platforms": [
+        "github-pages"
+      ],
+      "completeness": 1.0,
+      "recipe": "partial",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/flow/"
+    },
+    {
+      "id": "apps-explorer-how-to-guide",
+      "title": "How to use the City Demographics & Wealth Sankey Explorer",
+      "category": "apps",
+      "type": "website",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "platforms": [
+        "github-pages"
+      ],
+      "completeness": 0.8,
+      "recipe": "full",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/explorer/how-to/"
+    },
+    {
+      "id": "apps-flow-chart-maker-how-to-guide",
+      "title": "How to use the City Wealth Flow Chart Maker",
+      "category": "apps",
+      "type": "website",
+      "date": "2026-12-09",
+      "updated": "2026-12-09",
+      "platforms": [
+        "github-pages"
+      ],
+      "completeness": 0.8,
+      "recipe": "full",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/flow/how-to/"
     }
   ]
 }

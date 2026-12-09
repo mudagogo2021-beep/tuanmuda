@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 256
-Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 181, "maps": 41, "shop": 5, "writeups": 3, "apps": 6, "posters": 1}
+Published items: 259
+Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 181, "maps": 41, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -3104,4 +3104,37 @@ The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the ch
 - source: Data (from the description): OpenFlights (ODbL), Wikidata, ICAO, OAG; modelled growth paced by fleet size. URL unknown
 - source: Interactive map https://mudagogo2021-beep.github.io/atlas-test/#ds=airline_timeline
 - recipe: partial
+
+## City Wealth Flow Chart Maker
+- id: apps-census-flow-chart-maker
+- category: apps / type: app
+- date: 2026-12-08
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-census-flow-chart-maker.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/flow/
+- summary: A chart maker that draws one left-to-right Sankey chart for a city: population then and now, birthplace, income, net wealth, asset pillars and parts of the city or districts. Greater Sydney, Klang Valley and New York City are built in and open with no key. Greater Sydney can be shown in three styles: Explorer v2 with wealth columns (7 stages), Explorer v2 pure Census (4 stages: 1981 country of birth, 2021 ancestry, parents' birthplace, 15 ABS sub-regions) and Compact 7-Stage. The income, wealth and asset-pillar columns are modelled estimates (drawn hatched), not ABS figures; the Greater Sydney population columns use ABS Census counts. Any other city you type, or choose from the Chicago, Atlanta, Houston and Seattle buttons, is built on request by Google Gemini in the browser, using an API key you paste in and save in your own browser. Export the data as JSON/CSV, or the chart as SVG or PNG.
+- key number: Greater Sydney residents born overseas: 26.0% in 1981, 38.6% in 2021 (ABS Census; 1981 is the Sydney Statistical Division, 2021 is Greater Sydney.)
+- source: ABS Census of Population and Housing 2021, tables G01 and G08; ABS 1981 Census cat. 2401.1 p. 52; ABS ERP 2025. Income, net wealth and asset pillars are modelled estimates. URL unknown
+- recipe: partial
+
+## How to use the City Demographics & Wealth Sankey Explorer
+- id: apps-explorer-how-to-guide
+- category: apps / type: website
+- date: 2026-12-09
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-explorer-how-to-guide.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/explorer/how-to/
+- summary: A step-by-step guide to the City Demographics & Wealth Sankey Explorer, worked through with Sydney and Singapore: choose a city, read the columns from 1980 population to districts, follow one group, change the view, check the Data & Math table, save an SVG or PNG, and add a city with your own Gemini key. It repeats only the source lines the explorer itself prints.
+- key numbers: unknown
+- source: Source lines printed on the explorer's own Sydney and Singapore charts, quoted as shown. The guide adds no figures. URL unknown
+- recipe: full
+
+## How to use the City Wealth Flow Chart Maker
+- id: apps-flow-chart-maker-how-to-guide
+- category: apps / type: website
+- date: 2026-12-09
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-flow-chart-maker-how-to-guide.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/flow/how-to/
+- summary: A step-by-step guide to the City Wealth Flow Chart Maker, worked through with Greater Sydney and New York City: choose a built-in city, read the seven columns, follow one ancestry family, switch between the three Sydney styles, check the Data & Math table, export the data or chart, and add a city with your own Gemini key. It repeats only the source lines printed on the charts.
+- key numbers: unknown
+- source: Source lines printed on the flow chart maker's own Greater Sydney charts (default, Pure Census and Compact styles), quoted as shown. The guide adds no figures. URL unknown
+- recipe: full
 
