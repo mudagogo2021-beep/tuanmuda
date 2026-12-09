@@ -2103,7 +2103,7 @@
       async function fetchCityFromGemini(cityQuery) {
         const savedKey = getSavedApiKey();
         const apiKey = savedKey || '';
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent${apiKey ? `?key=${encodeURIComponent(apiKey)}` : ''}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent${apiKey ? `?key=${encodeURIComponent(apiKey)}` : ''}`;
 
         const prompt = `Generate a closed-system demographic and household wealth dataset for "${cityQuery}" (metro or city proper) to render a 7-stage Sankey diagram (1980 vs 2024 Population -> 5-Way Birthplace Hubs -> Aggregate Annual Income -> Modeled Net Wealth -> 5 Asset Pillars -> 5 Sub-Regions/Districts).
 
