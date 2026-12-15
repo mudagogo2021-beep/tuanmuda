@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-14T21:46:32-05:00",
+  "updated": "2026-12-15T09:39:11-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -18013,8 +18013,111 @@
       },
       "added": "2026-12-14",
       "updated": "2026-12-14"
+    },
+    {
+      "id": "short-7VxwSNNq7XQ",
+      "status": "published",
+      "visibility": "public",
+      "category": "shorts",
+      "type": "youtube-short",
+      "title": "How Much to Drive Through Every Toll in KL & Selangor?",
+      "date": "2026-11-16",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "summary": "Every toll plaza in Kuala Lumpur and Selangor in one drive on the Road Trip Every channel: 102 plazas, about 1,186 km and 19.7 hours, with RM168.67 in tolls for a Class 1 car (RM62.22 official, RM106.45 estimated).",
+      "description": "Road Trip Every Short, 65 seconds. The Klang Valley cut of the Malaysia toll Short: 102 plazas in Selangor and WP Kuala Lumpur, Tanjung Malim to Pulau Indah. Totals use official rates where published and are labelled 'est.' where they are not.",
+      "key_numbers": [
+        {
+          "label": "Toll plazas",
+          "value": "102",
+          "note": "From the local build notes (credits_klselangor_v1.txt).",
+          "estimate": false
+        },
+        {
+          "label": "Road distance / driving time",
+          "value": "1,186.1 km · 19.73 h (OSRM)",
+          "note": "From the local build notes (credits_klselangor_v1.txt).",
+          "estimate": false
+        },
+        {
+          "label": "Toll paid, Class 1 car",
+          "value": "RM168.67 = RM62.22 official + RM106.45 estimated",
+          "note": "Estimated part uses last published 2026 rates (Motorist.my, 22 May 2026) and per-km or shortest-fare estimates; marked 'est.' in the video.",
+          "estimate": true
+        },
+        {
+          "label": "Fuel",
+          "value": "about RM165.23",
+          "note": "Assumption: 7 L/100 km at RM1.99/L.",
+          "estimate": true
+        }
+      ],
+      "sources": [],
+      "links": {
+        "live": "https://youtube.com/shorts/7VxwSNNq7XQ"
+      },
+      "platforms": [
+        "youtube"
+      ],
+      "image": "img/every-toll-klselangor-short.jpg",
+      "recipe": {
+        "completeness": "partial",
+        "data_sources": [
+          {
+            "name": "Malaysian Highway Authority (LLM) toll plaza GIS layer GIS_LLM/PLAZA_TOL, retrieved 15 Nov 2026",
+            "url": "",
+            "file": ""
+          },
+          {
+            "name": "Last published 2026 Class 1 rates: Motorist.my compilation, 22 May 2026 (not an official LLM table)",
+            "url": "",
+            "file": ""
+          },
+          {
+            "name": "OSRM public driving router (OpenStreetMap data, ODbL) for road km, drive time and route shields",
+            "url": "",
+            "file": ""
+          },
+          {
+            "name": "Natural Earth and geoBoundaries for the map",
+            "url": "",
+            "file": ""
+          }
+        ],
+        "steps": [
+          "Take the Klang Valley tour from the Map Maker toll dataset: every plaza whose state is Selangor (79) or WP Kuala Lumpur (23) = 102 plazas, ordered by an open path (LKH tour on a haversine matrix).",
+          "Fetch road legs and route shields for that tour from OSRM.",
+          "Price each plaza for a Class 1 car: official LLM/PLUS/WCE fare where available, else the last published 2026 rate, else a per-km or shortest-fare estimate. Every estimated amount is marked 'est.' on screen.",
+          "Render the 65 s vertical video from the national toll Short's render scripts with a follow-camera framed on the Klang Valley, sign-style top bar and per-collector tiles.",
+          "Mix music and sound effects to -14 LUFS and upload to Road Trip Every."
+        ],
+        "scripts": [],
+        "tools": [
+          "Python",
+          "OSRM",
+          "LKH",
+          "ffmpeg"
+        ],
+        "settings": {
+          "duration_s": 65,
+          "format": "vertical 1080x1920",
+          "loudness": "-14 LUFS"
+        },
+        "style_rules": [
+          "Malaysian sign colours: expressway green, road blue, black-on-yellow shields",
+          "Label every estimated toll as 'est.'",
+          "Shorts safe margins"
+        ],
+        "music_credits": "Music: Exhilarate by Kevin MacLeod (incompetech.com), CC BY 4.0 (in the video description). On-screen credit also lists sound effects by jack126guy, Tuerer and monotraum (CC0)."
+      },
+      "local_files": [],
+      "notes": [
+        "Uploaded 16 Nov 2026 on the Road Trip Every channel; added to the Library on 15 Dec 2026 after a channel-versus-library check found it missing.",
+        "Totals and method are taken from the local build notes (/workspace/roadtripevery/every_toll_malaysia/credits_klselangor_v1.txt, built 16 Nov 2026). Those notes are labelled 'NOT posted' but the file's 65 s length and title match this live Short. The YouTube description itself only carries the music credit.",
+        "Recipe is partial: scripts were not copied into the Library."
+      ]
     }
   ],
-  "item_count": 256,
+  "item_count": 261,
   "scope": "public-published-only"
 }

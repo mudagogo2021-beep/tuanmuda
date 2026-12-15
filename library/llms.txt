@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 260
-Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 181, "maps": 42, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
+Published items: 261
+Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 42, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -3153,4 +3153,18 @@ The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the ch
 - source: Seal of the U.S. House of Representatives, public domain via Wikimedia Commons https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_House_of_Representatives.svg
 - source: Seal of the U.S. Senate, CC BY-SA 2.5 via Wikimedia Commons https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Senate.svg
 - recipe: full
+
+## How Much to Drive Through Every Toll in KL & Selangor?
+- id: short-7VxwSNNq7XQ
+- category: shorts / type: youtube-short
+- date: 2026-11-16
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-7VxwSNNq7XQ.html
+- live: https://youtube.com/shorts/7VxwSNNq7XQ
+- summary: Every toll plaza in Kuala Lumpur and Selangor in one drive on the Road Trip Every channel: 102 plazas, about 1,186 km and 19.7 hours, with RM168.67 in tolls for a Class 1 car (RM62.22 official, RM106.45 estimated).
+- key number: Toll plazas: 102 (From the local build notes (credits_klselangor_v1.txt).)
+- key number: Road distance / driving time: 1,186.1 km · 19.73 h (OSRM) (From the local build notes (credits_klselangor_v1.txt).)
+- key number: Toll paid, Class 1 car: RM168.67 = RM62.22 official + RM106.45 estimated [estimate] (Estimated part uses last published 2026 rates (Motorist.my, 22 May 2026) and per-km or shortest-fare estimates; marked 'est.' in the video.)
+- key number: Fuel: about RM165.23 [estimate] (Assumption: 7 L/100 km at RM1.99/L.)
+- sources: unknown
+- recipe: partial
 
