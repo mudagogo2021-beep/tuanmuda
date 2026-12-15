@@ -1,0 +1,1760 @@
+{
+ "accessed": "2026-12-15",
+ "nodes": [
+  {
+   "id": "dewan_rakyat",
+   "label": "Dewan Rakyat (Parliament)",
+   "type": "parliament"
+  },
+  {
+   "id": "dewan_negara",
+   "label": "Dewan Negara (Senate)",
+   "type": "senate"
+  },
+  {
+   "id": "cabinet",
+   "label": "Federal Cabinet",
+   "type": "gov"
+  },
+  {
+   "id": "selangor_gov",
+   "label": "Selangor State Government",
+   "type": "gov"
+  },
+  {
+   "id": "johor_gov",
+   "label": "Johor State Government",
+   "type": "gov"
+  },
+  {
+   "id": "sabah_gov",
+   "label": "Sabah State Government",
+   "type": "gov"
+  },
+  {
+   "id": "perak_gov",
+   "label": "Perak State Government",
+   "type": "gov"
+  },
+  {
+   "id": "ec",
+   "label": "Election Commission (SPR)",
+   "type": "ec"
+  },
+  {
+   "id": "kwap",
+   "label": "KWAP (Retirement Fund)",
+   "type": "glic"
+  },
+  {
+   "id": "ltat",
+   "label": "LTAT (Armed Forces Fund)",
+   "type": "glic"
+  },
+  {
+   "id": "mara",
+   "label": "MARA",
+   "type": "glic"
+  },
+  {
+   "id": "felda",
+   "label": "FELDA",
+   "type": "glic"
+  },
+  {
+   "id": "ptptn",
+   "label": "PTPTN",
+   "type": "glic"
+  },
+  {
+   "id": "onemdb",
+   "label": "1MDB",
+   "type": "glic"
+  },
+  {
+   "id": "bank_rakyat",
+   "label": "Bank Rakyat",
+   "type": "bank"
+  },
+  {
+   "id": "bsn",
+   "label": "BSN",
+   "type": "bank"
+  },
+  {
+   "id": "bank_islam",
+   "label": "Bank Islam",
+   "type": "bank"
+  },
+  {
+   "id": "ikhlas",
+   "label": "Ikhlas Capital",
+   "type": "bank"
+  },
+  {
+   "id": "boustead",
+   "label": "Boustead Holdings",
+   "type": "glc"
+  },
+  {
+   "id": "fgv",
+   "label": "FGV Holdings",
+   "type": "glc"
+  },
+  {
+   "id": "phb",
+   "label": "Pelaburan Hartanah (PHB)",
+   "type": "glc"
+  },
+  {
+   "id": "plus",
+   "label": "PLUS Malaysia",
+   "type": "glc"
+  },
+  {
+   "id": "pkns",
+   "label": "PKNS (Selangor State Dev. Corp)",
+   "type": "statefund"
+  },
+  {
+   "id": "mbi",
+   "label": "MBI Selangor",
+   "type": "statefund"
+  },
+  {
+   "id": "kdebwm",
+   "label": "KDEB Waste Management",
+   "type": "statefund"
+  },
+  {
+   "id": "jcorp",
+   "label": "Johor Corporation (JCorp)",
+   "type": "statefund"
+  },
+  {
+   "id": "qsb",
+   "label": "Qhazanah Sabah",
+   "type": "statefund"
+  },
+  {
+   "id": "astro",
+   "label": "Astro Malaysia",
+   "type": "firm"
+  },
+  {
+   "id": "knusford",
+   "label": "Knusford Berhad",
+   "type": "firm"
+  },
+  {
+   "id": "forest_city",
+   "label": "Forest City (Johor)",
+   "type": "firm"
+  },
+  {
+   "id": "anwar",
+   "label": "Anwar Ibrahim",
+   "type": "elite"
+  },
+  {
+   "id": "zafrul",
+   "label": "Tengku Zafrul Aziz",
+   "type": "elite"
+  },
+  {
+   "id": "zambry",
+   "label": "Zambry Abd Kadir",
+   "type": "elite"
+  },
+  {
+   "id": "tajuddin",
+   "label": "Tajuddin Abdul Rahman",
+   "type": "elite"
+  },
+  {
+   "id": "asyraf_wajdi",
+   "label": "Asyraf Wajdi Dusuki",
+   "type": "elite"
+  },
+  {
+   "id": "shabery",
+   "label": "Ahmad Shabery Cheek",
+   "type": "elite"
+  },
+  {
+   "id": "wan_saiful",
+   "label": "Wan Saiful Wan Jan",
+   "type": "elite"
+  },
+  {
+   "id": "amirudin",
+   "label": "Amirudin Shari",
+   "type": "elite"
+  },
+  {
+   "id": "onn_hafiz",
+   "label": "Onn Hafiz Ghazi",
+   "type": "elite"
+  },
+  {
+   "id": "hajiji",
+   "label": "Hajiji Noor",
+   "type": "elite"
+  },
+  {
+   "id": "najib",
+   "label": "Najib Razak",
+   "type": "elite"
+  },
+  {
+   "id": "mahathir",
+   "label": "Mahathir Mohamad",
+   "type": "elite"
+  },
+  {
+   "id": "abdullah_badawi",
+   "label": "Abdullah Ahmad Badawi",
+   "type": "elite"
+  },
+  {
+   "id": "johari_ghani",
+   "label": "Johari Abdul Ghani",
+   "type": "elite"
+  },
+  {
+   "id": "azhar_harun",
+   "label": "Azhar Azizan Harun",
+   "type": "elite"
+  },
+  {
+   "id": "ramlan_harun",
+   "label": "Ramlan Harun",
+   "type": "elite"
+  },
+  {
+   "id": "johan_merican",
+   "label": "Johan Mahmood Merican",
+   "type": "elite"
+  },
+  {
+   "id": "anifah",
+   "label": "Anifah Aman",
+   "type": "elite"
+  },
+  {
+   "id": "tony_fernandes",
+   "label": "Tony Fernandes",
+   "type": "elite"
+  },
+  {
+   "id": "raja_arshad",
+   "label": "Raja Arshad Raja Tun Uda",
+   "type": "elite"
+  },
+  {
+   "id": "zamzamzairani",
+   "label": "Zamzamzairani Mohd Isa",
+   "type": "elite"
+  },
+  {
+   "id": "mohd_nasir",
+   "label": "Mohd Nasir Ahmad",
+   "type": "elite"
+  },
+  {
+   "id": "abdul_razak_majid",
+   "label": "Abdul Razak Abdul Majid",
+   "type": "elite"
+  },
+  {
+   "id": "rosli_man",
+   "label": "Rosli Man",
+   "type": "elite"
+  },
+  {
+   "id": "bakke_salleh",
+   "label": "Mohd Bakke Salleh",
+   "type": "elite"
+  },
+  {
+   "id": "ahmad_badri",
+   "label": "Ahmad Badri Mohd Zahir",
+   "type": "elite"
+  },
+  {
+   "id": "abdul_rashid_hussain",
+   "label": "Abdul Rashid Hussain",
+   "type": "elite"
+  },
+  {
+   "id": "azizan_ariffin",
+   "label": "Azizan Ariffin",
+   "type": "elite"
+  },
+  {
+   "id": "irwan_mubarak",
+   "label": "Mohd Irwan Mohd Mubarak",
+   "type": "elite"
+  },
+  {
+   "id": "zukri_samat",
+   "label": "Zukri Samat",
+   "type": "elite"
+  },
+  {
+   "id": "rastam",
+   "label": "Rastam Mohd Isa",
+   "type": "elite"
+  },
+  {
+   "id": "khairussaleh",
+   "label": "Khairussaleh Ramli",
+   "type": "elite"
+  },
+  {
+   "id": "novan",
+   "label": "Novan Amirudin",
+   "type": "elite"
+  },
+  {
+   "id": "megat_jalaluddin",
+   "label": "Megat Jalaluddin Megat Hassan",
+   "type": "elite"
+  },
+  {
+   "id": "amar_huzaimi",
+   "label": "Amar Huzaimi Md Deris",
+   "type": "elite"
+  },
+  {
+   "id": "vivek_sood",
+   "label": "Vivek Sood",
+   "type": "elite"
+  },
+  {
+   "id": "nik_rizal",
+   "label": "Nik Rizal Kamil",
+   "type": "elite"
+  },
+  {
+   "id": "jeffri_davidson",
+   "label": "Jeffri Salim Davidson",
+   "type": "elite"
+  },
+  {
+   "id": "izani_ghani",
+   "label": "Mohd Izani Ghani",
+   "type": "elite"
+  },
+  {
+   "id": "izham_ismail",
+   "label": "Izham Ismail",
+   "type": "elite"
+  },
+  {
+   "id": "ahmad_shahril",
+   "label": "Ahmad Shahril Mohd Shariff",
+   "type": "elite"
+  },
+  {
+   "id": "muazzam",
+   "label": "Mohd Muazzam Mohamed",
+   "type": "elite"
+  },
+  {
+   "id": "amirul_feisal",
+   "label": "Amirul Feisal Wan Zahir",
+   "type": "fundmgr"
+  },
+  {
+   "id": "zulqarnain",
+   "label": "Ahmad Zulqarnain Onn",
+   "type": "fundmgr"
+  },
+  {
+   "id": "rizal_rickman",
+   "label": "Rizal Rickman Ramli",
+   "type": "fundmgr"
+  },
+  {
+   "id": "jay_khairil",
+   "label": "Jay Khairil Jeremy Abdullah",
+   "type": "fundmgr"
+  },
+  {
+   "id": "nik_amlizan",
+   "label": "Nik Amlizan Mohamed",
+   "type": "fundmgr"
+  },
+  {
+   "id": "mustakim",
+   "label": "Mustakim Mohamad",
+   "type": "fundmgr"
+  },
+  {
+   "id": "syed_hamadah",
+   "label": "Syed Hamadah Syed Othman",
+   "type": "fundmgr"
+  },
+  {
+   "id": "ahmad_nazim",
+   "label": "Ahmad Nazim Abd Rahman",
+   "type": "fundmgr"
+  },
+  {
+   "id": "saipolyazan",
+   "label": "Saipolyazan M. Yusop",
+   "type": "fundmgr"
+  },
+  {
+   "id": "mahmud_abbas",
+   "label": "Mahmud Abbas",
+   "type": "fundmgr"
+  },
+  {
+   "id": "syed_mohamed",
+   "label": "Syed Mohamed Syed Ibrahim",
+   "type": "fundmgr"
+  },
+  {
+   "id": "tunku_alizakri",
+   "label": "Tunku Alizakri Alias",
+   "type": "fundmgr"
+  },
+  {
+   "id": "ramli_tahir",
+   "label": "Ramli Mohd Tahir",
+   "type": "fundmgr"
+  },
+  {
+   "id": "tunku_ali",
+   "label": "Tunku Ali Redhauddin ibni Tuanku Muhriz",
+   "type": "royal"
+  },
+  {
+   "id": "tunku_ismail",
+   "label": "Tunku Ismail ibni Sultan Ibrahim",
+   "type": "royal"
+  },
+  {
+   "id": "sultan_ibrahim",
+   "label": "Sultan Ibrahim (Johor; Agong)",
+   "type": "royal"
+  },
+  {
+   "id": "idrus_harun",
+   "label": "Idrus Harun (ex-Attorney-General)",
+   "type": "judge"
+  }
+ ],
+ "facts": [
+  {
+   "p": "anwar",
+   "i": "khazanah",
+   "role": "Chairs the Khazanah board (chaired 3Q2026 board meeting)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Khazanah media statement, 20 Aug 2026",
+     "url": "https://www.khazanah.com.my/wp-content/uploads/Media-Statement-Khazanah-Reaffirms-Progress-and-Governance-at-3Q2026-Board-Meeting.pdf"
+    }
+   ]
+  },
+  {
+   "p": "anwar",
+   "i": "cabinet",
+   "role": "Prime Minister (10th), sworn in Nov 2022",
+   "kind": "politics",
+   "start": "2022-11-24",
+   "end": "",
+   "src": [
+    {
+     "label": "PMO / Bernama, 24 Nov 2022",
+     "url": "https://www.pmo.gov.my/en/news-en/anwar-ibrahim-sworn-in-as-10th-prime-minister-of-malaysia/"
+    }
+   ]
+  },
+  {
+   "p": "anwar",
+   "i": "mof",
+   "role": "Holds the finance portfolio",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Malay Mail, 11 Dec 2026",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/11/anwar-says-no-need-to-worry-over-finance-minister-ii-vacancy-as-he-still-holds-finance-portfolio/246841"
+    }
+   ]
+  },
+  {
+   "p": "anwar",
+   "i": "dewan_rakyat",
+   "role": "MP for P063 Tambun (won GE15)",
+   "kind": "politics",
+   "start": "2022-11-19",
+   "end": "",
+   "src": [
+    {
+     "label": "election.my",
+     "url": "https://election.my/person/anwar-ibrahim"
+    }
+   ]
+  },
+  {
+   "p": "amirul_feisal",
+   "i": "khazanah",
+   "role": "Managing Director",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Khazanah management page",
+     "url": "https://www.khazanah.com.my/who-we-are/our_managements/"
+    }
+   ]
+  },
+  {
+   "p": "johan_merican",
+   "i": "kwap",
+   "role": "KWAP chairman",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Malay Mail, 5 Dec 2026",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/05/amir-hamzah-kwap-is-not-just-a-pension-fund-but-pensioners-link-to-the-govt/246042"
+    }
+   ]
+  },
+  {
+   "p": "johan_merican",
+   "i": "mof",
+   "role": "Treasury secretary-general (civil service)",
+   "kind": "civil",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Malay Mail, 5 Dec 2026",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/05/amir-hamzah-kwap-is-not-just-a-pension-fund-but-pensioners-link-to-the-govt/246042"
+    }
+   ]
+  },
+  {
+   "p": "nik_amlizan",
+   "i": "kwap",
+   "role": "Chief Executive Officer",
+   "kind": "exec",
+   "start": "2020-11-02",
+   "end": "2026-05",
+   "src": [
+    {
+     "label": "KWAP release, 2 Nov 2020",
+     "url": "https://www.kwap.gov.my/media-centre/kwap-welcomes-nik-amlizan-mohamed-as-its-new-ceo/"
+    },
+    {
+     "label": "Malay Mail, 11 May 2026 (successor named)",
+     "url": "https://www.malaymail.com/news/money/2026/05/11/kwap-appoints-datuk-jay-khairil-jeremy-abdullah-as-ceo-effective-may-20/219546"
+    }
+   ]
+  },
+  {
+   "p": "jay_khairil",
+   "i": "kwap",
+   "role": "Chief Executive Officer",
+   "kind": "exec",
+   "start": "2026-05-20",
+   "end": "",
+   "src": [
+    {
+     "label": "Malay Mail, 11 May 2026",
+     "url": "https://www.malaymail.com/news/money/2026/05/11/kwap-appoints-datuk-jay-khairil-jeremy-abdullah-as-ceo-effective-may-20/219546"
+    }
+   ]
+  },
+  {
+   "p": "zulqarnain",
+   "i": "epf",
+   "role": "Chief Executive Officer (ex-officio board member)",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Equilar ExecAtlas profile",
+     "url": "https://people.equilar.com/bio/person/ahmad-onn-employees-provident-fund-of-malaysia/82191037"
+    }
+   ]
+  },
+  {
+   "p": "ahmad_badri",
+   "i": "epf",
+   "role": "Appointed EPF chairperson",
+   "kind": "board",
+   "start": "2020-04-30",
+   "end": "",
+   "src": [
+    {
+     "label": "Malaysiakini / Bernama, 30 Apr 2020",
+     "url": "https://www.sime.com/about/board-of-directors-person/tan-sri-ahmad-badri-mohd-zahir/"
+    }
+   ]
+  },
+  {
+   "p": "tunku_alizakri",
+   "i": "epf",
+   "role": "Named EPF CEO, succeeding Shahril Ridza",
+   "kind": "exec",
+   "start": "2018-08",
+   "end": "",
+   "src": [
+    {
+     "label": "The Star, 5 Aug 2018",
+     "url": "https://www.thestar.com.my/news/nation/2018/08/05/alizakri-chosen-to-replace-shahril-as-new-ceo-of-epf"
+    }
+   ]
+  },
+  {
+   "p": "raja_arshad",
+   "i": "pnb",
+   "role": "Named PNB group chairman",
+   "kind": "board",
+   "start": "2023-06",
+   "end": "",
+   "src": [
+    {
+     "label": "Marketing-Interactive, 1 Jun 2023",
+     "url": "https://www.marketing-interactive.com/permodalan-nasional-names-raja-arshad-as-new-group-chairman"
+    }
+   ]
+  },
+  {
+   "p": "raja_arshad",
+   "i": "phb",
+   "role": "Independent non-executive chairman",
+   "kind": "board",
+   "start": "2024-08",
+   "end": "",
+   "src": [
+    {
+     "label": "Utusan, 27 Aug 2024",
+     "url": "https://www.utusan.com.my/ekonomi/2024/08/raja-arshad-dilantik-pengerusi-bebas-bukan-eksekutif-phb/"
+    }
+   ]
+  },
+  {
+   "p": "rizal_rickman",
+   "i": "pnb",
+   "role": "President & Group Chief Executive",
+   "kind": "exec",
+   "start": "2026-05",
+   "end": "",
+   "src": [
+    {
+     "label": "PNB press release, 7 May 2026",
+     "url": "https://www.pnb.com.my/sites/default/files/2026-05/Press%20Release_PNB%20Announces%20Dato%E2%80%99%20Rizal%20Rickman%20Ramli%20as%20new%20President%20%26%20Group%20Chief%20Executive%2C%20following%20the%20retirement%20of%20Dato%E2%80%99%20Abdul%20Rahman%20Ahmad.pdf"
+    }
+   ]
+  },
+  {
+   "p": "syed_hamadah",
+   "i": "tabung_haji",
+   "role": "Group Managing Director & CEO (term ended 5 May 2025)",
+   "kind": "exec",
+   "start": "",
+   "end": "2025-05-05",
+   "src": [
+    {
+     "label": "AsianInvestor/AsiaAsset, 2 May 2025",
+     "url": "https://www.asiaasset.com/post/29554-th043025-gte-0430"
+    }
+   ]
+  },
+  {
+   "p": "mustakim",
+   "i": "tabung_haji",
+   "role": "Group Managing Director & CEO",
+   "kind": "exec",
+   "start": "2025-05-06",
+   "end": "",
+   "src": [
+    {
+     "label": "AsiaAsset, 2 May 2025",
+     "url": "https://www.asiaasset.com/post/29554-th043025-gte-0430"
+    }
+   ]
+  },
+  {
+   "p": "abdul_rashid_hussain",
+   "i": "tabung_haji",
+   "role": "Appointed Tabung Haji chairman",
+   "kind": "board",
+   "start": "2023-12",
+   "end": "",
+   "src": [
+    {
+     "label": "BusinessToday, 20 Dec 2023",
+     "url": "https://www.businesstoday.com.my/2023/12/20/abdul-rashid-hussain-appointed-as-new-chairman/"
+    }
+   ]
+  },
+  {
+   "p": "ahmad_nazim",
+   "i": "ltat",
+   "role": "Chief Executive Officer (from 15 June; year not stated in source)",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "The Edge",
+     "url": "http://www.theedgemarkets.com/article/ltat-appoints-former-pelaburan-mara-ceo-ahmad-nazim-abdul-rahman-new-ceo"
+    }
+   ]
+  },
+  {
+   "p": "ahmad_nazim",
+   "i": "boustead",
+   "role": "Redesignated non-independent non-executive chairman (LTAT holds 54.9%)",
+   "kind": "board",
+   "start": "2023-03-02",
+   "end": "",
+   "src": [
+    {
+     "label": "The Edge via KLSE Screener, 2 Mar 2023",
+     "url": "https://www.klsescreener.com/v2/news/view/1119673/Boustead_names_LTAT_CEO_Ahmad_Nazim_as_chairman"
+    }
+   ]
+  },
+  {
+   "p": "azizan_ariffin",
+   "i": "ltat",
+   "role": "Appointed LTAT chairman (retired RMAF general)",
+   "kind": "board",
+   "start": "2024-03-29",
+   "end": "",
+   "src": [
+    {
+     "label": "LTAT statement, 29 Mar 2024",
+     "url": "https://dmedia.penerangan.gov.my/upload/sm/29032024.33348435.pdf"
+    }
+   ]
+  },
+  {
+   "p": "zamzamzairani",
+   "i": "maybank",
+   "role": "Chairman (non-independent non-executive)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Maybank board page",
+     "url": "https://www.maybank.com/en/about-us/leadership/bod/zamzamzairani-mohd-isa.page"
+    }
+   ]
+  },
+  {
+   "p": "zamzamzairani",
+   "i": "tm",
+   "role": "Group Chief Executive Officer (past)",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "i3investor TM corporate figure",
+     "url": "https://klse.i3investor.com/web/corporatefigure/detail/4863?id=4863-15287-1457519572"
+    }
+   ]
+  },
+  {
+   "p": "khairussaleh",
+   "i": "maybank",
+   "role": "President & Group CEO",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Maybank board page",
+     "url": "https://www.maybank.com/en/about-us/leadership/bod/khairussaleh-ramli.page"
+    }
+   ]
+  },
+  {
+   "p": "mohd_nasir",
+   "i": "cimb",
+   "role": "Chairman",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "i3investor CIMB corporate figure",
+     "url": "https://klse.i3investor.com/web/corporatefigure/detail/1023?id=1023-1989-161420337"
+    }
+   ]
+  },
+  {
+   "p": "novan",
+   "i": "cimb",
+   "role": "Group Chief Executive Officer",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "CIMB leadership page",
+     "url": "https://www.cimb.com/en/who-we-are/leadership/senior-management-team/senior-management-team/novan-amirudin.html"
+    }
+   ]
+  },
+  {
+   "p": "zafrul",
+   "i": "dewan_negara",
+   "role": "Senator, two terms (ended Dec 2025)",
+   "kind": "politics",
+   "start": "",
+   "end": "2025-12",
+   "src": [
+    {
+     "label": "The Star, 2 Dec 2025",
+     "url": "https://www.thestar.com.my/news/nation/2025/12/02/tengku-zafrul-bids-farewell-to-dewan-negara-as-two-term-senatorship-ends"
+    }
+   ]
+  },
+  {
+   "p": "zafrul",
+   "i": "cabinet",
+   "role": "Finance Minister (2020); Minister of Investment, Trade & Industry 5 Apr 2023–2 Dec 2025",
+   "kind": "politics",
+   "start": "2020-03",
+   "end": "2025-12-02",
+   "src": [
+    {
+     "label": "Malay Mail, 9 Mar 2020",
+     "url": "https://www.malaymail.com/amp/news/malaysia/2020/03/09/tengku-zafruls-appointment-as-finance-minister-breaks-norm/1844853"
+    },
+    {
+     "label": "Wikipedia, MITI ministers list",
+     "url": "https://en.wikipedia.org/wiki/Minister_of_International_Trade_and_Industry_%28Malaysia%29"
+    }
+   ]
+  },
+  {
+   "p": "abdul_razak_majid",
+   "i": "tnb",
+   "role": "Chairman (non-independent non-executive)",
+   "kind": "board",
+   "start": "2023-03-27",
+   "end": "",
+   "src": [
+    {
+     "label": "TNB board page",
+     "url": "https://www.tnb.com.my/about-tnb/board-of-directors/"
+    }
+   ]
+  },
+  {
+   "p": "megat_jalaluddin",
+   "i": "tnb",
+   "role": "President / Chief Executive Officer",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "TNB Integrated Annual Report 2023",
+     "url": "https://www.tnb.com.my/annualreport2023/images/downloads/senior/Senior_Management_Profile_01.pdf"
+    }
+   ]
+  },
+  {
+   "p": "amar_huzaimi",
+   "i": "tm",
+   "role": "Managing Director / Group CEO",
+   "kind": "exec",
+   "start": "2023-08-01",
+   "end": "",
+   "src": [
+    {
+     "label": "TM announcement, 7 Jul 2023",
+     "url": "https://www.terrapinn.com/conference/telecoms-world-asia/speaker-amarhuzaimi-MDDERIS.stm"
+    }
+   ]
+  },
+  {
+   "p": "rosli_man",
+   "i": "tm",
+   "role": "Appointed chairman",
+   "kind": "board",
+   "start": "2018-12-03",
+   "end": "",
+   "src": [
+    {
+     "label": "TM announcement, Nov 2018",
+     "url": "https://www1.tm.com.my/news/tm-announces-departure-of-its-chairman-and-the-appointment-of-his-successor"
+    }
+   ]
+  },
+  {
+   "p": "shahril_ridza",
+   "i": "axiata",
+   "role": "Chairman (from 1 Jan 2022)",
+   "kind": "board",
+   "start": "2022-01-01",
+   "end": "",
+   "src": [
+    {
+     "label": "Axiata board page",
+     "url": "https://www.axiata.com/about-us/our-people/board-of-directors/tan-sri-shahril-ridza-ridzuan"
+    }
+   ]
+  },
+  {
+   "p": "vivek_sood",
+   "i": "axiata",
+   "role": "Group CEO & MD (succeeded 1 Jun 2026)",
+   "kind": "exec",
+   "start": "",
+   "end": "2026-05-31",
+   "src": [
+    {
+     "label": "Axiata release, 10 Feb 2026",
+     "url": "https://www.axiata.com/media/news/2026/axiata-group-announces-appointment-of-nik-rizal-kamil-nik-ibrahim-kamil-as-group-chief-executive-officer-and-managing-director-effective-june-2026"
+    }
+   ]
+  },
+  {
+   "p": "nik_rizal",
+   "i": "axiata",
+   "role": "Group CEO & MD",
+   "kind": "exec",
+   "start": "2026-06-01",
+   "end": "",
+   "src": [
+    {
+     "label": "Axiata release, 10 Feb 2026",
+     "url": "https://www.axiata.com/media/news/2026/axiata-group-announces-appointment-of-nik-rizal-kamil-nik-ibrahim-kamil-as-group-chief-executive-officer-and-managing-director-effective-june-2026"
+    }
+   ]
+  },
+  {
+   "p": "jeffri_davidson",
+   "i": "sime_darby",
+   "role": "Group Chief Executive Officer",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Sime Darby leadership page",
+     "url": "https://www.sime.com/about/executive-leadership-person/dato-jeffri-salim-davidson/"
+    }
+   ]
+  },
+  {
+   "p": "bakke_salleh",
+   "i": "petronas",
+   "role": "Chairman (independent non-executive)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "PETRONAS 'Our Leaders' page",
+     "url": "https://www.petronas.com/about-us/our-leaders"
+    }
+   ]
+  },
+  {
+   "p": "tengku_taufik",
+   "i": "petronas",
+   "role": "President & Group CEO",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "PETRONAS 'Our Leaders' page",
+     "url": "https://www.petronas.com/about-us/our-leaders"
+    }
+   ]
+  },
+  {
+   "p": "izani_ghani",
+   "i": "mahb",
+   "role": "Group Managing Director",
+   "kind": "exec",
+   "start": "2024-07",
+   "end": "",
+   "src": [
+    {
+     "label": "The Star, 31 Jul 2024",
+     "url": "https://www.thestar.com.my/business/business-news/2024/07/31/mahb-names-mohd-izani-ghani-as-group-managing-director"
+    }
+   ]
+  },
+  {
+   "p": "zambry",
+   "i": "mahb",
+   "role": "Chairman (former Perak MB taking over)",
+   "kind": "board",
+   "start": "2020-08",
+   "end": "",
+   "src": [
+    {
+     "label": "BusinessToday, 13 Aug 2020",
+     "url": "https://www.businesstoday.com.my/2020/08/13/former-perak-mb-takes-over-mahb-as-chairman/"
+    }
+   ]
+  },
+  {
+   "p": "zambry",
+   "i": "perak_gov",
+   "role": "Former Menteri Besar of Perak",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "BusinessToday, 13 Aug 2020",
+     "url": "https://www.businesstoday.com.my/2020/08/13/former-perak-mb-takes-over-mahb-as-chairman/"
+    }
+   ]
+  },
+  {
+   "p": "zambry",
+   "i": "dewan_negara",
+   "role": "Senator, sworn in for second term Dec 2025",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "NST, 2 Dec 2025",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1328978/updated-three-ministers-sworn-second-term-senators"
+    }
+   ]
+  },
+  {
+   "p": "zambry",
+   "i": "cabinet",
+   "role": "Higher Education Minister",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "NST, Sep 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/09/1541021/malaysia-strengthens-bonds-central-asian-countries-higher-education?source=widget"
+    }
+   ]
+  },
+  {
+   "p": "izham_ismail",
+   "i": "mas",
+   "role": "Malaysia Aviation Group managing director (retiring 31 Jan 2026)",
+   "kind": "exec",
+   "start": "",
+   "end": "2026-01-31",
+   "src": [
+    {
+     "label": "The Star, 12 Nov 2025",
+     "url": "https://www.thestar.com.my/business/business-news/2025/11/12/mag-appoints-new-president-and-group-chief-executive-officer"
+    }
+   ]
+  },
+  {
+   "p": "tajuddin",
+   "i": "prasarana",
+   "role": "Chairman, removed May 2021 (Finance Ministry)",
+   "kind": "board",
+   "start": "",
+   "end": "2021-05",
+   "src": [
+    {
+     "label": "The Edge, 26 May 2021",
+     "url": "https://theedgemalaysia.com/article/tajuddin-has-been-sacked-prasarana-chairmaan"
+    }
+   ]
+  },
+  {
+   "p": "tajuddin",
+   "i": "dewan_rakyat",
+   "role": "Member of Parliament (politician profile)",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Tajuddin_Abdul_Rahman"
+    }
+   ]
+  },
+  {
+   "p": "asyraf_wajdi",
+   "i": "mara",
+   "role": "Chairman of MARA (incumbent per profile)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Asyraf_Wajdi_Dusuki"
+    }
+   ]
+  },
+  {
+   "p": "asyraf_wajdi",
+   "i": "dewan_negara",
+   "role": "Senator (per profile)",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Asyraf_Wajdi_Dusuki"
+    }
+   ]
+  },
+  {
+   "p": "shabery",
+   "i": "felda",
+   "role": "FELDA chairman since July 2023",
+   "kind": "board",
+   "start": "2023-07",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Ahmad_Shabery_Cheek"
+    }
+   ]
+  },
+  {
+   "p": "shabery",
+   "i": "cabinet",
+   "role": "Former federal minister",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Ahmad_Shabery_Cheek"
+    }
+   ]
+  },
+  {
+   "p": "wan_saiful",
+   "i": "ptptn",
+   "role": "PTPTN chairman; contract expired 17 Jun 2022",
+   "kind": "board",
+   "start": "",
+   "end": "2022-06-17",
+   "src": [
+    {
+     "label": "Malay Mail, 12 Jul 2022",
+     "url": "https://www.malaymail.com/amp/news/malaysia/2022/07/12/bersatus-wan-saiful-confirms-he-is-no-longer-ptptn-chairman/17020"
+    }
+   ]
+  },
+  {
+   "p": "wan_saiful",
+   "i": "dewan_rakyat",
+   "role": "Member of Parliament (won 2022)",
+   "kind": "politics",
+   "start": "2022",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Wan_Saiful_Wan_Jan"
+    }
+   ]
+  },
+  {
+   "p": "amirudin",
+   "i": "selangor_gov",
+   "role": "Menteri Besar of Selangor (sworn in again 21 Aug 2023)",
+   "kind": "politics",
+   "start": "2023-08-21",
+   "end": "",
+   "src": [
+    {
+     "label": "Malay Mail, 21 Aug 2023",
+     "url": "https://www.malaymail.com/news/malaysia/2023/08/21/amirudin-shari-sworn-in-as-selangor-mb-for-second-term/86319"
+    }
+   ]
+  },
+  {
+   "p": "amirudin",
+   "i": "dewan_rakyat",
+   "role": "Elected MP for Gombak in 2022",
+   "kind": "politics",
+   "start": "2022",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Amirudin_Shari"
+    }
+   ]
+  },
+  {
+   "p": "amirudin",
+   "i": "mbi",
+   "role": "As Menteri Besar, leads the plan to turn MBI into a state GLIC",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Media Selangor, 21 Nov 2025",
+     "url": "https://www.mediaselangor.com/en/2025/11/331748"
+    }
+   ]
+  },
+  {
+   "p": "saipolyazan",
+   "i": "mbi",
+   "role": "Group Chief Executive Officer",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Media Selangor, Aug 2026",
+     "url": "https://mediaselangor.com/en/2026/08/389201"
+    }
+   ]
+  },
+  {
+   "p": "mahmud_abbas",
+   "i": "pkns",
+   "role": "Chief Executive",
+   "kind": "exec",
+   "start": "2021-10",
+   "end": "",
+   "src": [
+    {
+     "label": "The Vibes, 1 Oct 2021",
+     "url": "https://www.thevibes.com/index.php/articles/business/43218/mahmud-abbas-is-new-pkns-chief-executive"
+    }
+   ]
+  },
+  {
+   "p": "ramli_tahir",
+   "i": "kdebwm",
+   "role": "Managing Director",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "The Star, 6 Jul 2026",
+     "url": "https://www.thestar.com.my/metro/metro-news/2026/07/06/sanitation-contractor-to-enhance-e-waste-management-in-sgor"
+    }
+   ]
+  },
+  {
+   "p": "onn_hafiz",
+   "i": "jcorp",
+   "role": "Chairman (as Menteri Besar of Johor)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "JCorp leadership page",
+     "url": "https://jcorp.com.my/yab-dato-onn-hafiz-ghazi/"
+    }
+   ]
+  },
+  {
+   "p": "onn_hafiz",
+   "i": "johor_gov",
+   "role": "Menteri Besar of Johor",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "JCorp leadership page",
+     "url": "https://jcorp.com.my/yab-dato-onn-hafiz-ghazi/"
+    }
+   ]
+  },
+  {
+   "p": "syed_mohamed",
+   "i": "jcorp",
+   "role": "President & Chief Executive",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "JCorp leadership page",
+     "url": "https://jcorp.com.my/ybhg-datuk-syed-mohamed-syed-ibrahim/"
+    }
+   ]
+  },
+  {
+   "p": "hajiji",
+   "i": "sabah_gov",
+   "role": "Chief Minister of Sabah",
+   "kind": "politics",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Daily Express",
+     "url": "https://www.dailyexpress.com.my/news/273629/auto/"
+    }
+   ]
+  },
+  {
+   "p": "hajiji",
+   "i": "qsb",
+   "role": "Appointed the Qhazanah Sabah chairman",
+   "kind": "appoint",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Daily Express",
+     "url": "https://www.dailyexpress.com.my/news/273629/auto/"
+    }
+   ]
+  },
+  {
+   "p": "anifah",
+   "i": "qsb",
+   "role": "Chairman (appointed by the Chief Minister)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Daily Express",
+     "url": "https://www.dailyexpress.com.my/news/273629/auto/"
+    }
+   ]
+  },
+  {
+   "p": "ramlan_harun",
+   "i": "ec",
+   "role": "11th Chairman of the Election Commission",
+   "kind": "ec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Ramlan_Harun"
+    }
+   ]
+  },
+  {
+   "p": "azhar_harun",
+   "i": "ec",
+   "role": "9th EC Chairman, Sep 2018 to resignation Jun 2020",
+   "kind": "ec",
+   "start": "2018-09",
+   "end": "2020-06",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Azhar_Harun"
+    }
+   ]
+  },
+  {
+   "p": "azhar_harun",
+   "i": "dewan_rakyat",
+   "role": "Speaker of the Dewan Rakyat, Jul 2020–Dec 2022",
+   "kind": "politics",
+   "start": "2020-07",
+   "end": "2022-12",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Azhar_Harun"
+    },
+    {
+     "label": "The Star, 31 Dec 2020",
+     "url": "https://www.thestar.com.my/news/nation/2020/12/31/appointment-of-speaker-and-deputy-speaker-valid"
+    }
+   ]
+  },
+  {
+   "p": "nazir_razak",
+   "i": "ikhlas",
+   "role": "Founding Partner & Chairman",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Ikhlas Capital team page",
+     "url": "https://www.ikhlascapital.com/our-team"
+    }
+   ]
+  },
+  {
+   "p": "tony_fernandes",
+   "i": "airasia",
+   "role": "Co-founder; executive director and CEO",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "AirAsia newsroom",
+     "url": "https://newsroom.airasia.com/leadership/tony-fernandes"
+    }
+   ]
+  },
+  {
+   "p": "tony_fernandes",
+   "i": "tune",
+   "role": "Co-founder of Tune Group (with Kamarudin Meranun)",
+   "kind": "exec",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Tune Group 'About us'",
+     "url": "https://tunegroup.com/about-us/"
+    }
+   ]
+  },
+  {
+   "p": "najib",
+   "i": "onemdb",
+   "role": "Chaired 1MDB's advisory board; his lawyer told the court the ex-CEO offered him the post",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Malay Mail, 22 Aug 2024",
+     "url": "https://www.malaymail.com/news/malaysia/2024/08/22/its-a-myth-that-najib-wanted-to-be-1mdb-advisory-boards-chairman-ex-ceo-offered-it-to-him-says-his-lawyer/147853"
+    }
+   ]
+  },
+  {
+   "p": "najib",
+   "i": "dewan_rakyat",
+   "role": "Took up his father's seat in Pekan as MP (from 1976)",
+   "kind": "politics",
+   "start": "1976",
+   "end": "",
+   "src": [
+    {
+     "label": "najibrazak.com biography",
+     "url": "https://najibrazak.com/about/"
+    }
+   ]
+  },
+  {
+   "p": "mahathir",
+   "i": "khazanah",
+   "role": "Took over the Khazanah board after it resigned (Jul 2018)",
+   "kind": "board",
+   "start": "2018-07",
+   "end": "",
+   "src": [
+    {
+     "label": "Malaysiakini, 30 Jul 2018",
+     "url": "https://www.malaysiakini.com/news/436599"
+    }
+   ]
+  },
+  {
+   "p": "mahathir",
+   "i": "cabinet",
+   "role": "Prime Minister (as of Jul 2018)",
+   "kind": "politics",
+   "start": "2018",
+   "end": "",
+   "src": [
+    {
+     "label": "Malaysiakini, 30 Jul 2018",
+     "url": "https://www.malaysiakini.com/news/436599"
+    }
+   ]
+  },
+  {
+   "p": "johari_ghani",
+   "i": "cabinet",
+   "role": "Second Finance Minister 27 Jun 2016–9 May 2018; later Minister of Plantation & Commodities",
+   "kind": "politics",
+   "start": "2016-06-27",
+   "end": "",
+   "src": [
+    {
+     "label": "Politikus (Sinar Project)",
+     "url": "https://politikus.sinarproject.org/organizations/cabinets/second-najib-cabinet/minister-of-finance"
+    },
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Johari_Abdul_Ghani"
+    }
+   ]
+  },
+  {
+   "p": "khairy",
+   "i": "cabinet",
+   "role": "Minister of Health 2021–2022",
+   "kind": "politics",
+   "start": "2021",
+   "end": "2022",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Khairy_Jamaluddin"
+    }
+   ]
+  },
+  {
+   "p": "irwan_mubarak",
+   "i": "bank_rakyat",
+   "role": "Chairman (quoted as chairman Apr 2025)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "The Star, 15 Apr 2025",
+     "url": "https://www.thestar.com.my/business/business-news/2025/04/15/bank-rakyat-appoints-ahmad-shahril-as-ceo"
+    }
+   ]
+  },
+  {
+   "p": "ahmad_shahril",
+   "i": "bank_rakyat",
+   "role": "Chief Executive Officer",
+   "kind": "exec",
+   "start": "2025-04-09",
+   "end": "",
+   "src": [
+    {
+     "label": "The Star, 15 Apr 2025",
+     "url": "https://www.thestar.com.my/business/business-news/2025/04/15/bank-rakyat-appoints-ahmad-shahril-as-ceo"
+    }
+   ]
+  },
+  {
+   "p": "zukri_samat",
+   "i": "bsn",
+   "role": "Appointed BSN chairman",
+   "kind": "board",
+   "start": "2026-10",
+   "end": "",
+   "src": [
+    {
+     "label": "The Star, 9 Oct 2026",
+     "url": "https://www.thestar.com.my/business/business-news/2026/10/09/bsn-appoints-zukri-samat-as-new-chairman"
+    }
+   ]
+  },
+  {
+   "p": "muazzam",
+   "i": "bank_islam",
+   "role": "Group CEO for seven years; resignation effective 7 Jan 2026",
+   "kind": "exec",
+   "start": "",
+   "end": "2026-01-07",
+   "src": [
+    {
+     "label": "Bank Islam media release",
+     "url": "https://www.bankislam.com/wp-content/uploads/Media-Release-Bank-Islam-Announces-Group-CEOs-Resignation.pdf"
+    }
+   ]
+  },
+  {
+   "p": "rastam",
+   "i": "fgv",
+   "role": "Chairman (signed FY2024 financial report)",
+   "kind": "board",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "FGV Financial Report 2024",
+     "url": "https://www.fgvholdings.com/wp-content/uploads/2026/04/FGV_Financial-Report-2024-Interactive.pdf"
+    }
+   ]
+  },
+  {
+   "p": "amir_hamzah",
+   "i": "dewan_negara",
+   "role": "Sworn in as senator 12 Dec 2023 (term ended Dec 2026)",
+   "kind": "politics",
+   "start": "2023-12-12",
+   "end": "2026-12",
+   "src": [
+    {
+     "label": "The Star, 12 Dec 2023",
+     "url": "https://www.thestar.com.my/news/nation/2023/12/12/epf-ceo-amir-hamzah-sworn-in-as-senator-at-dewan-negara"
+    },
+    {
+     "label": "NST, Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1595827/dewan-negara-records-appreciation-amir-hamzah-senators-term-ends"
+    }
+   ]
+  },
+  {
+   "p": "tunku_ali",
+   "i": "astro",
+   "role": "Independent non-executive chairman (INED since 6 May 2022)",
+   "kind": "board",
+   "start": "2022-05-06",
+   "end": "",
+   "src": [
+    {
+     "label": "Astro directors page",
+     "url": "https://corporate.astro.com.my/directors/tunku-ali-redhauddin-ibni-tuanku-muhriz"
+    }
+   ]
+  },
+  {
+   "p": "tunku_ismail",
+   "i": "knusford",
+   "role": "Chairman, non-independent non-executive, since 21 Aug 2013",
+   "kind": "board",
+   "start": "2013-08-21",
+   "end": "",
+   "src": [
+    {
+     "label": "Knusford board page",
+     "url": "http://www.knusford.com.my/directors.html"
+    }
+   ]
+  },
+  {
+   "p": "sultan_ibrahim",
+   "i": "forest_city",
+   "role": "Has a business stake in the Forest City project (reported)",
+   "kind": "stake",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Malaysiakini",
+     "url": "https://www.malaysiakini.com/news/689541"
+    }
+   ]
+  },
+  {
+   "p": "najib",
+   "i": "nazir_razak",
+   "role": "Brothers",
+   "kind": "family",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia: Nazir Razak",
+     "url": "https://en.wikipedia.org/wiki/Nazir_Razak"
+    }
+   ]
+  },
+  {
+   "p": "onn_hafiz",
+   "i": "nazir_razak",
+   "role": "Nephew (listed as relative)",
+   "kind": "family",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia: Nazir Razak",
+     "url": "https://en.wikipedia.org/wiki/Nazir_Razak"
+    }
+   ]
+  },
+  {
+   "p": "mahathir",
+   "i": "mokhzani",
+   "role": "Father and son",
+   "kind": "family",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "The Straits Times",
+     "url": "https://www.straitstimes.com/asia/se-asia/sons-of-former-malaysian-pm-mahathir-declare-over-365m-in-assets-amid-probe"
+    }
+   ]
+  },
+  {
+   "p": "abdullah_badawi",
+   "i": "kamaluddin",
+   "role": "Father and son (Kamaluddin: Scomi majority shareholder)",
+   "kind": "family",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Malaysiakini",
+     "url": "https://www.malaysiakini.com/news/56232"
+    }
+   ]
+  },
+  {
+   "p": "abdullah_badawi",
+   "i": "khairy",
+   "role": "Father-in-law and son-in-law",
+   "kind": "family",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Malaysiakini",
+     "url": "https://www.malaysiakini.com/news/55289"
+    }
+   ]
+  },
+  {
+   "p": "zafrul",
+   "i": "raja_arshad",
+   "role": "Son-in-law (married to Raja Johanna Adrina Raja Arshad)",
+   "kind": "family",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "tengkuzafrulaziz.com",
+     "url": "https://tengkuzafrulaziz.com/en/about/"
+    }
+   ]
+  },
+  {
+   "p": "azhar_harun",
+   "i": "idrus_harun",
+   "role": "Brothers (Idrus: Attorney-General Mar 2020–Sep 2023)",
+   "kind": "family",
+   "start": "",
+   "end": "",
+   "src": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Azhar_Harun"
+    }
+   ]
+  }
+ ]
+}

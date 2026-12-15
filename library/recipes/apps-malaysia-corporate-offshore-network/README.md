@@ -45,3 +45,12 @@ Preview on branch `network-elite-loop-2026-12-15`, not published until Tuan Muda
 5. Run `python3 network/elite-loop-src/build_elite_loop.py` to write `network/elite_loop.json`.
 6. Add the Elite Loop tab to `network/index.html` with `network/elite.js`, in the page's existing style: tier filters, diagram filter, sourced-only toggle, shortest-path tracer, inspector with sources, PNG and JSON export, tier-column default layout, and jump buttons between the Elite Loop inspector, the graph inspector and the database record drawer.
 7. Serve over HTTP and check in a browser. No console errors. The existing graph and database still work.
+8. Round 3 (15 December 2026): list the people to check, covering GLIC, GLC, bank and state-fund chairs and CEOs; MPs, senators, ministers, MBs and CMs; Election Commission chairs; royals on boards; and family ties. For each fact, run a web search, open the result pages, and keep the fact only if the person, the institution and the role appear within about 250 characters of each other. Read every kept snippet by hand. Record the fact, with its dates only where the source states them, in `network/elite-loop-src/v2_roles.json`. Result: 92 facts, 89 new entities.
+9. `network/elite-loop-src/v2_merge.py` (called by the build) adds the new types: parliament, senate, gov, ec, statefund, fundmgr and royal. It moves the Sarawak fund into the state-fund type, adds the round-3 links as sourced, and flags people who have both a sourced political or EC role and a sourced board or executive role (12 people).
+10. In `elite.js` and `index.html`, add:
+    - filters and colours for the new types;
+    - a sub-column default layout that wraps long columns, with politicians in their own column;
+    - the "In politics and on boards" highlight and list;
+    - pink, cyan and dotted violet lines for political, EC and family links;
+    - role dates in the inspector.
+11. Write the article files outside the repo: `article-sources.csv` (person, role, institution, start, end, source URL, accessed date) and `findings.md`. Then take screenshots.

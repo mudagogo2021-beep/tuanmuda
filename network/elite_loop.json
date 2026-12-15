@@ -6,21 +6,52 @@
   "diagrams": {
    "map1": "Diagram 1 · expanded rotation",
    "map2": "Diagram 2 · capital & guarantee flows",
-   "map3": "Diagram 3 · judiciary–GLC boards"
+   "map3": "Diagram 3 · judiciary–GLC boards",
+   "v2": "Round 3 · public-record roles (15 Dec 2026)"
   },
-  "method": "Entities and links come from three network diagrams by Tuan Muda. On 15 Dec 2026 each link was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched.",
+  "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
   "disclaimer": "Connections show documented public roles and relationships, not wrongdoing, control or improper influence. A person holding a board seat or a post is normal. Many roles listed here have ended; dates are given where a source states them. An ICIJ or Bursa name match is a research lead, not evidence that two records are the same entity.",
   "counts": {
-   "nodes": 46,
-   "edges": 55,
-   "edges_sourced": 37,
+   "nodes": 135,
+   "edges": 147,
+   "edges_sourced": 129,
    "edges_unverified": 18,
    "nodes_with_icij_link": 9,
    "nodes_with_exact_icij": 5,
    "nodes_with_related_icij_only": 4,
    "nodes_on_bursa_roster_exact": 10,
    "nodes_on_bursa_roster_related": 3,
-   "icij_records_linked": 18
+   "icij_records_linked": 18,
+   "edges_round1": 55,
+   "edges_round3": 92,
+   "people": 78,
+   "people_politics_and_boards": 12,
+   "by_type": {
+    "ministry": 3,
+    "glic": 10,
+    "bank": 7,
+    "glc": 13,
+    "firm": 10,
+    "elite": 55,
+    "judge": 7,
+    "parliament": 1,
+    "senate": 1,
+    "gov": 5,
+    "ec": 1,
+    "statefund": 6,
+    "fundmgr": 13,
+    "royal": 3
+   },
+   "edges_by_kind": {
+    "board": 30,
+    "exec": 28,
+    "politics": 22,
+    "ec": 2,
+    "civil": 1,
+    "family": 7,
+    "stake": 1,
+    "appoint": 1
+   }
   }
  },
  "nodes": [
@@ -34,15 +65,17 @@
    "shape": "diamond",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 4
+   "n_sourced": 6
   },
   {
    "id": "fm2",
@@ -92,11 +125,13 @@
    "shape": "hexagon",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [
@@ -108,7 +143,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 7,
+   "n_sourced": 10,
    "n_unverified": 2
   },
   {
@@ -121,11 +156,13 @@
    "shape": "hexagon",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [
@@ -144,7 +181,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 2,
+   "n_sourced": 5,
    "n_unverified": 1
   },
   {
@@ -157,11 +194,13 @@
    "shape": "hexagon",
    "maps": [
     "map1",
-    "map3"
+    "map3",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 3 · judiciary–GLC boards"
+    "Diagram 3 · judiciary–GLC boards",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [
@@ -173,7 +212,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 3
+   "n_sourced": 5
   },
   {
    "id": "tabung_haji",
@@ -184,10 +223,12 @@
    "color": "#f59e0b",
    "shape": "hexagon",
    "maps": [
-    "map3"
+    "map3",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 3 · judiciary–GLC boards"
+    "Diagram 3 · judiciary–GLC boards",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [
@@ -213,15 +254,15 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 1
+   "n_sourced": 4
   },
   {
    "id": "sarawak_swf",
    "label": "Sarawak Sovereign Fund",
-   "type": "glic",
-   "typeLabel": "GLIC / sovereign fund",
+   "type": "statefund",
+   "typeLabel": "State fund / state GLIC",
    "tier": 2,
-   "color": "#f59e0b",
+   "color": "#b45309",
    "shape": "hexagon",
    "maps": [
     "map3"
@@ -243,11 +284,13 @@
    "shape": "round-rectangle",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -260,7 +303,7 @@
    ],
    "icij": [],
    "n_unverified": 1,
-   "n_sourced": 2
+   "n_sourced": 4
   },
   {
    "id": "maybank",
@@ -271,10 +314,12 @@
    "color": "#10b981",
    "shape": "round-rectangle",
    "maps": [
-    "map3"
+    "map3",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 3 · judiciary–GLC boards"
+    "Diagram 3 · judiciary–GLC boards",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -308,7 +353,7 @@
      "group": "ICIJ_INTERMEDIARY"
     }
    ],
-   "n_sourced": 1
+   "n_sourced": 3
   },
   {
    "id": "ecm_libra",
@@ -347,12 +392,14 @@
    "maps": [
     "map1",
     "map2",
-    "map3"
+    "map3",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
-    "Diagram 3 · judiciary–GLC boards"
+    "Diagram 3 · judiciary–GLC boards",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -386,7 +433,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 4
+   "n_sourced": 6
   },
   {
    "id": "tnb",
@@ -398,11 +445,13 @@
    "shape": "ellipse",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -414,7 +463,7 @@
     }
    ],
    "icij": [],
-   "n_sourced": 2
+   "n_sourced": 4
   },
   {
    "id": "tm",
@@ -425,10 +474,12 @@
    "color": "#3b82f6",
    "shape": "ellipse",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -440,7 +491,8 @@
     }
    ],
    "icij": [],
-   "n_unverified": 1
+   "n_unverified": 1,
+   "n_sourced": 3
   },
   {
    "id": "axiata",
@@ -451,10 +503,12 @@
    "color": "#3b82f6",
    "shape": "ellipse",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -466,7 +520,7 @@
     }
    ],
    "icij": [],
-   "n_sourced": 2
+   "n_sourced": 5
   },
   {
    "id": "sime_darby",
@@ -477,10 +531,12 @@
    "color": "#3b82f6",
    "shape": "ellipse",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -507,7 +563,8 @@
      "group": "ICIJ_ENTITY"
     }
    ],
-   "n_unverified": 1
+   "n_unverified": 1,
+   "n_sourced": 1
   },
   {
    "id": "uem",
@@ -551,14 +608,17 @@
    "color": "#3b82f6",
    "shape": "ellipse",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_unverified": 1
+   "n_unverified": 1,
+   "n_sourced": 1
   },
   {
    "id": "mahb",
@@ -569,10 +629,12 @@
    "color": "#3b82f6",
    "shape": "ellipse",
    "maps": [
-    "map3"
+    "map3",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 3 · judiciary–GLC boards"
+    "Diagram 3 · judiciary–GLC boards",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -584,7 +646,7 @@
     }
    ],
    "icij": [],
-   "n_sourced": 1
+   "n_sourced": 3
   },
   {
    "id": "prasarana",
@@ -595,14 +657,16 @@
    "color": "#3b82f6",
    "shape": "ellipse",
    "maps": [
-    "map3"
+    "map3",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 3 · judiciary–GLC boards"
+    "Diagram 3 · judiciary–GLC boards",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "sapura",
@@ -717,11 +781,13 @@
    "shape": "round-triangle",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [
     {
@@ -740,7 +806,7 @@
     }
    ],
    "icij": [],
-   "n_sourced": 2,
+   "n_sourced": 3,
    "n_unverified": 1
   },
   {
@@ -752,14 +818,17 @@
    "color": "#a855f7",
    "shape": "round-triangle",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_unverified": 1
+   "n_unverified": 1,
+   "n_sourced": 1
   },
   {
    "id": "fashionvalet",
@@ -815,15 +884,27 @@
    "shape": "ellipse",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 5,
+   "politics": [
+    "Dewan Negara (Senate)",
+    "Finance Ministry (MOF Inc.)"
+   ],
+   "boards": [
+    "EPF (KWSP)",
+    "Khazanah Nasional",
+    "Tenaga Nasional"
+   ],
+   "bridge": true,
+   "n_sourced": 6,
    "n_unverified": 1
   },
   {
@@ -842,6 +923,11 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "PETRONAS"
+   ],
+   "bridge": false,
    "n_sourced": 2
   },
   {
@@ -860,6 +946,14 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [
+    "Finance Minister II",
+    "Finance Ministry (MOF Inc.)"
+   ],
+   "boards": [
+    "Khazanah Nasional"
+   ],
+   "bridge": true,
    "n_sourced": 3
   },
   {
@@ -878,6 +972,12 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "Axiata",
+    "Khazanah Nasional"
+   ],
+   "bridge": false,
    "n_sourced": 2,
    "n_unverified": 5
   },
@@ -890,14 +990,23 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 2,
+   "politics": [],
+   "boards": [
+    "Axiata",
+    "EPF (KWSP)",
+    "Khazanah Nasional"
+   ],
+   "bridge": false,
+   "n_sourced": 3,
    "n_unverified": 1
   },
   {
@@ -910,15 +1019,24 @@
    "shape": "ellipse",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 2,
+   "politics": [],
+   "boards": [
+    "CIMB",
+    "Ikhlas Capital",
+    "Khazanah Nasional"
+   ],
+   "bridge": false,
+   "n_sourced": 5,
    "n_unverified": 1
   },
   {
@@ -931,15 +1049,22 @@
    "shape": "ellipse",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 1,
+   "politics": [],
+   "boards": [
+    "PETRONAS"
+   ],
+   "bridge": false,
+   "n_sourced": 2,
    "n_unverified": 2
   },
   {
@@ -958,6 +1083,12 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "CIMB",
+    "PNB"
+   ],
+   "bridge": false,
    "n_sourced": 2
   },
   {
@@ -976,6 +1107,11 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "Axiata"
+   ],
+   "bridge": false,
    "n_unverified": 1,
    "n_sourced": 1
   },
@@ -988,15 +1124,23 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "Kencana Petroleum",
+    "Sapura Energy / SapuraKencana"
+   ],
+   "bridge": false,
    "n_unverified": 2,
-   "n_sourced": 2
+   "n_sourced": 3
   },
   {
    "id": "khairy",
@@ -1007,14 +1151,22 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map1"
+    "map1",
+    "v2"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_unverified": 4
+   "politics": [
+    "Federal Cabinet"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_unverified": 4,
+   "n_sourced": 2
   },
   {
    "id": "kamaluddin",
@@ -1026,16 +1178,23 @@
    "shape": "ellipse",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "v2"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Round 3 · public-record roles (15 Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "SCOMI"
+   ],
+   "bridge": false,
    "n_unverified": 2,
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "kamarudin",
@@ -1053,6 +1212,11 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "AirAsia"
+   ],
+   "bridge": false,
    "n_unverified": 2,
    "n_sourced": 1
   },
@@ -1072,6 +1236,11 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "Maybank"
+   ],
+   "bridge": false,
    "n_sourced": 1
   },
   {
@@ -1090,6 +1259,11 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "PNB"
+   ],
+   "bridge": false,
    "n_sourced": 1
   },
   {
@@ -1108,6 +1282,12 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "MAHB",
+    "PNB"
+   ],
+   "bridge": false,
    "n_sourced": 2
   },
   {
@@ -1126,6 +1306,11 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "Sarawak Sovereign Fund"
+   ],
+   "bridge": false,
    "n_sourced": 1
   },
   {
@@ -1144,6 +1329,12 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "Jiankun Intl",
+    "Tabung Haji"
+   ],
+   "bridge": false,
    "n_sourced": 2
   },
   {
@@ -1162,7 +1353,1936 @@
    ],
    "bursa": [],
    "icij": [],
+   "politics": [],
+   "boards": [
+    "PETRONAS",
+    "Prasarana"
+   ],
+   "bridge": false,
    "n_sourced": 2
+  },
+  {
+   "id": "dewan_rakyat",
+   "label": "Dewan Rakyat (Parliament)",
+   "type": "parliament",
+   "typeLabel": "Parliament · Dewan Rakyat",
+   "tier": 0,
+   "color": "#ec4899",
+   "shape": "round-rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 6
+  },
+  {
+   "id": "dewan_negara",
+   "label": "Dewan Negara (Senate)",
+   "type": "senate",
+   "typeLabel": "Senate · Dewan Negara",
+   "tier": 0,
+   "color": "#f97316",
+   "shape": "round-rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 4
+  },
+  {
+   "id": "cabinet",
+   "label": "Federal Cabinet",
+   "type": "gov",
+   "typeLabel": "Cabinet / state government",
+   "tier": 0,
+   "color": "#84cc16",
+   "shape": "rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 7
+  },
+  {
+   "id": "selangor_gov",
+   "label": "Selangor State Government",
+   "type": "gov",
+   "typeLabel": "Cabinet / state government",
+   "tier": 0,
+   "color": "#84cc16",
+   "shape": "rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "johor_gov",
+   "label": "Johor State Government",
+   "type": "gov",
+   "typeLabel": "Cabinet / state government",
+   "tier": 0,
+   "color": "#84cc16",
+   "shape": "rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "sabah_gov",
+   "label": "Sabah State Government",
+   "type": "gov",
+   "typeLabel": "Cabinet / state government",
+   "tier": 0,
+   "color": "#84cc16",
+   "shape": "rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "perak_gov",
+   "label": "Perak State Government",
+   "type": "gov",
+   "typeLabel": "Cabinet / state government",
+   "tier": 0,
+   "color": "#84cc16",
+   "shape": "rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "ec",
+   "label": "Election Commission (SPR)",
+   "type": "ec",
+   "typeLabel": "Election Commission (SPR)",
+   "tier": 0,
+   "color": "#22d3ee",
+   "shape": "vee",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 2
+  },
+  {
+   "id": "kwap",
+   "label": "KWAP (Retirement Fund)",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 3
+  },
+  {
+   "id": "ltat",
+   "label": "LTAT (Armed Forces Fund)",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 2
+  },
+  {
+   "id": "mara",
+   "label": "MARA",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "felda",
+   "label": "FELDA",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "ptptn",
+   "label": "PTPTN",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "onemdb",
+   "label": "1MDB",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "bank_rakyat",
+   "label": "Bank Rakyat",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 2
+  },
+  {
+   "id": "bsn",
+   "label": "BSN",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "bank_islam",
+   "label": "Bank Islam",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "ikhlas",
+   "label": "Ikhlas Capital",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "boustead",
+   "label": "Boustead Holdings",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "fgv",
+   "label": "FGV Holdings",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "phb",
+   "label": "Pelaburan Hartanah (PHB)",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "plus",
+   "label": "PLUS Malaysia",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "pkns",
+   "label": "PKNS (Selangor State Dev. Corp)",
+   "type": "statefund",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "mbi",
+   "label": "MBI Selangor",
+   "type": "statefund",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 2
+  },
+  {
+   "id": "kdebwm",
+   "label": "KDEB Waste Management",
+   "type": "statefund",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "jcorp",
+   "label": "Johor Corporation (JCorp)",
+   "type": "statefund",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 2
+  },
+  {
+   "id": "qsb",
+   "label": "Qhazanah Sabah",
+   "type": "statefund",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 2
+  },
+  {
+   "id": "astro",
+   "label": "Astro Malaysia",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "knusford",
+   "label": "Knusford Berhad",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "forest_city",
+   "label": "Forest City (Johor)",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "n_sourced": 1
+  },
+  {
+   "id": "anwar",
+   "label": "Anwar Ibrahim",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Rakyat (Parliament)",
+    "Federal Cabinet",
+    "Finance Ministry (MOF Inc.)"
+   ],
+   "boards": [
+    "Khazanah Nasional"
+   ],
+   "bridge": true,
+   "n_sourced": 4
+  },
+  {
+   "id": "zafrul",
+   "label": "Tengku Zafrul Aziz",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Negara (Senate)",
+    "Federal Cabinet"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 3
+  },
+  {
+   "id": "zambry",
+   "label": "Zambry Abd Kadir",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Negara (Senate)",
+    "Federal Cabinet",
+    "Perak State Government"
+   ],
+   "boards": [
+    "MAHB"
+   ],
+   "bridge": true,
+   "n_sourced": 4
+  },
+  {
+   "id": "tajuddin",
+   "label": "Tajuddin Abdul Rahman",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Rakyat (Parliament)"
+   ],
+   "boards": [
+    "Prasarana"
+   ],
+   "bridge": true,
+   "n_sourced": 2
+  },
+  {
+   "id": "asyraf_wajdi",
+   "label": "Asyraf Wajdi Dusuki",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Negara (Senate)"
+   ],
+   "boards": [
+    "MARA"
+   ],
+   "bridge": true,
+   "n_sourced": 2
+  },
+  {
+   "id": "shabery",
+   "label": "Ahmad Shabery Cheek",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Federal Cabinet"
+   ],
+   "boards": [
+    "FELDA"
+   ],
+   "bridge": true,
+   "n_sourced": 2
+  },
+  {
+   "id": "wan_saiful",
+   "label": "Wan Saiful Wan Jan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Rakyat (Parliament)"
+   ],
+   "boards": [
+    "PTPTN"
+   ],
+   "bridge": true,
+   "n_sourced": 2
+  },
+  {
+   "id": "amirudin",
+   "label": "Amirudin Shari",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Rakyat (Parliament)",
+    "Selangor State Government"
+   ],
+   "boards": [
+    "MBI Selangor"
+   ],
+   "bridge": true,
+   "n_sourced": 3
+  },
+  {
+   "id": "onn_hafiz",
+   "label": "Onn Hafiz Ghazi",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Johor State Government"
+   ],
+   "boards": [
+    "Johor Corporation (JCorp)"
+   ],
+   "bridge": true,
+   "n_sourced": 3
+  },
+  {
+   "id": "hajiji",
+   "label": "Hajiji Noor",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Sabah State Government"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "najib",
+   "label": "Najib Razak",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Rakyat (Parliament)"
+   ],
+   "boards": [
+    "1MDB"
+   ],
+   "bridge": true,
+   "n_sourced": 3
+  },
+  {
+   "id": "mahathir",
+   "label": "Mahathir Mohamad",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Federal Cabinet"
+   ],
+   "boards": [
+    "Khazanah Nasional"
+   ],
+   "bridge": true,
+   "n_sourced": 3
+  },
+  {
+   "id": "abdullah_badawi",
+   "label": "Abdullah Ahmad Badawi",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "johari_ghani",
+   "label": "Johari Abdul Ghani",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Federal Cabinet"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "azhar_harun",
+   "label": "Azhar Azizan Harun",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Dewan Rakyat (Parliament)",
+    "Election Commission (SPR)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 3
+  },
+  {
+   "id": "ramlan_harun",
+   "label": "Ramlan Harun",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [
+    "Election Commission (SPR)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "johan_merican",
+   "label": "Johan Mahmood Merican",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "KWAP (Retirement Fund)"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "anifah",
+   "label": "Anifah Aman",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Qhazanah Sabah"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tony_fernandes",
+   "label": "Tony Fernandes",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "AirAsia",
+    "Tune Group"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "raja_arshad",
+   "label": "Raja Arshad Raja Tun Uda",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "PNB",
+    "Pelaburan Hartanah (PHB)"
+   ],
+   "bridge": false,
+   "n_sourced": 3
+  },
+  {
+   "id": "zamzamzairani",
+   "label": "Zamzamzairani Mohd Isa",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Maybank",
+    "Telekom Malaysia"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "mohd_nasir",
+   "label": "Mohd Nasir Ahmad",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "CIMB"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "abdul_razak_majid",
+   "label": "Abdul Razak Abdul Majid",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Tenaga Nasional"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "rosli_man",
+   "label": "Rosli Man",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Telekom Malaysia"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "bakke_salleh",
+   "label": "Mohd Bakke Salleh",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "PETRONAS"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "ahmad_badri",
+   "label": "Ahmad Badri Mohd Zahir",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "EPF (KWSP)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "abdul_rashid_hussain",
+   "label": "Abdul Rashid Hussain",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Tabung Haji"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "azizan_ariffin",
+   "label": "Azizan Ariffin",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "LTAT (Armed Forces Fund)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "irwan_mubarak",
+   "label": "Mohd Irwan Mohd Mubarak",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Bank Rakyat"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "zukri_samat",
+   "label": "Zukri Samat",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "BSN"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "rastam",
+   "label": "Rastam Mohd Isa",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "FGV Holdings"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "khairussaleh",
+   "label": "Khairussaleh Ramli",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Maybank"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "novan",
+   "label": "Novan Amirudin",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "CIMB"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "megat_jalaluddin",
+   "label": "Megat Jalaluddin Megat Hassan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Tenaga Nasional"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "amar_huzaimi",
+   "label": "Amar Huzaimi Md Deris",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Telekom Malaysia"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "vivek_sood",
+   "label": "Vivek Sood",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Axiata"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "nik_rizal",
+   "label": "Nik Rizal Kamil",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Axiata"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "jeffri_davidson",
+   "label": "Jeffri Salim Davidson",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Sime Darby"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "izani_ghani",
+   "label": "Mohd Izani Ghani",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "MAHB"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "izham_ismail",
+   "label": "Izham Ismail",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Malaysia Airlines"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "ahmad_shahril",
+   "label": "Ahmad Shahril Mohd Shariff",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Bank Rakyat"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "muazzam",
+   "label": "Mohd Muazzam Mohamed",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Bank Islam"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "amirul_feisal",
+   "label": "Amirul Feisal Wan Zahir",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Khazanah Nasional"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "zulqarnain",
+   "label": "Ahmad Zulqarnain Onn",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "EPF (KWSP)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "rizal_rickman",
+   "label": "Rizal Rickman Ramli",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "PNB"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "jay_khairil",
+   "label": "Jay Khairil Jeremy Abdullah",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "KWAP (Retirement Fund)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "nik_amlizan",
+   "label": "Nik Amlizan Mohamed",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "KWAP (Retirement Fund)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "mustakim",
+   "label": "Mustakim Mohamad",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Tabung Haji"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "syed_hamadah",
+   "label": "Syed Hamadah Syed Othman",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Tabung Haji"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "ahmad_nazim",
+   "label": "Ahmad Nazim Abd Rahman",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Boustead Holdings",
+    "LTAT (Armed Forces Fund)"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "saipolyazan",
+   "label": "Saipolyazan M. Yusop",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "MBI Selangor"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "mahmud_abbas",
+   "label": "Mahmud Abbas",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "PKNS (Selangor State Dev. Corp)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "syed_mohamed",
+   "label": "Syed Mohamed Syed Ibrahim",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Johor Corporation (JCorp)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tunku_alizakri",
+   "label": "Tunku Alizakri Alias",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "EPF (KWSP)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "ramli_tahir",
+   "label": "Ramli Mohd Tahir",
+   "type": "fundmgr",
+   "typeLabel": "Fund manager / fund CEO",
+   "tier": 0,
+   "color": "#f0abfc",
+   "shape": "ellipse",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "KDEB Waste Management"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tunku_ali",
+   "label": "Tunku Ali Redhauddin ibni Tuanku Muhriz",
+   "type": "royal",
+   "typeLabel": "Royal",
+   "tier": 0,
+   "color": "#eab308",
+   "shape": "star",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Astro Malaysia"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tunku_ismail",
+   "label": "Tunku Ismail ibni Sultan Ibrahim",
+   "type": "royal",
+   "typeLabel": "Royal",
+   "tier": 0,
+   "color": "#eab308",
+   "shape": "star",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Knusford Berhad"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "sultan_ibrahim",
+   "label": "Sultan Ibrahim (Johor; Agong)",
+   "type": "royal",
+   "typeLabel": "Royal",
+   "tier": 0,
+   "color": "#eab308",
+   "shape": "star",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [
+    "Forest City (Johor)"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "idrus_harun",
+   "label": "Idrus Harun (ex-Attorney-General)",
+   "type": "judge",
+   "typeLabel": "Judge / legal figure",
+   "tier": 6,
+   "color": "#38bdf8",
+   "shape": "octagon",
+   "maps": [
+    "v2"
+   ],
+   "diagrams": [
+    "Round 3 · public-record roles (15 Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "politics": [],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
   }
  ],
  "edges": [
@@ -2240,6 +4360,2234 @@
     }
    ],
    "note": ""
+  },
+  {
+   "id": "r0",
+   "source": "anwar",
+   "target": "khazanah",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairs the Khazanah board (chaired 3Q2026 board meeting)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Khazanah media statement, 20 Aug 2026",
+     "url": "https://www.khazanah.com.my/wp-content/uploads/Media-Statement-Khazanah-Reaffirms-Progress-and-Governance-at-3Q2026-Board-Meeting.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r1",
+   "source": "anwar",
+   "target": "cabinet",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Prime Minister (10th), sworn in Nov 2022",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2022-11-24",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PMO / Bernama, 24 Nov 2022",
+     "url": "https://www.pmo.gov.my/en/news-en/anwar-ibrahim-sworn-in-as-10th-prime-minister-of-malaysia/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2022-11-24 to date not stated)."
+  },
+  {
+   "id": "r2",
+   "source": "anwar",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Holds the finance portfolio",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 11 Dec 2026",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/11/anwar-says-no-need-to-worry-over-finance-minister-ii-vacancy-as-he-still-holds-finance-portfolio/246841"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r3",
+   "source": "anwar",
+   "target": "dewan_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "MP for P063 Tambun (won GE15)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2022-11-19",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "election.my",
+     "url": "https://election.my/person/anwar-ibrahim"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2022-11-19 to date not stated)."
+  },
+  {
+   "id": "r4",
+   "source": "amirul_feisal",
+   "target": "khazanah",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Managing Director",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Khazanah management page",
+     "url": "https://www.khazanah.com.my/who-we-are/our_managements/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r5",
+   "source": "johan_merican",
+   "target": "kwap",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "KWAP chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 5 Dec 2026",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/05/amir-hamzah-kwap-is-not-just-a-pension-fund-but-pensioners-link-to-the-govt/246042"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r6",
+   "source": "johan_merican",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Treasury secretary-general (civil service)",
+   "kind": "civil",
+   "kindLabel": "Civil-service role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 5 Dec 2026",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/05/amir-hamzah-kwap-is-not-just-a-pension-fund-but-pensioners-link-to-the-govt/246042"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r7",
+   "source": "nik_amlizan",
+   "target": "kwap",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chief Executive Officer",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2020-11-02",
+   "end": "2026-05",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "KWAP release, 2 Nov 2020",
+     "url": "https://www.kwap.gov.my/media-centre/kwap-welcomes-nik-amlizan-mohamed-as-its-new-ceo/"
+    },
+    {
+     "label": "Malay Mail, 11 May 2026 (successor named)",
+     "url": "https://www.malaymail.com/news/money/2026/05/11/kwap-appoints-datuk-jay-khairil-jeremy-abdullah-as-ceo-effective-may-20/219546"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2020-11-02 to 2026-05)."
+  },
+  {
+   "id": "r8",
+   "source": "jay_khairil",
+   "target": "kwap",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chief Executive Officer",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2026-05-20",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 11 May 2026",
+     "url": "https://www.malaymail.com/news/money/2026/05/11/kwap-appoints-datuk-jay-khairil-jeremy-abdullah-as-ceo-effective-may-20/219546"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2026-05-20 to date not stated)."
+  },
+  {
+   "id": "r9",
+   "source": "zulqarnain",
+   "target": "epf",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chief Executive Officer (ex-officio board member)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Equilar ExecAtlas profile",
+     "url": "https://people.equilar.com/bio/person/ahmad-onn-employees-provident-fund-of-malaysia/82191037"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r10",
+   "source": "ahmad_badri",
+   "target": "epf",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Appointed EPF chairperson",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2020-04-30",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini / Bernama, 30 Apr 2020",
+     "url": "https://www.sime.com/about/board-of-directors-person/tan-sri-ahmad-badri-mohd-zahir/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2020-04-30 to date not stated)."
+  },
+  {
+   "id": "r11",
+   "source": "tunku_alizakri",
+   "target": "epf",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Named EPF CEO, succeeding Shahril Ridza",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2018-08",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 5 Aug 2018",
+     "url": "https://www.thestar.com.my/news/nation/2018/08/05/alizakri-chosen-to-replace-shahril-as-new-ceo-of-epf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2018-08 to date not stated)."
+  },
+  {
+   "id": "r12",
+   "source": "raja_arshad",
+   "target": "pnb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Named PNB group chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2023-06",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Marketing-Interactive, 1 Jun 2023",
+     "url": "https://www.marketing-interactive.com/permodalan-nasional-names-raja-arshad-as-new-group-chairman"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-06 to date not stated)."
+  },
+  {
+   "id": "r13",
+   "source": "raja_arshad",
+   "target": "phb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Independent non-executive chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2024-08",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Utusan, 27 Aug 2024",
+     "url": "https://www.utusan.com.my/ekonomi/2024/08/raja-arshad-dilantik-pengerusi-bebas-bukan-eksekutif-phb/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2024-08 to date not stated)."
+  },
+  {
+   "id": "r14",
+   "source": "rizal_rickman",
+   "target": "pnb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "President & Group Chief Executive",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2026-05",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PNB press release, 7 May 2026",
+     "url": "https://www.pnb.com.my/sites/default/files/2026-05/Press%20Release_PNB%20Announces%20Dato%E2%80%99%20Rizal%20Rickman%20Ramli%20as%20new%20President%20%26%20Group%20Chief%20Executive%2C%20following%20the%20retirement%20of%20Dato%E2%80%99%20Abdul%20Rahman%20Ahmad.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2026-05 to date not stated)."
+  },
+  {
+   "id": "r15",
+   "source": "syed_hamadah",
+   "target": "tabung_haji",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group Managing Director & CEO (term ended 5 May 2025)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "2025-05-05",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "AsianInvestor/AsiaAsset, 2 May 2025",
+     "url": "https://www.asiaasset.com/post/29554-th043025-gte-0430"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (? to 2025-05-05)."
+  },
+  {
+   "id": "r16",
+   "source": "mustakim",
+   "target": "tabung_haji",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group Managing Director & CEO",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2025-05-06",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "AsiaAsset, 2 May 2025",
+     "url": "https://www.asiaasset.com/post/29554-th043025-gte-0430"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2025-05-06 to date not stated)."
+  },
+  {
+   "id": "r17",
+   "source": "abdul_rashid_hussain",
+   "target": "tabung_haji",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Appointed Tabung Haji chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2023-12",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "BusinessToday, 20 Dec 2023",
+     "url": "https://www.businesstoday.com.my/2023/12/20/abdul-rashid-hussain-appointed-as-new-chairman/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-12 to date not stated)."
+  },
+  {
+   "id": "r18",
+   "source": "ahmad_nazim",
+   "target": "ltat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chief Executive Officer (from 15 June; year not stated in source)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge",
+     "url": "http://www.theedgemarkets.com/article/ltat-appoints-former-pelaburan-mara-ceo-ahmad-nazim-abdul-rahman-new-ceo"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r19",
+   "source": "ahmad_nazim",
+   "target": "boustead",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Redesignated non-independent non-executive chairman (LTAT holds 54.9%)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2023-03-02",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge via KLSE Screener, 2 Mar 2023",
+     "url": "https://www.klsescreener.com/v2/news/view/1119673/Boustead_names_LTAT_CEO_Ahmad_Nazim_as_chairman"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-03-02 to date not stated)."
+  },
+  {
+   "id": "r20",
+   "source": "azizan_ariffin",
+   "target": "ltat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Appointed LTAT chairman (retired RMAF general)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2024-03-29",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "LTAT statement, 29 Mar 2024",
+     "url": "https://dmedia.penerangan.gov.my/upload/sm/29032024.33348435.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2024-03-29 to date not stated)."
+  },
+  {
+   "id": "r21",
+   "source": "zamzamzairani",
+   "target": "maybank",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (non-independent non-executive)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Maybank board page",
+     "url": "https://www.maybank.com/en/about-us/leadership/bod/zamzamzairani-mohd-isa.page"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r22",
+   "source": "zamzamzairani",
+   "target": "tm",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group Chief Executive Officer (past)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "i3investor TM corporate figure",
+     "url": "https://klse.i3investor.com/web/corporatefigure/detail/4863?id=4863-15287-1457519572"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r23",
+   "source": "khairussaleh",
+   "target": "maybank",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "President & Group CEO",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Maybank board page",
+     "url": "https://www.maybank.com/en/about-us/leadership/bod/khairussaleh-ramli.page"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r24",
+   "source": "mohd_nasir",
+   "target": "cimb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "i3investor CIMB corporate figure",
+     "url": "https://klse.i3investor.com/web/corporatefigure/detail/1023?id=1023-1989-161420337"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r25",
+   "source": "novan",
+   "target": "cimb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group Chief Executive Officer",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "CIMB leadership page",
+     "url": "https://www.cimb.com/en/who-we-are/leadership/senior-management-team/senior-management-team/novan-amirudin.html"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r26",
+   "source": "zafrul",
+   "target": "dewan_negara",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Senator, two terms (ended Dec 2025)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "2025-12",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 2 Dec 2025",
+     "url": "https://www.thestar.com.my/news/nation/2025/12/02/tengku-zafrul-bids-farewell-to-dewan-negara-as-two-term-senatorship-ends"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (? to 2025-12)."
+  },
+  {
+   "id": "r27",
+   "source": "zafrul",
+   "target": "cabinet",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Finance Minister (2020); Minister of Investment, Trade & Industry 5 Apr 2023–2 Dec 2025",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2020-03",
+   "end": "2025-12-02",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 9 Mar 2020",
+     "url": "https://www.malaymail.com/amp/news/malaysia/2020/03/09/tengku-zafruls-appointment-as-finance-minister-breaks-norm/1844853"
+    },
+    {
+     "label": "Wikipedia, MITI ministers list",
+     "url": "https://en.wikipedia.org/wiki/Minister_of_International_Trade_and_Industry_%28Malaysia%29"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2020-03 to 2025-12-02)."
+  },
+  {
+   "id": "r28",
+   "source": "abdul_razak_majid",
+   "target": "tnb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (non-independent non-executive)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2023-03-27",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "TNB board page",
+     "url": "https://www.tnb.com.my/about-tnb/board-of-directors/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-03-27 to date not stated)."
+  },
+  {
+   "id": "r29",
+   "source": "megat_jalaluddin",
+   "target": "tnb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "President / Chief Executive Officer",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "TNB Integrated Annual Report 2023",
+     "url": "https://www.tnb.com.my/annualreport2023/images/downloads/senior/Senior_Management_Profile_01.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r30",
+   "source": "amar_huzaimi",
+   "target": "tm",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Managing Director / Group CEO",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2023-08-01",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "TM announcement, 7 Jul 2023",
+     "url": "https://www.terrapinn.com/conference/telecoms-world-asia/speaker-amarhuzaimi-MDDERIS.stm"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-08-01 to date not stated)."
+  },
+  {
+   "id": "r31",
+   "source": "rosli_man",
+   "target": "tm",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Appointed chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2018-12-03",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "TM announcement, Nov 2018",
+     "url": "https://www1.tm.com.my/news/tm-announces-departure-of-its-chairman-and-the-appointment-of-his-successor"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2018-12-03 to date not stated)."
+  },
+  {
+   "id": "r32",
+   "source": "shahril_ridza",
+   "target": "axiata",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (from 1 Jan 2022)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2022-01-01",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Axiata board page",
+     "url": "https://www.axiata.com/about-us/our-people/board-of-directors/tan-sri-shahril-ridza-ridzuan"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2022-01-01 to date not stated)."
+  },
+  {
+   "id": "r33",
+   "source": "vivek_sood",
+   "target": "axiata",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group CEO & MD (succeeded 1 Jun 2026)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "2026-05-31",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Axiata release, 10 Feb 2026",
+     "url": "https://www.axiata.com/media/news/2026/axiata-group-announces-appointment-of-nik-rizal-kamil-nik-ibrahim-kamil-as-group-chief-executive-officer-and-managing-director-effective-june-2026"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (? to 2026-05-31)."
+  },
+  {
+   "id": "r34",
+   "source": "nik_rizal",
+   "target": "axiata",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group CEO & MD",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2026-06-01",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Axiata release, 10 Feb 2026",
+     "url": "https://www.axiata.com/media/news/2026/axiata-group-announces-appointment-of-nik-rizal-kamil-nik-ibrahim-kamil-as-group-chief-executive-officer-and-managing-director-effective-june-2026"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2026-06-01 to date not stated)."
+  },
+  {
+   "id": "r35",
+   "source": "jeffri_davidson",
+   "target": "sime_darby",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group Chief Executive Officer",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Sime Darby leadership page",
+     "url": "https://www.sime.com/about/executive-leadership-person/dato-jeffri-salim-davidson/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r36",
+   "source": "bakke_salleh",
+   "target": "petronas",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (independent non-executive)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PETRONAS 'Our Leaders' page",
+     "url": "https://www.petronas.com/about-us/our-leaders"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r37",
+   "source": "tengku_taufik",
+   "target": "petronas",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "President & Group CEO",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PETRONAS 'Our Leaders' page",
+     "url": "https://www.petronas.com/about-us/our-leaders"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r38",
+   "source": "izani_ghani",
+   "target": "mahb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group Managing Director",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2024-07",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 31 Jul 2024",
+     "url": "https://www.thestar.com.my/business/business-news/2024/07/31/mahb-names-mohd-izani-ghani-as-group-managing-director"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2024-07 to date not stated)."
+  },
+  {
+   "id": "r39",
+   "source": "zambry",
+   "target": "mahb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (former Perak MB taking over)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2020-08",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "BusinessToday, 13 Aug 2020",
+     "url": "https://www.businesstoday.com.my/2020/08/13/former-perak-mb-takes-over-mahb-as-chairman/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2020-08 to date not stated)."
+  },
+  {
+   "id": "r40",
+   "source": "zambry",
+   "target": "perak_gov",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Former Menteri Besar of Perak",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "BusinessToday, 13 Aug 2020",
+     "url": "https://www.businesstoday.com.my/2020/08/13/former-perak-mb-takes-over-mahb-as-chairman/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r41",
+   "source": "zambry",
+   "target": "dewan_negara",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Senator, sworn in for second term Dec 2025",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 2 Dec 2025",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1328978/updated-three-ministers-sworn-second-term-senators"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r42",
+   "source": "zambry",
+   "target": "cabinet",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Higher Education Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, Sep 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/09/1541021/malaysia-strengthens-bonds-central-asian-countries-higher-education?source=widget"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r43",
+   "source": "izham_ismail",
+   "target": "mas",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Malaysia Aviation Group managing director (retiring 31 Jan 2026)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "2026-01-31",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 12 Nov 2025",
+     "url": "https://www.thestar.com.my/business/business-news/2025/11/12/mag-appoints-new-president-and-group-chief-executive-officer"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (? to 2026-01-31)."
+  },
+  {
+   "id": "r44",
+   "source": "tajuddin",
+   "target": "prasarana",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman, removed May 2021 (Finance Ministry)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "2021-05",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 26 May 2021",
+     "url": "https://theedgemalaysia.com/article/tajuddin-has-been-sacked-prasarana-chairmaan"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (? to 2021-05)."
+  },
+  {
+   "id": "r45",
+   "source": "tajuddin",
+   "target": "dewan_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Member of Parliament (politician profile)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Tajuddin_Abdul_Rahman"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r46",
+   "source": "asyraf_wajdi",
+   "target": "mara",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman of MARA (incumbent per profile)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Asyraf_Wajdi_Dusuki"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r47",
+   "source": "asyraf_wajdi",
+   "target": "dewan_negara",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Senator (per profile)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Asyraf_Wajdi_Dusuki"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r48",
+   "source": "shabery",
+   "target": "felda",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "FELDA chairman since July 2023",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2023-07",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Ahmad_Shabery_Cheek"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-07 to date not stated)."
+  },
+  {
+   "id": "r49",
+   "source": "shabery",
+   "target": "cabinet",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Former federal minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Ahmad_Shabery_Cheek"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r50",
+   "source": "wan_saiful",
+   "target": "ptptn",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "PTPTN chairman; contract expired 17 Jun 2022",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "2022-06-17",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 12 Jul 2022",
+     "url": "https://www.malaymail.com/amp/news/malaysia/2022/07/12/bersatus-wan-saiful-confirms-he-is-no-longer-ptptn-chairman/17020"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (? to 2022-06-17)."
+  },
+  {
+   "id": "r51",
+   "source": "wan_saiful",
+   "target": "dewan_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Member of Parliament (won 2022)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2022",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Wan_Saiful_Wan_Jan"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2022 to date not stated)."
+  },
+  {
+   "id": "r52",
+   "source": "amirudin",
+   "target": "selangor_gov",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Menteri Besar of Selangor (sworn in again 21 Aug 2023)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2023-08-21",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 21 Aug 2023",
+     "url": "https://www.malaymail.com/news/malaysia/2023/08/21/amirudin-shari-sworn-in-as-selangor-mb-for-second-term/86319"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-08-21 to date not stated)."
+  },
+  {
+   "id": "r53",
+   "source": "amirudin",
+   "target": "dewan_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Elected MP for Gombak in 2022",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2022",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Amirudin_Shari"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2022 to date not stated)."
+  },
+  {
+   "id": "r54",
+   "source": "amirudin",
+   "target": "mbi",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "As Menteri Besar, leads the plan to turn MBI into a state GLIC",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Media Selangor, 21 Nov 2025",
+     "url": "https://www.mediaselangor.com/en/2025/11/331748"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r55",
+   "source": "saipolyazan",
+   "target": "mbi",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group Chief Executive Officer",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Media Selangor, Aug 2026",
+     "url": "https://mediaselangor.com/en/2026/08/389201"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r56",
+   "source": "mahmud_abbas",
+   "target": "pkns",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chief Executive",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2021-10",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Vibes, 1 Oct 2021",
+     "url": "https://www.thevibes.com/index.php/articles/business/43218/mahmud-abbas-is-new-pkns-chief-executive"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2021-10 to date not stated)."
+  },
+  {
+   "id": "r57",
+   "source": "ramli_tahir",
+   "target": "kdebwm",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Managing Director",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 6 Jul 2026",
+     "url": "https://www.thestar.com.my/metro/metro-news/2026/07/06/sanitation-contractor-to-enhance-e-waste-management-in-sgor"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r58",
+   "source": "onn_hafiz",
+   "target": "jcorp",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (as Menteri Besar of Johor)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "JCorp leadership page",
+     "url": "https://jcorp.com.my/yab-dato-onn-hafiz-ghazi/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r59",
+   "source": "onn_hafiz",
+   "target": "johor_gov",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Menteri Besar of Johor",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "JCorp leadership page",
+     "url": "https://jcorp.com.my/yab-dato-onn-hafiz-ghazi/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r60",
+   "source": "syed_mohamed",
+   "target": "jcorp",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "President & Chief Executive",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "JCorp leadership page",
+     "url": "https://jcorp.com.my/ybhg-datuk-syed-mohamed-syed-ibrahim/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r61",
+   "source": "hajiji",
+   "target": "sabah_gov",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chief Minister of Sabah",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Daily Express",
+     "url": "https://www.dailyexpress.com.my/news/273629/auto/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r62",
+   "source": "hajiji",
+   "target": "qsb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Appointed the Qhazanah Sabah chairman",
+   "kind": "appoint",
+   "kindLabel": "Appointing authority",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Daily Express",
+     "url": "https://www.dailyexpress.com.my/news/273629/auto/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r63",
+   "source": "anifah",
+   "target": "qsb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (appointed by the Chief Minister)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Daily Express",
+     "url": "https://www.dailyexpress.com.my/news/273629/auto/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r64",
+   "source": "ramlan_harun",
+   "target": "ec",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "11th Chairman of the Election Commission",
+   "kind": "ec",
+   "kindLabel": "Election Commission role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Ramlan_Harun"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r65",
+   "source": "azhar_harun",
+   "target": "ec",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "9th EC Chairman, Sep 2018 to resignation Jun 2020",
+   "kind": "ec",
+   "kindLabel": "Election Commission role",
+   "start": "2018-09",
+   "end": "2020-06",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Azhar_Harun"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2018-09 to 2020-06)."
+  },
+  {
+   "id": "r66",
+   "source": "azhar_harun",
+   "target": "dewan_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Speaker of the Dewan Rakyat, Jul 2020–Dec 2022",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2020-07",
+   "end": "2022-12",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Azhar_Harun"
+    },
+    {
+     "label": "The Star, 31 Dec 2020",
+     "url": "https://www.thestar.com.my/news/nation/2020/12/31/appointment-of-speaker-and-deputy-speaker-valid"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2020-07 to 2022-12)."
+  },
+  {
+   "id": "r67",
+   "source": "nazir_razak",
+   "target": "ikhlas",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Founding Partner & Chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Ikhlas Capital team page",
+     "url": "https://www.ikhlascapital.com/our-team"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r68",
+   "source": "tony_fernandes",
+   "target": "airasia",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Co-founder; executive director and CEO",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "AirAsia newsroom",
+     "url": "https://newsroom.airasia.com/leadership/tony-fernandes"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r69",
+   "source": "tony_fernandes",
+   "target": "tune",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Co-founder of Tune Group (with Kamarudin Meranun)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Tune Group 'About us'",
+     "url": "https://tunegroup.com/about-us/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r70",
+   "source": "najib",
+   "target": "onemdb",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chaired 1MDB's advisory board; his lawyer told the court the ex-CEO offered him the post",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 22 Aug 2024",
+     "url": "https://www.malaymail.com/news/malaysia/2024/08/22/its-a-myth-that-najib-wanted-to-be-1mdb-advisory-boards-chairman-ex-ceo-offered-it-to-him-says-his-lawyer/147853"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r71",
+   "source": "najib",
+   "target": "dewan_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Took up his father's seat in Pekan as MP (from 1976)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "1976",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "najibrazak.com biography",
+     "url": "https://najibrazak.com/about/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (1976 to date not stated)."
+  },
+  {
+   "id": "r72",
+   "source": "mahathir",
+   "target": "khazanah",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Took over the Khazanah board after it resigned (Jul 2018)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2018-07",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini, 30 Jul 2018",
+     "url": "https://www.malaysiakini.com/news/436599"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2018-07 to date not stated)."
+  },
+  {
+   "id": "r73",
+   "source": "mahathir",
+   "target": "cabinet",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Prime Minister (as of Jul 2018)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2018",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini, 30 Jul 2018",
+     "url": "https://www.malaysiakini.com/news/436599"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2018 to date not stated)."
+  },
+  {
+   "id": "r74",
+   "source": "johari_ghani",
+   "target": "cabinet",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Second Finance Minister 27 Jun 2016–9 May 2018; later Minister of Plantation & Commodities",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2016-06-27",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Politikus (Sinar Project)",
+     "url": "https://politikus.sinarproject.org/organizations/cabinets/second-najib-cabinet/minister-of-finance"
+    },
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Johari_Abdul_Ghani"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2016-06-27 to date not stated)."
+  },
+  {
+   "id": "r75",
+   "source": "khairy",
+   "target": "cabinet",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Minister of Health 2021–2022",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2021",
+   "end": "2022",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Khairy_Jamaluddin"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2021 to 2022)."
+  },
+  {
+   "id": "r76",
+   "source": "irwan_mubarak",
+   "target": "bank_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (quoted as chairman Apr 2025)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 15 Apr 2025",
+     "url": "https://www.thestar.com.my/business/business-news/2025/04/15/bank-rakyat-appoints-ahmad-shahril-as-ceo"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r77",
+   "source": "ahmad_shahril",
+   "target": "bank_rakyat",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chief Executive Officer",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2025-04-09",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 15 Apr 2025",
+     "url": "https://www.thestar.com.my/business/business-news/2025/04/15/bank-rakyat-appoints-ahmad-shahril-as-ceo"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2025-04-09 to date not stated)."
+  },
+  {
+   "id": "r78",
+   "source": "zukri_samat",
+   "target": "bsn",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Appointed BSN chairman",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2026-10",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 9 Oct 2026",
+     "url": "https://www.thestar.com.my/business/business-news/2026/10/09/bsn-appoints-zukri-samat-as-new-chairman"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2026-10 to date not stated)."
+  },
+  {
+   "id": "r79",
+   "source": "muazzam",
+   "target": "bank_islam",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Group CEO for seven years; resignation effective 7 Jan 2026",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "2026-01-07",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Bank Islam media release",
+     "url": "https://www.bankislam.com/wp-content/uploads/Media-Release-Bank-Islam-Announces-Group-CEOs-Resignation.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (? to 2026-01-07)."
+  },
+  {
+   "id": "r80",
+   "source": "rastam",
+   "target": "fgv",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman (signed FY2024 financial report)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "FGV Financial Report 2024",
+     "url": "https://www.fgvholdings.com/wp-content/uploads/2026/04/FGV_Financial-Report-2024-Interactive.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r81",
+   "source": "amir_hamzah",
+   "target": "dewan_negara",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Sworn in as senator 12 Dec 2023 (term ended Dec 2026)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2023-12-12",
+   "end": "2026-12",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 12 Dec 2023",
+     "url": "https://www.thestar.com.my/news/nation/2023/12/12/epf-ceo-amir-hamzah-sworn-in-as-senator-at-dewan-negara"
+    },
+    {
+     "label": "NST, Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1595827/dewan-negara-records-appreciation-amir-hamzah-senators-term-ends"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2023-12-12 to 2026-12)."
+  },
+  {
+   "id": "r82",
+   "source": "tunku_ali",
+   "target": "astro",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Independent non-executive chairman (INED since 6 May 2022)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2022-05-06",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Astro directors page",
+     "url": "https://corporate.astro.com.my/directors/tunku-ali-redhauddin-ibni-tuanku-muhriz"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2022-05-06 to date not stated)."
+  },
+  {
+   "id": "r83",
+   "source": "tunku_ismail",
+   "target": "knusford",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman, non-independent non-executive, since 21 Aug 2013",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2013-08-21",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Knusford board page",
+     "url": "http://www.knusford.com.my/directors.html"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them; stated dates (2013-08-21 to date not stated)."
+  },
+  {
+   "id": "r84",
+   "source": "sultan_ibrahim",
+   "target": "forest_city",
+   "directed": true,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Has a business stake in the Forest City project (reported)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini",
+     "url": "https://www.malaysiakini.com/news/689541"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r85",
+   "source": "najib",
+   "target": "nazir_razak",
+   "directed": false,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Brothers",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Nazir Razak",
+     "url": "https://en.wikipedia.org/wiki/Nazir_Razak"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r86",
+   "source": "onn_hafiz",
+   "target": "nazir_razak",
+   "directed": false,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Nephew (listed as relative)",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Nazir Razak",
+     "url": "https://en.wikipedia.org/wiki/Nazir_Razak"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r87",
+   "source": "mahathir",
+   "target": "mokhzani",
+   "directed": false,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Father and son",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Straits Times",
+     "url": "https://www.straitstimes.com/asia/se-asia/sons-of-former-malaysian-pm-mahathir-declare-over-365m-in-assets-amid-probe"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r88",
+   "source": "abdullah_badawi",
+   "target": "kamaluddin",
+   "directed": false,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Father and son (Kamaluddin: Scomi majority shareholder)",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini",
+     "url": "https://www.malaysiakini.com/news/56232"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r89",
+   "source": "abdullah_badawi",
+   "target": "khairy",
+   "directed": false,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Father-in-law and son-in-law",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini",
+     "url": "https://www.malaysiakini.com/news/55289"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r90",
+   "source": "zafrul",
+   "target": "raja_arshad",
+   "directed": false,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Son-in-law (married to Raja Johanna Adrina Raja Arshad)",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "tengkuzafrulaziz.com",
+     "url": "https://tengkuzafrulaziz.com/en/about/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "r91",
+   "source": "azhar_harun",
+   "target": "idrus_harun",
+   "directed": false,
+   "maps": [
+    "v2"
+   ],
+   "rel_diagram": "",
+   "rel": "Brothers (Idrus: Attorney-General Mar 2020–Sep 2023)",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia profile",
+     "url": "https://en.wikipedia.org/wiki/Azhar_Harun"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
   }
  ]
 }

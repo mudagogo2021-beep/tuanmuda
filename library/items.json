@@ -15598,7 +15598,7 @@
       "date": "2026-12-03",
       "added": "2026-12-03",
       "updated": "2026-12-15",
-      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was prepared as a preview (branch network-elite-loop-2026-12-15, not yet published): 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges. 37 links have a public source; 18 are drawn from the diagrams and labelled unverified. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
+      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was prepared as a preview (branch network-elite-loop-2026-12-15, not yet published): 135 entities and 147 links. Round 1 is 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges; 18 of its links are unverified. Round 3 adds 92 public-record links: GLIC, GLC and state-fund chairs and CEOs, MPs, senators, ministers, Menteri Besar, Election Commission chairs, royals on boards and family ties. 129 links have a public source. 12 people hold sourced roles in both politics and on boards. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
       "description": "Searchable database and interactive graph of Bursa Malaysia × ICIJ Offshore Leaks by Tuan Muda (@youngsirmuda), with an Elite Loop view of documented roles across Malaysia's state institutions. 13,234 records and 23,773 unique edges. Name matches for 33 listed issuers are research leads, not proof of control, nominee ownership, or wrongdoing.",
       "full_text": null,
       "key_numbers": [
@@ -15670,32 +15670,44 @@
         },
         {
           "label": "Elite Loop entities",
-          "value": "46",
-          "note": "network/elite_loop.json counts.nodes (preview branch network-elite-loop-2026-12-15).",
+          "value": "135",
+          "note": "meta.counts.nodes in network/elite_loop.json (46 from round 1, 89 added in round 3).",
           "estimate": false
         },
         {
           "label": "Elite Loop links",
-          "value": "55",
-          "note": "network/elite_loop.json counts.edges.",
+          "value": "147",
+          "note": "meta.counts.edges in network/elite_loop.json (55 round 1, 92 round 3).",
           "estimate": false
         },
         {
           "label": "Elite Loop links with a public source",
-          "value": "37",
-          "note": "Links with at least one public source URL in network/elite-loop-src/evidence.json, checked 15 December 2026.",
+          "value": "129",
+          "note": "meta.counts.edges_sourced (37 round 1, all 92 round 3).",
           "estimate": false
         },
         {
           "label": "Elite Loop links from the diagrams, unverified",
           "value": "18",
-          "note": "Dashed links labelled 'From Tuan Muda's diagrams, unverified'.",
+          "note": "meta.counts.edges_unverified; all from round 1.",
           "estimate": false
         },
         {
           "label": "Elite Loop entities matched to the ICIJ graph",
           "value": "9",
           "note": "Organisation-name matches only: 5 exact or reviewed alias, 4 related group-company names. People are not matched.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop people in politics and on boards",
+          "value": "12",
+          "note": "meta.counts.people_politics_and_boards: a sourced political or Election Commission role and a sourced GLIC, GLC, state-fund, bank or company role; past and present both count.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop people mapped",
+          "value": "78",
+          "note": "meta.counts.people in network/elite_loop.json.",
           "estimate": false
         }
       ],
@@ -15743,6 +15755,10 @@
         {
           "name": "Elite Loop evidence: public source for each sourced link (preview)",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/evidence.json"
+        },
+        {
+          "name": "Elite Loop round 3: public-record roles with sources (preview)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/v2_roles.json"
         }
       ],
       "links": {

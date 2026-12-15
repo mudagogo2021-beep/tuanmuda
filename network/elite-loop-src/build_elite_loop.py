@@ -87,6 +87,10 @@ for i, e in enumerate(raw["edges"]):
         "status": "sourced" if ok else "unverified",
         "sources": ev[i]["src"] if ok else [], "note": ev[i].get("note", "") if ok else
           "Drawn in Tuan Muda's diagrams. No public source was found for this link in the 15 Dec 2026 check, so it is shown dashed and unverified."})
+sys.path.insert(0, HERE)
+import v2_merge  # round 3: public-record roles (15 Dec 2026)
+V2 = v2_merge.merge(nodes, nmap, edges, TYPE_META, DIAGRAM)
+sourced = sum(1 for e in edges if e['status'] == 'sourced')
 for e in edges:  # node-level counts
     for k in ("source", "target"):
         nm = nmap[e[k]]; nm["n_" + e["status"]] = nm.get("n_" + e["status"], 0) + 1
@@ -95,10 +99,14 @@ counts = {"nodes": len(nodes), "edges": len(edges), "edges_sourced": sourced, "e
   "nodes_with_related_icij_only": sum(1 for n in nodes if n["icij"] and not any(m["kind"] == "exact" for m in n["icij"])),
   "nodes_on_bursa_roster_exact": sum(1 for n in nodes if any(b["kind"] in ("exact", "alias") for b in n["bursa"])),
   "nodes_on_bursa_roster_related": sum(1 for n in nodes if n["bursa"] and not any(b["kind"] in ("exact", "alias") for b in n["bursa"])),
-  "icij_records_linked": sum(len(n["icij"]) for n in nodes)}
+  "icij_records_linked": sum(len(n["icij"]) for n in nodes),
+  "edges_round1": sum(1 for e in edges if e["id"].startswith("e")), "edges_round3": sum(1 for e in edges if e["id"].startswith("r")),
+  "people": sum(1 for n in nodes if n["type"] in v2_merge.PERSON_TYPES), "people_politics_and_boards": sum(1 for n in nodes if n.get("bridge")),
+  "by_type": {t: sum(1 for n in nodes if n["type"] == t) for t in TYPE_META if any(n["type"] == t for n in nodes)},
+  "edges_by_kind": {k: sum(1 for e in edges if e.get("kind") == k) for k in v2_merge.KIND_LABEL}}
 out = {"meta": {"title": "Malaysia Corporate State & Elite Network", "built": "2026-12-15", "author": "Tuan Muda (@youngsirmuda)",
    "diagrams": DIAGRAM,
-   "method": "Entities and links come from three network diagrams by Tuan Muda. On 15 Dec 2026 each link was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched.",
+   "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
    "disclaimer": "Connections show documented public roles and relationships, not wrongdoing, control or improper influence. A person holding a board seat or a post is normal. Many roles listed here have ended; dates are given where a source states them. An ICIJ or Bursa name match is a research lead, not evidence that two records are the same entity.",
    "counts": counts},
   "nodes": nodes, "edges": edges}

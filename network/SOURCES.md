@@ -73,7 +73,7 @@ Scripts used to compile the file, and not stored in this repository: `compile_bu
 
 Status: preview on branch `network-elite-loop-2026-12-15`. Not published until Tuan Muda approves it.
 
-The Elite Loop tab (`network/#elite`) draws 46 entities and 55 links from three network diagrams by Tuan Muda: Diagram 1 (expanded rotation), Diagram 2 (capital and guarantee flows) and Diagram 3 (judiciary and GLC boards). The diagrams as submitted are kept in `elite-loop-src/diagrams_raw.json` and `elite-loop-src/original_submission_index.html`.
+Round 1 of the Elite Loop tab (`network/#elite`) draws 46 entities and 55 links from three network diagrams by Tuan Muda: Diagram 1 (expanded rotation), Diagram 2 (capital and guarantee flows) and Diagram 3 (judiciary and GLC boards). The diagrams as submitted are kept in `elite-loop-src/diagrams_raw.json` and `elite-loop-src/original_submission_index.html`.
 
 ### Sourcing
 
@@ -94,8 +94,27 @@ Organisations were matched by name only. People are not matched, because a name 
 - Bursa roster: 10 entities match exactly or by alias (Sapura Energy is now listed as Vantris Energy Berhad). 3 more match related group companies only.
 - A match is a research lead, not proof that the records describe the same entity.
 
+### Round 3: public-record roles (15 December 2026)
+
+Round 3 adds the people who sit between politics and Malaysia's state money. It covers chairs and CEOs of GLICs, GLCs, banks and state funds; MPs, senators, ministers, Menteri Besar and Chief Ministers; Election Commission chairs; royals on company boards; fund heads; and sourced family ties. All of it comes from public records.
+
+- **89 new entities and 92 new links.** All 92 are sourced; round 3 adds no unverified links. Together with round 1 the view has 135 entities and 147 links: 129 sourced and 18 unverified, all of the unverified ones from the round-1 diagrams.
+- New entity types, each with its own colour and filter: Parliament (Dewan Rakyat), Senate (Dewan Negara), Cabinet and state governments, Election Commission (SPR), state funds (PKNS, MBI Selangor, KDEB Waste Management, JCorp, Qhazanah Sabah, and the Sarawak fund moved from round 1), fund managers and fund CEOs, and royals.
+- **Method.** Each fact was searched for on the web. The source page was then opened, and the fact was kept only when the person, the institution and the role appeared together in its text (within about 250 characters). Each kept snippet was then read by hand. Dates are given only where the source states them. The facts and their sources are in `elite-loop-src/v2_roles.json`; `elite-loop-src/v2_merge.py` merges them into the build.
+- **People in politics and on boards.** A person is highlighted (red ring, plus the "In politics and on boards" list) when they have a sourced political or Election Commission role *and* a sourced GLIC, GLC, state-fund, bank or company role. Past and present roles both count. 12 people meet this test.
+- Some sources are secondary: Wikipedia profiles, and aggregators such as i3investor and Equilar. Each link names its source, so these can be swapped for primary filings before anything is printed.
+- Some facts were left out because the source did not show the claimed role:
+  - Tengku Zafrul's CIMB Group CEO role.
+  - A PDC board seat for Chow Kon Yeow.
+  - A Sarawak fund role for Abang Johari.
+  - Bank Islam's current Group CEO (the sources conflict).
+  - Any claim of royal lineage for people who are not royals.
+- People are still never matched to ICIJ records.
+
 ### Files
 
 - `elite_loop.json` — the Elite Loop data with source status per link.
 - `elite.js` — the view.
-- `elite-loop-src/build_elite_loop.py` — builds `elite_loop.json` from the diagrams and the evidence file.
+- `elite-loop-src/build_elite_loop.py` — builds `elite_loop.json` from the diagrams and the evidence file, then merges round 3.
+- `elite-loop-src/v2_roles.json` — round-3 entities and public-record facts, each with its source.
+- `elite-loop-src/v2_merge.py` — merges round 3 and sets the politics-and-boards flags.
