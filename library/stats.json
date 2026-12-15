@@ -2,7 +2,7 @@
   "generated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
   "totals": {
-    "public_items": 259,
+    "public_items": 260,
     "unpublished_private": 65,
     "unlisted_private": 2,
     "full_database": 293
@@ -12,7 +12,7 @@
     "3d": 9,
     "videos": 4,
     "shorts": 181,
-    "maps": 41,
+    "maps": 42,
     "shop": 5,
     "writeups": 3,
     "apps": 9,
@@ -29,26 +29,27 @@
     "static-poster": 5,
     "writeup": 2,
     "website": 5,
-    "game": 1
+    "game": 1,
+    "dataset": 1
   },
   "by_platform": {
     "amazon": 6,
     "youtube": 192,
     "ko-fi": 9,
-    "github-pages": 50,
+    "github-pages": 51,
     "threads": 2,
     "reddit": 5
   },
   "added_by_month": {
     "2026-11": 228,
-    "2026-12": 31
+    "2026-12": 32
   },
   "published_by_month": {
     "2026": 11,
     "unknown": 187,
     "2026-11": 53,
     "2026-10": 1,
-    "2026-12": 7
+    "2026-12": 8
   },
   "freshness": {
     "stale_days_threshold": 90,
@@ -57,37 +58,37 @@
     "publication_date_unknown": 187
   },
   "completeness": {
-    "average": 0.4023,
+    "average": 0.4046,
     "components": {
-      "summary": 0.3707,
-      "key_numbers": 0.0618,
-      "sources": 0.2625,
+      "summary": 0.3731,
+      "key_numbers": 0.0654,
+      "sources": 0.2654,
       "live_link": 1.0,
-      "recipe_scripts": 0.3166
+      "recipe_scripts": 0.3192
     }
   },
-  "source_coverage": 0.2625,
-  "source_backed_rate": 1.0,
+  "source_coverage": 0.2654,
+  "source_backed_rate": 0.9412,
   "recipe": {
     "levels": {
       "unknown": 178,
       "partial": 79,
-      "full": 2
+      "full": 3
     },
-    "reproducibility_full": 0.0077,
-    "reproducibility_full_or_partial": 0.3127
+    "reproducibility_full": 0.0115,
+    "reproducibility_full_or_partial": 0.3154
   },
   "storage": {
-    "library_bytes": 5537291,
+    "library_bytes": 5517781,
     "recipes_bytes": 689443,
-    "items_json_bytes": 799860
+    "items_json_bytes": 804099
   },
   "link_health": {
     "checked": 0,
     "ok": 0,
     "broken": 0,
     "unknown": 0,
-    "unchecked": 259,
+    "unchecked": 260,
     "broken_urls": [],
     "note": "Link check not run in this stats object.",
     "rate": null
@@ -109,25 +110,25 @@
       {
         "id": "completeness",
         "name": "Completeness",
-        "score": 40.2,
+        "score": 40.5,
         "how": "For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.",
         "detail": {
-          "summary": 0.3707,
-          "key_numbers": 0.0618,
-          "sources": 0.2625,
+          "summary": 0.3731,
+          "key_numbers": 0.0654,
+          "sources": 0.2654,
           "live_link": 1.0,
-          "recipe_scripts": 0.3166
+          "recipe_scripts": 0.3192
         }
       },
       {
         "id": "source_backed",
         "name": "Accuracy / source-backed rate",
-        "score": 100.0,
+        "score": 94.1,
         "how": "Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.",
         "detail": {
-          "items_with_key_numbers": 16,
+          "items_with_key_numbers": 17,
           "items_without_key_numbers": 243,
-          "source_coverage_any_source": 0.2625
+          "source_coverage_any_source": 0.2654
         }
       },
       {
@@ -139,16 +140,16 @@
           "stale_items": 0,
           "stale_days_threshold": 90,
           "publication_date_unknown": 187,
-          "publication_date_unknown_share": 0.722
+          "publication_date_unknown_share": 0.7192
         }
       },
       {
         "id": "coverage",
         "name": "Coverage vs inventory",
-        "score": 114.6,
+        "score": 115.0,
         "how": "Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.",
         "detail": {
-          "public_items": 259,
+          "public_items": 260,
           "unpublished_in_private_index": 65,
           "unlisted_in_private_index": 2,
           "full_database_items": 293
@@ -157,13 +158,13 @@
       {
         "id": "reproducibility",
         "name": "Reproducibility",
-        "score": 0.8,
+        "score": 1.1,
         "how": "Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.",
         "detail": {
-          "full": 2,
+          "full": 3,
           "partial": 79,
           "unknown": 178,
-          "full_or_partial_rate": 0.3127,
+          "full_or_partial_rate": 0.3154,
           "scripts_copied_count": 34
         }
       },
@@ -177,7 +178,7 @@
           "ok": 0,
           "broken": 0,
           "unknown": 0,
-          "unchecked": 259,
+          "unchecked": 260,
           "note": "Link check not run in this stats object.",
           "rate": null
         }
@@ -204,7 +205,7 @@
       }
     ],
     "composite": {
-      "score": 79.3,
+      "score": 78.6,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -4369,6 +4370,22 @@
       "has_sources": true,
       "has_live": true,
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/flow/how-to/"
+    },
+    {
+      "id": "map-congress-120-origins-source-list",
+      "title": "120th U.S. Congress: ancestral origin of every voting member — source list",
+      "category": "maps",
+      "type": "dataset",
+      "date": "2026-12-14",
+      "updated": "2026-12-14",
+      "platforms": [
+        "github-pages"
+      ],
+      "completeness": 1.0,
+      "recipe": "full",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/congress-120/"
     }
   ]
 }

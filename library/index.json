@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 259,
+  "item_count": 260,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -8295,6 +8295,56 @@
         {
           "name": "Source lines printed on the flow chart maker's own Greater Sydney charts (default, Pure Census and Compact styles), quoted as shown. The guide adds no figures.",
           "url": ""
+        }
+      ],
+      "recipe_completeness": "full"
+    },
+    {
+      "id": "map-congress-120-origins-source-list",
+      "title": "120th U.S. Congress: ancestral origin of every voting member — source list",
+      "category": "maps",
+      "type": "dataset",
+      "date": "2026-12-14",
+      "added": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "Member-by-member source list for the state flag map of the 120th U.S. Congress (2027–2029): all 535 voting members with chamber, state, party, origin group, basis (264 documented, 271 deduced), evidence and a source link, with the portrait map and a CSV download.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-congress-120-origins-source-list.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/congress-120/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [
+        {
+          "label": "Voting members",
+          "value": "535 (435 House, 100 Senate)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "264 documented, 271 deduced",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Origin groups",
+          "value": "56",
+          "note": "",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_all_535.csv (each row links its own source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/congress-120/members_researched_all_535.csv"
+        },
+        {
+          "name": "Seal of the U.S. House of Representatives, public domain via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_House_of_Representatives.svg"
+        },
+        {
+          "name": "Seal of the U.S. Senate, CC BY-SA 2.5 via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Senate.svg"
         }
       ],
       "recipe_completeness": "full"

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-09T10:18:08-05:00",
+  "updated": "2026-12-14T21:46:32-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -17938,6 +17938,81 @@
           "GitHub Pages"
         ]
       }
+    },
+    {
+      "id": "map-congress-120-origins-source-list",
+      "status": "published",
+      "visibility": "public",
+      "category": "maps",
+      "type": "dataset",
+      "title": "120th U.S. Congress: ancestral origin of every voting member — source list",
+      "date": "2026-12-14",
+      "summary": "Member-by-member source list for the state flag map of the 120th U.S. Congress (2027–2029): all 535 voting members with chamber, state, party, origin group, basis (264 documented, 271 deduced), evidence and a source link, with the portrait map and a CSV download.",
+      "description": "Public source list supporting the 120th Congress ancestral origins state flag map. 56 origin groups. Dataset compiled by @youngsirmuda; members researched individually (documented or deduced). Not an official publication of the U.S. Congress.",
+      "key_numbers": [
+        {
+          "label": "Voting members",
+          "value": "535 (435 House, 100 Senate)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "264 documented, 271 deduced",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Origin groups",
+          "value": "56",
+          "note": "",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_all_535.csv (each row links its own source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/congress-120/members_researched_all_535.csv"
+        },
+        {
+          "name": "Seal of the U.S. House of Representatives, public domain via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_House_of_Representatives.svg"
+        },
+        {
+          "name": "Seal of the U.S. Senate, CC BY-SA 2.5 via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Senate.svg"
+        }
+      ],
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/congress-120/",
+        "csv": "https://mudagogo2021-beep.github.io/tuanmuda/data/congress-120/members_researched_all_535.csv"
+      },
+      "platforms": [
+        "github-pages"
+      ],
+      "image": "data/congress-120/congress120_state_flag_map_portrait.jpg",
+      "recipe": {
+        "completeness": "full",
+        "data_sources": [
+          "Muda's 120th Congress origins dataset (compiled by @youngsirmuda) and the 120th Congress roster (seats at the start, Jan 3, 2027; non-voting delegates excluded).",
+          "Member Wikipedia articles and web sources for heritage; each row of the CSV carries its source URL.",
+          "House and Senate seals from Wikimedia Commons."
+        ],
+        "steps": [
+          "Researched all 100 senators, then all 435 House members, individually, assigning one origin group each under Muda's rules: non-UK/Irish heritage first for mixed ancestry, maiden-name lineage for married women, Jewish heritage = Israel (Law of Return), African-American = diaspora unless direct national roots, tribal citizens as Tribal Nations.",
+          "Marked each member documented (with source URL) or deduced (with reasoning; surname origin only as a last resort); no member left unassigned. Combined list: members_researched_all_535.csv (264 documented, 271 deduced, 56 groups).",
+          "Rendered the state flag map from a copy of Muda's script: flags sized to fit each state, ordered most to least common group, senators as 1.5x rounded squares with a gold outline, House as circles, seals on the banner; made a portrait version (2800x4400).",
+          "Checked that every flag sits fully inside its own state with no overlaps.",
+          "Published the source list in a fresh clone of the site: data/congress-120/ with the CSV, a web-size JPG of the portrait map (1600 px wide) and a static index.html with method notes, counts and a searchable, filterable, sortable table that loads the CSV."
+        ],
+        "tools": [
+          "Python (pandas, shapely, Pillow)",
+          "CairoSVG for the seals",
+          "GitHub Pages"
+        ]
+      },
+      "added": "2026-12-14",
+      "updated": "2026-12-14"
     }
   ],
   "item_count": 256,
