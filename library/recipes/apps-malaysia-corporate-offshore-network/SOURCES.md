@@ -69,9 +69,9 @@ The viewer opens on one hop from the 33 matched issuers: 184 nodes and 186 uniqu
 
 Scripts used to compile the file, and not stored in this repository: `compile_bursa_icij_graph.py`, `compile_icij_malaysia_labuan.py`, `compile_expand_malaysia_search.py`.
 
-## Elite Loop view (preview, 15 December 2026)
+## Elite Loop view (published 15 December 2026)
 
-Status: preview on branch `network-elite-loop-2026-12-15`. Not published until Tuan Muda approves it.
+Status: published on 15 December 2026 after Tuan Muda approved it (built on branch `network-elite-loop-2026-12-15`).
 
 Round 1 of the Elite Loop tab (`network/#elite`) draws 46 entities and 55 links from three network diagrams by Tuan Muda: Diagram 1 (expanded rotation), Diagram 2 (capital and guarantee flows) and Diagram 3 (judiciary and GLC boards). The diagrams as submitted are kept in `elite-loop-src/diagrams_raw.json` and `elite-loop-src/original_submission_index.html`.
 

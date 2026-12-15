@@ -34,9 +34,9 @@ A name match is a public-record research lead. It is not proof of control, nomin
 
 Static files on GitHub Pages at `/tuanmuda/network/`.
 
-## Elite Loop view (preview, 15 December 2026)
+## Elite Loop view (published 15 December 2026)
 
-Preview on branch `network-elite-loop-2026-12-15`, not published until Tuan Muda approves it.
+Published on 15 December 2026 after Tuan Muda approved it (built on branch `network-elite-loop-2026-12-15`).
 
 1. Take the entities and links exactly as drawn in Tuan Muda's three network diagrams, supplied as one Cytoscape.js page. Extract `NETWORK_DATA` into `network/elite-loop-src/diagrams_raw.json`: 46 entities and 55 links. Keep the submitted page as `network/elite-loop-src/original_submission_index.html`.
 2. Check every link against public sources (official company, fund and ministry pages, Bursa filings and press releases, news reports). Record them per link in `network/elite-loop-src/evidence.json`. 37 links have at least one public source. 18 have none and are shown dashed and labelled "From Tuan Muda's diagrams, unverified".

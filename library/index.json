@@ -7217,7 +7217,7 @@
       "date": "2026-12-03",
       "added": "2026-12-03",
       "updated": "2026-12-15",
-      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was prepared as a preview (branch network-elite-loop-2026-12-15, not yet published): 238 entities and 278 links (244 sourced, 34 unverified). Round 1 is 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges; 18 of its links are unverified. Round 3 adds 92 public-record links: GLIC, GLC and state-fund chairs and CEOs, MPs, senators, ministers, Menteri Besar, Election Commission chairs, royals on boards and family ties. Round 4 merges Tuan Muda's master maps 4–6 (the Dec 2026 PN reshuffle, tycoons, and an OFAC shadow-fleet cluster); of its 49 links labelled sourced, 21 were confirmed, 18 corrected, 7 downgraded and 3 dropped. Round 5 (v4) merges Tuan Muda's maps 9–10 file (parties, politicians, royal houses, state funds, Sabah and Sarawak); of its 75 links labelled sourced, 31 were confirmed, 34 corrected, 6 downgraded and 4 dropped. 19 people hold sourced roles in both politics and on boards. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
+      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was published on 15 December 2026 after Tuan Muda approved it: 238 entities and 278 links (244 sourced, 34 unverified). Round 1 is 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges; 18 of its links are unverified. Round 3 adds 92 public-record links: GLIC, GLC and state-fund chairs and CEOs, MPs, senators, ministers, Menteri Besar, Election Commission chairs, royals on boards and family ties. Round 4 merges Tuan Muda's master maps 4–6 (the Dec 2026 PN reshuffle, tycoons, and an OFAC shadow-fleet cluster); of its 49 links labelled sourced, 21 were confirmed, 18 corrected, 7 downgraded and 3 dropped. Round 5 (v4) merges Tuan Muda's maps 9–10 file (parties, politicians, royal houses, state funds, Sabah and Sarawak); of its 75 links labelled sourced, 31 were confirmed, 34 corrected, 6 downgraded and 4 dropped. 19 people hold sourced roles in both politics and on boards. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
       "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-malaysia-corporate-offshore-network.html",
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/network/",
       "platforms": [
@@ -7383,23 +7383,23 @@
           "url": "https://js.cytoscape.org/"
         },
         {
-          "name": "Elite Loop data (preview)",
+          "name": "Elite Loop data (published)",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite_loop.json"
         },
         {
-          "name": "Elite Loop evidence: public source for each sourced link (preview)",
+          "name": "Elite Loop evidence: public source for each sourced link (published)",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/evidence.json"
         },
         {
-          "name": "Elite Loop round 3: public-record roles with sources (preview)",
+          "name": "Elite Loop round 3: public-record roles with sources (published)",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/v2_roles.json"
         },
         {
-          "name": "Elite Loop round 4: review of every master link (preview)",
+          "name": "Elite Loop round 4: review of every master link (published)",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/v3_master_review.json"
         },
         {
-          "name": "Elite Loop round 5 (v4): review of every maps 9-10 link (preview)",
+          "name": "Elite Loop round 5 (v4): review of every maps 9-10 link (published)",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/v4_master_review.json"
         }
       ],
