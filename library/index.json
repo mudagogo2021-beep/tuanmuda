@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 261,
+  "item_count": 262,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -8465,6 +8465,64 @@
       ],
       "sources": [],
       "recipe_completeness": "partial"
+    },
+    {
+      "id": "map-au-parliament-48-origins-source-list",
+      "title": "48th Parliament of Australia: ancestral origin of every member — source list",
+      "category": "maps",
+      "type": "dataset",
+      "date": "2026-12-15",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "summary": "Member-by-member source list for the ancestral origin map and flag seat chart of Australia's 48th Parliament (as at 15 December 2026): all 226 members (150 House, 76 Senate) with chamber, party, state, seat, origin group, basis (90 documented, 136 deduced), evidence and a source link, with both images and a CSV download.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-au-parliament-48-origins-source-list.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/au-parliament-48/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [
+        {
+          "label": "Members",
+          "value": "226 (150 House, 76 Senate)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "90 documented, 136 deduced",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Origin groups",
+          "value": "37",
+          "note": "",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_226.csv (each row links its own source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/au-parliament-48/members_researched_226.csv"
+        },
+        {
+          "name": "Parliament of Australia: Senators and Members search",
+          "url": "https://www.aph.gov.au/Senators_and_Members/Parliamentarian_Search_Results"
+        },
+        {
+          "name": "AEC 2025 federal election: House members elected",
+          "url": "https://results.aec.gov.au/31496/Website/HouseMembersElected-31496.htm"
+        },
+        {
+          "name": "Wikipedia: 48th Parliament of Australia, membership changes",
+          "url": "https://en.wikipedia.org/wiki/48th_Parliament_of_Australia#Membership_changes"
+        },
+        {
+          "name": "Natural Earth 1:10m admin-1 (public domain)",
+          "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "recipe_completeness": "full"
     }
   ]
 }

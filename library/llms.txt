@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 261
-Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 42, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
+Published items: 262
+Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 43, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -3176,4 +3176,21 @@ The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the ch
 - key number: Fuel: about RM165.23 [estimate] (Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ. Assumption: 7 L/100 km at RM1.99/L.)
 - sources: unknown
 - recipe: partial
+
+## 48th Parliament of Australia: ancestral origin of every member — source list
+- id: map-au-parliament-48-origins-source-list
+- category: maps / type: dataset
+- date: 2026-12-15
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-au-parliament-48-origins-source-list.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/data/au-parliament-48/
+- summary: Member-by-member source list for the ancestral origin map and flag seat chart of Australia's 48th Parliament (as at 15 December 2026): all 226 members (150 House, 76 Senate) with chamber, party, state, seat, origin group, basis (90 documented, 136 deduced), evidence and a source link, with both images and a CSV download.
+- key number: Members: 226 (150 House, 76 Senate) (no note)
+- key number: Basis: 90 documented, 136 deduced (no note)
+- key number: Origin groups: 37 (no note)
+- source: members_researched_226.csv (each row links its own source) https://mudagogo2021-beep.github.io/tuanmuda/data/au-parliament-48/members_researched_226.csv
+- source: Parliament of Australia: Senators and Members search https://www.aph.gov.au/Senators_and_Members/Parliamentarian_Search_Results
+- source: AEC 2025 federal election: House members elected https://results.aec.gov.au/31496/Website/HouseMembersElected-31496.htm
+- source: Wikipedia: 48th Parliament of Australia, membership changes https://en.wikipedia.org/wiki/48th_Parliament_of_Australia#Membership_changes
+- source: Natural Earth 1:10m admin-1 (public domain) https://www.naturalearthdata.com/
+- recipe: full
 

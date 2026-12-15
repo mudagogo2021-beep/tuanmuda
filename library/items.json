@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-15T09:47:39-05:00",
+  "updated": "2026-12-15T14:46:30-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -18205,6 +18205,89 @@
         "Totals and method are taken from the local build notes (/workspace/roadtripevery/every_toll_malaysia/credits_klselangor_v1.txt, built 16 Nov 2026). Those notes are labelled 'NOT posted' but the file's 65 s length and title match this live Short. The YouTube description itself only carries the music credit.",
         "Recipe is partial: scripts were not copied into the Library."
       ]
+    },
+    {
+      "id": "map-au-parliament-48-origins-source-list",
+      "status": "published",
+      "visibility": "public",
+      "category": "maps",
+      "type": "dataset",
+      "title": "48th Parliament of Australia: ancestral origin of every member — source list",
+      "date": "2026-12-15",
+      "summary": "Member-by-member source list for the ancestral origin map and flag seat chart of Australia's 48th Parliament (as at 15 December 2026): all 226 members (150 House, 76 Senate) with chamber, party, state, seat, origin group, basis (90 documented, 136 deduced), evidence and a source link, with both images and a CSV download.",
+      "description": "Public source list supporting the 48th Parliament ancestral origins state flag map and seat chart. 37 origin groups; Indigenous listed first; no 'Australian' ancestry category. Dataset compiled by @youngsirmuda; members researched individually (documented or deduced). Not an official publication of the Parliament of Australia.",
+      "key_numbers": [
+        {
+          "label": "Members",
+          "value": "226 (150 House, 76 Senate)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "90 documented, 136 deduced",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Origin groups",
+          "value": "37",
+          "note": "",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_226.csv (each row links its own source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/au-parliament-48/members_researched_226.csv"
+        },
+        {
+          "name": "Parliament of Australia: Senators and Members search",
+          "url": "https://www.aph.gov.au/Senators_and_Members/Parliamentarian_Search_Results"
+        },
+        {
+          "name": "AEC 2025 federal election: House members elected",
+          "url": "https://results.aec.gov.au/31496/Website/HouseMembersElected-31496.htm"
+        },
+        {
+          "name": "Wikipedia: 48th Parliament of Australia, membership changes",
+          "url": "https://en.wikipedia.org/wiki/48th_Parliament_of_Australia#Membership_changes"
+        },
+        {
+          "name": "Natural Earth 1:10m admin-1 (public domain)",
+          "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/au-parliament-48/",
+        "csv": "https://mudagogo2021-beep.github.io/tuanmuda/data/au-parliament-48/members_researched_226.csv"
+      },
+      "platforms": [
+        "github-pages"
+      ],
+      "image": "data/au-parliament-48/au_parliament_origins_flag_map_portrait.jpg",
+      "recipe": {
+        "completeness": "full",
+        "data_sources": [
+          "Parliament of Australia Senators and Members search (aph.gov.au, 15 Dec 2026), AEC 2025 House members elected, Wikipedia member lists for 2025–2028 and the 48th Parliament membership changes.",
+          "Member Wikipedia articles for heritage; each CSV row carries its source URL.",
+          "Natural Earth 1:10m admin-1 boundaries (public domain)."
+        ],
+        "steps": [
+          "Built and verified the roster of all 226 members as at 15 Dec 2026 across APH, AEC and Wikipedia, including the 2026 Farrer by-election, Senate casual vacancies and party changes.",
+          "Researched each member's heritage under the Congress rules: no national 'ancestry' such as Australian, Indigenous listed first, non-UK/Irish heritage first for mixed ancestry, maiden-name lineage for married women, Jewish heritage = Israel (Law of Return); each member marked documented or deduced (90 / 136; 37 groups).",
+          "Rendered the portrait state flag map (2800x4400) in Australian seat-chart style with House and Senate hemicycles, party-colour rings, gold-edged senator squares and insets for VIC, TAS and ACT; containment and overlap checks 0 problems.",
+          "Rendered the flag seat chart (House 150, Senate 76) with one origin flag per seat grouped by origin, Indigenous first.",
+          "Published the source list as data/au-parliament-48/: CSV, web-size JPGs of both images (1600 px wide) and a static index.html with method notes, judgement calls, roster sources, membership changes, credits and a searchable, filterable, sortable table that loads the CSV."
+        ],
+        "tools": [
+          "Python (pandas, shapely, Pillow)",
+          "Playwright with headless Chrome for page checks",
+          "GitHub Pages"
+        ]
+      },
+      "added": "2026-12-15",
+      "updated": "2026-12-15"
     }
   ],
   "item_count": 261,
