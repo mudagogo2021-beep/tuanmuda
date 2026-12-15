@@ -4,7 +4,7 @@
   "bots": [
     {
       "id": "mudasir",
-      "name": "Mudasir",
+      "name": "Primary bot",
       "role": "Primary bot — routes tasks",
       "status": "working",
       "task": "Bot office page and disk cleanup",

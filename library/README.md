@@ -1,6 +1,6 @@
 # Tuan Muda Library
 
-A database of Mudasir Khan’s (Tuan Muda, @youngsirmuda) **published** work, and the public pages generated from it.
+A database of Tuan Muda’s (@youngsirmuda) **published** work, and the public pages generated from it.
 
 Live URL (after Muda approves and merges): <https://mudagogo2021-beep.github.io/tuanmuda/library/>
 
@@ -54,7 +54,7 @@ Small build scripts and source notes are copied into `library/recipes/<id>/`. La
 
 ## Bots
 
-Bots should research from this library (and the private index, for unpublished work) rather than the open web. If something is missing, ask in Mudasir’s chat. See the draft rule in the private folder, which still needs Muda’s approval.
+Bots should research from this library (and the private index, for unpublished work) rather than the open web. If something is missing, ask in the primary bot’s chat. See the draft rule in the private folder, which still needs Muda’s approval.
 
 ## Front page
 

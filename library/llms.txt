@@ -1,6 +1,6 @@
 # Tuan Muda Library
 
-This is the machine-readable plain-text index of published work by Mudasir Khan (Tuan Muda, @youngsirmuda).
+This is the machine-readable plain-text index of published work by Tuan Muda (@youngsirmuda).
 Canonical database: https://mudagogo2021-beep.github.io/tuanmuda/library/items.json
 JSON index: https://mudagogo2021-beep.github.io/tuanmuda/library/index.json
 Dashboard: https://mudagogo2021-beep.github.io/tuanmuda/library/dashboard.html
@@ -2186,24 +2186,24 @@ Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 42, "shop"
 - sources: unknown
 - recipe: partial
 
-## Biography — Mudasir Khan (Tuan Muda)
+## Biography — Tuan Muda
 - id: writeup-biography
 - category: writeups / type: writeup
 - date: 2026-11
 - library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/writeup-biography.html
 - live: https://mudagogo2021-beep.github.io/tuanmuda/biography.html
-- summary: Biography of Mudasir Khan (Tuan Muda): Malaysian-American author, columnist and data-map maker.
+- summary: Biography of Tuan Muda: Malaysian-American author, columnist and data-map maker.
 - key numbers: unknown
 - sources: unknown
 - recipe: unknown
 
-## Cybercab branches — an independent concept by Mudasir Khan
+## Cybercab branches — an independent concept by Tuan Muda
 - id: app-cybercab
 - category: apps / type: website
 - date: 2026-11
 - library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/app-cybercab.html
 - live: https://mudagogo2021-beep.github.io/tuanmuda/cybercab/
-- summary: Independent proposal by Mudasir Khan for local ownership of a national Cybercab branch network. Proposed first markets: Hartford-area suburbs in Connecticut and suburban New Jersey.
+- summary: Independent proposal by Tuan Muda for local ownership of a national Cybercab branch network. Proposed first markets: Hartford-area suburbs in Connecticut and suburban New Jersey.
 - key numbers: unknown
 - sources: unknown
 - recipe: partial
@@ -2225,7 +2225,7 @@ Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 42, "shop"
 - date: 2026-11
 - library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/app-ww2-dead.html
 - live: https://mudagogo2021-beep.github.io/tuanmuda/ww2-dead/
-- summary: Every death of World War II, one dot = 10 lives. A Muda's Atlas film by Mudasir Khan (Tuan Muda, @youngsirmuda).
+- summary: Every death of World War II, one dot = 10 lives. A Muda's Atlas film by Tuan Muda (@youngsirmuda).
 - key number: dot scale: 1 dot = 10 lives (as stated on the live page title/description)
 - sources: unknown
 - recipe: partial

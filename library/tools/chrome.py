@@ -81,7 +81,7 @@ def sanitize_public_text(s):
     return re.sub(r"\bSNAP\b", repl, s)
 
 
-def head(title, description, canonical, extra="", author="Mudasir Khan"):
+def head(title, description, canonical, extra="", author="Tuan Muda"):
     title = sanitize_public_text(title)
     description = sanitize_public_text(description)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

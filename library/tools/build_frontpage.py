@@ -167,12 +167,12 @@ def build():
     briefs_html = "".join(card(s, img_on=False) for s in briefs)
 
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Tuan Muda", "url": SITE + "/",
-          "author": {"@type": "Person", "name": "Mudasir Khan", "alternateName": ["Tuan Muda", "@youngsirmuda"]}}
+          "author": {"@type": "Person", "name": "Tuan Muda", "alternateName": ["Tuan Muda", "@youngsirmuda"]}}
 
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tuan Muda — The front page of Mudasir Khan's maps, data, books and videos</title>
-<meta name="description" content="Front page of Tuan Muda (Mudasir Khan, @youngsirmuda): the latest maps, data tools, books and videos, narrated as a current-affairs front page from the Tuan Muda Library.">
-<meta name="author" content="Mudasir Khan"><meta name="robots" content="index, follow">
+<title>Tuan Muda — The front page of Tuan Muda's maps, data, books and videos</title>
+<meta name="description" content="Front page of Tuan Muda (@youngsirmuda): the latest maps, data tools, books and videos, narrated as a current-affairs front page from the Tuan Muda Library.">
+<meta name="author" content="Tuan Muda"><meta name="robots" content="index, follow">
 <link rel="canonical" href="{SITE}/">
 <link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tuan Muda">
@@ -229,7 +229,7 @@ footer a{{margin-right:14px}}
 @media(max-width:560px){{body{{font-size:16px}}.strip{{grid-template-columns:1fr}}.strip.shorts{{grid-template-columns:repeat(2,1fr)}}.briefs{{grid-template-columns:1fr}}.top .links{{display:none}}nav.sx{{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}}}
 </style></head><body><div class="w">
 <div class="top"><span>Malaysia · United States · Southeast Asia</span><span class="links"><a href="{BASE}library/">Library</a><a href="{BASE}biography.html">About</a><a href="https://ko-fi.com/youngsirmuda" rel="noopener">Support</a></span></div>
-<header class="mast"><h1>Tuan Muda</h1><p>Maps, money and power: the work of Mudasir Khan (@youngsirmuda), narrated from the Tuan Muda Library</p>
+<header class="mast"><h1>Tuan Muda</h1><p>Maps, money and power: the work of Tuan Muda (@youngsirmuda), narrated from the Tuan Muda Library</p>
 <div class="ed"><span>{e(edition)}</span><span>{len(items)} works on record</span><span>Front page edition</span></div></header>
 <nav class="sx" aria-label="Sections">{''.join(nav)}<a href="{BASE}games/guess-whats-missing/">Map game</a><a href="{BASE}globe/">Globe</a><a href="{BASE}network/">Network</a><a href="https://mudagogo2021-beep.github.io/atlas-test/" rel="noopener">Atlas</a><a href="{BASE}library/">Library</a><a href="{BASE}classic/">Classic site</a></nav>
 <main>
@@ -237,10 +237,10 @@ footer a{{margin-right:14px}}
 <aside class="side">{second_html}</aside></section>
 <section class="briefs"><h4>In brief</h4>{briefs_html}</section>
 {''.join(sec_html)}
-<section class="about"><div><h2>About this paper</h2><p>This front page is assembled automatically from the Tuan Muda Library, the record of work Mudasir Khan (Tuan Muda) has published: maps, data tools, books, videos and games. Each story links to the work itself and to its library record, which lists sources and how it was made. Figures labelled modelled or estimated are estimates, not official statistics.</p></div>
+<section class="about"><div><h2>About this paper</h2><p>This front page is assembled automatically from the Tuan Muda Library, the record of work Tuan Muda has published: maps, data tools, books, videos and games. Each story links to the work itself and to its library record, which lists sources and how it was made. Figures labelled modelled or estimated are estimates, not official statistics.</p></div>
 <div><h2>Elsewhere</h2><ul><li><a href="https://www.youtube.com/@Youngsirmuda" rel="noopener">YouTube @Youngsirmuda</a></li><li><a href="https://www.youtube.com/@RoadTripEvery" rel="noopener">YouTube @RoadTripEvery</a></li><li><a href="https://www.amazon.com/stores/Tuan-Muda/author/B0HJT7F5G6" rel="noopener">Books on Amazon</a></li><li><a href="https://www.threads.com/@youngsirmuda" rel="noopener">Threads</a></li><li><a href="https://ko-fi.com/youngsirmuda" rel="noopener">Ko-fi</a></li></ul></div></section>
 </main>
-<footer><span>© Mudasir Khan · Tuan Muda · <a href="https://www.threads.com/@youngsirmuda" rel="noopener">@youngsirmuda</a></span><span><a href="{BASE}library/">Library</a><a href="{BASE}library/dashboard.html">Dashboard</a><a href="{BASE}classic/">Classic site</a><a href="{BASE}biography.html">Bio</a></span></footer>
+<footer><span>© Tuan Muda · <a href="https://www.threads.com/@youngsirmuda" rel="noopener">@youngsirmuda</a></span><span><a href="{BASE}library/">Library</a><a href="{BASE}library/dashboard.html">Dashboard</a><a href="{BASE}classic/">Classic site</a><a href="{BASE}biography.html">Bio</a></span></footer>
 </div></body></html>
 """
     (REPO / "index.html").write_text(page, encoding="utf-8")

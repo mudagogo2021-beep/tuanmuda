@@ -88,7 +88,7 @@ def landing(db, stats):
     unknown = sum(1 for i in items if not i.get("date") or i.get("date") == "unknown")
     html = head(
         "Tuan Muda Library — index of published work",
-        "A searchable, sourced library of published books, maps, posters, videos and apps by Mudasir Khan (Tuan Muda, @youngsirmuda). The database behind this site is items.json.",
+        "A searchable, sourced library of published books, maps, posters, videos and apps by Tuan Muda (@youngsirmuda). The database behind this site is items.json.",
         LIBRARY + "/",
     )
     html += header("library")
@@ -96,7 +96,7 @@ def landing(db, stats):
 <section class="hero"><div class="c">
   <div class="eb">Tuan Muda Library · machine-readable index</div>
   <h1>Everything published, in one place.</h1>
-  <p class="lead">This library is the index of <b>published</b> work by Mudasir Khan (Tuan Muda, @youngsirmuda).
+  <p class="lead">This library is the index of <b>published</b> work by Tuan Muda (@youngsirmuda).
   Every page is generated from a single database file, <a href="items.json">items.json</a>.
   Facts that were not verified are marked unknown. Estimates are labeled as estimates. Unpublished work is not listed here.</p>
   <div class="kpis">
@@ -141,7 +141,7 @@ def item_page(item):
     date = item.get("date") or "unknown"
     rec = item.get("recipe") or {}
     # This public research page introduces its maker only as Tuan Muda.
-    author = "Tuan Muda" if item.get("id") == "apps-malaysia-corporate-offshore-network" else "Mudasir Khan"
+    author = "Tuan Muda" if item.get("id") == "apps-malaysia-corporate-offshore-network" else "Tuan Muda"
     html = head(f"{title} — Tuan Muda Library", desc[:300], canonical, author=author)
     html += header("library")
     img = img_src(item.get("image") or "")
@@ -429,7 +429,7 @@ def llms_txt(items, stats):
     lines = [
         "# Tuan Muda Library",
         "",
-        "This is the machine-readable plain-text index of published work by Mudasir Khan (Tuan Muda, @youngsirmuda).",
+        "This is the machine-readable plain-text index of published work by Tuan Muda (@youngsirmuda).",
         "Canonical database: https://mudagogo2021-beep.github.io/tuanmuda/library/items.json",
         "JSON index: https://mudagogo2021-beep.github.io/tuanmuda/library/index.json",
         "Dashboard: https://mudagogo2021-beep.github.io/tuanmuda/library/dashboard.html",

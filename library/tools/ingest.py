@@ -46,22 +46,22 @@ POSTER_STYLE = [
 EXTRA_PUBLISHED = [
     {
         "id": "writeup-biography",
-        "title": "Biography — Mudasir Khan (Tuan Muda)",
+        "title": "Biography — Tuan Muda",
         "category": "writeups",
         "type": "writeup",
         "url": "https://mudagogo2021-beep.github.io/tuanmuda/biography.html",
         "date": "2026-11",
-        "summary": "Biography of Mudasir Khan (Tuan Muda): Malaysian-American author, columnist and data-map maker.",
-        "description": "Mudasir Khan (Tuan Muda): Malaysian-American author, columnist and data-map maker. Books on trade, power and reform, sourced data maps, columns, merch and ventures.",
+        "summary": "Biography of Tuan Muda: Malaysian-American author, columnist and data-map maker.",
+        "description": "Tuan Muda: Malaysian-American author, columnist and data-map maker. Books on trade, power and reform, sourced data maps, columns, merch and ventures.",
     },
     {
         "id": "app-cybercab",
-        "title": "Cybercab branches — an independent concept by Mudasir Khan",
+        "title": "Cybercab branches — an independent concept by Tuan Muda",
         "category": "apps",
         "type": "website",
         "url": "https://mudagogo2021-beep.github.io/tuanmuda/cybercab/",
         "date": "2026-11",
-        "summary": "Independent proposal by Mudasir Khan for local ownership of a national Cybercab branch network. Proposed first markets: Hartford-area suburbs in Connecticut and suburban New Jersey.",
+        "summary": "Independent proposal by Tuan Muda for local ownership of a national Cybercab branch network. Proposed first markets: Hartford-area suburbs in Connecticut and suburban New Jersey.",
     },
     {
         "id": "writeup-cybercab-sources",
@@ -80,7 +80,7 @@ EXTRA_PUBLISHED = [
         "type": "interactive-map",
         "url": "https://mudagogo2021-beep.github.io/tuanmuda/ww2-dead/",
         "date": "2026-11",
-        "summary": "Every death of World War II, one dot = 10 lives. A Muda's Atlas film by Mudasir Khan (Tuan Muda, @youngsirmuda).",
+        "summary": "Every death of World War II, one dot = 10 lives. A Muda's Atlas film by Tuan Muda (@youngsirmuda).",
         "key_numbers": [
             {"label": "dot scale", "value": "1 dot = 10 lives", "note": "as stated on the live page title/description", "estimate": False},
         ],
@@ -1073,7 +1073,7 @@ def ingest(repo_root: Path, recipes_dir: Path) -> dict:
             "Never invent numbers or links. Empty or missing facts are '' or 'unknown'.",
             "Public pages are generated only for items with status=published and visibility=public.",
             "Personal and private chat pages, drafts, and personal details are excluded.",
-            "No photographs of Mudasir Khan are included.",
+            "No photographs of Tuan Muda are included.",
         ],
         "items": items,
     }

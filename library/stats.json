@@ -79,9 +79,9 @@
     "reproducibility_full_or_partial": 0.318
   },
   "storage": {
-    "library_bytes": 5618878,
+    "library_bytes": 5592398,
     "recipes_bytes": 704663,
-    "items_json_bytes": 816602
+    "items_json_bytes": 816517
   },
   "link_health": {
     "checked": 0,
@@ -3332,7 +3332,7 @@
     },
     {
       "id": "writeup-biography",
-      "title": "Biography — Mudasir Khan (Tuan Muda)",
+      "title": "Biography — Tuan Muda",
       "category": "writeups",
       "type": "writeup",
       "date": "2026-11",
@@ -3348,7 +3348,7 @@
     },
     {
       "id": "app-cybercab",
-      "title": "Cybercab branches — an independent concept by Mudasir Khan",
+      "title": "Cybercab branches — an independent concept by Tuan Muda",
       "category": "apps",
       "type": "website",
       "date": "2026-11",
