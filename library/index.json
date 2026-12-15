@@ -8357,7 +8357,7 @@
       "date": "2026-11-16",
       "added": "2026-12-15",
       "updated": "2026-12-15",
-      "summary": "Every toll plaza in Kuala Lumpur and Selangor in one drive on the Road Trip Every channel: 102 plazas, about 1,186 km and 19.7 hours, with RM168.67 in tolls for a Class 1 car (RM62.22 official, RM106.45 estimated).",
+      "summary": "Every toll plaza in Kuala Lumpur and Selangor in one drive on the Road Trip Every channel. Per the local build notes (not verified against the posted Short): 102 plazas, about 1,186 km and 19.7 hours, with RM168.67 in tolls for a Class 1 car (RM62.22 official, RM106.45 estimated).",
       "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-7VxwSNNq7XQ.html",
       "live": "https://youtube.com/shorts/7VxwSNNq7XQ",
       "platforms": [
@@ -8367,25 +8367,25 @@
         {
           "label": "Toll plazas",
           "value": "102",
-          "note": "From the local build notes (credits_klselangor_v1.txt).",
+          "note": "Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ.",
           "estimate": false
         },
         {
           "label": "Road distance / driving time",
           "value": "1,186.1 km · 19.73 h (OSRM)",
-          "note": "From the local build notes (credits_klselangor_v1.txt).",
+          "note": "Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ.",
           "estimate": false
         },
         {
           "label": "Toll paid, Class 1 car",
           "value": "RM168.67 = RM62.22 official + RM106.45 estimated",
-          "note": "Estimated part uses last published 2026 rates (Motorist.my, 22 May 2026) and per-km or shortest-fare estimates; marked 'est.' in the video.",
+          "note": "Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ. Estimated part uses last published 2026 rates (Motorist.my, 22 May 2026) and per-km or shortest-fare estimates; marked 'est.' in the video.",
           "estimate": true
         },
         {
           "label": "Fuel",
           "value": "about RM165.23",
-          "note": "Assumption: 7 L/100 km at RM1.99/L.",
+          "note": "Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ. Assumption: 7 L/100 km at RM1.99/L.",
           "estimate": true
         }
       ],

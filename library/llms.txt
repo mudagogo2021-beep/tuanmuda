@@ -3160,11 +3160,11 @@ The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the ch
 - date: 2026-11-16
 - library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-7VxwSNNq7XQ.html
 - live: https://youtube.com/shorts/7VxwSNNq7XQ
-- summary: Every toll plaza in Kuala Lumpur and Selangor in one drive on the Road Trip Every channel: 102 plazas, about 1,186 km and 19.7 hours, with RM168.67 in tolls for a Class 1 car (RM62.22 official, RM106.45 estimated).
-- key number: Toll plazas: 102 (From the local build notes (credits_klselangor_v1.txt).)
-- key number: Road distance / driving time: 1,186.1 km · 19.73 h (OSRM) (From the local build notes (credits_klselangor_v1.txt).)
-- key number: Toll paid, Class 1 car: RM168.67 = RM62.22 official + RM106.45 estimated [estimate] (Estimated part uses last published 2026 rates (Motorist.my, 22 May 2026) and per-km or shortest-fare estimates; marked 'est.' in the video.)
-- key number: Fuel: about RM165.23 [estimate] (Assumption: 7 L/100 km at RM1.99/L.)
+- summary: Every toll plaza in Kuala Lumpur and Selangor in one drive on the Road Trip Every channel. Per the local build notes (not verified against the posted Short): 102 plazas, about 1,186 km and 19.7 hours, with RM168.67 in tolls for a Class 1 car (RM62.22 official, RM106.45 estimated).
+- key number: Toll plazas: 102 (Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ.)
+- key number: Road distance / driving time: 1,186.1 km · 19.73 h (OSRM) (Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ.)
+- key number: Toll paid, Class 1 car: RM168.67 = RM62.22 official + RM106.45 estimated [estimate] (Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ. Estimated part uses last published 2026 rates (Motorist.my, 22 May 2026) and per-km or shortest-fare estimates; marked 'est.' in the video.)
+- key number: Fuel: about RM165.23 [estimate] (Taken from the build notes for the local 65 s cut; NOT verified against the posted Short, which may differ. Assumption: 7 L/100 km at RM1.99/L.)
 - sources: unknown
 - recipe: partial
 

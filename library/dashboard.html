@@ -74,11 +74,11 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="kpi"><b>261</b><span>published public items</span></div>
     <div class="kpi"><b>65</b><span>unpublished (private index)</span></div>
     <div class="kpi"><b>2</b><span>unlisted apps (private)</span></div>
-    <div class="kpi"><b>81.4</b><span>composite score</span></div>
+    <div class="kpi"><b>78.8</b><span>composite score</span></div>
     <div class="kpi"><b>0</b><span>stale records (&gt;90 days)</span></div>
-    <div class="kpi"><b>1</b><span>broken live links (checked)</span></div>
+    <div class="kpi"><b>0</b><span>broken live links (checked)</span></div>
   </div>
-  <p class="note">Composite: Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete. Included: completeness, source_backed, freshness, coverage, reproducibility, link_health, duplicates, schema. Omitted: none.</p>
+  <p class="note">Composite: Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete. Included: completeness, source_backed, freshness, coverage, reproducibility, duplicates, schema. Omitted: link_health.</p>
 </div></section>
 <section class="s"><div class="c">
   <h2>Counts</h2>
@@ -101,18 +101,18 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
   <h2>Storage</h2>
-  <p>Library folder: 5,581,639 bytes. Recipes: 689,443 bytes. items.json: 808,949 bytes.</p>
+  <p>Library folder: 5,583,397 bytes. Recipes: 689,443 bytes. items.json: 809,374 bytes.</p>
   <h2>Link health</h2>
-  <p>Checked 261 · OK 259 · broken 1 · unknown 1 · unchecked 0.
-  Rate (OK / definite results): 0.9962.</p>
-  <p class="note">HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks.</p>
+  <p>Checked 0 · OK 0 · broken 0 · unknown 0 · unchecked 261.
+  Rate (OK / definite results): unknown.</p>
+  <p class="note">Link check not run in this stats object.</p>
 </div></section>
 <section class="s" id="evaluation"><div class="c">
   <h2>How this library is evaluated</h2>
   <p class="lead">These are the measures used to judge whether the database is complete, accurate enough to research from, fresh, and reproducible. Each score is computed from items.json. None of the scores are typed by hand.</p>
   <table>
     <thead><tr><th>Measure</th><th>Score</th><th>How it is computed</th></tr></thead>
-    <tbody><tr><td><b>Completeness</b></td><td>40.7 / 100</td><td class='note'>For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.</td></tr><tr><td><b>Accuracy / source-backed rate</b></td><td>94.4 / 100</td><td class='note'>Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.</td></tr><tr><td><b>Freshness</b></td><td>100.0 / 100</td><td class='note'>Share of public items whose library record `updated` date is within 90 days of 2026-11-29 (America/New_York). Record freshness is not the same as original publication date. The share of items with publication date unknown is reported separately and does not change this score.</td></tr><tr><td><b>Coverage vs inventory</b></td><td>115.5 / 100</td><td class='note'>Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.</td></tr><tr><td><b>Reproducibility</b></td><td>1.1 / 100</td><td class='note'>Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.</td></tr><tr><td><b>Link health</b></td><td>99.6 / 100</td><td class='note'>Among live URLs that were checked and returned a definite result, the share with HTTP 2xx or 3xx. Timeouts and blocked requests are unknown, not broken, and are excluded from the denominator. Not every URL is checked in every build (cap applied).</td></tr><tr><td><b>Duplicates (uniqueness)</b></td><td>99.6 / 100</td><td class='note'>1 minus (extra items that share a live URL, ignoring query strings) / public items. Related shop/short/map entries with different URLs are not counted as duplicates.</td></tr><tr><td><b>Schema validity</b></td><td>100.0 / 100</td><td class='note'>Share of public items that pass required fields (id, status, visibility, category, title, added, updated) and allowed enums for category, status, visibility, and recipe.completeness.</td></tr></tbody>
+    <tbody><tr><td><b>Completeness</b></td><td>40.7 / 100</td><td class='note'>For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.</td></tr><tr><td><b>Accuracy / source-backed rate</b></td><td>94.4 / 100</td><td class='note'>Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.</td></tr><tr><td><b>Freshness</b></td><td>100.0 / 100</td><td class='note'>Share of public items whose library record `updated` date is within 90 days of 2026-11-29 (America/New_York). Record freshness is not the same as original publication date. The share of items with publication date unknown is reported separately and does not change this score.</td></tr><tr><td><b>Coverage vs inventory</b></td><td>115.5 / 100</td><td class='note'>Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.</td></tr><tr><td><b>Reproducibility</b></td><td>1.1 / 100</td><td class='note'>Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.</td></tr><tr><td><b>Link health</b></td><td>unknown</td><td class='note'>Among live URLs that were checked and returned a definite result, the share with HTTP 2xx or 3xx. Timeouts and blocked requests are unknown, not broken, and are excluded from the denominator. Not every URL is checked in every build (cap applied).</td></tr><tr><td><b>Duplicates (uniqueness)</b></td><td>99.6 / 100</td><td class='note'>1 minus (extra items that share a live URL, ignoring query strings) / public items. Related shop/short/map entries with different URLs are not counted as duplicates.</td></tr><tr><td><b>Schema validity</b></td><td>100.0 / 100</td><td class='note'>Share of public items that pass required fields (id, status, visibility, category, title, added, updated) and allowed enums for category, status, visibility, and recipe.completeness.</td></tr></tbody>
   </table>
 </div></section>
 <section class="s" id="items"><div class="c">

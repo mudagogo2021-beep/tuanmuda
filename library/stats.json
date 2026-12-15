@@ -79,25 +79,19 @@
     "reproducibility_full_or_partial": 0.318
   },
   "storage": {
-    "library_bytes": 5581639,
+    "library_bytes": 5583397,
     "recipes_bytes": 689443,
-    "items_json_bytes": 808949
+    "items_json_bytes": 809374
   },
   "link_health": {
-    "checked": 261,
-    "ok": 259,
-    "broken": 1,
-    "unknown": 1,
-    "unchecked": 0,
-    "broken_urls": [
-      {
-        "url": "https://www.amazon.com/stores/Tuan-Muda/author/B0HJT7F5G6",
-        "status": 429,
-        "error": "HTTP 429"
-      }
-    ],
-    "rate": 0.9962,
-    "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
+    "checked": 0,
+    "ok": 0,
+    "broken": 0,
+    "unknown": 0,
+    "unchecked": 261,
+    "broken_urls": [],
+    "note": "Link check not run in this stats object.",
+    "rate": null
   },
   "duplicates": {
     "groups": {
@@ -177,16 +171,16 @@
       {
         "id": "link_health",
         "name": "Link health",
-        "score": 99.6,
+        "score": null,
         "how": "Among live URLs that were checked and returned a definite result, the share with HTTP 2xx or 3xx. Timeouts and blocked requests are unknown, not broken, and are excluded from the denominator. Not every URL is checked in every build (cap applied).",
         "detail": {
-          "checked": 261,
-          "ok": 259,
-          "broken": 1,
-          "unknown": 1,
-          "unchecked": 0,
-          "rate": 0.9962,
-          "note": "HEAD then GET. Timeouts and network errors count as unknown, not broken. Hosts may block automated checks."
+          "checked": 0,
+          "ok": 0,
+          "broken": 0,
+          "unknown": 0,
+          "unchecked": 261,
+          "note": "Link check not run in this stats object.",
+          "rate": null
         }
       },
       {
@@ -211,7 +205,7 @@
       }
     ],
     "composite": {
-      "score": 81.4,
+      "score": 78.8,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -219,11 +213,12 @@
         "freshness",
         "coverage",
         "reproducibility",
-        "link_health",
         "duplicates",
         "schema"
       ],
-      "omitted": []
+      "omitted": [
+        "link_health"
+      ]
     }
   },
   "item_rows": [
