@@ -111,6 +111,23 @@ Round 3 adds the people who sit between politics and Malaysia's state money. It 
   - Any claim of royal lineage for people who are not royals.
 - People are still never matched to ICIJ records.
 
+### Round 4: Tuan Muda's unified master, re-checked (15 December 2026)
+
+Tuan Muda supplied a unified master file (86 entities and 107 links) that adds three diagrams: map 4, the Perikatan Nasional leadership reshuffle of 11–12 Dec 2026; map 5, tycoons, contractors, banks and ICIJ entities; and map 6, the Malacca–Johor shadow fleet, Malaysian front companies, OFAC designations and Chinese teapot refineries. The file is kept as `elite-loop-src/master_2026-12-15.json`.
+
+- The master labelled 49 of its new links "sourced". Each cited page was opened again; where it failed, a search was run. **21 were confirmed as written, 18 corrected, 7 downgraded to unverified, and 3 dropped.** Every verdict and its reason is in `elite-loop-src/v3_master_review.json`, merged by `elite-loop-src/v3_merge.py`.
+- **Dropped:**
+  - "Daim Zainuddin, Khazanah chairman": contradicted by the sources.
+  - A by-name link from the ICIJ *person* record "QUEK - Leng Chan" (node 80115124) to a company: held back, and the master's reuse of that id for GuoLine was removed.
+  - A link from Malaysia STS cargoes to PETRONAS that the cited OFAC release does not support.
+- **Corrected:** examples include wrong roles (Tune Money "CEO" changed to main investor), a misdated SDN listing (Pioneer Tankers: Nov 2025, not Nov 2026), and OFAC co-designations that had been presented as transactions.
+- **Labels:** the master's "Johor EOPL / Tompok Utara" zone was relabelled to what OFAC actually says.
+- **ICIJ:** the by-name person matches for Daim Zainuddin and Quek Leng Chan were removed. Shahril Ridza (icij:12184753) and Nazir Razak (icij:68499) stay held back.
+- **New types:** Tier 7 (`offshore`: ICIJ entities, vessels, sanctioned operators and teapot buyers; pink star) and `sanctions` (the OFAC node).
+- **Leads:** proximity or same-address links stay unverified and are drawn as grey dashed "lead only" lines. ICIJ name matches and "same OFAC action" links are dotted gold.
+- **Bursa codes from the master:** six were checked against Wikidata P7288. Opcom's code (0035) was not found there and is left off.
+- **Totals now:** 173 entities and 206 links, of which 178 are sourced and 28 unverified. 17 people hold sourced roles in both politics and on boards.
+
 ### Files
 
 - `elite_loop.json` — the Elite Loop data with source status per link.
@@ -118,3 +135,6 @@ Round 3 adds the people who sit between politics and Malaysia's state money. It 
 - `elite-loop-src/build_elite_loop.py` — builds `elite_loop.json` from the diagrams and the evidence file, then merges round 3.
 - `elite-loop-src/v2_roles.json` — round-3 entities and public-record facts, each with its source.
 - `elite-loop-src/v2_merge.py` — merges round 3 and sets the politics-and-boards flags.
+- `elite-loop-src/master_2026-12-15.json` — Tuan Muda's unified master as received.
+- `elite-loop-src/v3_master_review.json` — the verdict, the source read and the reason for every master link.
+- `elite-loop-src/v3_merge.py` — merges round 4.

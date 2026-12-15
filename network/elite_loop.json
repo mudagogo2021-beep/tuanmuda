@@ -7,50 +7,77 @@
    "map1": "Diagram 1 · expanded rotation",
    "map2": "Diagram 2 · capital & guarantee flows",
    "map3": "Diagram 3 · judiciary–GLC boards",
-   "v2": "Round 3 · public-record roles (15 Dec 2026)"
+   "v2": "Round 3 · public-record roles (15 Dec 2026)",
+   "map4": "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+   "map5": "Diagram 5 · tycoons, contractors & offshore SPVs",
+   "map6": "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
   },
-  "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
+  "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 4 merges Tuan Muda's unified master (maps 4-6: the Dec 2026 PN reshuffle, tycoons, and the OFAC shadow-fleet cluster): every link it labelled sourced was re-opened and confirmed, corrected, downgraded to unverified or dropped, as logged in elite-loop-src/v3_master_review.json; proximity and name-match links are flagged as leads only. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
   "disclaimer": "Connections show documented public roles and relationships, not wrongdoing, control or improper influence. A person holding a board seat or a post is normal. Many roles listed here have ended; dates are given where a source states them. An ICIJ or Bursa name match is a research lead, not evidence that two records are the same entity.",
   "counts": {
-   "nodes": 135,
-   "edges": 147,
-   "edges_sourced": 129,
-   "edges_unverified": 18,
-   "nodes_with_icij_link": 9,
+   "nodes": 173,
+   "edges": 206,
+   "edges_sourced": 178,
+   "edges_unverified": 28,
+   "nodes_with_icij_link": 11,
    "nodes_with_exact_icij": 5,
-   "nodes_with_related_icij_only": 4,
-   "nodes_on_bursa_roster_exact": 10,
+   "nodes_with_related_icij_only": 6,
+   "nodes_on_bursa_roster_exact": 16,
    "nodes_on_bursa_roster_related": 3,
-   "icij_records_linked": 18,
+   "icij_records_linked": 20,
    "edges_round1": 55,
    "edges_round3": 92,
-   "people": 78,
-   "people_politics_and_boards": 12,
+   "people": 91,
+   "people_politics_and_boards": 17,
    "by_type": {
-    "ministry": 3,
+    "ministry": 4,
     "glic": 10,
-    "bank": 7,
-    "glc": 13,
-    "firm": 10,
-    "elite": 55,
+    "bank": 8,
+    "glc": 14,
+    "firm": 19,
+    "elite": 68,
     "judge": 7,
+    "offshore": 11,
     "parliament": 1,
     "senate": 1,
-    "gov": 5,
+    "gov": 6,
     "ec": 1,
     "statefund": 6,
     "fundmgr": 13,
-    "royal": 3
+    "royal": 3,
+    "sanctions": 1
    },
    "edges_by_kind": {
-    "board": 30,
-    "exec": 28,
-    "politics": 22,
+    "board": 37,
+    "exec": 33,
+    "politics": 31,
     "ec": 2,
     "civil": 1,
-    "family": 7,
-    "stake": 1,
-    "appoint": 1
+    "family": 8,
+    "stake": 9,
+    "appoint": 3,
+    "sanction": 12,
+    "codesignation": 3,
+    "namematch": 2,
+    "lead": 2
+   },
+   "edges_round4_master": 49,
+   "edges_round4_added": 10,
+   "master_sourced_claims_review": {
+    "confirmed": 21,
+    "corrected": 18,
+    "downgraded": 7,
+    "dropped": 3
+   },
+   "edges_leads": 6,
+   "edges_by_map": {
+    "map1": 48,
+    "map2": 12,
+    "map3": 9,
+    "v2": 92,
+    "map4": 24,
+    "map5": 14,
+    "map6": 21
    }
   }
  },
@@ -66,16 +93,21 @@
    "maps": [
     "map1",
     "map2",
-    "v2"
+    "v2",
+    "map4",
+    "map5"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 6
+   "n_sourced": 9,
+   "n_unverified": 1
   },
   {
    "id": "fm2",
@@ -126,12 +158,14 @@
    "maps": [
     "map1",
     "map2",
-    "v2"
+    "v2",
+    "map4"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [],
    "icij": [
@@ -143,7 +177,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 10,
+   "n_sourced": 11,
    "n_unverified": 2
   },
   {
@@ -157,12 +191,14 @@
    "maps": [
     "map1",
     "map2",
-    "v2"
+    "v2",
+    "map5"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
    ],
    "bursa": [],
    "icij": [
@@ -181,7 +217,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 5,
+   "n_sourced": 6,
    "n_unverified": 1
   },
   {
@@ -285,12 +321,14 @@
    "maps": [
     "map1",
     "map2",
-    "v2"
+    "v2",
+    "map4"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [
     {
@@ -303,7 +341,7 @@
    ],
    "icij": [],
    "n_unverified": 1,
-   "n_sourced": 4
+   "n_sourced": 5
   },
   {
    "id": "maybank",
@@ -364,10 +402,12 @@
    "color": "#10b981",
    "shape": "round-rectangle",
    "maps": [
-    "map1"
+    "map1",
+    "map4"
    ],
    "diagrams": [
-    "Diagram 1 · expanded rotation"
+    "Diagram 1 · expanded rotation",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [
     {
@@ -379,7 +419,8 @@
     }
    ],
    "icij": [],
-   "n_unverified": 2
+   "n_unverified": 2,
+   "n_sourced": 1
   },
   {
    "id": "petronas",
@@ -393,13 +434,17 @@
     "map1",
     "map2",
     "map3",
-    "v2"
+    "v2",
+    "map4",
+    "map5"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
     "Diagram 3 · judiciary–GLC boards",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
    ],
    "bursa": [
     {
@@ -433,7 +478,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 6
+   "n_sourced": 8
   },
   {
    "id": "tnb",
@@ -446,12 +491,14 @@
    "maps": [
     "map1",
     "map2",
-    "v2"
+    "v2",
+    "map5"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
    ],
    "bursa": [
     {
@@ -463,7 +510,7 @@
     }
    ],
    "icij": [],
-   "n_sourced": 4
+   "n_sourced": 5
   },
   {
    "id": "tm",
@@ -678,11 +725,13 @@
    "shape": "round-triangle",
    "maps": [
     "map1",
-    "map2"
+    "map2",
+    "map5"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 2 · capital & guarantee flows"
+    "Diagram 2 · capital & guarantee flows",
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
    ],
    "bursa": [
     {
@@ -710,7 +759,7 @@
     }
    ],
    "n_unverified": 2,
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "kencana",
@@ -819,16 +868,18 @@
    "shape": "round-triangle",
    "maps": [
     "map1",
-    "v2"
+    "v2",
+    "map4"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "n_unverified": 1,
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "fashionvalet",
@@ -885,12 +936,14 @@
    "maps": [
     "map1",
     "map2",
-    "v2"
+    "v2",
+    "map4"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
@@ -904,7 +957,7 @@
     "Tenaga Nasional"
    ],
    "bridge": true,
-   "n_sourced": 6,
+   "n_sourced": 7,
    "n_unverified": 1
   },
   {
@@ -1125,22 +1178,25 @@
    "shape": "ellipse",
    "maps": [
     "map1",
-    "v2"
+    "v2",
+    "map4"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "politics": [],
    "boards": [
     "Kencana Petroleum",
+    "Opcom Holdings (Hextar Global)",
     "Sapura Energy / SapuraKencana"
    ],
    "bridge": false,
    "n_unverified": 2,
-   "n_sourced": 3
+   "n_sourced": 5
   },
   {
    "id": "khairy",
@@ -1413,7 +1469,7 @@
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 7
+   "n_sourced": 8
   },
   {
    "id": "selangor_gov",
@@ -1640,14 +1696,16 @@
    "color": "#10b981",
    "shape": "round-rectangle",
    "maps": [
-    "v2"
+    "v2",
+    "map4"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "bank_islam",
@@ -1819,14 +1877,16 @@
    "color": "#b45309",
    "shape": "hexagon",
    "maps": [
-    "v2"
+    "v2",
+    "map4"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 2
+   "n_sourced": 3
   },
   {
    "id": "qsb",
@@ -1936,20 +1996,29 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "v2"
+    "v2",
+    "map1",
+    "map4"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 1 · expanded rotation",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "politics": [
     "Dewan Negara (Senate)",
-    "Federal Cabinet"
+    "Federal Cabinet",
+    "Finance Ministry (MOF Inc.)"
    ],
-   "boards": [],
-   "bridge": false,
-   "n_sourced": 3
+   "boards": [
+    "CIMB",
+    "ECM Libra",
+    "Tune Group"
+   ],
+   "bridge": true,
+   "n_sourced": 9
   },
   {
    "id": "zambry",
@@ -3283,6 +3352,891 @@
    "boards": [],
    "bridge": false,
    "n_sourced": 1
+  },
+  {
+   "id": "mida",
+   "label": "MIDA",
+   "type": "ministry",
+   "typeLabel": "Ministry / guarantor",
+   "tier": 1,
+   "color": "#ef4444",
+   "shape": "diamond",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 1
+  },
+  {
+   "id": "hong_leong_bank",
+   "label": "Hong Leong Bank",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [
+    {
+     "code": "5819",
+     "kind": "exact",
+     "name": "HONG LEONG BANK BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q4383943) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=5819"
+    }
+   ],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 1
+  },
+  {
+   "id": "felcra",
+   "label": "FELCRA Berhad",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_unverified": 1,
+   "n_sourced": 1
+  },
+  {
+   "id": "opcom",
+   "label": "Opcom Holdings (Hextar Global)",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 2
+  },
+  {
+   "id": "drb_hicom",
+   "label": "DRB-HICOM Berhad",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [
+    {
+     "code": "1619",
+     "kind": "exact",
+     "name": "DRB-HICOM BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q1155372) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=1619"
+    }
+   ],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 2
+  },
+  {
+   "id": "malakoff",
+   "label": "Malakoff Corporation",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [
+    {
+     "code": "5264",
+     "kind": "exact",
+     "name": "MALAKOFF CORPORATION BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q6741177) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=5264"
+    }
+   ],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 2
+  },
+  {
+   "id": "berjaya",
+   "label": "Berjaya Corporation",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5",
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs",
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [
+    {
+     "code": "3395",
+     "kind": "exact",
+     "name": "BERJAYA CORPORATION BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q4891936) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=3395"
+    }
+   ],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 1,
+   "n_unverified": 2
+  },
+  {
+   "id": "u_mobile",
+   "label": "U Mobile Sdn Bhd",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 1,
+   "n_unverified": 1
+  },
+  {
+   "id": "ekovest",
+   "label": "Ekovest Berhad",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [
+    {
+     "code": "8877",
+     "kind": "exact",
+     "name": "EKOVEST BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q139387654) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=8877"
+    }
+   ],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 1,
+   "n_unverified": 1
+  },
+  {
+   "id": "iwcity",
+   "label": "Iskandar Waterfront City (IWH)",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5",
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs",
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [
+    {
+     "code": "1589",
+     "kind": "exact",
+     "name": "ISKANDAR WATERFRONT CITY BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q139387791) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=1589"
+    }
+   ],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 1,
+   "n_unverified": 3
+  },
+  {
+   "id": "pro_mission",
+   "label": "Pro Mission Sdn Bhd (SSM 202401035040)",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_unverified": 1,
+   "n_sourced": 2
+  },
+  {
+   "id": "sense_shipping",
+   "label": "Sense Shipping and Trading Sdn. Bhd.",
+   "type": "firm",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 2
+  },
+  {
+   "id": "hamzah",
+   "label": "Hamzah Zainudin",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Perikatan Nasional (opposition coalition)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_unverified": 1,
+   "n_sourced": 1
+  },
+  {
+   "id": "mukhriz",
+   "label": "Mukhriz Mahathir",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Perikatan Nasional (opposition coalition)"
+   ],
+   "boards": [
+    "Opcom Holdings (Hextar Global)"
+   ],
+   "bridge": true,
+   "n_sourced": 3
+  },
+  {
+   "id": "samsuri",
+   "label": "Ahmad Samsuri Mokhtar",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Perikatan Nasional (opposition coalition)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "takiyuddin",
+   "label": "Takiyuddin Hassan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Perikatan Nasional (opposition coalition)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "daim",
+   "label": "Daim Zainuddin (1938–2024)",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 1 · expanded rotation",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Finance Ministry (MOF Inc.)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "zahid",
+   "label": "Ahmad Zahid Hamidi",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Federal Cabinet"
+   ],
+   "boards": [
+    "BSN"
+   ],
+   "bridge": true,
+   "n_sourced": 2
+  },
+  {
+   "id": "muhyiddin",
+   "label": "Muhyiddin Yassin",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Perikatan Nasional (opposition coalition)"
+   ],
+   "boards": [
+    "Johor Corporation (JCorp)"
+   ],
+   "bridge": true,
+   "n_sourced": 3
+  },
+  {
+   "id": "azmin",
+   "label": "Azmin Ali",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 1 · expanded rotation",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [
+    "Perikatan Nasional (opposition coalition)"
+   ],
+   "boards": [
+    "Khazanah Nasional"
+   ],
+   "bridge": true,
+   "n_sourced": 2
+  },
+  {
+   "id": "rafizi",
+   "label": "Rafizi Ramli",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [],
+   "boards": [
+    "PETRONAS"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "syed_mokhtar",
+   "label": "Syed Mokhtar Albukhary",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [],
+   "boards": [
+    "DRB-HICOM Berhad",
+    "Malakoff Corporation"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "vincent_tan",
+   "label": "Vincent Tan Chee Yioun",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [],
+   "boards": [
+    "Berjaya Corporation",
+    "U Mobile Sdn Bhd"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "quek_leng_chan",
+   "label": "Quek Leng Chan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [],
+   "boards": [
+    "Hong Leong Bank"
+   ],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "lim_kang_hoo",
+   "label": "Lim Kang Hoo",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "politics": [],
+   "boards": [
+    "Ekovest Berhad",
+    "Iskandar Waterfront City (IWH)"
+   ],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "icij_sapura_bvi",
+   "label": "SapuraKencana Energy Malaysia Inc.",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:20167027",
+     "kind": "related",
+     "note": "Organisation name match from the master file; checked to exist in the ICIJ graph",
+     "label": "SAPURAKENCANA ENERGY MALAYSIA INC.",
+     "group": "ICIJ_ENTITY"
+    }
+   ],
+   "origin": "master",
+   "n_sourced": 1
+  },
+  {
+   "id": "icij_petronas_intl",
+   "label": "PETRONAS International Corp. Ltd",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map5"
+   ],
+   "diagrams": [
+    "Diagram 5 · tycoons, contractors & offshore SPVs"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:80112173",
+     "kind": "related",
+     "note": "Organisation name match from the master file; checked to exist in the ICIJ graph",
+     "label": "PETRONAS INTERNATIONAL CORPORATION LIMITED",
+     "group": "ICIJ_OFFICER"
+    }
+   ],
+   "origin": "master",
+   "n_sourced": 1
+  },
+  {
+   "id": "eopl_johor",
+   "label": "STS transfers & floating storage off Malaysia/Singapore (per OFAC)",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "note": "Node from Tuan Muda's Map 6. The original label ('Johor EOPL / Tompok Utara STS Zone') was not confirmed by the OFAC releases checked, so it was relabelled to what OFAC says: transfers near Singapore and off Malaysia, and a Malaysia-based floating storage vessel. OFAC (sb0139, 13 May 2025) also says CCIC Singapore likely falsified documents certifying the HECATE's Iranian cargo as 'Malaysian heavy crude oil'.",
+   "n_sourced": 2,
+   "n_unverified": 4
+  },
+  {
+   "id": "pioneer_tankers",
+   "label": "Pioneer Tankers Marine Inc. (Liberia)",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "note": "Master labelled it Johor/Liberia; only Liberia is confirmed.",
+   "n_unverified": 1,
+   "n_sourced": 1
+  },
+  {
+   "id": "ceres_i",
+   "label": "Tanker CERES I / Ceres Shipping",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 2
+  },
+  {
+   "id": "mt_bentley",
+   "label": "Tanker BENTLEY (IMO 9220914) / Evy Blue Ltd",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_unverified": 1,
+   "n_sourced": 2
+  },
+  {
+   "id": "skywave_baranskyi",
+   "label": "SKYWAVE owner Ocean Wind Shipping / Equus Mare (SG)",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_unverified": 1,
+   "n_sourced": 1
+  },
+  {
+   "id": "trans_arctic_sg",
+   "label": "Azure Shipping / Trans Arctic Global Marine (SG)",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_unverified": 1,
+   "n_sourced": 1
+  },
+  {
+   "id": "asia_fuel_sg",
+   "label": "Asia Fuel & Unicious Energy (SG)",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 3
+  },
+  {
+   "id": "shandong_shengxing",
+   "label": "Shandong Shengxing Chemical (CN Teapot)",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 2,
+   "n_unverified": 1
+  },
+  {
+   "id": "hengli_petrochem",
+   "label": "Hengli Petrochemical Dalian (CN Teapot)",
+   "type": "offshore",
+   "typeLabel": "Tier 7 · Offshore, shadow fleet & sanctioned",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master",
+   "n_sourced": 2
+  },
+  {
+   "id": "pn",
+   "label": "Perikatan Nasional (opposition coalition)",
+   "type": "gov",
+   "typeLabel": "Cabinet / state government",
+   "tier": 0,
+   "color": "#84cc16",
+   "shape": "rectangle",
+   "maps": [
+    "map4"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "round4",
+   "n_sourced": 6
+  },
+  {
+   "id": "ofac",
+   "label": "US Treasury OFAC designations",
+   "type": "sanctions",
+   "typeLabel": "Sanctions authority (OFAC)",
+   "tier": 7,
+   "color": "#f8fafc",
+   "shape": "tag",
+   "maps": [
+    "map6"
+   ],
+   "diagrams": [
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "round4",
+   "n_sourced": 10
   }
  ],
  "edges": [
@@ -6588,6 +7542,1528 @@
    ],
    "accessed": "2026-12-15",
    "note": "Public record found and read on 2026-12-15. Dates appear only where the source states them."
+  },
+  {
+   "id": "e55",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Former Chairman of FELCRA Berhad",
+   "origin": "master",
+   "source": "hamzah",
+   "target": "felcra",
+   "rel": "Former Chairman of FELCRA Berhad",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The master labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: Cited MPOB page is a 2006 palm-oil price story with no mention of Hamzah or FELCRA; a web search found no source."
+  },
+  {
+   "id": "e56",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "FELCRA Berhad is a Minister of Finance (Incorporated) company",
+   "origin": "master",
+   "source": "felcra",
+   "target": "mof",
+   "rel": "FELCRA Berhad is wholly owned by the government under the Minister of Finance (Incorporated)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: FELCRA Berhad",
+     "url": "https://en.wikipedia.org/wiki/FELCRA_Berhad"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. The cited mof.gov.my home page says nothing about FELCRA; replaced with a page that states the ownership (secondary)."
+  },
+  {
+   "id": "e57",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Appointed Hamzah Zainudin as PN Perak Chairman on 11–12 Dec 2026, replacing Ahmad Faizal Azumu",
+   "origin": "master",
+   "source": "hamzah",
+   "target": "pn",
+   "rel": "Named PN Perak chairman at the PN Supreme Council on 11 Dec 2026, succeeding Ahmad Faizal Azumu (appointed by PN chairman Ahmad Samsuri Mokhtar)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-12-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Vibes, Dec 2026",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    },
+    {
+     "label": "NST, 12 Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1598358/pn-drops-four-bersatu-leaders-state-chairmen-leadership-reshuffle"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed; re-pointed from Samsuri→Hamzah to Hamzah→Perikatan Nasional so the party role counts as politics."
+  },
+  {
+   "id": "e58",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Appointed Mukhriz Mahathir as PN Federal Territories Chairman on 11–12 Dec 2026, replacing Radzi Jidin",
+   "origin": "master",
+   "source": "mukhriz",
+   "target": "pn",
+   "rel": "Named PN Federal Territories chairman (Dec 2026); Mohd Radzi Md Jidin was removed from his state post in the same reshuffle",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-12-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Vibes, Dec 2026",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed; re-pointed to the PN node."
+  },
+  {
+   "id": "e59",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Brothers (sons of Tun Dr. Mahathir Mohamad)",
+   "origin": "master",
+   "source": "mukhriz",
+   "target": "mokhzani",
+   "rel": "Brothers (sons of Mahathir Mohamad)",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 10 Aug 2017",
+     "url": "https://www.nst.com.my/news/nation/2017/08/266307/irb-raids-companies-belonging-mukhriz-mirzan-and-mokhzani"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. NST names Mukhriz, Mirzan and Mokhzani as Mahathir's three sons."
+  },
+  {
+   "id": "e60",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Co-founder and former major shareholder of Opcom Holdings Berhad",
+   "origin": "master",
+   "source": "mukhriz",
+   "target": "opcom",
+   "rel": "Mukhriz described Opcom Holdings as his company when the Inland Revenue Board raided it (Aug 2017)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 10 Aug 2017",
+     "url": "https://www.nst.com.my/news/nation/2017/08/266307/irb-raids-companies-belonging-mukhriz-mirzan-and-mokhzani"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Source says 'his company, Opcom Holdings'; 'co-founder and former major shareholder' is not in the source."
+  },
+  {
+   "id": "e61",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Former CEO and director of Opcom Holdings Berhad (appointed CEO Mar 2015)",
+   "origin": "master",
+   "source": "mokhzani",
+   "target": "opcom",
+   "rel": "Redesignated chief executive officer of Opcom Holdings (Mar 2015)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "2015-03",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 24 Mar 2015",
+     "url": "https://theedgemalaysia.com/article/investors-crowd-opcom-shares-mokhzani-mahathir-assumes-ceo-task"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed."
+  },
+  {
+   "id": "e62",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "PN Secretary-General issuing Supreme Council restructuring under Chairman Ahmad Samsuri Mokhtar",
+   "origin": "master",
+   "source": "takiyuddin",
+   "target": "pn",
+   "rel": "PN secretary-general; signed the statement naming six new state chairmen (Dec 2026)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 12 Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1598358/pn-drops-four-bersatu-leaders-state-chairmen-leadership-reshuffle"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed; re-pointed to the PN node."
+  },
+  {
+   "id": "e63",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Minister of Finance (1984–1991; 1999–2001) & Council of Eminent Persons head (2018)",
+   "origin": "master",
+   "source": "daim",
+   "target": "mof",
+   "rel": "Former finance minister, recalled by Mahathir during the Asian financial crisis",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "European Business Magazine, Dec 2026",
+     "url": "https://europeanbusinessmagazine.com/how-daim-zainuddin-steered-malaysia-through-the-asian-financial-crisis/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Role confirmed; the date ranges and the Council of Eminent Persons detail are not in this source and were removed."
+  },
+  {
+   "id": "e65",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Group CEO of CIMB Group Holdings Berhad (Feb 2015 – Mar 2020)",
+   "origin": "master",
+   "source": "zafrul",
+   "target": "cimb",
+   "rel": "CIMB Group chief executive officer; resigned 9 Mar 2020 before becoming finance minister",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "2020-03-09",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Tengku Zafrul Aziz",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Zafrul_Aziz"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Role and end date confirmed (secondary); the Feb 2015 start date is not stated in the source."
+  },
+  {
+   "id": "e66",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Minister of Finance (Mar 2020 – Oct 2022)",
+   "origin": "master",
+   "source": "zafrul",
+   "target": "mof",
+   "rel": "Finance minister (from 2020, his first government post after being made a senator under Muhyiddin)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2020",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Business Times, 3 Dec 2025",
+     "url": "https://www.businesstimes.com.sg/international/asean/malaysias-ex-trade-minister-tengku-zafrul-appointed-investment-development-authority-chairman"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Role confirmed; the 'Oct 2022' end date is not in the source."
+  },
+  {
+   "id": "e67",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Appointed Chairman of MIDA on 3 Dec 2025",
+   "origin": "master",
+   "source": "zafrul",
+   "target": "mida",
+   "rel": "Appointed chairman of MIDA (3 Dec 2025)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2025-12-03",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Business Times, 3 Dec 2025",
+     "url": "https://www.businesstimes.com.sg/international/asean/malaysias-ex-trade-minister-tengku-zafrul-appointed-investment-development-authority-chairman"
+    },
+    {
+     "label": "Wikipedia: Tengku Zafrul Aziz",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Zafrul_Aziz"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed."
+  },
+  {
+   "id": "e68",
+   "directed": false,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "CEO of Tune Money (2007–2008)",
+   "origin": "master",
+   "source": "zafrul",
+   "target": "tune",
+   "rel": "Main investor behind Tune Money Sdn Bhd",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Tengku Zafrul Aziz",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Zafrul_Aziz"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The source says 'main investor', not 'CEO 2007–2008'."
+  },
+  {
+   "id": "e69",
+   "directed": false,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "CEO/Chairman of Avenue Capital Resources (2003–2006), which merged with ECM Libra",
+   "origin": "master",
+   "source": "zafrul",
+   "target": "ecm_libra",
+   "rel": "Group managing director of Avenue Capital Resources (now ECM Libra)",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Tengku Zafrul Aziz",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Zafrul_Aziz"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The source says group managing director, not 'CEO/Chairman'; no merger dates are given."
+  },
+  {
+   "id": "e70",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Minister of Rural & Regional Development (since Dec 2022), overseeing FELCRA Berhad",
+   "origin": "master",
+   "source": "zahid",
+   "target": "cabinet",
+   "rel": "Deputy Prime Minister and Minister of Rural and Regional Development since 2022",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2022",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "KSI Strategic Institute biography",
+     "url": "https://kasi.asia/speakers/the-rt-hon-datuk-seri-dr-ahmad-zahid-hamidi/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The ministry role is confirmed; 'overseeing FELCRA' is not in the source, so the link was moved from FELCRA to the Cabinet."
+  },
+  {
+   "id": "e71",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Chairman of Bank Simpanan Nasional (1994–1999)",
+   "origin": "master",
+   "source": "zahid",
+   "target": "bsn",
+   "rel": "Chairman of Bank Simpanan Nasional, and a senator, before becoming UMNO Youth chief in 1996",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Suara Merdeka, 21 Jun 2020",
+     "url": "https://suaramerdeka.com.my/zahid-hamidi-dari-budak-kampung-ke-putrajaya/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The cited BSN timeline page does not mention Zahid. Suara Merdeka confirms the chairmanship but not the 1994–1999 dates."
+  },
+  {
+   "id": "e72",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Chairman of Johor Corporation / PKENJ as Johor Menteri Besar (1986–1995)",
+   "origin": "master",
+   "source": "muhyiddin",
+   "target": "jcorp",
+   "rel": "Held posts in subsidiaries of the Johor state economic development corporation PKENJ (now JCorp) in the 1970s",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia (Malay): Muhyiddin Yassin",
+     "url": "https://ms.wikipedia.org/wiki/Tan_Sri_Muhyiddin_Yassin"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The cited MIER page does not support it. No source found for 'JCorp chairman 1986–1995'; the source shows earlier jobs in PKENJ subsidiaries."
+  },
+  {
+   "id": "e73",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Appointed Tengku Zafrul as Senator and Finance Minister in March 2020",
+   "origin": "master",
+   "source": "muhyiddin",
+   "target": "zafrul",
+   "rel": "Zafrul was appointed a senator under Prime Minister Muhyiddin in 2020",
+   "kind": "appoint",
+   "kindLabel": "Appointing authority",
+   "start": "2020",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Business Times, 3 Dec 2025",
+     "url": "https://www.businesstimes.com.sg/international/asean/malaysias-ex-trade-minister-tengku-zafrul-appointed-investment-development-authority-chairman"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed."
+  },
+  {
+   "id": "e74",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Resigned as PN Chairman at end-2025; succeeded by Ahmad Samsuri Mokhtar",
+   "origin": "master",
+   "source": "muhyiddin",
+   "target": "pn",
+   "rel": "Quit as Perikatan Nasional chairman (Dec 2025); Ahmad Samsuri Mokhtar chairs PN as of Dec 2026",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "2025-12",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Straits Times, 30 Dec 2025",
+     "url": "https://www.straitstimes.com/asia/se-asia/malaysias-muhyiddin-resigns-as-perikatan-coalition-chief"
+    },
+    {
+     "label": "NST, 12 Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1598358/pn-drops-four-bersatu-leaders-state-chairmen-leadership-reshuffle"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed using two sources; re-pointed to the PN node."
+  },
+  {
+   "id": "e75",
+   "directed": false,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Board Director of Khazanah Nasional while Minister of Economic Affairs (2018–2020)",
+   "origin": "master",
+   "source": "azmin",
+   "target": "khazanah",
+   "rel": "Member of the Khazanah Nasional board, 2018 – 6 Mar 2020",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2018",
+   "end": "2020-03-06",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Hassan Marican (infobox lists fellow board members)",
+     "url": "https://en.wikipedia.org/wiki/Hassan_Marican"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed (secondary); the 'while Minister of Economic Affairs' wording is not in this source and was removed."
+  },
+  {
+   "id": "e76",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Senior Manager at PETRONAS (2003–2009)",
+   "origin": "master",
+   "source": "rafizi",
+   "target": "petronas",
+   "rel": "Senior manager at PETRONAS (petrochemical business planning); left in 2009",
+   "kind": "exec",
+   "kindLabel": "Executive role",
+   "start": "",
+   "end": "2009",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Rafizi Ramli blog, 11 Apr 2013",
+     "url": "https://rafiziramli.com/2013/04/of-petronas-resignation/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed; the 2003 start is not explicit."
+  },
+  {
+   "id": "e77",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Stepped down as Economy Minister (June 2025); Amir Hamzah assumed acting duties",
+   "origin": "master",
+   "source": "rafizi",
+   "target": "amir_hamzah",
+   "rel": "Economy Minister until 17 Jun 2025; succeeded by Amir Hamzah Azizan (acting)",
+   "kind": "appoint",
+   "kindLabel": "Appointing authority",
+   "start": "",
+   "end": "2025-06-17",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Rafizi Ramli",
+     "url": "https://en.wikipedia.org/wiki/Rafizi_Ramli"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed (secondary)."
+  },
+  {
+   "id": "e78",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Holds 55.92% indirect controlling stake in DRB-HICOM via Etika Strategi Sdn Bhd",
+   "origin": "master",
+   "source": "syed_mokhtar",
+   "target": "drb_hicom",
+   "rel": "Indirect 55.92% interest in DRB-HICOM via Etika Strategi (as at 26 Mar 2026)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "TheTradeWizard DRB-HICOM page",
+     "url": "https://www.thetradewizard.com/ticker/1619"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed (aggregator; check against the DRB-HICOM annual report before print)."
+  },
+  {
+   "id": "e79",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "EPF holds 9.0% direct substantial stake in DRB-HICOM Berhad (Mar 2026)",
+   "origin": "master",
+   "source": "epf",
+   "target": "drb_hicom",
+   "rel": "EPF held 9.0% of DRB-HICOM (as at 26 Mar 2026)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "TheTradeWizard DRB-HICOM page",
+     "url": "https://www.thetradewizard.com/ticker/1619"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed (aggregator)."
+  },
+  {
+   "id": "e80",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Controlling shareholder of Malakoff Corporation via MMC Corporation / Etika Strategi",
+   "origin": "master",
+   "source": "syed_mokhtar",
+   "target": "malakoff",
+   "rel": "Indirect major shareholder of Malakoff; his MMC Corporation held 38.45% of Malakoff",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, May 2018",
+     "url": "https://theedgemalaysia.com/article/syed-mokhtars-daughter-joins-malakoffs-board"
+    },
+    {
+     "label": "The Edge (MMC takeover)",
+     "url": "https://theedgemalaysia.com/article/mmc-corp-gets-shareholders-nod-takeover-deal-tycoon-syed-mokhtar"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The cited 2022 annual report text gave no match; replaced with The Edge. The stake figure dates from the MMC privatisation period."
+  },
+  {
+   "id": "e81",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Independent power producer supplying electricity capacity to Tenaga Nasional",
+   "origin": "master",
+   "source": "malakoff",
+   "target": "tnb",
+   "rel": "Power purchase agreements with TNB (e.g. Prai Power PPA extended to 2030, Mar 2026)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malakoff press release, 10 Mar 2026",
+     "url": "https://www.malakoff.com.my/wp-content/uploads/2026/05/Press-Release_MALAKOFFS-PRAI-POWER-ENTERS-INTO-PPA-WITH-TNB-FOR-A-FOUR-YEAR-EXTENSION-TO-2030_FINAL.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. The cited PDF returned HTTP 500; confirmed with a Malakoff press release."
+  },
+  {
+   "id": "e82",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Founder and major shareholder of Berjaya Corporation Berhad",
+   "origin": "master",
+   "source": "vincent_tan",
+   "target": "berjaya",
+   "rel": "Founder of the Berjaya group; acquired a controlling stake in 1984",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Berjaya Corporation Annual Report 2025",
+     "url": "https://www.berjaya.com/pdf/bcorp/annual-reports/bjcorp25.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed."
+  },
+  {
+   "id": "e83",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Major shareholder of U Mobile Sdn Bhd (selected Nov 2024 for second 5G network)",
+   "origin": "master",
+   "source": "vincent_tan",
+   "target": "u_mobile",
+   "rel": "Chairman of U Mobile Sdn Bhd (and Advisor of Berjaya Corporation)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Berjaya Corporation Annual Report 2025",
+     "url": "https://www.berjaya.com/pdf/bcorp/annual-reports/bjcorp25.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The cited Sin Chew headline list does not show a shareholding. The annual report says chairman; 'major shareholder' is unconfirmed."
+  },
+  {
+   "id": "e84",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Affiliate corporate group relationship within Berjaya ecosystem",
+   "origin": "master",
+   "source": "berjaya",
+   "target": "u_mobile",
+   "rel": "Affiliate corporate group relationship within Berjaya ecosystem",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The master labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: The annual report lists U Mobile among Vincent Tan's roles but does not state a Berjaya–U Mobile corporate link."
+  },
+  {
+   "id": "e85",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Chairman of Hong Leong Bank Berhad and founder of Hong Leong Financial Group",
+   "origin": "master",
+   "source": "quek_leng_chan",
+   "target": "hong_leong_bank",
+   "rel": "Chairman of Hong Leong Bank (signed the FY2026 chairman's statement, 18 Sep 2026)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Hong Leong Bank Annual Report 2026",
+     "url": "https://www.hlb.com.my/content/dam/hlb/my/docs/pdf/About-Us/Investor-Relations/annual-quaterly-reports/2026/annual-report/hlb-annual-report-2026.pdf"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed."
+  },
+  {
+   "id": "e87",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Major shareholder and Executive Chairman of Ekovest Berhad",
+   "origin": "master",
+   "source": "lim_kang_hoo",
+   "target": "ekovest",
+   "rel": "Group Executive Chairman of Ekovest Berhad",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Ekovest board page",
+     "url": "https://ekovest.com.my/discover-ekovest/board-of-directors/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. The cited PDF timed out; confirmed on Ekovest's board page."
+  },
+  {
+   "id": "e88",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Controlling shareholder via IWH and Executive Vice Chairman of Iskandar Waterfront City",
+   "origin": "master",
+   "source": "lim_kang_hoo",
+   "target": "iwcity",
+   "rel": "Executive Vice Chairman of Iskandar Waterfront City Berhad",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "IWCity board page",
+     "url": "https://www.iwcity.com.my/official/about-us/board-of-directors/tan-sri-dato-lim-kang-hoo/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The role is confirmed; 'controlling shareholder via IWH' is not confirmed."
+  },
+  {
+   "id": "e89",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Sister construction and Johor waterfront development companies under Lim Kang Hoo",
+   "origin": "master",
+   "source": "ekovest",
+   "target": "iwcity",
+   "rel": "Sister construction and Johor waterfront development companies under Lim Kang Hoo",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The master labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: Inferred only from both companies being chaired by Lim Kang Hoo; no source states a corporate link."
+  },
+  {
+   "id": "e90",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Iskandar Waterfront / Bandar Malaysia master-development negotiations involving MoF Inc.",
+   "origin": "master",
+   "source": "iwcity",
+   "target": "mof",
+   "rel": "Iskandar Waterfront / Bandar Malaysia master-development negotiations involving MoF Inc.",
+   "kind": "",
+   "lead": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "master-unverified",
+   "note": "From Tuan Muda's diagrams, unverified."
+  },
+  {
+   "id": "e91",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Name match to 'SAPURAKENCANA ENERGY MALAYSIA INC.' in ICIJ Offshore Leaks",
+   "origin": "master",
+   "source": "sapura",
+   "target": "icij_sapura_bvi",
+   "rel": "Name match only: ICIJ (Bahamas Leaks) record 'SAPURAKENCANA ENERGY MALAYSIA INC.'. A research lead, not proof it is the same entity",
+   "kind": "namematch",
+   "kindLabel": "ICIJ name match (lead)",
+   "start": "",
+   "end": "",
+   "lead": "name match",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "ICIJ Offshore Leaks node 20167027",
+     "url": "https://offshoreleaks.icij.org/nodes/20167027"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. The record exists; kept as a name-match lead."
+  },
+  {
+   "id": "e92",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Name match to 'PETRONAS INTERNATIONAL CORPORATION LIMITED' in ICIJ Offshore Leaks",
+   "origin": "master",
+   "source": "petronas",
+   "target": "icij_petronas_intl",
+   "rel": "Name match only: ICIJ (Appleby) record 'PETRONAS INTERNATIONAL CORPORATION LIMITED'. A research lead",
+   "kind": "namematch",
+   "kindLabel": "ICIJ name match (lead)",
+   "start": "",
+   "end": "",
+   "lead": "name match",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "ICIJ Offshore Leaks node 80112173",
+     "url": "https://offshoreleaks.icij.org/nodes/80112173"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. The record exists; kept as a name-match lead."
+  },
+  {
+   "id": "e93",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Sanctioned VLCC (OFAC Dec 2024) involved in STS transfers off Johor/Singapore & Tanjung Pengelih call",
+   "origin": "master",
+   "source": "ceres_i",
+   "target": "eopl_johor",
+   "rel": "OFAC: CERES I did a ship-to-ship transfer of Iranian crude near Singapore (Jan 2024) and collided with another tanker near Malaysia (Jul 2024)",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury jy2734, 3 Dec 2024",
+     "url": "https://home.treasury.gov/news/press-releases/jy2734"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The release does not mention Johor, Tanjung Pengelih or EOPL; wording corrected to what OFAC says."
+  },
+  {
+   "id": "e94",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Sanctioned by OFAC (24 Apr 2026) for moving Iranian fuel oil via Malaysia STS transfers",
+   "origin": "master",
+   "source": "mt_bentley",
+   "target": "eopl_johor",
+   "rel": "Sanctioned by OFAC (24 Apr 2026) for moving Iranian fuel oil via Malaysia STS transfers",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The master labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: sb0472 names BENTLEY (owner Evy Blue Ltd) as carrying Iranian HSFO but does not place it in Malaysian STS transfers (that release mentions Malaysia for the LYNN). The designation itself is kept as Bentley→OFAC."
+  },
+  {
+   "id": "e95",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Targeted by OFAC on 8 Dec 2026 (Baranskyi / Ocean Wind / Singapore's Equus Mare) for IRGC-linked oil shipments",
+   "origin": "master",
+   "source": "skywave_baranskyi",
+   "target": "eopl_johor",
+   "rel": "Targeted by OFAC on 8 Dec 2026 (Baranskyi / Ocean Wind / Singapore's Equus Mare) for IRGC-linked oil shipments",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The master labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: sb0706 (8 Dec 2026) names Ocean Wind Shipping (owner of SKYWAVE) and Singapore's Equus Mare but does not mention Malaysia. The designation is kept as a link to OFAC."
+  },
+  {
+   "id": "e96",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Singapore ship-management cluster (Azure Shipping / Trans Arctic Global Marine) sanctioned 24 Aug 2026",
+   "origin": "master",
+   "source": "trans_arctic_sg",
+   "target": "eopl_johor",
+   "rel": "Singapore ship-management cluster (Azure Shipping / Trans Arctic Global Marine) sanctioned 24 Aug 2026",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The master labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: sb0613 (24 Aug 2026) describes Azure Shipping's STS services and Trans Arctic's designation but does not mention Malaysia. The designation is kept as a link to OFAC."
+  },
+  {
+   "id": "e97",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "OFAC-sanctioned Pro Mission Sdn Bhd registered at Menara Bangkok Bank @ Berjaya Central Park, KL (building co-location only)",
+   "origin": "master",
+   "source": "pro_mission",
+   "target": "berjaya",
+   "rel": "Lead only, not a documented relationship: OFAC-sanctioned Pro Mission Sdn Bhd registered at Menara Bangkok Bank @ Berjaya Central Park, KL (building co-location only)",
+   "kind": "lead",
+   "lead": "proximity",
+   "status": "unverified",
+   "sources": [],
+   "review": "master-unverified",
+   "note": "From Tuan Muda's diagrams, unverified. Same building or nearby address only; this does not show any business relationship."
+  },
+  {
+   "id": "e98",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "OFAC-sanctioned Pioneer Tankers Marine linked to East Ledang, Iskandar Puteri, Johor (geographic proximity only)",
+   "origin": "master",
+   "source": "pioneer_tankers",
+   "target": "iwcity",
+   "rel": "Lead only, not a documented relationship: OFAC-sanctioned Pioneer Tankers Marine linked to East Ledang, Iskandar Puteri, Johor (geographic proximity only)",
+   "kind": "lead",
+   "lead": "proximity",
+   "status": "unverified",
+   "sources": [],
+   "review": "master-unverified",
+   "note": "From Tuan Muda's diagrams, unverified. Same building or nearby address only; this does not show any business relationship."
+  },
+  {
+   "id": "e100",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Malaysian entity designated under E.O. 13902 for servicing Iranian oil shadow-fleet vessels",
+   "origin": "master",
+   "source": "pro_mission",
+   "target": "ofac",
+   "rel": "Designated under E.O. 13902 (16 Apr 2025); OFAC says it is ship manager, operator and technical manager of the tanker RESTON",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2025-04-16",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0090, 16 Apr 2025",
+     "url": "https://home.treasury.gov/news/press-releases/sb0090"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Designation confirmed; the release does not say it serviced STS transfers off Malaysia, so the link was moved to OFAC."
+  },
+  {
+   "id": "e101",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Designated together in OFAC Apr 2025 / Nov 2026 actions facilitating Iranian oil shipments to Shandong Shengxing",
+   "origin": "master",
+   "source": "pro_mission",
+   "target": "shandong_shengxing",
+   "rel": "Designated in the same OFAC action (sb0090, 16 Apr 2025). OFAC does not say the two dealt with each other",
+   "kind": "codesignation",
+   "kindLabel": "Named in the same OFAC action",
+   "start": "",
+   "end": "",
+   "lead": "same action",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0090, 16 Apr 2025",
+     "url": "https://home.treasury.gov/news/press-releases/sb0090"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Co-designation confirmed; 'Nov 2026 actions' and 'facilitating shipments to Shengxing' are not in the source."
+  },
+  {
+   "id": "e102",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Designated together in OFAC 24 Apr 2026 action (sb0472) delivering Iranian fuel oil to Hengli Petrochemical",
+   "origin": "master",
+   "source": "mt_bentley",
+   "target": "hengli_petrochem",
+   "rel": "Named in the same OFAC action (sb0472, 24 Apr 2026). OFAC does not say BENTLEY delivered to Hengli",
+   "kind": "codesignation",
+   "kindLabel": "Named in the same OFAC action",
+   "start": "",
+   "end": "",
+   "lead": "same action",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0472, 24 Apr 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0472"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Same action confirmed; the 'delivering fuel oil to Hengli' claim is not in the source."
+  },
+  {
+   "id": "e103",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "KL/Subang Jaya company designated by OFAC (jy1257) for shipping petrochemicals via Malaysian waters",
+   "origin": "master",
+   "source": "sense_shipping",
+   "target": "ofac",
+   "rel": "Designated (9 Feb 2023); OFAC calls it a Kuala Lumpur-based front company for Triliance (formerly Eastchem Shipping)",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2023-02-09",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury jy1257, 9 Feb 2023",
+     "url": "https://home.treasury.gov/news/press-releases/jy1257"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. Designation confirmed; 'via Malaysian waters' is not in the source, so the link was moved to OFAC."
+  },
+  {
+   "id": "e104",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Singapore enablers designated alongside Sense Shipping (jy1257) for Malaysia floating-storage payments",
+   "origin": "master",
+   "source": "asia_fuel_sg",
+   "target": "sense_shipping",
+   "rel": "Both named in OFAC action jy1257 (9 Feb 2023) as part of Triliance's network",
+   "kind": "codesignation",
+   "kindLabel": "Named in the same OFAC action",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury jy1257, 9 Feb 2023",
+     "url": "https://home.treasury.gov/news/press-releases/jy1257"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Master claim confirmed on 2026-12-15. Confirmed."
+  },
+  {
+   "id": "e105",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Designated by OFAC (Nov 2025 / Nov 2026 Alert) for operating shadow-fleet tankers linked to Johor",
+   "origin": "master",
+   "source": "pioneer_tankers",
+   "target": "ofac",
+   "rel": "On the OFAC SDN list under IRAN-EO13902 since about 20 Nov 2025 (Liberia)",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2025-11-20",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "OpenSanctions (SDN mirror)",
+     "url": "https://www.opensanctions.org/entities/NK-g5a36quvjDeR5q4NeVeAqN/"
+    },
+    {
+     "label": "Lursoft sanctions record (SDN)",
+     "url": "https://sanctions.lursoft.lv/person/pioneer-tankers-marine-incorporated/ofac-56340"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Master claim corrected on 2026-12-15. The cited OFAC 4 Nov 2026 page does not name Pioneer Tankers. The SDN listing dates from Nov 2025, and the Johor link is unconfirmed."
+  },
+  {
+   "id": "e106",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Sanctioned crude transferred via Malaysia STS waters exported to independent Shandong teapot refineries",
+   "origin": "master",
+   "source": "eopl_johor",
+   "target": "shandong_shengxing",
+   "rel": "Sanctioned crude transferred via Malaysia STS waters exported to independent Shandong teapot refineries",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The master labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: sb0090 does not say Malaysia STS cargoes went to Shandong Shengxing."
+  },
+  {
+   "id": "v3_samsuri_pn",
+   "source": "samsuri",
+   "target": "pn",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "",
+   "rel": "Perikatan Nasional chairman; chaired the 11 Dec 2026 Supreme Council meeting",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 12 Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1598358/pn-drops-four-bersatu-leaders-state-chairmen-leadership-reshuffle"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_azmin_pn",
+   "source": "azmin",
+   "target": "pn",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "",
+   "rel": "Removed from his PN state leadership post in the Dec 2026 reshuffle",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "2026-12",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Vibes, Dec 2026",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_ceres_ofac",
+   "source": "ceres_i",
+   "target": "ofac",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "Named in OFAC action jy2734 (3 Dec 2024); its owner Ceres Shipping Ltd was designated",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2024-12-03",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury jy2734, 3 Dec 2024",
+     "url": "https://home.treasury.gov/news/press-releases/jy2734"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_bentley_ofac",
+   "source": "mt_bentley",
+   "target": "ofac",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "Named in OFAC action sb0472 (24 Apr 2026): BENTLEY (IMO 9220914), owned by Evy Blue Ltd, carried Iranian HSFO since late 2025",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2026-04-24",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0472, 24 Apr 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0472"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_skywave_ofac",
+   "source": "skywave_baranskyi",
+   "target": "ofac",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "OFAC action sb0706 (8 Dec 2026) designated Ocean Wind Shipping, owner of the tanker SKYWAVE, and named Singapore-based Equus Mare in the Baranskyi network",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2026-12-08",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0706, 8 Dec 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0706"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_transarctic_ofac",
+   "source": "trans_arctic_sg",
+   "target": "ofac",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "OFAC action sb0613 (24 Aug 2026): Singapore-based Azure Shipping provided STS services to sanctioned vessels; its former owner owns Trans Arctic Global Marine, which OFAC says was designated",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2026-08-24",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0613, 24 Aug 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0613"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_shengxing_ofac",
+   "source": "shandong_shengxing",
+   "target": "ofac",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "Designated (16 Apr 2025) as a China-based teapot refinery buying Iranian crude",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2025-04-16",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0090, 16 Apr 2025",
+     "url": "https://home.treasury.gov/news/press-releases/sb0090"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_hengli_ofac",
+   "source": "hengli_petrochem",
+   "target": "ofac",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "Designated (24 Apr 2026); OFAC calls Hengli one of Iran's largest customers for crude",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2026-04-24",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury sb0472, 24 Apr 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0472"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_asiafuel_ofac",
+   "source": "asia_fuel_sg",
+   "target": "ofac",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "Asia Fuel Pte Ltd and Unicious Energy Pte Ltd named in OFAC action jy1257 (9 Feb 2023)",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "2023-02-09",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury jy1257, 9 Feb 2023",
+     "url": "https://home.treasury.gov/news/press-releases/jy1257"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "v3_asiafuel_sts",
+   "source": "asia_fuel_sg",
+   "target": "eopl_johor",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "",
+   "rel": "OFAC: Asia Fuel paid storage fees for Triliance to keep petroleum products in a Malaysia-based floating storage vessel",
+   "kind": "sanction",
+   "kindLabel": "OFAC designation / OFAC statement",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury jy1257, 9 Feb 2023",
+     "url": "https://home.treasury.gov/news/press-releases/jy1257"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "round4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the master; the source was read."
   }
  ]
 }

@@ -1,0 +1,3307 @@
+{
+ "meta": {
+  "title": "Malaysia Corporate State & Elite Network (Unified Master)",
+  "built": "2026-12-15",
+  "author": "Tuan Muda (@youngsirmuda)",
+  "diagrams": {
+   "map1": "Diagram 1 · expanded rotation",
+   "map2": "Diagram 2 · capital & guarantee flows",
+   "map3": "Diagram 3 · judiciary–GLC boards",
+   "map4": "Diagram 4 · opposition & dynasty realignment",
+   "map5": "Diagram 5 · tycoons, contractors & offshore SPVs",
+   "map6": "Diagram 6 · Malacca & Johor shadow fleet"
+  },
+  "method": "Unified graph merging Diagrams 1–3 with December 2026 political restructuring, Bursa-listed tycoon groups, ICIJ Offshore Leaks records, and OFAC maritime sanctions filings. Links with at least one public primary or secondary source are marked 'sourced'; proximity or structural interlock leads without direct corporate filings are preserved as 'unverified' (dashed).",
+  "disclaimer": "Connections show documented public roles, registry matches, or geographic/building proximity, not wrongdoing or improper influence. Many listed roles have ended. An ICIJ, Bursa, or address match is a research lead, not proof of beneficial control.",
+  "counts": {
+   "nodes": 86,
+   "edges": 107,
+   "edges_sourced": 86,
+   "edges_unverified": 21,
+   "nodes_with_icij_link": 11,
+   "nodes_on_bursa_roster": 19
+  }
+ },
+ "nodes": [
+  {
+   "id": "mof",
+   "label": "Finance Ministry (MOF Inc.)",
+   "type": "ministry",
+   "typeLabel": "Ministry / guarantor",
+   "tier": 1,
+   "color": "#ef4444",
+   "shape": "diamond",
+   "maps": [
+    "map1",
+    "map2",
+    "map4",
+    "map5"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "fm2",
+   "label": "Finance Minister II",
+   "type": "ministry",
+   "typeLabel": "Ministry / guarantor",
+   "tier": 1,
+   "color": "#ef4444",
+   "shape": "diamond",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "danajamin",
+   "label": "Danajamin Loan",
+   "type": "ministry",
+   "typeLabel": "Ministry / guarantor",
+   "tier": 1,
+   "color": "#ef4444",
+   "shape": "diamond",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "mida",
+   "label": "MIDA",
+   "type": "ministry",
+   "typeLabel": "Ministry / guarantor",
+   "tier": 1,
+   "color": "#ef4444",
+   "shape": "diamond",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "khazanah",
+   "label": "Khazanah Nasional",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "map1",
+    "map2",
+    "map4"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:51243",
+     "kind": "exact",
+     "label": "Khazanah Nasional Berhad"
+    }
+   ]
+  },
+  {
+   "id": "epf",
+   "label": "EPF (KWSP)",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "map1",
+    "map2",
+    "map5"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:79541",
+     "kind": "exact",
+     "label": "Employees Provident Fund"
+    }
+   ]
+  },
+  {
+   "id": "pnb",
+   "label": "PNB",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "map1",
+    "map3"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:97128",
+     "kind": "related",
+     "label": "PNB Equity Resource Corporation Sdn. Berhad"
+    }
+   ]
+  },
+  {
+   "id": "tabung_haji",
+   "label": "Tabung Haji",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:187547",
+     "kind": "exact",
+     "label": "Tabung Haji"
+    }
+   ]
+  },
+  {
+   "id": "sarawak_swf",
+   "label": "Sarawak Sovereign Fund",
+   "type": "glic",
+   "typeLabel": "GLIC / sovereign fund",
+   "tier": 2,
+   "color": "#f59e0b",
+   "shape": "hexagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "cimb",
+   "label": "CIMB",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "map1",
+    "map2",
+    "map4"
+   ],
+   "bursa": [
+    {
+     "code": "1023",
+     "kind": "exact",
+     "name": "CIMB GROUP HOLDINGS BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "maybank",
+   "label": "Maybank",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [
+    {
+     "code": "1155",
+     "kind": "exact",
+     "name": "MALAYAN BANKING BERHAD"
+    }
+   ],
+   "icij": [
+    {
+     "id": "icij:184701",
+     "kind": "exact",
+     "label": "Malayan Banking Berhad"
+    }
+   ]
+  },
+  {
+   "id": "ecm_libra",
+   "label": "ECM Libra",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "bursa": [
+    {
+     "code": "2143",
+     "kind": "exact",
+     "name": "ECM LIBRA FINANCIAL GROUP BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "bsn",
+   "label": "Bank Simpanan Nasional (BSN)",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "hong_leong_bank",
+   "label": "Hong Leong Bank",
+   "type": "bank",
+   "typeLabel": "Bank / finance house",
+   "tier": 3,
+   "color": "#10b981",
+   "shape": "round-rectangle",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [
+    {
+     "code": "5819",
+     "kind": "exact",
+     "name": "HONG LEONG BANK BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "petronas",
+   "label": "PETRONAS",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map2",
+    "map3",
+    "map4",
+    "map5",
+    "map6"
+   ],
+   "bursa": [
+    {
+     "code": "5183",
+     "kind": "related",
+     "name": "PETRONAS CHEMICALS GROUP BERHAD"
+    }
+   ],
+   "icij": [
+    {
+     "id": "icij:80112173",
+     "kind": "related",
+     "label": "PETRONAS INTERNATIONAL CORPORATION LIMITED"
+    }
+   ]
+  },
+  {
+   "id": "tnb",
+   "label": "Tenaga Nasional",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map2",
+    "map5"
+   ],
+   "bursa": [
+    {
+     "code": "5347",
+     "kind": "exact",
+     "name": "TENAGA NASIONAL BHD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "tm",
+   "label": "Telekom Malaysia",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [
+    {
+     "code": "4863",
+     "kind": "exact",
+     "name": "TELEKOM MALAYSIA BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "axiata",
+   "label": "Axiata",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [
+    {
+     "code": "6888",
+     "kind": "exact",
+     "name": "AXIATA GROUP BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "sime_darby",
+   "label": "Sime Darby",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [
+    {
+     "code": "4197",
+     "kind": "exact",
+     "name": "SIME DARBY BERHAD"
+    }
+   ],
+   "icij": [
+    {
+     "id": "icij:82001216",
+     "kind": "related",
+     "label": "Sime Darby Far East Limited"
+    }
+   ]
+  },
+  {
+   "id": "uem",
+   "label": "UEM Group",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [
+    {
+     "code": "5148",
+     "kind": "related",
+     "name": "UEM SUNRISE BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "mas",
+   "label": "Malaysia Airlines",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "mahb",
+   "label": "MAHB",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [
+    {
+     "code": "5014",
+     "kind": "exact",
+     "name": "Malaysia Airports Holdings Berhad"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "prasarana",
+   "label": "Prasarana",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "felcra",
+   "label": "FELCRA Berhad",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "jcorp",
+   "label": "Johor Corporation (JCorp)",
+   "type": "glc",
+   "typeLabel": "Flagship GLC",
+   "tier": 4,
+   "color": "#3b82f6",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "sapura",
+   "label": "Sapura Energy / SapuraKencana",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map1",
+    "map2",
+    "map5"
+   ],
+   "bursa": [
+    {
+     "code": "5218",
+     "kind": "alias",
+     "name": "VANTRIS ENERGY BERHAD"
+    }
+   ],
+   "icij": [
+    {
+     "id": "icij:20167027",
+     "kind": "related",
+     "label": "SAPURAKENCANA ENERGY MALAYSIA INC."
+    }
+   ]
+  },
+  {
+   "id": "kencana",
+   "label": "Kencana Petroleum",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "scomi",
+   "label": "SCOMI",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:81457",
+     "kind": "exact",
+     "label": "SCOMI GROUP BHD"
+    }
+   ]
+  },
+  {
+   "id": "airasia",
+   "label": "AirAsia",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "bursa": [
+    {
+     "code": "5099",
+     "kind": "related",
+     "name": "CAPITAL A BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "tune",
+   "label": "Tune Group",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "fashionvalet",
+   "label": "FashionValet",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map2"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "jiankun",
+   "label": "Jiankun Intl",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [
+    {
+     "code": "8923",
+     "kind": "exact",
+     "name": "JIANKUN INTERNATIONAL BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "opcom",
+   "label": "Opcom Holdings (Hextar Global)",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [
+    {
+     "code": "0035",
+     "kind": "exact",
+     "name": "OPCOM HOLDINGS BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "drb_hicom",
+   "label": "DRB-HICOM Berhad",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [
+    {
+     "code": "1619",
+     "kind": "exact",
+     "name": "DRB-HICOM BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "malakoff",
+   "label": "Malakoff Corporation",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [
+    {
+     "code": "5264",
+     "kind": "exact",
+     "name": "MALAKOFF CORPORATION BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "berjaya",
+   "label": "Berjaya Corporation",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5",
+    "map6"
+   ],
+   "bursa": [
+    {
+     "code": "3395",
+     "kind": "exact",
+     "name": "BERJAYA CORPORATION BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "u_mobile",
+   "label": "U Mobile Sdn Bhd",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "ekovest",
+   "label": "Ekovest Berhad",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [
+    {
+     "code": "8877",
+     "kind": "exact",
+     "name": "EKOVEST BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "iwcity",
+   "label": "Iskandar Waterfront City (IWH)",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map5",
+    "map6"
+   ],
+   "bursa": [
+    {
+     "code": "1589",
+     "kind": "exact",
+     "name": "ISKANDAR WATERFRONT CITY BERHAD"
+    }
+   ],
+   "icij": []
+  },
+  {
+   "id": "pro_mission",
+   "label": "Pro Mission Sdn Bhd (SSM 202401035040)",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "sense_shipping",
+   "label": "Sense Shipping and Trading Sdn. Bhd.",
+   "type": "firm",
+   "typeLabel": "Connected private / listed firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "amir_hamzah",
+   "label": "Amir Hamzah Azizan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map2",
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "azizan",
+   "label": "Azizan Zainul Abidin (1935–2004)",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "nor_mohamed",
+   "label": "Nor Mohamed Yakcop",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "azman_mokhtar",
+   "label": "Azman Mokhtar",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "shahril_ridza",
+   "label": "Shahril Ridza Ridzuan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "nazir_razak",
+   "label": "Nazir Razak",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "tengku_taufik",
+   "label": "Tengku Muhammad Taufik",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "abdul_rahman",
+   "label": "Abdul Rahman Ahmad",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "jamaludin",
+   "label": "Jamaludin Ibrahim",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "mokhzani",
+   "label": "Mokhzani Mahathir",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "khairy",
+   "label": "Khairy Jamaluddin",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "kamaluddin",
+   "label": "Kamaluddin Abdullah",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "kamarudin",
+   "label": "Kamarudin Meranun",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "hamzah",
+   "label": "Hamzah Zainudin",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "mukhriz",
+   "label": "Mukhriz Mahathir",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "samsuri",
+   "label": "Ahmad Samsuri Mokhtar",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "takiyuddin",
+   "label": "Takiyuddin Hassan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "daim",
+   "label": "Daim Zainuddin (1938–2024)",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:240552288",
+     "kind": "exact",
+     "label": "Daim Zainuddin"
+    }
+   ]
+  },
+  {
+   "id": "tengku_zafrul",
+   "label": "Tengku Zafrul Abdul Aziz",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "zahid",
+   "label": "Ahmad Zahid Hamidi",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "muhyiddin",
+   "label": "Muhyiddin Yassin",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "azmin",
+   "label": "Azmin Ali",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "rafizi",
+   "label": "Rafizi Ramli",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "syed_mokhtar",
+   "label": "Syed Mokhtar Albukhary",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "vincent_tan",
+   "label": "Vincent Tan Chee Yioun",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "quek_leng_chan",
+   "label": "Quek Leng Chan",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:80115124",
+     "kind": "exact",
+     "label": "QUEK - Leng Chan"
+    }
+   ]
+  },
+  {
+   "id": "lim_kang_hoo",
+   "label": "Lim Kang Hoo",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "nazlan",
+   "label": "Mohd Nazlan (judge)",
+   "type": "judge",
+   "typeLabel": "Judge / legal figure",
+   "tier": 6,
+   "color": "#38bdf8",
+   "shape": "octagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "arifin",
+   "label": "Tun Arifin Zakaria",
+   "type": "judge",
+   "typeLabel": "Judge / legal figure",
+   "tier": 6,
+   "color": "#38bdf8",
+   "shape": "octagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "zainun",
+   "label": "Tan Sri Zainun Ali",
+   "type": "judge",
+   "typeLabel": "Judge / legal figure",
+   "tier": 6,
+   "color": "#38bdf8",
+   "shape": "octagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "sulong",
+   "label": "Tan Sri Sulong Matjeraie",
+   "type": "judge",
+   "typeLabel": "Judge / legal figure",
+   "tier": 6,
+   "color": "#38bdf8",
+   "shape": "octagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "apandi",
+   "label": "Tan Sri Apandi Ali",
+   "type": "judge",
+   "typeLabel": "Judge / legal figure",
+   "tier": 6,
+   "color": "#38bdf8",
+   "shape": "octagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "zaharah",
+   "label": "Tan Sri Zaharah Ibrahim",
+   "type": "judge",
+   "typeLabel": "Judge / legal figure",
+   "tier": 6,
+   "color": "#38bdf8",
+   "shape": "octagon",
+   "maps": [
+    "map3"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "icij_sapura_bvi",
+   "label": "SapuraKencana Energy Malaysia Inc.",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:20167027",
+     "kind": "related",
+     "label": "SAPURAKENCANA ENERGY MALAYSIA INC."
+    }
+   ]
+  },
+  {
+   "id": "icij_petronas_intl",
+   "label": "PETRONAS International Corp. Ltd",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:80112173",
+     "kind": "related",
+     "label": "PETRONAS INTERNATIONAL CORPORATION LIMITED"
+    }
+   ]
+  },
+  {
+   "id": "icij_guoline",
+   "label": "GuoLine Capital / Guoco Group (Bermuda)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map5"
+   ],
+   "bursa": [],
+   "icij": [
+    {
+     "id": "icij:80115124",
+     "kind": "exact",
+     "label": "GuoLine Capital Limited / Guoco Group Limited"
+    }
+   ]
+  },
+  {
+   "id": "eopl_johor",
+   "label": "Johor EOPL / Tompok Utara STS Zone",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "pioneer_tankers",
+   "label": "Pioneer Tankers Marine Inc. (Johor / Liberia)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "ceres_i",
+   "label": "MT Ceres I (IMO 9229439)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "mt_bentley",
+   "label": "MT Bentley / Evy Blue Ltd (IMO 9220914)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "skywave_baranskyi",
+   "label": "MT Skywave / Ocean Wind & Equus Mare",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "trans_arctic_sg",
+   "label": "Trans Arctic Global Marine / Azure Shipping (SG)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "asia_fuel_sg",
+   "label": "Asia Fuel & Unicious Energy (SG)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "shandong_shengxing",
+   "label": "Shandong Shengxing Chemical (CN Teapot)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  },
+  {
+   "id": "hengli_petrochem",
+   "label": "Hengli Petrochemical Dalian (CN Teapot)",
+   "type": "offshore",
+   "typeLabel": "Offshore entity / shadow fleet",
+   "tier": 7,
+   "color": "#ec4899",
+   "shape": "star",
+   "maps": [
+    "map6"
+   ],
+   "bursa": [],
+   "icij": []
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "source": "khazanah",
+   "target": "tnb",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "GLIC Control / Rotation",
+   "rel": "Shareholder: Khazanah holds 16.3% of Tenaga Nasional after partial share sale (Dec 2026)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 9 Dec 2026",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/09/khazanah-still-holds-163pc-stake-in-tnb-after-share-sale-says-finance-ministry/246530"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "source": "khazanah",
+   "target": "nor_mohamed",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Board / Policy Oversight",
+   "rel": "Deputy Chairman of Khazanah's board (May 2013 – Sep 2017)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Khazanah press release, 19 Sep 2017",
+     "url": "https://www.khazanah.com.my/news_press_releases/khazanah-deputy-chairman-steps-down-from-board-of-directors/"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "source": "khazanah",
+   "target": "amir_hamzah",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Board / MoF II Link",
+   "rel": "Board member of Khazanah from 12 Jan 2024",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Khazanah leadership page",
+     "url": "https://www.khazanah.com.my/leadership/datuk-seri-amir-hamzah-azizan-2/"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "source": "nazir_razak",
+   "target": "khazanah",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "Board / GLIC Link",
+   "rel": "Director of Khazanah's board (2014–2018)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Khazanah press release, 3 Jul 2014",
+     "url": "https://www.khazanah.com.my/news_press_releases/dato-sri-nazir-razak-appointed-to-khazanah-board-of-directors/"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "source": "khazanah",
+   "target": "azman_mokhtar",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Managing Director",
+   "rel": "Managing Director of Khazanah (June 2004 – July 2018)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Azman Mokhtar CV",
+     "url": "https://azman-mokhtar.my/full-cv/"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "source": "khazanah",
+   "target": "shahril_ridza",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Managing Director",
+   "rel": "Managing Director of Khazanah (Aug 2018 – 2021)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Khazanah press release, 3 Aug 2018",
+     "url": "https://www.khazanah.com.my/newsroom/press-releases/khazanah-appoints-datuk-shahril-ridza-ridzuan-as-managing-director/"
+    }
+   ]
+  },
+  {
+   "id": "e6",
+   "source": "khazanah",
+   "target": "sime_darby",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "GLIC Shareholding",
+   "rel": "Institutional GLIC shareholding link",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e7",
+   "source": "khazanah",
+   "target": "fashionvalet",
+   "directed": true,
+   "maps": [
+    "map2"
+   ],
+   "rel_diagram": "Venture Capital Injection",
+   "rel": "FashionValet received ~RM40m from PNB and Khazanah (Oct 2026 court testimony); later divested",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 16 Oct 2026",
+     "url": "https://www.thestar.com.my/news/nation/2026/10/16/fashionvalet-received-investment-of-almost-rm40mil-from-pnb-and-khazanah-witness-testifies"
+    }
+   ]
+  },
+  {
+   "id": "e8",
+   "source": "amir_hamzah",
+   "target": "tnb",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "CEO Rotation",
+   "rel": "President & CEO of Tenaga Nasional (Apr 2019 – Feb 2021)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 12 Dec 2023",
+     "url": "https://www.malaymail.com/news/malaysia/2023/12/12/epf-ceo-amir-hamzah-appointed-as-second-finance-minister/107079"
+    }
+   ]
+  },
+  {
+   "id": "e9",
+   "source": "amir_hamzah",
+   "target": "epf",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "CEO Rotation",
+   "rel": "CEO of EPF (Mar 2021 – Dec 2023)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Bernama, 10 Feb 2021",
+     "url": "https://www.bernama.com/en/news.php?id=1930315"
+    }
+   ]
+  },
+  {
+   "id": "e10",
+   "source": "amir_hamzah",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Finance Minister II",
+   "rel": "Appointed Finance Minister II (Dec 2023)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "MoF press citation, 12 Dec 2023",
+     "url": "https://www.mof.gov.my/portal/en/news/press-citations/epf-ceo-amir-hamzah-appointed-as-finance-minister-ii"
+    }
+   ]
+  },
+  {
+   "id": "e11",
+   "source": "amir_hamzah",
+   "target": "nazir_razak",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Elite Network Link",
+   "rel": "Corporate leadership network association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e12",
+   "source": "azizan",
+   "target": "amir_hamzah",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Generational / Family Link",
+   "rel": "Father and son",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Amir Hamzah Azizan",
+     "url": "https://en.wikipedia.org/wiki/Amir_Hamzah_Azizan"
+    }
+   ]
+  },
+  {
+   "id": "e13",
+   "source": "azizan",
+   "target": "petronas",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Former President",
+   "rel": "President & CEO (from 1988) and Chairman (from 1995) of PETRONAS",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini, 21 Jul 2004",
+     "url": "https://www.malaysiakini.com/columns/28566"
+    }
+   ]
+  },
+  {
+   "id": "e14",
+   "source": "tengku_taufik",
+   "target": "petronas",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "President & Group CEO",
+   "rel": "President & Group CEO of PETRONAS",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PETRONAS leadership page",
+     "url": "https://www.petronas.com/about-us/our-leaders"
+    }
+   ]
+  },
+  {
+   "id": "e15",
+   "source": "tengku_taufik",
+   "target": "sapura",
+   "directed": true,
+   "maps": [
+    "map2"
+   ],
+   "rel_diagram": "Contract / Restructuring Link",
+   "rel": "O&G ecosystem contract / restructuring link",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e16",
+   "source": "tengku_taufik",
+   "target": "azman_mokhtar",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "GLC Leadership Network",
+   "rel": "GLC leadership-network association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e17",
+   "source": "petronas",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "map2"
+   ],
+   "rel_diagram": "Sovereign Dividend / Ownership",
+   "rel": "Pays dividends to Federal Government (~5–6% of federal revenue in 2026)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 8 Jul 2026",
+     "url": "https://www.thestar.com.my/news/nation/2026/07/08/ministry-petronas-dividends-only-6-of-revenue"
+    }
+   ]
+  },
+  {
+   "id": "e18",
+   "source": "nor_mohamed",
+   "target": "fm2",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Ministerial Post",
+   "rel": "Served as Second Finance Minister (Finance Minister II)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Getty Images archive, 7 Apr 2004",
+     "url": "https://www.gettyimages.fi/detail/uutiskuva/malaysian-second-finance-minister-nor-mohamed-yakcop-anwers-uutiskuva/3236257"
+    }
+   ]
+  },
+  {
+   "id": "e19",
+   "source": "nor_mohamed",
+   "target": "mof",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Treasury / Khazanah Axis",
+   "rel": "Second Finance Minister and Khazanah Deputy Chairman",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Khazanah press release, 23 May 2013",
+     "url": "https://www.khazanah.com.my/newsroom/press-releases/khazanah-appoints-tan-sri-nor-mohamed-yakcop-as-deputy-chairman-and-chairman-of-khazanahs-research-institute/"
+    }
+   ]
+  },
+  {
+   "id": "e20",
+   "source": "danajamin",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "State-Backed Guarantee",
+   "rel": "Danajamin sold by MoF Inc. & CGC to Bank Pembangunan Malaysia (Nov 2021)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Bank Pembangunan release, 15 Nov 2021",
+     "url": "https://www.bpmb.com.my/bank-pembangunan-malaysia-completes-the-acquisition-of-danajamin-nasional/"
+    }
+   ]
+  },
+  {
+   "id": "e21",
+   "source": "airasia",
+   "target": "danajamin",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "Guaranteed Loan Facility",
+   "rel": "Danajamin approved 80% guaranteed loan up to RM500m for AirAsia Group (5 Oct 2021)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "AirAsia Newsroom, 5 Oct 2021",
+     "url": "https://newsroom.airasia.com/news/airasia-group-berhad-receives-approval-from-danajamin-nasional-berhad"
+    }
+   ]
+  },
+  {
+   "id": "e22",
+   "source": "kamaluddin",
+   "target": "airasia",
+   "directed": true,
+   "maps": [
+    "map2"
+   ],
+   "rel_diagram": "Corporate / Equity Link",
+   "rel": "Corporate / equity link",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e23",
+   "source": "kamaluddin",
+   "target": "scomi",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Shareholder / Family Link",
+   "rel": "Key controlling shareholder / executive of Scomi Group",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Scomi",
+     "url": "https://en.wikipedia.org/wiki/Scomi_Precision_Engineering_nuclear_scandal"
+    }
+   ]
+  },
+  {
+   "id": "e24",
+   "source": "kamaluddin",
+   "target": "ecm_libra",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Investment Banking Link",
+   "rel": "Investment-banking association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e25",
+   "source": "khairy",
+   "target": "tune",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Corporate Link",
+   "rel": "Corporate association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e26",
+   "source": "khairy",
+   "target": "kamarudin",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Business / Political Link",
+   "rel": "Business / political association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e27",
+   "source": "khairy",
+   "target": "mokhzani",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Elite Network Link",
+   "rel": "Elite network association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e28",
+   "source": "khairy",
+   "target": "scomi",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Corporate Link",
+   "rel": "Corporate association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e29",
+   "source": "kamarudin",
+   "target": "airasia",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Co-Founder / Executive",
+   "rel": "Co-founder & Executive Director of AirAsia Group",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "AirAsia Newsroom",
+     "url": "https://newsroom.airasia.com/leadership/datuk-kamarudin-meranun"
+    }
+   ]
+  },
+  {
+   "id": "e30",
+   "source": "kamarudin",
+   "target": "ecm_libra",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Corporate Finance Link",
+   "rel": "Corporate-finance association",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e31",
+   "source": "mokhzani",
+   "target": "kencana",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Founder / Controlling Stake",
+   "rel": "CEO & major holder of Kencana Petroleum prior to SapuraCrest merger",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysia Today, 28 Nov 2011",
+     "url": "https://www.malaysia-today.net/2011/11/28/sapuracrest-kencanas-management-structure-in-place/"
+    }
+   ]
+  },
+  {
+   "id": "e32",
+   "source": "mokhzani",
+   "target": "sapura",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Merged O&G Vehicle",
+   "rel": "Executive Vice-Chairman of merged SapuraKencana (stepped down Feb 2014)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge",
+     "url": "https://theedgemalaysia.com/article/mokhzani-mahathir-quits-management-role-sapuarakencana"
+    }
+   ]
+  },
+  {
+   "id": "e33",
+   "source": "mokhzani",
+   "target": "khazanah",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "GLC Ecosystem Link",
+   "rel": "GLC-ecosystem link",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e34",
+   "source": "azman_mokhtar",
+   "target": "sapura",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Institutional Exposure",
+   "rel": "Institutional portfolio exposure",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e35",
+   "source": "azman_mokhtar",
+   "target": "epf",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "GLIC Interlock",
+   "rel": "GLIC board interlock",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e36",
+   "source": "shahril_ridza",
+   "target": "epf",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "CEO Rotation",
+   "rel": "CEO of EPF until Aug 2018, then Khazanah Managing Director",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Marketing-Interactive",
+     "url": "https://www.marketing-interactive.com/employees-provident-funds-ceo-joins-khazanah-nasional"
+    }
+   ]
+  },
+  {
+   "id": "e37",
+   "source": "shahril_ridza",
+   "target": "mas",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Board / Restructuring",
+   "rel": "Board / restructuring link",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e38",
+   "source": "azman_mokhtar",
+   "target": "uem",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Subsidiary Oversight",
+   "rel": "Khazanah wholly-owned subsidiary oversight",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e39",
+   "source": "azman_mokhtar",
+   "target": "cimb",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "GLIC-Bank Interlock",
+   "rel": "GLIC–bank board interlock",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e40",
+   "source": "nazir_razak",
+   "target": "cimb",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "rel_diagram": "Group CEO / Chairman",
+   "rel": "Group CEO (1999–2014) and Chairman (2014–2018) of CIMB",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Nazir Razak profile",
+     "url": "https://www.nazirrazak.my/about"
+    }
+   ]
+  },
+  {
+   "id": "e41",
+   "source": "azman_mokhtar",
+   "target": "axiata",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Khazanah Portfolio",
+   "rel": "Chairman of Axiata until Aug 2018 (representing Khazanah)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 3 Aug 2018",
+     "url": "https://www.thestar.com.my/business/business-news/2018/08/03/azman-resigns-as-axiata-chairman"
+    }
+   ]
+  },
+  {
+   "id": "e42",
+   "source": "abdul_rahman",
+   "target": "pnb",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "President & Group CEO",
+   "rel": "President & Group CEO of PNB (2016–2019; 2024–May 2026)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PNB press release, 7 May 2026",
+     "url": "https://www.pnb.com.my/sites/default/files/2026-05/Press%20Release_PNB%20Announces%20Dato%E2%80%99%20Rizal%20Rickman%20Ramli%20as%20new%20President%20%26%20Group%20Chief%20Executive%2C%20following%20the%20retirement%20of%20Dato%E2%80%99%20Abdul%20Rahman%20Ahmad.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e43",
+   "source": "abdul_rahman",
+   "target": "cimb",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "CEO Rotation",
+   "rel": "Group CEO of CIMB Group Holdings (2020 – June 2024)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 16 Apr 2024",
+     "url": "https://www.klsescreener.com/v2/news/view/1309375/cimb-s-abdul-rahman-ahmad-returns-to-pnb-as-president-group-chief-executive"
+    }
+   ]
+  },
+  {
+   "id": "e44",
+   "source": "jamaludin",
+   "target": "tm",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "GLC Leadership",
+   "rel": "Telecom GLC leadership link",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e45",
+   "source": "jamaludin",
+   "target": "axiata",
+   "directed": false,
+   "maps": [
+    "map1"
+   ],
+   "rel_diagram": "Group CEO Rotation",
+   "rel": "Former Axiata President & Group CEO",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge",
+     "url": "https://www.theedgemarkets.com/article/jamaluddin-ibrahim-retire-axiata-chairman-izaddin-idris-take-over"
+    }
+   ]
+  },
+  {
+   "id": "e46",
+   "source": "nazlan",
+   "target": "maybank",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Former General Counsel",
+   "rel": "Former Maybank Head of Corporate & Legal Services, General Counsel & EVP",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "MCOBA biography",
+     "url": "https://berita.mcoba.org/2022/02/04/ya-dato-mohd-nazlan-promoted-to-court-of-appeal/"
+    }
+   ]
+  },
+  {
+   "id": "e47",
+   "source": "arifin",
+   "target": "pnb",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Post-Retirement Board",
+   "rel": "Former Chief Justice appointed PNB Group Chairman & YPB Trustee (May 2021)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini, 6 May 2021",
+     "url": "https://www.malaysiakini.com/news/573677"
+    }
+   ]
+  },
+  {
+   "id": "e48",
+   "source": "zainun",
+   "target": "pnb",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Post-Retirement Board",
+   "rel": "Former Federal Court judge appointed Director of PNB (from 1 Jan 2019)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 26 Dec 2018",
+     "url": "http://theedgemalaysia.com/article/pnb-appoints-four-new-board-members"
+    }
+   ]
+  },
+  {
+   "id": "e49",
+   "source": "zainun",
+   "target": "mahb",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Post-Retirement Board",
+   "rel": "MAHB Chairman (Feb 2023 – Feb 2025) as MoF Inc. representative",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Malaysian Reserve, 17 Feb 2023",
+     "url": "https://themalaysianreserve.com/2023/02/17/mahb-appoints-former-federal-court-judge-zainun-as-chairman/"
+    }
+   ]
+  },
+  {
+   "id": "e50",
+   "source": "sulong",
+   "target": "sarawak_swf",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Board Appointment",
+   "rel": "Appointed Chairman of Board of Guardians, Sarawak Sovereign Wealth Future Fund (Aug 2023)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 14 Aug 2023",
+     "url": "https://www.thestar.com.my/news/nation/2023/08/14/ex-federal-court-judge-to-head-sarawak-sovereign-wealth-fund-board"
+    }
+   ]
+  },
+  {
+   "id": "e51",
+   "source": "apandi",
+   "target": "tabung_haji",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "GLIC Board Link",
+   "rel": "Tabung Haji Director (Jan 2016 – June 2018)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 7 Jun 2018",
+     "url": "https://www.thestar.com.my/business/business-news/2018/06/07/apandi-quits-as-tabung-haji-director"
+    }
+   ]
+  },
+  {
+   "id": "e52",
+   "source": "apandi",
+   "target": "jiankun",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Corporate Chairman",
+   "rel": "Chairman of Jiankun International Berhad (from Dec 2020)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge",
+     "url": "https://theedgemalaysia.com/node/711154"
+    }
+   ]
+  },
+  {
+   "id": "e53",
+   "source": "zaharah",
+   "target": "petronas",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Post-Retirement Board",
+   "rel": "Former Chief Judge of Malaya appointed to PETRONAS board (17 Aug 2020)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PETRONAS media release",
+     "url": "https://www.petronas.com/media/media-releases/statement-petronas-appoints-three-new-members-its-board"
+    }
+   ]
+  },
+  {
+   "id": "e54",
+   "source": "zaharah",
+   "target": "prasarana",
+   "directed": false,
+   "maps": [
+    "map3"
+   ],
+   "rel_diagram": "Post-Retirement Chairman",
+   "rel": "Appointed Chairperson of Prasarana Group (Nov 2019)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini, 11 Nov 2019",
+     "url": "https://www.malaysiakini.com/news/499425"
+    }
+   ]
+  },
+  {
+   "id": "e55",
+   "source": "hamzah",
+   "target": "felcra",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "GLC Chairmanship",
+   "rel": "Former Chairman of FELCRA Berhad",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "MPOB / The Star archive",
+     "url": "https://prestasisawit.mpob.gov.my/en/palmnews/archive?page=3023"
+    }
+   ]
+  },
+  {
+   "id": "e56",
+   "source": "felcra",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "MoF Inc. Ownership",
+   "rel": "FELCRA Berhad is a Minister of Finance (Incorporated) company",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Ministry of Finance Malaysia",
+     "url": "https://www.mof.gov.my/"
+    }
+   ]
+  },
+  {
+   "id": "e57",
+   "source": "samsuri",
+   "target": "hamzah",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "PN State Restructuring (Dec 2026)",
+   "rel": "Appointed Hamzah Zainudin as PN Perak Chairman on 11–12 Dec 2026, replacing Ahmad Faizal Azumu",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Kenyataan Media PN, 12 Dec 2026",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ]
+  },
+  {
+   "id": "e58",
+   "source": "samsuri",
+   "target": "mukhriz",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "PN State Restructuring (Dec 2026)",
+   "rel": "Appointed Mukhriz Mahathir as PN Federal Territories Chairman on 11–12 Dec 2026, replacing Radzi Jidin",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Kenyataan Media PN, 12 Dec 2026",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ]
+  },
+  {
+   "id": "e59",
+   "source": "mukhriz",
+   "target": "mokhzani",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Family / Dynasty Link",
+   "rel": "Brothers (sons of Tun Dr. Mahathir Mohamad)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "New Straits Times, 10 Aug 2017",
+     "url": "https://www.nst.com.my/news/nation/2017/08/266307/irb-raids-companies-belonging-mukhriz-mirzan-and-mokhzani"
+    }
+   ]
+  },
+  {
+   "id": "e60",
+   "source": "mukhriz",
+   "target": "opcom",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Founder / Major Shareholder",
+   "rel": "Co-founder and former major shareholder of Opcom Holdings Berhad",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "New Straits Times, 10 Aug 2017",
+     "url": "https://www.nst.com.my/news/nation/2017/08/266307/irb-raids-companies-belonging-mukhriz-mirzan-and-mokhzani"
+    }
+   ]
+  },
+  {
+   "id": "e61",
+   "source": "mokhzani",
+   "target": "opcom",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Former CEO / Board",
+   "rel": "Former CEO and director of Opcom Holdings Berhad (appointed CEO Mar 2015)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 24 Mar 2015",
+     "url": "https://theedgemalaysia.com/article/investors-crowd-opcom-shares-mokhzani-mahathir-assumes-ceo-task"
+    }
+   ]
+  },
+  {
+   "id": "e62",
+   "source": "takiyuddin",
+   "target": "samsuri",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "PN Central Leadership",
+   "rel": "PN Secretary-General issuing Supreme Council restructuring under Chairman Ahmad Samsuri Mokhtar",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "New Straits Times, 12 Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1598358/pn-drops-four-bersatu-leaders-state-chairmen-leadership-reshuffle"
+    }
+   ]
+  },
+  {
+   "id": "e63",
+   "source": "daim",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Finance Minister",
+   "rel": "Minister of Finance (1984–1991; 1999–2001) & Council of Eminent Persons head (2018)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "European Business Magazine, 8 Dec 2026",
+     "url": "https://europeanbusinessmagazine.com/how-daim-zainuddin-steered-malaysia-through-the-asian-financial-crisis/"
+    }
+   ]
+  },
+  {
+   "id": "e64",
+   "source": "daim",
+   "target": "khazanah",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Khazanah Chairman",
+   "rel": "Chairman of Khazanah Nasional (appointed July 2018)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Hassan Marican (Khazanah board)",
+     "url": "https://en.wikipedia.org/wiki/Hassan_Marican"
+    }
+   ]
+  },
+  {
+   "id": "e65",
+   "source": "tengku_zafrul",
+   "target": "cimb",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Group CEO Rotation",
+   "rel": "Group CEO of CIMB Group Holdings Berhad (Feb 2015 – Mar 2020)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Tengku Zafrul Aziz",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Zafrul_Aziz"
+    }
+   ]
+  },
+  {
+   "id": "e66",
+   "source": "tengku_zafrul",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Finance Minister",
+   "rel": "Minister of Finance (Mar 2020 – Oct 2022)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Business Times, 3 Dec 2025",
+     "url": "https://www.businesstimes.com.sg/international/asean/malaysias-ex-trade-minister-tengku-zafrul-appointed-investment-development-authority-chairman"
+    }
+   ]
+  },
+  {
+   "id": "e67",
+   "source": "tengku_zafrul",
+   "target": "mida",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Investment Agency Chair",
+   "rel": "Appointed Chairman of MIDA on 3 Dec 2025",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Business Times, 3 Dec 2025",
+     "url": "https://www.businesstimes.com.sg/international/asean/malaysias-ex-trade-minister-tengku-zafrul-appointed-investment-development-authority-chairman"
+    }
+   ]
+  },
+  {
+   "id": "e68",
+   "source": "tengku_zafrul",
+   "target": "tune",
+   "directed": false,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Former CEO",
+   "rel": "CEO of Tune Money (2007–2008)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Tengku Zafrul Aziz",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Zafrul_Aziz"
+    }
+   ]
+  },
+  {
+   "id": "e69",
+   "source": "tengku_zafrul",
+   "target": "ecm_libra",
+   "directed": false,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Investment Banking Predecessor",
+   "rel": "CEO/Chairman of Avenue Capital Resources (2003–2006), which merged with ECM Libra",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Tengku Zafrul Aziz",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Zafrul_Aziz"
+    }
+   ]
+  },
+  {
+   "id": "e70",
+   "source": "zahid",
+   "target": "felcra",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Ministerial Oversight",
+   "rel": "Minister of Rural & Regional Development (since Dec 2022), overseeing FELCRA Berhad",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "KSI Strategic Institute biography",
+     "url": "https://kasi.asia/speakers/the-rt-hon-datuk-seri-dr-ahmad-zahid-hamidi/"
+    }
+   ]
+  },
+  {
+   "id": "e71",
+   "source": "zahid",
+   "target": "bsn",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Former Bank Chairman",
+   "rel": "Chairman of Bank Simpanan Nasional (1994–1999)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Bank Simpanan Nasional timeline",
+     "url": "https://www.bsn.com.my/page/BSN50Tahun"
+    }
+   ]
+  },
+  {
+   "id": "e72",
+   "source": "muhyiddin",
+   "target": "jcorp",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "State GLC Chairman",
+   "rel": "Chairman of Johor Corporation / PKENJ as Johor Menteri Besar (1986–1995)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "MIER / Malay Mail profile",
+     "url": "https://mier.org.my/malay-mail-muhyiddin-moots-new-committee-to-spur-investments-talents-post-covid/"
+    }
+   ]
+  },
+  {
+   "id": "e73",
+   "source": "muhyiddin",
+   "target": "tengku_zafrul",
+   "directed": true,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Cabinet Appointment",
+   "rel": "Appointed Tengku Zafrul as Senator and Finance Minister in March 2020",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Business Times, 3 Dec 2025",
+     "url": "https://www.businesstimes.com.sg/international/asean/malaysias-ex-trade-minister-tengku-zafrul-appointed-investment-development-authority-chairman"
+    }
+   ]
+  },
+  {
+   "id": "e74",
+   "source": "muhyiddin",
+   "target": "samsuri",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "PN Leadership Transition",
+   "rel": "Resigned as PN Chairman at end-2025; succeeded by Ahmad Samsuri Mokhtar",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Straits Times, 30 Dec 2025",
+     "url": "https://www.straitstimes.com/asia/se-asia/malaysias-muhyiddin-resigns-as-perikatan-coalition-chief"
+    }
+   ]
+  },
+  {
+   "id": "e75",
+   "source": "azmin",
+   "target": "khazanah",
+   "directed": false,
+   "maps": [
+    "map1",
+    "map4"
+   ],
+   "rel_diagram": "Khazanah Board Director",
+   "rel": "Board Director of Khazanah Nasional while Minister of Economic Affairs (2018–2020)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Hassan Marican (Khazanah board)",
+     "url": "https://en.wikipedia.org/wiki/Hassan_Marican"
+    }
+   ]
+  },
+  {
+   "id": "e76",
+   "source": "rafizi",
+   "target": "petronas",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Former Senior Manager",
+   "rel": "Senior Manager at PETRONAS (2003–2009)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Rafizi Ramli statement, 11 Apr 2013",
+     "url": "https://rafiziramli.com/2013/04/of-petronas-resignation/"
+    }
+   ]
+  },
+  {
+   "id": "e77",
+   "source": "rafizi",
+   "target": "amir_hamzah",
+   "directed": false,
+   "maps": [
+    "map4"
+   ],
+   "rel_diagram": "Ministry Handover",
+   "rel": "Stepped down as Economy Minister (June 2025); Amir Hamzah assumed acting duties",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Rafizi Ramli",
+     "url": "https://en.wikipedia.org/wiki/Rafizi_Ramli"
+    }
+   ]
+  },
+  {
+   "id": "e78",
+   "source": "syed_mokhtar",
+   "target": "drb_hicom",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Controlling Shareholder",
+   "rel": "Holds 55.92% indirect controlling stake in DRB-HICOM via Etika Strategi Sdn Bhd",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "DRB-HICOM shareholder register (Mar 2026)",
+     "url": "https://www.thetradewizard.com/ticker/1619"
+    }
+   ]
+  },
+  {
+   "id": "e79",
+   "source": "epf",
+   "target": "drb_hicom",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "GLIC Institutional Stake",
+   "rel": "EPF holds 9.0% direct substantial stake in DRB-HICOM Berhad (Mar 2026)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "DRB-HICOM shareholder register (Mar 2026)",
+     "url": "https://www.thetradewizard.com/ticker/1619"
+    }
+   ]
+  },
+  {
+   "id": "e80",
+   "source": "syed_mokhtar",
+   "target": "malakoff",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Controlling Shareholder",
+   "rel": "Controlling shareholder of Malakoff Corporation via MMC Corporation / Etika Strategi",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malakoff Integrated Annual Report",
+     "url": "https://malakoff.com.my/wp-content/uploads/2024/12/Malakoff_IAR-2022_Website.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e81",
+   "source": "malakoff",
+   "target": "tnb",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "IPP Power Purchase Agreement",
+   "rel": "Independent power producer supplying electricity capacity to Tenaga Nasional",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malakoff Annual Report",
+     "url": "https://ir2.chartnexus.com/malakoff/v2/docs/agm/Malakoff-IAR23-Annual-Report.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e82",
+   "source": "vincent_tan",
+   "target": "berjaya",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Founder / Major Shareholder",
+   "rel": "Founder and major shareholder of Berjaya Corporation Berhad",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Berjaya Corporation Annual Report 2025",
+     "url": "https://www.berjaya.com/pdf/bcorp/annual-reports/bjcorp25.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e83",
+   "source": "vincent_tan",
+   "target": "u_mobile",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Major Shareholder / 5G Mandate",
+   "rel": "Major shareholder of U Mobile Sdn Bhd (selected Nov 2024 for second 5G network)",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Berjaya Corp media archive, 1 Nov 2024",
+     "url": "https://www.berjaya.com/tag/sinchew/page/6/"
+    }
+   ]
+  },
+  {
+   "id": "e84",
+   "source": "berjaya",
+   "target": "u_mobile",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Affiliate Group Link",
+   "rel": "Affiliate corporate group relationship within Berjaya ecosystem",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Berjaya Corporation Annual Report 2025",
+     "url": "https://www.berjaya.com/pdf/bcorp/annual-reports/bjcorp25.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e85",
+   "source": "quek_leng_chan",
+   "target": "hong_leong_bank",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Chairman / Controlling Shareholder",
+   "rel": "Chairman of Hong Leong Bank Berhad and founder of Hong Leong Financial Group",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Hong Leong Bank Annual Report 2026",
+     "url": "https://www.hlb.com.my/content/dam/hlb/my/docs/pdf/About-Us/Investor-Relations/annual-quaterly-reports/2026/annual-report/hlb-annual-report-2026.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e86",
+   "source": "quek_leng_chan",
+   "target": "icij_guoline",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "ICIJ Paradise Papers Directorship",
+   "rel": "Chairman/Director of Bermuda-registered GuoLine Capital & Guoco Group in ICIJ Paradise Papers",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "ICIJ Offshore Leaks Database (Node 80115124)",
+     "url": "https://offshoreleaks.icij.org/nodes/80115124"
+    }
+   ]
+  },
+  {
+   "id": "e87",
+   "source": "lim_kang_hoo",
+   "target": "ekovest",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Executive Chairman / Major Shareholder",
+   "rel": "Major shareholder and Executive Chairman of Ekovest Berhad",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Iskandar Waterfront City Annual Report 2025",
+     "url": "https://www.iwcity.com.my/official/wp-content/uploads/2025/05/IWCITY-2025-Final.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e88",
+   "source": "lim_kang_hoo",
+   "target": "iwcity",
+   "directed": true,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Major Shareholder / Executive Vice Chairman",
+   "rel": "Controlling shareholder via IWH and Executive Vice Chairman of Iskandar Waterfront City",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Iskandar Waterfront City Annual Report 2025",
+     "url": "https://www.iwcity.com.my/official/wp-content/uploads/2025/05/IWCITY-2025-Final.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e89",
+   "source": "ekovest",
+   "target": "iwcity",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Sister Listed Vehicles",
+   "rel": "Sister construction and Johor waterfront development companies under Lim Kang Hoo",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Iskandar Waterfront City Annual Report 2025",
+     "url": "https://www.iwcity.com.my/official/wp-content/uploads/2025/05/IWCITY-2025-Final.pdf"
+    }
+   ]
+  },
+  {
+   "id": "e90",
+   "source": "iwcity",
+   "target": "mof",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "Public-Private Land Development",
+   "rel": "Iskandar Waterfront / Bandar Malaysia master-development negotiations involving MoF Inc.",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e91",
+   "source": "sapura",
+   "target": "icij_sapura_bvi",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "ICIJ Group Entity Match",
+   "rel": "Name match to 'SAPURAKENCANA ENERGY MALAYSIA INC.' in ICIJ Offshore Leaks",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "ICIJ Offshore Leaks Database (Node 20167027)",
+     "url": "https://offshoreleaks.icij.org/nodes/20167027"
+    }
+   ]
+  },
+  {
+   "id": "e92",
+   "source": "petronas",
+   "target": "icij_petronas_intl",
+   "directed": false,
+   "maps": [
+    "map5"
+   ],
+   "rel_diagram": "ICIJ Group Entity Match",
+   "rel": "Name match to 'PETRONAS INTERNATIONAL CORPORATION LIMITED' in ICIJ Offshore Leaks",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "ICIJ Offshore Leaks Database (Node 80112173)",
+     "url": "https://offshoreleaks.icij.org/nodes/80112173"
+    }
+   ]
+  },
+  {
+   "id": "e93",
+   "source": "ceres_i",
+   "target": "eopl_johor",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "STS & Johor Collision / Port Call",
+   "rel": "Sanctioned VLCC (OFAC Dec 2024) involved in STS transfers off Johor/Singapore & Tanjung Pengelih call",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release jy2734, 3 Dec 2024",
+     "url": "https://home.treasury.gov/news/press-releases/jy2734"
+    }
+   ]
+  },
+  {
+   "id": "e94",
+   "source": "mt_bentley",
+   "target": "eopl_johor",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Shadow Fleet STS Corridor",
+   "rel": "Sanctioned by OFAC (24 Apr 2026) for moving Iranian fuel oil via Malaysia STS transfers",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0472, 24 Apr 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0472"
+    }
+   ]
+  },
+  {
+   "id": "e95",
+   "source": "skywave_baranskyi",
+   "target": "eopl_johor",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Operation Economic Outcast (Dec 2026)",
+   "rel": "Targeted by OFAC on 8 Dec 2026 (Baranskyi / Ocean Wind / Singapore's Equus Mare) for IRGC-linked oil shipments",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0706, 8 Dec 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0706"
+    }
+   ]
+  },
+  {
+   "id": "e96",
+   "source": "trans_arctic_sg",
+   "target": "eopl_johor",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Cross-Strait Maritime Facilitator",
+   "rel": "Singapore ship-management cluster (Azure Shipping / Trans Arctic Global Marine) sanctioned 24 Aug 2026",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0613, 24 Aug 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0613"
+    }
+   ]
+  },
+  {
+   "id": "e97",
+   "source": "pro_mission",
+   "target": "berjaya",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Serviced-Office Building Co-Location",
+   "rel": "OFAC-sanctioned Pro Mission Sdn Bhd registered at Menara Bangkok Bank @ Berjaya Central Park, KL (building co-location only)",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e98",
+   "source": "pioneer_tankers",
+   "target": "iwcity",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Iskandar Puteri Geographic Proximity",
+   "rel": "OFAC-sanctioned Pioneer Tankers Marine linked to East Ledang, Iskandar Puteri, Johor (geographic proximity only)",
+   "status": "unverified",
+   "sources": []
+  },
+  {
+   "id": "e99",
+   "source": "eopl_johor",
+   "target": "petronas",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Crude Origin-Blending Benchmark",
+   "rel": "OFAC advisories note sanctioned STS cargoes off Malaysia are relabeled as 'Malaysian blend' crude for export",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0139, 13 May 2025",
+     "url": "https://home.treasury.gov/news/press-releases/sb0139"
+    }
+   ]
+  },
+  {
+   "id": "e100",
+   "source": "pro_mission",
+   "target": "eopl_johor",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Sanctioned Oil Facilitation",
+   "rel": "Malaysian entity designated under E.O. 13902 for servicing Iranian oil shadow-fleet vessels",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0090, 16 Apr 2025",
+     "url": "https://home.treasury.gov/news/press-releases/sb0090"
+    }
+   ]
+  },
+  {
+   "id": "e101",
+   "source": "pro_mission",
+   "target": "shandong_shengxing",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Iranian Crude Supply Chain",
+   "rel": "Designated together in OFAC Apr 2025 / Nov 2026 actions facilitating Iranian oil shipments to Shandong Shengxing",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0090, 16 Apr 2025",
+     "url": "https://home.treasury.gov/news/press-releases/sb0090"
+    }
+   ]
+  },
+  {
+   "id": "e102",
+   "source": "mt_bentley",
+   "target": "hengli_petrochem",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Teapot Refinery Delivery",
+   "rel": "Designated together in OFAC 24 Apr 2026 action (sb0472) delivering Iranian fuel oil to Hengli Petrochemical",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0472, 24 Apr 2026",
+     "url": "https://home.treasury.gov/news/press-releases/sb0472"
+    }
+   ]
+  },
+  {
+   "id": "e103",
+   "source": "sense_shipping",
+   "target": "eopl_johor",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Triliance Network Front",
+   "rel": "KL/Subang Jaya company designated by OFAC (jy1257) for shipping petrochemicals via Malaysian waters",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release jy1257, 9 Feb 2023",
+     "url": "https://home.treasury.gov/news/press-releases/jy1257"
+    }
+   ]
+  },
+  {
+   "id": "e104",
+   "source": "asia_fuel_sg",
+   "target": "sense_shipping",
+   "directed": false,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Cross-Strait Storage & Payment Network",
+   "rel": "Singapore enablers designated alongside Sense Shipping (jy1257) for Malaysia floating-storage payments",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release jy1257, 9 Feb 2023",
+     "url": "https://home.treasury.gov/news/press-releases/jy1257"
+    }
+   ]
+  },
+  {
+   "id": "e105",
+   "source": "pioneer_tankers",
+   "target": "eopl_johor",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "Shadow Fleet Operator",
+   "rel": "Designated by OFAC (Nov 2025 / Nov 2026 Alert) for operating shadow-fleet tankers linked to Johor",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "OFAC Iran-related Alert, 4 Nov 2026",
+     "url": "https://ofac.treasury.gov/recent-actions/20261104"
+    }
+   ]
+  },
+  {
+   "id": "e106",
+   "source": "eopl_johor",
+   "target": "shandong_shengxing",
+   "directed": true,
+   "maps": [
+    "map6"
+   ],
+   "rel_diagram": "STS-to-Teapot Crude Flow",
+   "rel": "Sanctioned crude transferred via Malaysia STS waters exported to independent Shandong teapot refineries",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "US Treasury OFAC release sb0090, 16 Apr 2025",
+     "url": "https://home.treasury.gov/news/press-releases/sb0090"
+    }
+   ]
+  }
+ ]
+}

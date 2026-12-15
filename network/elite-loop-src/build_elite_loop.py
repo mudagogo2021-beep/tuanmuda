@@ -90,6 +90,8 @@ for i, e in enumerate(raw["edges"]):
 sys.path.insert(0, HERE)
 import v2_merge  # round 3: public-record roles (15 Dec 2026)
 V2 = v2_merge.merge(nodes, nmap, edges, TYPE_META, DIAGRAM)
+import v3_merge  # round 4: Tuan Muda's master (maps 4-6), re-checked 15 Dec 2026
+V3 = v3_merge.merge(nodes, nmap, edges, TYPE_META, DIAGRAM, G)
 sourced = sum(1 for e in edges if e['status'] == 'sourced')
 for e in edges:  # node-level counts
     for k in ("source", "target"):
@@ -100,13 +102,16 @@ counts = {"nodes": len(nodes), "edges": len(edges), "edges_sourced": sourced, "e
   "nodes_on_bursa_roster_exact": sum(1 for n in nodes if any(b["kind"] in ("exact", "alias") for b in n["bursa"])),
   "nodes_on_bursa_roster_related": sum(1 for n in nodes if n["bursa"] and not any(b["kind"] in ("exact", "alias") for b in n["bursa"])),
   "icij_records_linked": sum(len(n["icij"]) for n in nodes),
-  "edges_round1": sum(1 for e in edges if e["id"].startswith("e")), "edges_round3": sum(1 for e in edges if e["id"].startswith("r")),
+  "edges_round1": sum(1 for e in edges if e["id"].startswith("e") and not e.get("origin")), "edges_round3": sum(1 for e in edges if e["id"].startswith("r")),
   "people": sum(1 for n in nodes if n["type"] in v2_merge.PERSON_TYPES), "people_politics_and_boards": sum(1 for n in nodes if n.get("bridge")),
   "by_type": {t: sum(1 for n in nodes if n["type"] == t) for t in TYPE_META if any(n["type"] == t for n in nodes)},
-  "edges_by_kind": {k: sum(1 for e in edges if e.get("kind") == k) for k in v2_merge.KIND_LABEL}}
+  "edges_by_kind": {k: sum(1 for e in edges if e.get("kind") == k) for k in v2_merge.KIND_LABEL},
+  "edges_round4_master": sum(1 for e in edges if e.get("origin") == "master"), "edges_round4_added": sum(1 for e in edges if e.get("origin") == "round4"),
+  "master_sourced_claims_review": V3, "edges_leads": sum(1 for e in edges if e.get("lead")),
+  "edges_by_map": {m: sum(1 for e in edges if m in e["maps"]) for m in DIAGRAM}}
 out = {"meta": {"title": "Malaysia Corporate State & Elite Network", "built": "2026-12-15", "author": "Tuan Muda (@youngsirmuda)",
    "diagrams": DIAGRAM,
-   "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
+   "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 4 merges Tuan Muda's unified master (maps 4-6: the Dec 2026 PN reshuffle, tycoons, and the OFAC shadow-fleet cluster): every link it labelled sourced was re-opened and confirmed, corrected, downgraded to unverified or dropped, as logged in elite-loop-src/v3_master_review.json; proximity and name-match links are flagged as leads only. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
    "disclaimer": "Connections show documented public roles and relationships, not wrongdoing, control or improper influence. A person holding a board seat or a post is normal. Many roles listed here have ended; dates are given where a source states them. An ICIJ or Bursa name match is a research lead, not evidence that two records are the same entity.",
    "counts": counts},
   "nodes": nodes, "edges": edges}
