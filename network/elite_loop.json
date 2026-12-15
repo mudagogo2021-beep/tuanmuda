@@ -10,52 +10,55 @@
    "v2": "Round 3 · public-record roles (15 Dec 2026)",
    "map4": "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
    "map5": "Diagram 5 · tycoons, contractors & offshore SPVs",
-   "map6": "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+   "map6": "Diagram 6 · Malacca & Johor shadow fleet / OFAC",
+   "map9": "Diagram 9 · parties, coalitions & ministers (Dec 2026)",
+   "map10": "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
   },
   "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 4 merges Tuan Muda's unified master (maps 4-6: the Dec 2026 PN reshuffle, tycoons, and the OFAC shadow-fleet cluster): every link it labelled sourced was re-opened and confirmed, corrected, downgraded to unverified or dropped, as logged in elite-loop-src/v3_master_review.json; proximity and name-match links are flagged as leads only. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
   "disclaimer": "Connections show documented public roles and relationships, not wrongdoing, control or improper influence. A person holding a board seat or a post is normal. Many roles listed here have ended; dates are given where a source states them. An ICIJ or Bursa name match is a research lead, not evidence that two records are the same entity.",
   "counts": {
-   "nodes": 173,
-   "edges": 206,
-   "edges_sourced": 178,
-   "edges_unverified": 28,
+   "nodes": 238,
+   "edges": 278,
+   "edges_sourced": 244,
+   "edges_unverified": 34,
    "nodes_with_icij_link": 11,
    "nodes_with_exact_icij": 5,
    "nodes_with_related_icij_only": 6,
-   "nodes_on_bursa_roster_exact": 16,
+   "nodes_on_bursa_roster_exact": 18,
    "nodes_on_bursa_roster_related": 3,
    "icij_records_linked": 20,
    "edges_round1": 55,
    "edges_round3": 92,
-   "people": 91,
-   "people_politics_and_boards": 17,
+   "people": 130,
+   "people_politics_and_boards": 19,
    "by_type": {
     "ministry": 4,
     "glic": 10,
     "bank": 8,
     "glc": 14,
-    "firm": 19,
-    "elite": 68,
+    "firm": 21,
+    "elite": 104,
     "judge": 7,
     "offshore": 11,
     "parliament": 1,
     "senate": 1,
-    "gov": 6,
+    "gov": 5,
     "ec": 1,
-    "statefund": 6,
+    "statefund": 13,
     "fundmgr": 13,
-    "royal": 3,
-    "sanctions": 1
+    "royal": 6,
+    "sanctions": 1,
+    "party": 18
    },
    "edges_by_kind": {
-    "board": 37,
+    "board": 42,
     "exec": 33,
-    "politics": 31,
+    "politics": 79,
     "ec": 2,
     "civil": 1,
-    "family": 8,
-    "stake": 9,
-    "appoint": 3,
+    "family": 12,
+    "stake": 15,
+    "appoint": 4,
     "sanction": 12,
     "codesignation": 3,
     "namematch": 2,
@@ -69,15 +72,34 @@
     "downgraded": 7,
     "dropped": 3
    },
+   "master_9_10_claims_review": {
+    "confirmed": 31,
+    "corrected": 34,
+    "downgraded": 6,
+    "dropped": 4,
+    "merged_into_v3_edge": 2,
+    "orphan_nodes_dropped": 5,
+    "orphan_node_ids": [
+     "mb_inc_perak",
+     "sultan_perak",
+     "sultan_selangor",
+     "sultan_terengganu",
+     "yayasan_pahang"
+    ]
+   },
+   "edges_v4_master": 69,
+   "edges_v4_added": 3,
    "edges_leads": 6,
    "edges_by_map": {
     "map1": 48,
     "map2": 12,
     "map3": 9,
     "v2": 92,
-    "map4": 24,
+    "map4": 30,
     "map5": 14,
-    "map6": 21
+    "map6": 21,
+    "map9": 52,
+    "map10": 25
    }
   }
  },
@@ -159,13 +181,15 @@
     "map1",
     "map2",
     "v2",
-    "map4"
+    "map4",
+    "map10"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
     "Round 3 · public-record roles (15 Dec 2026)",
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [
@@ -177,7 +201,7 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 11,
+   "n_sourced": 12,
    "n_unverified": 2
   },
   {
@@ -301,14 +325,16 @@
    "color": "#b45309",
    "shape": "hexagon",
    "maps": [
-    "map3"
+    "map3",
+    "map10"
    ],
    "diagrams": [
-    "Diagram 3 · judiciary–GLC boards"
+    "Diagram 3 · judiciary–GLC boards",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "cimb",
@@ -436,7 +462,8 @@
     "map3",
     "v2",
     "map4",
-    "map5"
+    "map5",
+    "map10"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
@@ -444,7 +471,8 @@
     "Diagram 3 · judiciary–GLC boards",
     "Round 3 · public-record roles (15 Dec 2026)",
     "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
-    "Diagram 5 · tycoons, contractors & offshore SPVs"
+    "Diagram 5 · tycoons, contractors & offshore SPVs",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [
     {
@@ -478,7 +506,8 @@
      "group": "ICIJ_OFFICER"
     }
    ],
-   "n_sourced": 8
+   "n_sourced": 10,
+   "n_unverified": 1
   },
   {
    "id": "tnb",
@@ -937,17 +966,20 @@
     "map1",
     "map2",
     "v2",
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
     "Round 3 · public-record roles (15 Dec 2026)",
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "politics": [
+    "Akmal Nasrullah Mohd Nasir",
     "Dewan Negara (Senate)",
     "Finance Ministry (MOF Inc.)"
    ],
@@ -957,7 +989,7 @@
     "Tenaga Nasional"
    ],
    "bridge": true,
-   "n_sourced": 7,
+   "n_sourced": 8,
    "n_unverified": 1
   },
   {
@@ -1480,14 +1512,16 @@
    "color": "#84cc16",
    "shape": "rectangle",
    "maps": [
-    "v2"
+    "v2",
+    "map10"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "johor_gov",
@@ -1498,14 +1532,16 @@
    "color": "#84cc16",
    "shape": "rectangle",
    "maps": [
-    "v2"
+    "v2",
+    "map10"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "sabah_gov",
@@ -1878,15 +1914,18 @@
    "shape": "hexagon",
    "maps": [
     "v2",
-    "map4"
+    "map4",
+    "map10"
    ],
    "diagrams": [
     "Round 3 · public-record roles (15 Dec 2026)",
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 3
+   "n_sourced": 3,
+   "n_unverified": 1
   },
   {
    "id": "qsb",
@@ -3267,10 +3306,10 @@
    "id": "tunku_ali",
    "label": "Tunku Ali Redhauddin ibni Tuanku Muhriz",
    "type": "royal",
-   "typeLabel": "Royal",
+   "typeLabel": "Malay Royal House",
    "tier": 0,
    "color": "#eab308",
-   "shape": "star",
+   "shape": "diamond",
    "maps": [
     "v2"
    ],
@@ -3290,15 +3329,17 @@
    "id": "tunku_ismail",
    "label": "Tunku Ismail ibni Sultan Ibrahim",
    "type": "royal",
-   "typeLabel": "Royal",
+   "typeLabel": "Malay Royal House",
    "tier": 0,
    "color": "#eab308",
-   "shape": "star",
+   "shape": "diamond",
    "maps": [
-    "v2"
+    "v2",
+    "map10"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
@@ -3307,30 +3348,34 @@
     "Knusford Berhad"
    ],
    "bridge": false,
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "sultan_ibrahim",
    "label": "Sultan Ibrahim (Johor; Agong)",
    "type": "royal",
-   "typeLabel": "Royal",
+   "typeLabel": "Malay Royal House",
    "tier": 0,
    "color": "#eab308",
-   "shape": "star",
+   "shape": "diamond",
    "maps": [
-    "v2"
+    "v2",
+    "map10"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
    "politics": [],
    "boards": [
-    "Forest City (Johor)"
+    "Forest City (Johor)",
+    "REDtone Digital Berhad",
+    "U Mobile Sdn Bhd"
    ],
    "bridge": false,
-   "n_sourced": 1
+   "n_sourced": 5
   },
   {
    "id": "idrus_harun",
@@ -3502,11 +3547,13 @@
    "shape": "round-triangle",
    "maps": [
     "map5",
-    "map6"
+    "map6",
+    "map10"
    ],
    "diagrams": [
     "Diagram 5 · tycoons, contractors & offshore SPVs",
-    "Diagram 6 · Malacca & Johor shadow fleet / OFAC"
+    "Diagram 6 · Malacca & Johor shadow fleet / OFAC",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [
     {
@@ -3519,7 +3566,7 @@
    ],
    "icij": [],
    "origin": "master",
-   "n_sourced": 1,
+   "n_sourced": 4,
    "n_unverified": 2
   },
   {
@@ -3531,15 +3578,17 @@
    "color": "#a855f7",
    "shape": "round-triangle",
    "maps": [
-    "map5"
+    "map5",
+    "map10"
    ],
    "diagrams": [
-    "Diagram 5 · tycoons, contractors & offshore SPVs"
+    "Diagram 5 · tycoons, contractors & offshore SPVs",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
-   "n_sourced": 1,
+   "n_sourced": 3,
    "n_unverified": 1
   },
   {
@@ -3648,21 +3697,24 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
    "politics": [
-    "Perikatan Nasional (opposition coalition)"
+    "Parti Wawasan Negara",
+    "Perikatan Nasional (PN)"
    ],
    "boards": [],
    "bridge": false,
    "n_unverified": 1,
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "mukhriz",
@@ -3673,22 +3725,25 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
    "politics": [
-    "Perikatan Nasional (opposition coalition)"
+    "PEJUANG",
+    "Perikatan Nasional (PN)"
    ],
    "boards": [
     "Opcom Holdings (Hextar Global)"
    ],
    "bridge": true,
-   "n_sourced": 3
+   "n_sourced": 4
   },
   {
    "id": "samsuri",
@@ -3699,20 +3754,24 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map4"
+    "map4",
+    "map10"
    ],
    "diagrams": [
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
    "politics": [
-    "Perikatan Nasional (opposition coalition)"
+    "Perikatan Nasional (PN)"
    ],
-   "boards": [],
-   "bridge": false,
-   "n_sourced": 1
+   "boards": [
+    "Terengganu Incorporated Sdn Bhd"
+   ],
+   "bridge": true,
+   "n_sourced": 2
   },
   {
    "id": "takiyuddin",
@@ -3732,7 +3791,7 @@
    "icij": [],
    "origin": "master",
    "politics": [
-    "Perikatan Nasional (opposition coalition)"
+    "Perikatan Nasional (PN)"
    ],
    "boards": [],
    "bridge": false,
@@ -3799,22 +3858,25 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
    "politics": [
-    "Perikatan Nasional (opposition coalition)"
+    "BERSATU",
+    "Perikatan Nasional (PN)"
    ],
    "boards": [
     "Johor Corporation (JCorp)"
    ],
    "bridge": true,
-   "n_sourced": 3
+   "n_sourced": 4
   },
   {
    "id": "azmin",
@@ -3826,23 +3888,26 @@
    "shape": "ellipse",
    "maps": [
     "map1",
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
    "politics": [
-    "Perikatan Nasional (opposition coalition)"
+    "BERSATU",
+    "Perikatan Nasional (PN)"
    ],
    "boards": [
     "Khazanah Nasional"
    ],
    "bridge": true,
-   "n_sourced": 2
+   "n_sourced": 3
   },
   {
    "id": "rafizi",
@@ -3853,20 +3918,24 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
-   "politics": [],
+   "politics": [
+    "Parti Bersama Malaysia (BERSAMA)"
+   ],
    "boards": [
     "PETRONAS"
    ],
-   "bridge": false,
-   "n_sourced": 2
+   "bridge": true,
+   "n_sourced": 3
   },
   {
    "id": "syed_mokhtar",
@@ -4202,22 +4271,25 @@
   },
   {
    "id": "pn",
-   "label": "Perikatan Nasional (opposition coalition)",
-   "type": "gov",
-   "typeLabel": "Cabinet / state government",
-   "tier": 0,
-   "color": "#84cc16",
-   "shape": "rectangle",
+   "label": "Perikatan Nasional (PN)",
+   "type": "party",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "origin": "round4",
-   "n_sourced": 6
+   "note": "Bersatu's membership of PN is described as 'disputed' on Wikipedia after PAS ended cooperation with Bersatu on 8 Jun 2026.",
+   "n_sourced": 13
   },
   {
    "id": "ofac",
@@ -4237,6 +4309,1487 @@
    "icij": [],
    "origin": "round4",
    "n_sourced": 10
+  },
+  {
+   "id": "party_bersatu",
+   "label": "BERSATU",
+   "type": "party",
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 4
+  },
+  {
+   "id": "party_pas",
+   "label": "PAS (Parti Islam Se-Malaysia)",
+   "type": "party",
+   "maps": [
+    "map10",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 4,
+   "n_unverified": 1
+  },
+  {
+   "id": "party_wawasan",
+   "label": "Parti Wawasan Negara",
+   "type": "party",
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 2
+  },
+  {
+   "id": "party_pejuang",
+   "label": "PEJUANG",
+   "type": "party",
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 2
+  },
+  {
+   "id": "party_gerakan",
+   "label": "GERAKAN",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 2
+  },
+  {
+   "id": "party_mipp",
+   "label": "MIPP (Malaysian Indian People's Party)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 2
+  },
+  {
+   "id": "party_amanah",
+   "label": "AMANAH (Parti Amanah Negara)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 3
+  },
+  {
+   "id": "party_mic",
+   "label": "MIC (Malaysian Indian Congress)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 3
+  },
+  {
+   "id": "coalition_gps",
+   "label": "Gabungan Parti Sarawak (GPS) / PBB",
+   "type": "party",
+   "maps": [
+    "map10",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 4,
+   "n_unverified": 1
+  },
+  {
+   "id": "coalition_grs",
+   "label": "Gabungan Rakyat Sabah (GRS)",
+   "type": "party",
+   "maps": [
+    "map10",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 3
+  },
+  {
+   "id": "party_warisan",
+   "label": "WARISAN (Sabah)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 1
+  },
+  {
+   "id": "party_muda",
+   "label": "MUDA",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 2
+  },
+  {
+   "id": "party_bersama",
+   "label": "Parti Bersama Malaysia (BERSAMA)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 1
+  },
+  {
+   "id": "faizal_azumu",
+   "label": "Ahmad Faizal Azumu",
+   "type": "elite",
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "BERSATU"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "radzi_jidin",
+   "label": "Mohd Radzi Md Jidin",
+   "type": "elite",
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "BERSATU"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "annuar_musa",
+   "label": "Annuar Musa",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Perikatan Nasional (PN)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "dominic_lau",
+   "label": "Dominic Lau Hoe Chai",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "GERAKAN"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "punithan",
+   "label": "Punithan Paramsiven",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "MIPP (Malaysian Indian People's Party)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "hadi_awang",
+   "label": "Abdul Hadi Awang",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "PAS (Parti Islam Se-Malaysia)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tuan_ibrahim",
+   "label": "Tuan Ibrahim Tuan Man",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "PAS (Parti Islam Se-Malaysia)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "sanusi_nor",
+   "label": "Muhammad Sanusi Md Nor",
+   "type": "elite",
+   "maps": [
+    "map10",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "PAS (Parti Islam Se-Malaysia)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1,
+   "n_unverified": 1
+  },
+  {
+   "id": "azalina_othman",
+   "label": "Azalina Othman Said",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "UMNO (United Malays National Organisation)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "khaled_nordin",
+   "label": "Mohamed Khaled Nordin",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "UMNO (United Malays National Organisation)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "zambry_kadir",
+   "label": "Zambry Abdul Kadir",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Barisan Nasional (BN)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "noraini_ahmad",
+   "label": "Noraini Ahmad",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "UMNO (United Malays National Organisation)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "vigneswaran",
+   "label": "S.A. Vigneswaran",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "MIC (Malaysian Indian Congress)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "saravanan",
+   "label": "M. Saravanan",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "MIC (Malaysian Indian Congress)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "fadhlina_sidek",
+   "label": "Fadhlina Sidek",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "PKR (Parti Keadilan Rakyat)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "akmal_nasir",
+   "label": "Akmal Nasrullah Mohd Nasir",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Amir Hamzah Azizan",
+    "PKR (Parti Keadilan Rakyat)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "ramanan",
+   "label": "R. Ramanan",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "PKR (Parti Keadilan Rakyat)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "taufiq_johari",
+   "label": "Mohammed Taufiq Johari",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "PKR (Parti Keadilan Rakyat)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "johari_abdul",
+   "label": "Johari Abdul (Dewan Rakyat Speaker)",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "PKR (Parti Keadilan Rakyat)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 2
+  },
+  {
+   "id": "mohamad_sabu",
+   "label": "Mohamad Sabu",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "AMANAH (Parti Amanah Negara)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "dzulkefly_ahmad",
+   "label": "Dzulkefly Ahmad",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "AMANAH (Parti Amanah Negara)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "adly_zahari",
+   "label": "Adly Zahari",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "AMANAH (Parti Amanah Negara)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "nga_kor_ming",
+   "label": "Nga Kor Ming",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "DAP (Democratic Action Party)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "hannah_yeoh",
+   "label": "Hannah Yeoh",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "DAP (Democratic Action Party)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "steven_sim",
+   "label": "Steven Sim Chee Keong",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "DAP (Democratic Action Party)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "syed_saddiq",
+   "label": "Syed Saddiq Syed Abdul Rahman",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "MUDA"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "amira_aisya",
+   "label": "Amira Aisya Abdul Aziz",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "MUDA"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "abang_johari",
+   "label": "Abang Johari Openg (Sarawak Premier)",
+   "type": "elite",
+   "maps": [
+    "map10",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Gabungan Parti Sarawak (GPS) / PBB",
+    "Petroleum Sarawak Berhad (PETROS)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 3
+  },
+  {
+   "id": "fadillah_yusof",
+   "label": "Fadillah Yusof (DPM II)",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Gabungan Parti Sarawak (GPS) / PBB"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "alexander_nanta",
+   "label": "Alexander Nanta Linggi",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Gabungan Parti Sarawak (GPS) / PBB"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tiong_king_sing",
+   "label": "Tiong King Sing",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Gabungan Parti Sarawak (GPS) / PBB"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "nancy_shukri",
+   "label": "Nancy Shukri",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [],
+   "boards": [],
+   "bridge": false,
+   "n_unverified": 1
+  },
+  {
+   "id": "hajiji_noor",
+   "label": "Hajiji Noor (Sabah Chief Minister)",
+   "type": "elite",
+   "maps": [
+    "map10",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Gabungan Rakyat Sabah (GRS)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1,
+   "n_unverified": 1
+  },
+  {
+   "id": "armizan_ali",
+   "label": "Armizan Mohd Ali",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Gabungan Rakyat Sabah (GRS)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "shafie_apdal",
+   "label": "Shafie Apdal",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "WARISAN (Sabah)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "arthur_kurup",
+   "label": "Arthur Joseph Kurup",
+   "type": "elite",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "politics": [
+    "Gabungan Rakyat Sabah (GRS)"
+   ],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tunku_aminah",
+   "label": "Tunku Tun Aminah Sultan Ibrahim",
+   "type": "royal",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Malay Royal House",
+   "tier": 0,
+   "color": "#eab308",
+   "shape": "diamond",
+   "politics": [],
+   "boards": [
+    "Berjaya Corporation",
+    "Berjaya Property / Berjaya Rail",
+    "REDtone Digital Berhad",
+    "U Mobile Sdn Bhd"
+   ],
+   "bridge": false,
+   "n_sourced": 5
+  },
+  {
+   "id": "sultan_abdullah",
+   "label": "Al-Sultan Abdullah (Sultan of Pahang)",
+   "type": "royal",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Malay Royal House",
+   "tier": 0,
+   "color": "#eab308",
+   "shape": "diamond",
+   "politics": [],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "tengku_hassanal",
+   "label": "Tengku Hassanal (Tengku Mahkota Pahang)",
+   "type": "royal",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Malay Royal House",
+   "tier": 0,
+   "color": "#eab308",
+   "shape": "diamond",
+   "politics": [],
+   "boards": [],
+   "bridge": false,
+   "n_sourced": 1
+  },
+  {
+   "id": "pdt_johor",
+   "label": "Permodalan Darul Ta'zim (PDT Johor)",
+   "type": "statefund",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "n_unverified": 1,
+   "n_sourced": 1
+  },
+  {
+   "id": "redtone",
+   "label": "REDtone Digital Berhad",
+   "type": "firm",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [
+    {
+     "code": "0032",
+     "kind": "exact",
+     "name": "REDTONE DIGITAL BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q139388060) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=0032"
+    }
+   ],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "n_sourced": 3
+  },
+  {
+   "id": "berjaya_property",
+   "label": "Berjaya Property / Berjaya Rail",
+   "type": "firm",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [
+    {
+     "code": "4219",
+     "kind": "exact",
+     "name": "BERJAYA PROPERTY BERHAD",
+     "note": "Stock code checked against Wikidata P7288 (Q139387543) on 15 Dec 2026",
+     "url": "https://www.bursamalaysia.com/trade/trading_resources/listing_directory/company-profile?stock_code=4219"
+    }
+   ],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "Connected private firm",
+   "tier": 5,
+   "color": "#a855f7",
+   "shape": "round-triangle",
+   "n_sourced": 2
+  },
+  {
+   "id": "terengganu_inc",
+   "label": "Terengganu Incorporated Sdn Bhd",
+   "type": "statefund",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "n_sourced": 1,
+   "n_unverified": 1
+  },
+  {
+   "id": "pkink_kelantan",
+   "label": "PKINK (Kelantan State Economic Development Corporation)",
+   "type": "statefund",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "n_unverified": 1
+  },
+  {
+   "id": "pkb_kedah",
+   "label": "MBI Kedah (Menteri Besar Kedah Incorporated)",
+   "type": "statefund",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "n_unverified": 1
+  },
+  {
+   "id": "petros",
+   "label": "Petroleum Sarawak Berhad (PETROS)",
+   "type": "statefund",
+   "maps": [
+    "map10",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "n_sourced": 2
+  },
+  {
+   "id": "yayasan_sabah",
+   "label": "Yayasan Sabah Group (incl. Innoprise)",
+   "type": "statefund",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "master2",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "note": "The master wrote 'Innoprise / Yayasan Sabah & SMJ Energy'. SMJ Energy is now its own node; Innoprise is listed on Yayasan Sabah's own site as part of the group.",
+   "n_unverified": 1
+  },
+  {
+   "id": "party_umno",
+   "label": "UMNO (United Malays National Organisation)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "v4",
+   "note": "Added in v4: the master's edges point to this party but its node file did not define it.",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 3
+  },
+  {
+   "id": "party_pkr",
+   "label": "PKR (Parti Keadilan Rakyat)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "v4",
+   "note": "Added in v4: the master's edges point to this party but its node file did not define it.",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 5
+  },
+  {
+   "id": "party_dap",
+   "label": "DAP (Democratic Action Party)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "v4",
+   "note": "Added in v4: the master's edges point to this party but its node file did not define it.",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 3
+  },
+  {
+   "id": "coalition_bn",
+   "label": "Barisan Nasional (BN)",
+   "type": "party",
+   "maps": [
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "v4",
+   "note": "Added in v4 to carry the BN secretary-general link.",
+   "typeLabel": "Political party / coalition",
+   "tier": 1,
+   "color": "#f43f5e",
+   "shape": "diamond",
+   "n_sourced": 1
+  },
+  {
+   "id": "smj_energy",
+   "label": "SMJ Energy Sdn Bhd (Sabah state oil and gas vehicle)",
+   "type": "statefund",
+   "maps": [
+    "map10"
+   ],
+   "diagrams": [
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "v4",
+   "note": "Added in v4: SMJ Energy says it is wholly owned by the Sabah State Government.",
+   "typeLabel": "State fund / state GLIC",
+   "tier": 2,
+   "color": "#b45309",
+   "shape": "hexagon",
+   "n_sourced": 1
   }
  ],
  "edges": [
@@ -7730,7 +9283,8 @@
    "id": "e62",
    "directed": false,
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "rel_diagram": "PN Secretary-General issuing Supreme Council restructuring under Chairman Ahmad Samsuri Mokhtar",
    "origin": "master",
@@ -7747,11 +9301,19 @@
     {
      "label": "NST, 12 Dec 2026",
      "url": "https://www.nst.com.my/news/nation/2026/12/1598358/pn-drops-four-bersatu-leaders-state-chairmen-leadership-reshuffle"
+    },
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "The Star, 13 Dec 2026: Perikatan appoints Hamzah, Halim and Mukhriz",
+     "url": "https://www.thestar.com.my/news/nation/2026/12/13/perikatan-appoints-hamzah-halim-and-mukhriz-as-new-state-info-chiefs"
     }
    ],
    "accessed": "2026-12-15",
    "review": "confirmed",
-   "note": "Master claim confirmed on 2026-12-15. Confirmed; re-pointed to the PN node."
+   "note": "Master claim confirmed on 2026-12-15. Confirmed; re-pointed to the PN node. Maps 9-10 file edge e164 (corrected) says the same; its sources were added on 15 Dec 2026."
   },
   {
    "id": "e63",
@@ -8801,7 +10363,8 @@
    "target": "pn",
    "directed": true,
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "rel_diagram": "",
    "rel": "Perikatan Nasional chairman; chaired the 11 Dec 2026 Supreme Council meeting",
@@ -8815,12 +10378,24 @@
     {
      "label": "NST, 12 Dec 2026",
      "url": "https://www.nst.com.my/news/nation/2026/12/1598358/pn-drops-four-bersatu-leaders-state-chairmen-leadership-reshuffle"
+    },
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "Malay Mail, 22 Feb 2026: Muhyiddin now Perikatan deputy chair",
+     "url": "https://www.malaymail.com/news/malaysia/2026/02/22/takiyuddin-muhyiddin-now-perikatan-deputy-chair-hadi-steps-back-from-supreme-council/210020"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
     }
    ],
    "accessed": "2026-12-15",
    "origin": "round4",
    "review": "added",
-   "note": "Added on 2026-12-15 while checking the master; the source was read."
+   "note": "Added on 2026-12-15 while checking the master; the source was read. Maps 9-10 file edge e163 (corrected) says the same; its sources were added on 15 Dec 2026."
   },
   {
    "id": "v3_azmin_pn",
@@ -9064,6 +10639,2147 @@
    "origin": "round4",
    "review": "added",
    "note": "Added on 2026-12-15 while checking the master; the source was read."
+  },
+  {
+   "id": "e165",
+   "directed": true,
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "rel_diagram": "President of Bersatu & Deputy Chairman of Perikatan Nasional",
+   "origin": "master2",
+   "source": "muhyiddin",
+   "target": "party_bersatu",
+   "rel": "President of Bersatu; appointed Perikatan Nasional deputy chairman 22 Feb 2026 (Bersatu's membership of PN is described as disputed)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-02-22",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "FMT, 13 Dec 2026: Samsuri (PN chairman) and Muhyiddin (Bersatu president) on GPS mandate",
+     "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/13/samsuri-muhyiddin-say-gps-mandate-bodes-well-for-stability"
+    },
+    {
+     "label": "Malay Mail, 22 Feb 2026: Muhyiddin now Perikatan deputy chair",
+     "url": "https://www.malaymail.com/news/malaysia/2026/02/22/takiyuddin-muhyiddin-now-perikatan-deputy-chair-hadi-steps-back-from-supreme-council/210020"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. FMT (13 Dec 2026) calls Muhyiddin 'Bersatu president'; Malay Mail (22 Feb 2026) reports him appointed PN deputy chairman after resigning as chairman (effective 1 Jan 2026). Wikipedia notes Bersatu's PN membership is 'disputed' after PAS ended cooperation with Bersatu on 8 Jun 2026."
+  },
+  {
+   "id": "e166",
+   "directed": false,
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "rel_diagram": "Bersatu Vice President; replaced by Hamzah Zainudin as Perak PN chief in Dec 2026",
+   "origin": "master2",
+   "source": "faizal_azumu",
+   "target": "party_bersatu",
+   "rel": "Bersatu vice-president; replaced as PN Perak chairman by Hamzah Zainudin (Supreme Council meeting 11 Dec 2026)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "2026-12-11",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "The Vibes, 13 Dec 2026: PN state leadership overhaul",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Scoop: Ahmad Faizal Azumu, a Bersatu vice-president, was replaced as PN Perak chairman by Hamzah Zainudin after the 11 Dec 2026 Supreme Council meeting."
+  },
+  {
+   "id": "e167",
+   "directed": false,
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "rel_diagram": "Bersatu VP & Putrajaya MP; dropped as FT & Melaka PN chairman in Dec 2026",
+   "origin": "master2",
+   "source": "radzi_jidin",
+   "target": "party_bersatu",
+   "rel": "Bersatu vice-president; dropped as PN Federal Territories and Melaka chairman (Supreme Council meeting 11 Dec 2026)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "2026-12-11",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "The Vibes, 13 Dec 2026: PN state leadership overhaul",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Scoop confirms Radzi Jidin is a Bersatu vice-president dropped as PN Federal Territories and Melaka chairman. 'Putrajaya MP' is in no page read and is dropped."
+  },
+  {
+   "id": "e168",
+   "directed": false,
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "rel_diagram": "Bersatu Secretary-General; replaced as Selangor PN chairman in Dec 2026",
+   "origin": "master2",
+   "source": "azmin",
+   "target": "party_bersatu",
+   "rel": "Bersatu secretary-general; replaced as PN Selangor chairman (Supreme Council meeting 11 Dec 2026)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "2026-12-11",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "The Vibes, 13 Dec 2026: PN state leadership overhaul",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Scoop: Azmin Ali, Bersatu secretary-general, was replaced as PN Selangor chairman by Ab Halim Tamuri (PAS)."
+  },
+  {
+   "id": "e169",
+   "directed": true,
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "rel_diagram": "President of Parti Wawasan Negara, PN Deputy Chairman & Parliamentary Opposition Leader",
+   "origin": "master2",
+   "source": "hamzah",
+   "target": "party_wawasan",
+   "rel": "President of Parti Wawasan Negara; appointed PN Perak chairman 11 Dec 2026; PN deputy chairman and Leader of the Opposition per Wikipedia",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-12-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "The Vibes, 13 Dec 2026: PN state leadership overhaul",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Scoop and The Vibes: Hamzah is president of the Wawasan party and became PN Perak chairman on 11 Dec 2026. Party name: Scoop and Wikipedia say 'Parti Wawasan Negara' (formed 13 Jun 2026 per Wikipedia); The Vibes writes 'Wawasan Rakyat'. 'PN deputy chairman' and 'Leader of the Opposition (reinstated Jun 2026)' come from Wikipedia only."
+  },
+  {
+   "id": "e170",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Component member of Perikatan Nasional Presidential Council",
+   "origin": "master2",
+   "source": "party_wawasan",
+   "target": "pn",
+   "rel": "Member party of Perikatan Nasional (formed 13 Jun 2026 after a Bersatu split, per Wikipedia)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-06-13",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    },
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia lists Wawasan Negara as a PN member party; Scoop describes its president Hamzah as appointed PN Perak chairman."
+  },
+  {
+   "id": "e171",
+   "directed": true,
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "rel_diagram": "President of PEJUANG, PN Deputy Chairman & PN Federal Territories Chairman",
+   "origin": "master2",
+   "source": "mukhriz",
+   "target": "party_pejuang",
+   "rel": "President of Pejuang; appointed PN Federal Territories chairman 11 Dec 2026; PN deputy chairman per Wikipedia",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-12-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Vibes, 13 Dec 2026: PN state leadership overhaul",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    },
+    {
+     "label": "The Star, 13 Dec 2026: Perikatan appoints Hamzah, Halim and Mukhriz",
+     "url": "https://www.thestar.com.my/news/nation/2026/12/13/perikatan-appoints-hamzah-halim-and-mukhriz-as-new-state-info-chiefs"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Vibes: Mukhriz is Pejuang president and now PN Federal Territories chairman. 'PN deputy chairman' (from 22 Jun 2026) is Wikipedia only."
+  },
+  {
+   "id": "e172",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Component member of Perikatan Nasional",
+   "origin": "master2",
+   "source": "party_pejuang",
+   "target": "pn",
+   "rel": "Member party of Perikatan Nasional",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    },
+    {
+     "label": "The Vibes, 13 Dec 2026: PN state leadership overhaul",
+     "url": "https://www.thevibes.com/articles/news/130705/four-bersatu-chiefs-dropped-as-hamzah-mukhriz-among-six-named-in-pn-state-leadership-overhaul"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia lists Pejuang among PN's member parties; The Vibes shows its president appointed to a PN state post."
+  },
+  {
+   "id": "e173",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "President of PAS & Marang MP; announced end of PAS-Bersatu cooperation in June 2026",
+   "origin": "master2",
+   "source": "hadi_awang",
+   "target": "party_pas",
+   "rel": "President of PAS; announced on 8 Jun 2026 that PAS would end its political cooperation with Bersatu",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-06-08",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 8 Jun 2026: PAS ends political cooperation with Bersatu",
+     "url": "https://theedgemalaysia.com/node/806302"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Edge (8 Jun 2026): PAS president Abdul Hadi Awang announced PAS would end political cooperation with Bersatu after a central working committee meeting; PAS and Bersatu both said they stay in PN (Wikipedia). 'Marang MP' is not on the page and is dropped."
+  },
+  {
+   "id": "e174",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Anchor component party of Perikatan Nasional",
+   "origin": "master2",
+   "source": "party_pas",
+   "target": "pn",
+   "rel": "Component party of Perikatan Nasional; 43 Dewan Rakyat seats as of 8 Jun 2026",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 8 Jun 2026: PAS ends political cooperation with Bersatu",
+     "url": "https://theedgemalaysia.com/node/806302"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Edge (8 Jun 2026): PAS is the largest party in the Dewan Rakyat with 43 seats and the main opposition party under PN. 'Anchor component' is the master's wording, not the source's."
+  },
+  {
+   "id": "e175",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "PAS Deputy President, PN Deputy Chairman & PN Pahang Chairman",
+   "origin": "master2",
+   "source": "tuan_ibrahim",
+   "target": "party_pas",
+   "rel": "PAS deputy president; PN Pahang chairman (retained 11 Dec 2026); PN deputy chairman per Wikipedia",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "The Star, 4 Sep 2025: Abdul Hadi returns unopposed as PAS president, Tuan Ibrahim retains deputy post (headline read)",
+     "url": "https://www.thestar.com.my/news/nation/2025/09/04/abdul-hadi-returns-unopposed-as-pas-president-tuan-ibrahim-retains-deputy-post"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Scoop: Tuan Ibrahim retained as PN Pahang chairman (Dec 2026). The Star (4 Sep 2025 headline): Tuan Ibrahim retains PAS deputy president post. PN deputy chairman (from 13 Mar 2026) is Wikipedia only."
+  },
+  {
+   "id": "e176",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Menteri Besar of Kedah & PN Kedah Chairman",
+   "origin": "master2",
+   "source": "sanusi_nor",
+   "target": "party_pas",
+   "rel": "Kedah Menteri Besar (PAS); PN Kedah chairman (retained 11 Dec 2026)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "Wikipedia: Muhammad Sanusi Md Nor (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Muhammad_Sanusi_Md_Nor"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Scoop: Sanusi retained as PN Kedah chairman. Wikipedia (Sanusi): Kedah Menteri Besar since 17 May 2020, formerly PAS election director; Wikipedia's PN page lists him as PN elections director (PAS)."
+  },
+  {
+   "id": "e177",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Appointed Perikatan Nasional Information Chief on 13 Mar 2026",
+   "origin": "master2",
+   "source": "annuar_musa",
+   "target": "pn",
+   "rel": "Information chief / spokesperson of Perikatan Nasional per Wikipedia",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Wikipedia's PN page lists Annuar Musa as PN information chief/spokesperson (PAS). The master's date '13 Mar 2026' appears in no page read and is dropped. Wikipedia only."
+  },
+  {
+   "id": "e178",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "President of GERAKAN, PN Deputy Chairman & PN Penang Chairman",
+   "origin": "master2",
+   "source": "dominic_lau",
+   "target": "party_gerakan",
+   "rel": "President of Gerakan; PN Penang chairman (retained 11 Dec 2026); PN deputy chairman per Wikipedia",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Scoop, 13 Dec 2026: four Bersatu leaders dropped as PN state chairmen",
+     "url": "https://www.scoop.my/news/305362/four-bersatu-leaders-dropped-as-pn-state-chairmen-hamzah-appointed-perak-chief/"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    },
+    {
+     "label": "Wikipedia: Dominic Lau (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Dominic_Lau"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Scoop: Dominic Lau retained as PN Penang chairman. Wikipedia: president of Gerakan and PN deputy chairman since 11 Feb 2021."
+  },
+  {
+   "id": "e179",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Component member of Perikatan Nasional",
+   "origin": "master2",
+   "source": "party_gerakan",
+   "target": "pn",
+   "rel": "Member party of Perikatan Nasional",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 8 Jun 2026: PAS ends political cooperation with Bersatu",
+     "url": "https://theedgemalaysia.com/node/806302"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. The Edge (8 Jun 2026) lists Gerakan with PAS, Bersatu and MIPP as PN parties."
+  },
+  {
+   "id": "e180",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "President of MIPP & PN Deputy Chairman",
+   "origin": "master2",
+   "source": "punithan",
+   "target": "party_mipp",
+   "rel": "President of MIPP; PN deputy chairman per Wikipedia",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "FMT, 15 Jun 2026: MIPP to decide political direction after PN Supreme Council meeting",
+     "url": "https://www.freemalaysiatoday.com/category/nation/2026/06/15/mipp-to-decide-political-direction-after-pn-supreme-council-meeting"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. FMT (15 Jun 2026): MIPP president P Punithan was given a full mandate to hold talks after the PN Supreme Council meeting. PN deputy chairman: Wikipedia (from 22 May 2024)."
+  },
+  {
+   "id": "e181",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Component member of Perikatan Nasional",
+   "origin": "master2",
+   "source": "party_mipp",
+   "target": "pn",
+   "rel": "Member party of Perikatan Nasional (joined Apr 2024 per Wikipedia)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 8 Jun 2026: PAS ends political cooperation with Bersatu",
+     "url": "https://theedgemalaysia.com/node/806302"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. The Edge (8 Jun 2026) lists MIPP as a PN party; Wikipedia says it joined in Apr 2024."
+  },
+  {
+   "id": "e182",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "UMNO Information Chief, Pengerang MP & Minister in PM's Dept (Law & Institutional Reform)",
+   "origin": "master2",
+   "source": "azalina_othman",
+   "target": "party_umno",
+   "rel": "UMNO information chief; Pengerang MP; Minister in the Prime Minister's Department (Law and Institutional Reform)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 9 Sep 2026: Umno to boost grassroots digital savviness for next GE",
+     "url": "https://www.thestar.com.my/news/nation/2026/09/09/umno-to-boost-grassroots-digital-savviness-for-next-ge"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    },
+    {
+     "label": "NST, Mar 2023: Umno polls (Azalina, the Pengerang MP)",
+     "url": "https://www.nst.com.my/news/politics/2023/03/890534/umno-polls-khaled-retains-vp-seat"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The cited NST cabinet list only shows Azalina as Minister in the PM's Department (Law and Institutional Reform). The party role comes from The Star (9 Sep 2026), which calls her the UMNO information chief; NST (Mar 2023) calls her the Pengerang MP."
+  },
+  {
+   "id": "e183",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "UMNO Vice President, Kota Tinggi MP & Minister of Defence",
+   "origin": "master2",
+   "source": "khaled_nordin",
+   "target": "party_umno",
+   "rel": "UMNO vice-president; Kota Tinggi MP; Defence Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Mohamed Khaled Nordin (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Mohamed_Khaled_Nordin"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: UMNO vice-president since 30 Jun 2018 and Kota Tinggi MP; NST (16 Dec 2025) lists him as Defence Minister."
+  },
+  {
+   "id": "e184",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Barisan Nasional Secretary-General & Minister of Higher Education",
+   "origin": "master2",
+   "source": "zambry_kadir",
+   "target": "coalition_bn",
+   "rel": "Barisan Nasional secretary-general (NST 24 Jan 2026); Higher Education Minister (NST 16 Dec 2025)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 24 Jan 2026: MIC will confirm its cooperation with PN after CWC meeting",
+     "url": "https://www.nst.com.my/news/nation/2026/01/1363522/mic-will-confirm-its-cooperation-pn-after-cwc-meeting-says-vigneswaran"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The cited NST cabinet list shows Zambry as Higher Education Minister but names no party. NST (24 Jan 2026) calls him Barisan Nasional secretary-general. The link is moved from UMNO to a new Barisan Nasional node, because no page read states his UMNO post."
+  },
+  {
+   "id": "e185",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Wanita UMNO Chief, Parit Sulong MP & Minister of Plantations and Commodities",
+   "origin": "master2",
+   "source": "noraini_ahmad",
+   "target": "party_umno",
+   "rel": "UMNO Wanita chief; Parit Sulong MP; Plantations and Commodities Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Noraini Ahmad (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Noraini_Ahmad"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: UMNO Women chief since 24 Jun 2018, Parit Sulong MP; NST (16 Dec 2025): Plantations and Commodities Minister."
+  },
+  {
+   "id": "e186",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "President of MIC leading 2026 realignment talks with Perikatan Nasional",
+   "origin": "master2",
+   "source": "vigneswaran",
+   "target": "party_mic",
+   "rel": "President of MIC; said on 23 Jan 2026 that MIC would convene its central working committee to formalise cooperation with PN",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-01-23",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 24 Jan 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/01/1363522/mic-will-confirm-its-cooperation-pn-after-cwc-meeting-says-vigneswaran"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. NST (24 Jan 2026): MIC president Vigneswaran said MIC would call an emergency central working committee meeting to formalise cooperation with PN, which would be its first departure from BN. The word 'leading talks' and any final outcome are not in the page."
+  },
+  {
+   "id": "e187",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "MIC Deputy President & Tapah MP",
+   "origin": "master2",
+   "source": "saravanan",
+   "target": "party_mic",
+   "rel": "Deputy president of MIC",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Malayan Times, 15 Sep 2026: MIC finally has leadership that isn't trying to kill each other (commentary)",
+     "url": "https://themalayantimes.com/mic-finally-has-leadership-that-isnt-trying-to-kill-each-other/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Malayan Times (15 Sep 2026, a commentary) names Saravanan as MIC deputy president. 'Tapah MP' is not on the page and is dropped."
+  },
+  {
+   "id": "e188",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "MIC Central Working Committee negotiations on formal cooperation with PN (2026)",
+   "origin": "master2",
+   "source": "party_mic",
+   "target": "pn",
+   "rel": "MIC sought to join Perikatan Nasional; PN approved its application (reported 24 Jan 2026); membership not shown as completed in the sources read",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-01-24",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, 24 Jan 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/01/1363522/mic-will-confirm-its-cooperation-pn-after-cwc-meeting-says-vigneswaran"
+    },
+    {
+     "label": "Wikipedia: Perikatan Nasional (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Perikatan_Nasional"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. NST (24 Jan 2026): PN had approved MIC's application and MIC was still to take its internal decision; Wikipedia's PN page (15 Dec 2026) does not list MIC as a member. So this is an application, not membership."
+  },
+  {
+   "id": "e189",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Wanita PKR Chief, Nibong Tebal MP & Minister of Education",
+   "origin": "master2",
+   "source": "fadhlina_sidek",
+   "target": "party_pkr",
+   "rel": "PKR Wanita chief; Education Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "NST, May 2025: Fadhlina retains PKR Wanita chief post",
+     "url": "https://www.nst.com.my/news/politics/2025/05/1220560/updated-fadhlina-retains-pkr-wanita-chief-post-straight-fight-rodziah"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. NST (May 2025): Fadhlina retained the PKR Wanita chief post; NST (16 Dec 2025): Education Minister. 'Nibong Tebal MP' is not in the pages read and is dropped."
+  },
+  {
+   "id": "e190",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Johor Bahru MP & Minister of Economy (appointed Dec 2025)",
+   "origin": "master2",
+   "source": "akmal_nasir",
+   "target": "party_pkr",
+   "rel": "Johor Bahru MP; Economy Minister since 17 Dec 2025",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2025-12-17",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Akmal Nasir (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Akmal_Nasir"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: PKR member, Johor Bahru MP, Minister of Economy from 17 Dec 2025; NST list agrees on the post."
+  },
+  {
+   "id": "e191",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Took over Economy Ministry in Dec 2025 following Amir Hamzah's acting tenure",
+   "origin": "master2",
+   "source": "akmal_nasir",
+   "target": "amir_hamzah",
+   "rel": "Succeeded Amir Hamzah Azizan (acting) as Economy Minister on 17 Dec 2025",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2025-12-17",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Akmal Nasir (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Akmal_Nasir"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia (Akmal Nasir) lists the Economy Ministry predecessors as Rafizi Ramli and Amir Hamzah Azizan (acting)."
+  },
+  {
+   "id": "e192",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "PKR Vice President, Sungai Buloh MP & Minister of Human Resources",
+   "origin": "master2",
+   "source": "ramanan",
+   "target": "party_pkr",
+   "rel": "PKR vice-president; Sungai Buloh MP; Human Resources Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 9 May 2026: Ramanan unfazed by report labelling Sungai Buloh as high risk",
+     "url": "https://www.thestar.com.my/news/nation/2026/05/09/ramanan-unfazed-by-pkr-internal-report-labelling-sungai-buloh-as-high-risk-seat"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. The Star (9 May 2026) calls Ramanan a PKR vice-president and refers to his Sungai Buloh seat; NST (16 Dec 2025): Human Resources Minister."
+  },
+  {
+   "id": "e193",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Sungai Petani MP & Minister of Youth and Sports (appointed Dec 2025)",
+   "origin": "master2",
+   "source": "taufiq_johari",
+   "target": "party_pkr",
+   "rel": "Sungai Petani MP; Youth and Sports Minister since 17 Dec 2025",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2025-12-17",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Mohammed Taufiq Johari (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Mohammed_Taufiq_Johari"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: PKR member and Sungai Petani division chief, MP since Nov 2022, Minister of Youth and Sports from 17 Dec 2025; NST list agrees."
+  },
+  {
+   "id": "e194",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Son of Dewan Rakyat Speaker Tan Sri Johari Abdul",
+   "origin": "master2",
+   "source": "taufiq_johari",
+   "target": "johari_abdul",
+   "rel": "Son of Dewan Rakyat Speaker Johari Abdul",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Mohammed Taufiq Johari (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Mohammed_Taufiq_Johari"
+    },
+    {
+     "label": "Wikipedia: Johari Abdul (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Johari_Abdul"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: Taufiq is the son of Johari Abdul, the 11th Speaker of the Dewan Rakyat (in office since 19 Dec 2022)."
+  },
+  {
+   "id": "e195",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Speaker of the Dewan Rakyat & former PKR Kedah / Sungai Petani MP",
+   "origin": "master2",
+   "source": "johari_abdul",
+   "target": "party_pkr",
+   "rel": "Dewan Rakyat Speaker since 19 Dec 2022; previously Sungai Petani MP (PH-PKR)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Johari Abdul (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Johari_Abdul"
+    },
+    {
+     "label": "Wikipedia: Mohammed Taufiq Johari (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Mohammed_Taufiq_Johari"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Wikipedia: Johari Abdul is Speaker since 19 Dec 2022; the Sungai Petani seat page lists him as the previous MP for 'PH-PKR'. The cited parlimen.gov.my page could not be read. Wording changed to past tense: a Speaker holds no party role."
+  },
+  {
+   "id": "e196",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "President of AMANAH, Kota Raja MP & Minister of Agriculture and Food Security",
+   "origin": "master2",
+   "source": "mohamad_sabu",
+   "target": "party_amanah",
+   "rel": "President of AMANAH since 2015; Agriculture and Food Security Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "FMT, 13 Dec 2026: Amanah leader lists reasons why Mat Sabu should remain president",
+     "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/13/amanah-leader-lists-10-reasons-why-mat-sabu-should-remain-president"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. FMT (13 Dec 2026): Mohamad Sabu has led Amanah since 2015 and is Agriculture and Food Security Minister, with calls for him to hand over to his deputy. 'Kota Raja MP' is not on the page and is dropped."
+  },
+  {
+   "id": "e197",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "AMANAH Vice President, Kuala Selangor MP & Minister of Health",
+   "origin": "master2",
+   "source": "dzulkefly_ahmad",
+   "target": "party_amanah",
+   "rel": "AMANAH vice-president; Kuala Selangor MP; Health Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Dzulkefly Ahmad (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Dzulkefly_Ahmad"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: AMANAH vice-president since 24 Dec 2023, Kuala Selangor MP, Health Minister since 12 Dec 2023; NST list agrees."
+  },
+  {
+   "id": "e198",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "AMANAH Vice President, Alor Gajah MP & Deputy Minister of Defence",
+   "origin": "master2",
+   "source": "adly_zahari",
+   "target": "party_amanah",
+   "rel": "AMANAH vice-president; Alor Gajah MP; Deputy Minister of Defence",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Adly Zahari (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Adly_Zahari"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The cited FMT page does not mention Adly Zahari. Wikipedia: AMANAH vice-president since Sep 2021, Alor Gajah MP, Deputy Defence Minister; NST list agrees on the post."
+  },
+  {
+   "id": "e199",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "DAP Deputy Chairman, Teluk Intan MP & Minister of Housing and Local Government",
+   "origin": "master2",
+   "source": "nga_kor_ming",
+   "target": "party_dap",
+   "rel": "DAP deputy chairman; Housing and Local Government Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 16 Mar 2025: Gobind named DAP chairman, Nga Kor Ming as deputy",
+     "url": "https://www.malaymail.com/news/malaysia/2025/03/16/gobind-named-dap-chairman-nga-kor-ming-as-deputy-guan-eng-becomes-national-adviser/169839"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Malay Mail (16 Mar 2025): Nga Kor Ming named DAP deputy chairman; NST (16 Dec 2025): Housing and Local Government Minister. 'Teluk Intan MP' is not in the pages read and is dropped."
+  },
+  {
+   "id": "e200",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Segambut MP & Minister in PM's Dept (Federal Territories)",
+   "origin": "master2",
+   "source": "hannah_yeoh",
+   "target": "party_dap",
+   "rel": "Segambut MP; Minister in the Prime Minister's Department (Federal Territories)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Hannah Yeoh official site (biodata)",
+     "url": "https://www.hannahyeoh.com/"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Hannah Yeoh's own site lists DAP and Segambut MP; NST (16 Dec 2025): Minister in the PM's Department (Federal Territories)."
+  },
+  {
+   "id": "e201",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Bukit Mertajam MP & Minister of Entrepreneur Development and Cooperatives",
+   "origin": "master2",
+   "source": "steven_sim",
+   "target": "party_dap",
+   "rel": "Bukit Mertajam MP; Minister of Entrepreneur Development and Cooperatives",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "malaysiacabinet.com: Steven Sim Chee Keong",
+     "url": "https://malaysiacabinet.com/en/minister/steven-sim"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. malaysiacabinet.com lists Steven Sim as DAP, Bukit Mertajam, Minister of Entrepreneur Development and Cooperatives; NST list agrees."
+  },
+  {
+   "id": "e202",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Co-founder of MUDA & Muar MP; stepped aside from March 2026 party elections",
+   "origin": "master2",
+   "source": "syed_saddiq",
+   "target": "party_muda",
+   "rel": "Co-founder of MUDA; said he would not contest the party's first leadership election, citing his pending court case (reported 2026)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "KiniTV (YouTube): Syed Saddiq says he won't contest in Muda party polls",
+     "url": "https://www.youtube.com/watch?v=a4C3iOnJlbE"
+    },
+    {
+     "label": "Fulcrum, 8 May 2026: MUDA's next phase",
+     "url": "https://fulcrum.sg/article/commentaries/mudas-next-phase-leadership-transition-and-ge16-strategy/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. KiniTV video: Syed Saddiq said he would not contest MUDA's first leadership election, citing his pending Federal Court case. 'Muar MP' and the 'March 2026' date are in no page read and are dropped; Fulcrum (8 May 2026) says the election had concluded by then."
+  },
+  {
+   "id": "e203",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Acting President of MUDA & Puteri Wangsa ADUN",
+   "origin": "master2",
+   "source": "amira_aisya",
+   "target": "party_muda",
+   "rel": "President of MUDA (elected in the party's first internal election, reported May 2026); Puteri Wangsa assemblywoman",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-05",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Fulcrum, 8 May 2026: MUDA's next phase",
+     "url": "https://fulcrum.sg/article/commentaries/mudas-next-phase-leadership-transition-and-ge16-strategy/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Fulcrum (8 May 2026): Amira Aisya Abdul Aziz was elevated to MUDA president in the party's first internal election, after serving as acting president; she holds the Puteri Wangsa state seat. The master said she was still 'acting president'."
+  },
+  {
+   "id": "e204",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Founder & leader of Parti Bersama Malaysia (BERSAMA)",
+   "origin": "master2",
+   "source": "rafizi",
+   "target": "party_bersama",
+   "rel": "Took over leadership of Parti Bersama Malaysia on 17 May 2026 after leaving PKR (party founded 2016 by Tan Gin Theam)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-05-17",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Straits Times, 17 May 2026: Rafizi finds a new party",
+     "url": "https://www.straitstimes.com/asia/se-asia/malaysia-pm-anwars-staunchest-critic-rafizi-finds-a-new-party-and-a-new-fight"
+    },
+    {
+     "label": "Wikipedia: Malaysian United Party (BERSAMA) (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Malaysian_United_Party"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Straits Times (17 May 2026): Rafizi took over the leadership of the existing Parti Bersama Malaysia, founded in 2016 by Tan Gin Theam, after quitting PKR. He is not its founder. Wikipedia lists him among its de facto co-leaders. The cited Wikipedia 'next general election' page is weak and is not used."
+  },
+  {
+   "id": "e205",
+   "directed": true,
+   "maps": [
+    "map9",
+    "map10"
+   ],
+   "rel_diagram": "Premier of Sarawak, Chairman of GPS & President of PBB (76-seat Dec 2026 election victory)",
+   "origin": "master2",
+   "source": "abang_johari",
+   "target": "coalition_gps",
+   "rel": "Premier of Sarawak; GPS chairman and PBB president; GPS won 77 of 82 seats on 12 Dec 2026",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-12-12",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 5 Nov 2026: Abang Jo to decide on GPS line-up",
+     "url": "https://www.thestar.com.my/news/nation/2026/11/05/abang-jo-to-decide-on-gps-line-up"
+    },
+    {
+     "label": "CNA, 12 Dec 2026: GPS cements Sarawak dominance with landslide win",
+     "url": "https://www.channelnewsasia.com/asia/malaysia-sarawak-election-gps-gabungan-parti-sarawak-abang-johari-6711976"
+    },
+    {
+     "label": "Malay Mail, 13 Dec 2026: EC confirms GPS 76 seats, all but Belaga",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/13/all-but-belaga-ec-confirms-gpss-76-seat-command-of-sarawak/247012"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Star (5 Nov 2026): Abang Johari is PBB president and GPS chairman. The master's '76-seat Dec 2026 election victory' is wrong or outdated: the Sarawak election was on 12 Dec 2026 and GPS finished with 77 of 82 seats (CNA). The Election Commission's first count was 76, before the last seat, Belaga, was declared on 13 Dec (Malay Mail). The cited Straits Times page (10 Dec 2026) was written before polling, and '76' there is Abang Johari's age."
+  },
+  {
+   "id": "e206",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Deputy Prime Minister II, Minister of Energy Transition & Water Transformation, and PBB Senior VP",
+   "origin": "master2",
+   "source": "fadillah_yusof",
+   "target": "coalition_gps",
+   "rel": "Deputy Prime Minister II; Energy Transition and Water Transformation Minister; PBB senior vice-president; Petra Jaya MP",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, Dec 2026: Sarawak polls, GPS victory in Petra Jaya",
+     "url": "https://theedgemalaysia.com/node/827753"
+    },
+    {
+     "label": "Malay Mail, 9 Dec 2026: DPM Fadillah urges Sarawakians to back GPS",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/09/dpm-fadillah-urges-sarawakians-to-back-gps-for-stability-and-development-continuity/246536"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. The Edge: Fadillah is PBB senior vice-president; Malay Mail (9 Dec 2026): Deputy Prime Minister and Petra Jaya MP urging votes for GPS; NST list: DPM II and Energy Transition and Water Transformation Minister."
+  },
+  {
+   "id": "e207",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "GPS & PBB Secretary-General, Kapit MP & Minister of Works",
+   "origin": "master2",
+   "source": "alexander_nanta",
+   "target": "coalition_gps",
+   "rel": "PBB and GPS secretary-general; Kapit MP; Works Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Alexander Nanta Linggi (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Nanta_Linggi"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    },
+    {
+     "label": "Dayak Daily, Aug 2026: PBB Baleh, Kapit MP Nanta's shift to Sarawak politics",
+     "url": "https://dayakdaily.com/pbb-baleh-kapit-mp-nantas-shift-to-swak-politics-can-bring-state-to-greater-heights/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: Nanta is secretary-general of PBB and GPS; NST list: Works Minister; Dayak Daily (Aug 2026) calls him Kapit MP and says he plans to contest a state seat."
+  },
+  {
+   "id": "e208",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "President of Progressive Democratic Party (GPS) & Minister of Tourism, Arts and Culture",
+   "origin": "master2",
+   "source": "tiong_king_sing",
+   "target": "coalition_gps",
+   "rel": "President of the Progressive Democratic Party; won Dudong for GPS on 12 Dec 2026; Tourism, Arts and Culture Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-12-12",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 6 Dec 2026: Tiong King Sing on vote-buying",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/06/sarawak-polls-tiong-king-sing-hits-out-at-perception-that-iban-votes-can-be-bought-with-money/246127"
+    },
+    {
+     "label": "Sinar Daily, 12 Dec 2026: Tiong retains Dudong",
+     "url": "https://www.sinardaily.my/article/744854/focus/politics/sarawak-polls-tiong-king-sing-retains-dudong-seat-for-second-term"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Malay Mail (6 Dec 2026) calls Tiong King Sing president of the Progressive Democratic Party; Sinar Daily (12 Dec 2026) says he won Dudong as a GPS candidate; NST list: Tourism, Arts and Culture Minister."
+  },
+  {
+   "id": "e209",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "PBB Wanita Chief, Santubong MP & Minister of Women, Family and Community Development",
+   "origin": "master2",
+   "source": "nancy_shukri",
+   "target": "coalition_gps",
+   "rel": "PBB Wanita Chief, Santubong MP & Minister of Women, Family and Community Development",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The file labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: NST confirms Nancy Shukri as Women, Family and Community Development Minister and Sarawak Daily (3 Jan 2026) as Santubong MP, but no page read says she chairs PBB Wanita or belongs to PBB or GPS (Sarawak Tribune only says she respected PBB/GPS candidate decisions)."
+  },
+  {
+   "id": "e210",
+   "directed": true,
+   "maps": [
+    "map9",
+    "map10"
+   ],
+   "rel_diagram": "Chief Minister of Sabah, GRS Chairman & Gagasan Rakyat President",
+   "origin": "master2",
+   "source": "hajiji_noor",
+   "target": "coalition_grs",
+   "rel": "Chief Minister of Sabah; GRS chairman and president (sworn in 30 Nov 2025 after the Sabah election)",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2025-11-30",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "CNA, 29 Nov 2025: Sabah election, GRS leader Hajiji sworn in as Chief Minister",
+     "url": "https://www.channelnewsasia.com/asia/malaysia-sabah-election-grs-ph-poised-win-5496956"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. CNA (29 Nov 2025): GRS chairman and president Hajiji Noor sworn in as Chief Minister after GRS won 29 of 73 seats."
+  },
+  {
+   "id": "e211",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "GRS Papar MP & Minister of Domestic Trade and Cost of Living",
+   "origin": "master2",
+   "source": "armizan_ali",
+   "target": "coalition_grs",
+   "rel": "GRS direct member; Papar MP; Minister of Domestic Trade and Cost of Living",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Armizan Mohd Ali (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Armizan_Mohd_Ali"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: Armizan is a GRS direct member (since 2022), Papar MP, Domestic Trade and Cost of Living Minister since 30 Jul 2023; NST list agrees."
+  },
+  {
+   "id": "e212",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "President of Parti Warisan, Semporna MP & former Chief Minister of Sabah",
+   "origin": "master2",
+   "source": "shafie_apdal",
+   "target": "party_warisan",
+   "rel": "President of Warisan; retained his Senallang state seat on 29 Nov 2025",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2025-11-29",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "CNA, 29 Nov 2025",
+     "url": "https://www.channelnewsasia.com/asia/malaysia-sabah-election-grs-ph-poised-win-5496956"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. CNA (29 Nov 2025) calls Shafie Apdal Warisan president and says he retained his Senallang state seat; Warisan came second with 25 seats. 'Semporna MP' and 'former Chief Minister' are not in the page and are dropped."
+  },
+  {
+   "id": "e213",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "PBRS President, Pensiangan MP & Minister of Natural Resources and Environmental Sustainability",
+   "origin": "master2",
+   "source": "arthur_kurup",
+   "target": "coalition_grs",
+   "rel": "President of PBRS since Nov 2024 (PBRS helped set up GRS in 2021); Pensiangan MP; Natural Resources and Environmental Sustainability Minister",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2024-11-16",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 16 Nov 2024: Arthur Joseph Kurup elected PBRS president unopposed",
+     "url": "https://www.malaymail.com/news/malaysia/2024/11/16/arthur-joseph-kurup-elected-pbrs-president-unopposed/157071"
+    },
+    {
+     "label": "Wikipedia: United Sabah People's Party (PBRS) (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/United_Sabah_People%27s_Party"
+    },
+    {
+     "label": "NST, 16 Dec 2025: full list of PM Anwar's new cabinet",
+     "url": "https://www.nst.com.my/news/nation/2025/12/1338415/full-list-pm-anwars-new-cabinet-watch"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Malay Mail (16 Nov 2024): Kurup elected PBRS president unopposed; Wikipedia (PBRS): he signed the 2021 MoU that set up GRS; NST list: Natural Resources and Environmental Sustainability Minister. The master's 'GRS' party membership is not stated; the link is PBRS's role in founding GRS."
+  },
+  {
+   "id": "e214",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Holds 17.34% equity stake in REDtone Digital Berhad alongside Berjaya Group (40.79%)",
+   "origin": "master2",
+   "source": "sultan_ibrahim",
+   "target": "redtone",
+   "rel": "Reported holder of 17.34% of REDtone Digital Bhd (Nov 2024; 17.44% per VnExpress Oct 2026)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "2024-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge via i3investor, 19 Nov 2024: BCorp trims 4.14% stake in REDtone",
+     "url": "https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2024-11-19-story-h474636511-BCorp_Trims_4_14_Stake_in_REDtone_to_Book_RM7_7m_Gain"
+    },
+    {
+     "label": "VnExpress, 25 Oct 2026: REDtone names Robin Tan executive deputy chairman",
+     "url": "https://e.vnexpress.net/news/business/companies/malaysian-tycoon-vincent-tan-linked-redtone-digital-names-his-eldest-son-as-executive-deputy-chairman-5136838.html"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Edge (via i3investor, 19 Nov 2024): the King, Sultan Ibrahim, owns 17.34% (134 million shares) of REDtone. VnExpress (25 Oct 2026) gives 17.44%. The cited redtone.com page could not be read."
+  },
+  {
+   "id": "e215",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Berjaya Group holds 40.79% controlling stake in REDtone Digital Berhad",
+   "origin": "master2",
+   "source": "berjaya",
+   "target": "redtone",
+   "rel": "Berjaya group is REDtone's largest shareholder: 36.649% on 13 Nov 2025 (Bursa filing); 34.27% per VnExpress Oct 2026",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "2025-11-13",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "REDtone filing, 13 Nov 2025: change in substantial shareholder interest (via i3investor)",
+     "url": "https://klse.i3investor.com/web/announcement/detail/2010513"
+    },
+    {
+     "label": "VnExpress, 25 Oct 2026",
+     "url": "https://e.vnexpress.net/news/business/companies/malaysian-tycoon-vincent-tan-linked-redtone-digital-names-his-eldest-son-as-executive-deputy-chairman-5136838.html"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Bursa filing summarised by i3investor (13 Nov 2025): Berjaya Group Bhd holds 36.649% of REDtone; The Edge (Nov 2024) put BCorp's deemed interest at 35.41%; VnExpress (Oct 2026) says 34.27%. The master's 40.79% is not found in any of them."
+  },
+  {
+   "id": "e216",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Daughter of Sultan Ibrahim Iskandar (Yang di-Pertuan Agong XVII & Sultan of Johor)",
+   "origin": "master2",
+   "source": "tunku_aminah",
+   "target": "sultan_ibrahim",
+   "rel": "Daughter of Sultan Ibrahim (Yang di-Pertuan Agong and Sultan of Johor)",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 19 Mar 2026: Berjaya Property appoints Tunku Aminah as chairman",
+     "url": "https://theedgemalaysia.com/node/796903"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. The Edge (19 Mar 2026): Tunku Aminah is 'the only daughter' of the King, Sultan Ibrahim."
+  },
+  {
+   "id": "e217",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Tunku Mahkota Johor & Regent of Johor; eldest son of Sultan Ibrahim",
+   "origin": "master2",
+   "source": "tunku_ismail",
+   "target": "sultan_ibrahim",
+   "rel": "Eldest son and heir apparent of Sultan Ibrahim; appointed Regent of Johor in Jan 2024",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "2024-01",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Ibrahim Iskandar of Johor (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Ibrahim_Iskandar_of_Johor"
+    },
+    {
+     "label": "NST, Jan 2024: Tunku Ismail appointed Regent of Johor",
+     "url": "https://www.nst.com.my/news/nation/2024/01/1006682/tunku-ismail-appointed-regent-johor-nsttv"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia (Ibrahim Iskandar) lists Tunku Ismail Idris as heir apparent and first child; NST (Jan 2024) reports him appointed Regent of Johor."
+  },
+  {
+   "id": "e218",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Appointed Chairman of U Mobile (13 Mar 2026) as Mawar Setia (with Vincent Tan) acquired >50% stake",
+   "origin": "master2",
+   "source": "tunku_aminah",
+   "target": "u_mobile",
+   "rel": "Chairman of U Mobile since 13 Mar 2026; Mawar Setia (founded with Vincent Tan) took a controlling stake of over 50%",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2026-03-13",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 17 Mar 2026: Vincent Tan and Tunku Aminah vehicle takes over 50% of U Mobile",
+     "url": "https://theedgemalaysia.com/node/796582"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. The Edge (17 Mar 2026): Tunku Aminah appointed U Mobile chairman on 13 Mar 2026; Mawar Setia, founded by Vincent Tan and Tunku Aminah, took over 50% from STT."
+  },
+  {
+   "id": "e219",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Appointed Non-Executive Chairman of Berjaya Property Bhd (19 Mar 2026); holds shares in Berjaya Rail",
+   "origin": "master2",
+   "source": "tunku_aminah",
+   "target": "berjaya_property",
+   "rel": "Chairman of Berjaya Property Bhd since 19 Mar 2026; holds 702,000 shares in Berjaya Rail",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2026-03-19",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 19 Mar 2026",
+     "url": "https://theedgemalaysia.com/node/796903"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. The Edge (19 Mar 2026): appointed chairman of Berjaya Property Bhd; she holds 702,000 shares in Berjaya Rail, a Berjaya Property unit."
+  },
+  {
+   "id": "e220",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Property and rail infrastructure arm of Berjaya Group",
+   "origin": "master2",
+   "source": "berjaya",
+   "target": "berjaya_property",
+   "rel": "Berjaya Corporation owned 73.55% of Berjaya Land Bhd (now Berjaya Property) in Nov 2024",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "2024-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge via i3investor, 19 Nov 2024",
+     "url": "https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2024-11-19-story-h474636511-BCorp_Trims_4_14_Stake_in_REDtone_to_Book_RM7_7m_Gain"
+    },
+    {
+     "label": "The Edge, 19 Mar 2026",
+     "url": "https://theedgemalaysia.com/node/796903"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Edge says Berjaya Property is 'formerly Berjaya Land Bhd' and controlled by Vincent Tan; i3investor (Nov 2024) says Berjaya Corp owned 73.55% of Berjaya Land. 'Property and rail infrastructure arm' is the master's wording."
+  },
+  {
+   "id": "e221",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Permodalan Darul Ta'zim (PDT) & JCorp serve as Johor's flagship state investment holding vehicles",
+   "origin": "master2",
+   "source": "pdt_johor",
+   "target": "jcorp",
+   "rel": "Permodalan Darul Ta'zim (PDT) & JCorp serve as Johor's flagship state investment holding vehicles",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The file labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: The cited PDT page says PDT is wholly owned by the Johor State Government and does not mention JCorp; no page read links the two as 'flagship vehicles'."
+  },
+  {
+   "id": "e222",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Johor state investment holding company operating under Johor state mandates",
+   "origin": "master2",
+   "source": "johor_gov",
+   "target": "pdt_johor",
+   "rel": "Permodalan Darul Ta'zim is a wholly-owned company of the Johor State Government (established 16 Dec 1994)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "PDT website: about",
+     "url": "https://www.pdt.com.my/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The cited PDT page says PDT is wholly owned by the Johor State Government. It says nothing about Sultan Ibrahim, so the royal link is replaced by a link from the Johor State Government."
+  },
+  {
+   "id": "e223",
+   "directed": true,
+   "maps": [
+    "map9",
+    "map10"
+   ],
+   "rel_diagram": "Sarawak Premier overseeing PETROS; achieved first onshore Sarawak oil production in >50 years (July 2026)",
+   "origin": "master2",
+   "source": "abang_johari",
+   "target": "petros",
+   "rel": "Announced on 22 Jul 2026 that Petros, Sarawak's state-owned oil and gas company, had produced first onshore oil in over 50 years",
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "2026-07-22",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "BernamaBiz, 22 Jul 2026: Petros achieves Sarawak's first onshore oil production in over 50 years",
+     "url": "https://bernamabiz.com/news.php?id=2584575"
+    },
+    {
+     "label": "The Edge, 7 Dec 2026: Sharbini likely to be Petros chairman",
+     "url": "https://theedgemalaysia.com/node/828853"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Bernama (22 Jul 2026): Abang Johari announced that Petros, 'Sarawak's state-owned O&G company', achieved first onshore oil at Adong Kechil West. 'Overseeing PETROS' is not stated; The Edge (7 Dec 2026) says Sharbini Suhaili is likely to become Petros chairman."
+  },
+  {
+   "id": "e224",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Federal-state oil & gas cooperation framework between PETRONAS and PETROS (2025–2026)",
+   "origin": "master2",
+   "source": "petros",
+   "target": "petronas",
+   "rel": "Petronas and Petros: joint declaration signed May 2025; commercial settlement talks still under way in Dec 2025",
+   "kind": "",
+   "kindLabel": "",
+   "start": "2025-05",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "FMT, 16 Dec 2025: Outcome of Petronas-Petros talks expected early 2026",
+     "url": "https://www.freemalaysiatoday.com/category/nation/2025/12/16/outcome-of-petronas-petros-talks-expected-early-2026-says-fadillah"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. FMT (16 Dec 2025): Petros and Petronas were still negotiating, with an outcome expected early 2026; Anwar and Abang Johari signed a joint declaration in May 2025 as the basis; Petros became Sarawak's gas aggregator from 1 Mar 2025. It is not a settled 'framework'."
+  },
+  {
+   "id": "e225",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Sarawak state sovereign wealth fund established under Premier Abang Johari's administration",
+   "origin": "master2",
+   "source": "abang_johari",
+   "target": "sarawak_swf",
+   "rel": "Announced the board of guardians of the Sarawak Sovereign Wealth Future Fund (14 Aug 2023)",
+   "kind": "appoint",
+   "kindLabel": "Appointing authority",
+   "start": "2023-08-14",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Star, 14 Aug 2023: Ex-Federal Court judge to head Sarawak sovereign wealth fund board",
+     "url": "https://www.thestar.com.my/news/nation/2023/08/14/ex-federal-court-judge-to-head-sarawak-sovereign-wealth-fund-board"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Star (14 Aug 2023): Abang Johari announced the board of guardians of the Sarawak Sovereign Wealth Future Fund, led by ex-Federal Court judge Sulong Matjeraie. 'Established under his administration' is not stated."
+  },
+  {
+   "id": "e227",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "RM1.2b semiconductor & venture collaboration between Selangor state, Khazanah Nasional, and KWAP (2026)",
+   "origin": "master2",
+   "source": "selangor_gov",
+   "target": "khazanah",
+   "rel": "Khazanah and the Selangor state government collaborate on a semiconductor investment fund (Budget 2027 speech, 9 Oct 2026)",
+   "kind": "",
+   "kindLabel": "",
+   "start": "2026-10-09",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malay Mail, 9 Oct 2026: Malaysia's approved investments rise 11.7pc to RM218.5b",
+     "url": "https://www.malaymail.com/news/malaysia/2026/10/09/malaysias-approved-investments-rise-117pc-to-rm2185b-in-first-half-of-2026-says-pm/238490"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. Malay Mail (9 Oct 2026, Budget 2027): Khazanah and KWAP invested RM1.2 billion in local semiconductor companies, including a collaboration between Khazanah and the Selangor state government on an investment fund. MBI Selangor is not named and KWAP is a separate investor, so the link is Selangor State Government to Khazanah."
+  },
+  {
+   "id": "e229",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Terengganu Menteri Besar chairing Terengganu Incorporated",
+   "origin": "master2",
+   "source": "samsuri",
+   "target": "terengganu_inc",
+   "rel": "Chairman of Terengganu Incorporated Sdn Bhd; Menteri Besar of Terengganu",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Terengganu Incorporated: Board of Directors",
+     "url": "https://www.terengganu-inc.com/about-us/board-of-director"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Terengganu Incorporated's board page lists Ahmad Samsuri Mokhtar, Menteri Besar of Terengganu, as non-independent non-executive chairman (page undated, read 15 Dec 2026)."
+  },
+  {
+   "id": "e230",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Terengganu Inc subsidiary EPIC Berhad executes major oil & gas contracts with PETRONAS",
+   "origin": "master2",
+   "source": "terengganu_inc",
+   "target": "petronas",
+   "rel": "Terengganu Inc subsidiary EPIC Berhad executes major oil & gas contracts with PETRONAS",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The file labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: The cited Terengganu Inc homepage lists an EPIC Berhad media release (2 Jan 2025) about a new PETRONAS contract, but does not say EPIC is a Terengganu Inc subsidiary or that Terengganu Inc 'executes' PETRONAS contracts."
+  },
+  {
+   "id": "e231",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Tengku Mahkota Pahang; son of Sultan of Pahang Al-Sultan Abdullah",
+   "origin": "master2",
+   "source": "tengku_hassanal",
+   "target": "sultan_abdullah",
+   "rel": "Tengku Mahkota of Pahang; second son of Sultan Abdullah of Pahang",
+   "kind": "family",
+   "kindLabel": "Family relationship",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Wikipedia: Tengku Hassanal Ibrahim Alam Shah (secondary source, read 15 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Tengku_Hassanal_Ibrahim_Alam_Shah"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "confirmed",
+   "note": "Claim confirmed on 2026-12-15. Wikipedia: Tengku Hassanal is Tengku Mahkota (crown prince) of Pahang and the second son of Sultan Abdullah."
+  },
+  {
+   "id": "e234",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Kedah Menteri Besar overseeing MBI Kedah & Permodalan Kedah Berhad",
+   "origin": "master2",
+   "source": "sanusi_nor",
+   "target": "pkb_kedah",
+   "rel": "Kedah Menteri Besar overseeing MBI Kedah & Permodalan Kedah Berhad",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The file labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: The cited MIDA release does not mention Kedah or MBI Kedah. MBI Kedah's website has a 'Message from MB' page, but the page text read does not name Sanusi as its chairman."
+  },
+  {
+   "id": "e235",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "PKINK operating under the PAS-led Kelantan state government",
+   "origin": "master2",
+   "source": "party_pas",
+   "target": "pkink_kelantan",
+   "rel": "PKINK operating under the PAS-led Kelantan state government",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The file labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: The cited MIDA release does not mention PKINK or Kelantan. A Malay Wikipedia page says Kelantan's Menteri Besar chairs PKINK (now Ahmad Yakob), which would link PKINK to the state government rather than to PAS as a party."
+  },
+  {
+   "id": "e236",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "Sabah Chief Minister chairing Yayasan Sabah (Innoprise) & SMJ Energy Sdn Bhd",
+   "origin": "master2",
+   "source": "hajiji_noor",
+   "target": "yayasan_sabah",
+   "rel": "Sabah Chief Minister chairing Yayasan Sabah (Innoprise) & SMJ Energy Sdn Bhd",
+   "kind": "",
+   "status": "unverified",
+   "sources": [],
+   "review": "downgraded",
+   "note": "From Tuan Muda's diagrams, unverified. The file labelled this 'sourced', but the check on 15 Dec 2026 did not confirm it: The cited Daily Express page (13 Jun 2026) is about PETRONAS investing in Sabah and does not mention Hajiji, Yayasan Sabah or SMJ. SMJ Energy's own site lists Masidi Manjun as chairman, and Yayasan Sabah's management page names a director (Gulamhaidar) and an Innoprise executive chairman (Jasnih Daya), not the Chief Minister."
+  },
+  {
+   "id": "e237",
+   "directed": false,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "SMJ Energy / Sabah state O&G collaboration with PETRONAS",
+   "origin": "master2",
+   "source": "smj_energy",
+   "target": "petronas",
+   "rel": "SMJ Energy: wholly owned by the Sabah State Government; set up under a Sabah-PETRONAS commercial collaboration agreement",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "SMJ Energy: who we are",
+     "url": "https://smjenergy.com/who-we-are/"
+    },
+    {
+     "label": "SMJ Energy: leadership (chairman Masidi Manjun)",
+     "url": "https://smjenergy.com/leadership/"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "review": "corrected",
+   "note": "Claim corrected on 2026-12-15. The Daily Express page does not mention SMJ or Yayasan Sabah. SMJ Energy's own site says it is wholly owned by the Sabah State Government through the Chief Minister Incorporated and was set up under a collaboration agreement between Sabah and PETRONAS, so the link is SMJ Energy to PETRONAS."
+  },
+  {
+   "id": "v4_sultan_umobile",
+   "source": "sultan_ibrahim",
+   "target": "u_mobile",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "",
+   "rel": "Reported holder of 22.30% of U Mobile (as reported when STT's stake was sold; Straits Mobile Investment held 48.25%)",
+   "kind": "stake",
+   "kindLabel": "Reported business stake",
+   "start": "2024-12",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge, 17 Mar 2026: Vincent Tan and Tunku Aminah vehicle takes over 50% of U Mobile",
+     "url": "https://theedgemalaysia.com/node/796582"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "v4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the maps 9-10 file; the sources were read."
+  },
+  {
+   "id": "v4_aminah_redtone",
+   "source": "tunku_aminah",
+   "target": "redtone",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "",
+   "rel": "Non-independent non-executive chairman of REDtone Digital Bhd (Nov 2024); The Edge (Mar 2026) lists her as chairing it",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2024-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge via i3investor, 19 Nov 2024: BCorp trims 4.14% stake in REDtone",
+     "url": "https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2024-11-19-story-h474636511-BCorp_Trims_4_14_Stake_in_REDtone_to_Book_RM7_7m_Gain"
+    },
+    {
+     "label": "The Edge, 19 Mar 2026: Berjaya Property appoints Tunku Aminah as chairman",
+     "url": "https://theedgemalaysia.com/node/796903"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "v4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the maps 9-10 file; the sources were read."
+  },
+  {
+   "id": "v4_aminah_berjaya",
+   "source": "tunku_aminah",
+   "target": "berjaya",
+   "directed": true,
+   "maps": [
+    "map10"
+   ],
+   "rel_diagram": "",
+   "rel": "Chairman of Berjaya Corporation Bhd (Nov 2024; listed again by The Edge in Mar 2026)",
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "2024-11",
+   "end": "",
+   "lead": "",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge via i3investor, 19 Nov 2024: BCorp trims 4.14% stake in REDtone",
+     "url": "https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2024-11-19-story-h474636511-BCorp_Trims_4_14_Stake_in_REDtone_to_Book_RM7_7m_Gain"
+    },
+    {
+     "label": "The Edge, 19 Mar 2026: Berjaya Property appoints Tunku Aminah as chairman",
+     "url": "https://theedgemalaysia.com/node/796903"
+    }
+   ],
+   "accessed": "2026-12-15",
+   "origin": "v4",
+   "review": "added",
+   "note": "Added on 2026-12-15 while checking the maps 9-10 file; the sources were read."
   }
  ]
 }

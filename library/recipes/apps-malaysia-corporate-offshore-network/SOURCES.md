@@ -128,6 +128,18 @@ Tuan Muda supplied a unified master file (86 entities and 107 links) that adds t
 - **Bursa codes from the master:** six were checked against Wikidata P7288. Opcom's code (0035) was not found there and is left off.
 - **Totals now:** 173 entities and 206 links, of which 178 are sourced and 28 unverified. 17 people hold sourced roles in both politics and on boards.
 
+### Round 5 (v4): Tuan Muda's maps 9–10 file, re-checked (15 December 2026)
+
+Tuan Muda supplied a file with 69 new entities and 75 new links for two more diagrams: map 9, political parties, coalitions and ministers; and map 10, royal houses, state funds, Sabah and Sarawak. It is kept as `elite-loop-src/master_9-10_2026-12-15.json`. It was merged into the existing data, not used to replace it.
+
+- All 75 links were labelled "sourced" in the file. Each cited page was opened; where it failed or did not support the claim, a search was run. **31 were confirmed as written, 34 corrected, 6 downgraded to unverified, and 4 dropped.** Every verdict and its reason is in `elite-loop-src/v4_master_review.json`, merged by `elite-loop-src/v4_merge.py`.
+- **Dropped:** links from the Sultans of Selangor, Terengganu and Pahang to MBI Selangor, Terengganu Inc and Yayasan Pahang, and from the Sultan of Perak to MB Inc Perak. Nothing read ties those rulers to those funds, and PKNP in Pahang is chaired by the Menteri Besar.
+- **Corrected examples:** GPS's Sarawak result is 77 of 82 seats, not 76; Berjaya's REDtone stake is 36.649% (13 Nov 2025 filing), not 40.79%; Rafizi took over Parti Bersama Malaysia, he did not found it; Amira Aisya is MUDA president, not acting president.
+- **Duplicates:** the file's Perikatan Nasional, TMJ and MBI Selangor nodes were mapped to the existing `pn`, `tunku_ismail` and `mbi` nodes. No edge ids collided with earlier rounds. Two file links repeated existing links and were merged into them, with their sources added.
+- **Added:** UMNO, PKR, DAP and Barisan Nasional party nodes (the file's links pointed at them but it did not define them), an SMJ Energy node, and three sourced links found while checking (Sultan Ibrahim's U Mobile stake, Tunku Aminah chairing REDtone and Berjaya Corporation).
+- **Types and filters:** new `party` type (political party / coalition, #f43f5e, diamond). The existing royal nodes were restyled as `royal` (Malay Royal House, #eab308, diamond). State funds keep their existing `statefund` type (#b45309, hexagon); PDT Johor, Terengganu Inc, PETROS, MBI Kedah, PKINK and Yayasan Sabah were moved into it. One-click chips were added for royal houses, political parties and state funds. Map 9 and map 10 were added to the maps filter. Tier 7 (`offshore`, #ec4899, star) is unchanged.
+- **Totals now:** 238 entities and 278 links, of which 244 are sourced and 34 unverified. 19 people hold sourced roles in both politics and on boards.
+
 ### Files
 
 - `elite_loop.json` — the Elite Loop data with source status per link.
@@ -138,3 +150,6 @@ Tuan Muda supplied a unified master file (86 entities and 107 links) that adds t
 - `elite-loop-src/master_2026-12-15.json` — Tuan Muda's unified master as received.
 - `elite-loop-src/v3_master_review.json` — the verdict, the source read and the reason for every master link.
 - `elite-loop-src/v3_merge.py` — merges round 4.
+- `elite-loop-src/master_9-10_2026-12-15.json` — Tuan Muda's maps 9–10 file as received.
+- `elite-loop-src/v4_master_review.json` — the verdict, the source read and the reason for every maps 9–10 link.
+- `elite-loop-src/v4_merge.py` — merges round 5.

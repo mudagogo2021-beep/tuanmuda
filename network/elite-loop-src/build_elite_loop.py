@@ -92,6 +92,8 @@ import v2_merge  # round 3: public-record roles (15 Dec 2026)
 V2 = v2_merge.merge(nodes, nmap, edges, TYPE_META, DIAGRAM)
 import v3_merge  # round 4: Tuan Muda's master (maps 4-6), re-checked 15 Dec 2026
 V3 = v3_merge.merge(nodes, nmap, edges, TYPE_META, DIAGRAM, G)
+import v4_merge  # round 5 / v4: Tuan Muda's maps 9-10 file (parties, royal houses, state funds), re-checked 15 Dec 2026
+V4 = v4_merge.merge(nodes, nmap, edges, TYPE_META, DIAGRAM, G)
 sourced = sum(1 for e in edges if e['status'] == 'sourced')
 for e in edges:  # node-level counts
     for k in ("source", "target"):
@@ -107,7 +109,7 @@ counts = {"nodes": len(nodes), "edges": len(edges), "edges_sourced": sourced, "e
   "by_type": {t: sum(1 for n in nodes if n["type"] == t) for t in TYPE_META if any(n["type"] == t for n in nodes)},
   "edges_by_kind": {k: sum(1 for e in edges if e.get("kind") == k) for k in v2_merge.KIND_LABEL},
   "edges_round4_master": sum(1 for e in edges if e.get("origin") == "master"), "edges_round4_added": sum(1 for e in edges if e.get("origin") == "round4"),
-  "master_sourced_claims_review": V3, "edges_leads": sum(1 for e in edges if e.get("lead")),
+  "master_sourced_claims_review": V3, "master_9_10_claims_review": {k: v for k, v in V4.items() if k != "merged_log"}, "edges_v4_master": sum(1 for e in edges if e.get("origin") == "master2"), "edges_v4_added": sum(1 for e in edges if e.get("origin") == "v4"), "edges_leads": sum(1 for e in edges if e.get("lead")),
   "edges_by_map": {m: sum(1 for e in edges if m in e["maps"]) for m in DIAGRAM}}
 out = {"meta": {"title": "Malaysia Corporate State & Elite Network", "built": "2026-12-15", "author": "Tuan Muda (@youngsirmuda)",
    "diagrams": DIAGRAM,

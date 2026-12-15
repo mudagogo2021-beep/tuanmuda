@@ -3,12 +3,15 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const TYPE_ORDER = ["parliament", "senate", "gov", "ec", "ministry", "glic", "statefund", "bank", "glc", "firm", "elite", "fundmgr", "royal", "judge", "offshore", "sanctions"];
-  const TIER_TITLE = { ministry: "Tier 1 · Ministry & guarantors", glic: "Tier 2 · GLICs & sovereign funds", bank: "Tier 3 · Banks & finance houses", glc: "Tier 4 · Flagship GLCs", firm: "Tier 5 · Connected private firms", elite: "Executives & political figures", judge: "Tier 6 · Judges & legal figures", parliament: "Parliament · Dewan Rakyat", senate: "Senate · Dewan Negara", gov: "Cabinet & state governments", ec: "Election Commission (SPR)", statefund: "State funds & state GLICs", fundmgr: "Fund managers / fund CEOs", royal: "Royals", offshore: "Tier 7 · Offshore, shadow fleet & sanctioned", sanctions: "US Treasury OFAC (sanctions)" };
+  const TYPE_ORDER = ["parliament", "senate", "gov", "party", "ec", "ministry", "glic", "statefund", "bank", "glc", "firm", "elite", "fundmgr", "royal", "judge", "offshore", "sanctions"];
+  const TIER_TITLE = { ministry: "Tier 1 · Ministry & guarantors", glic: "Tier 2 · GLICs & sovereign funds", bank: "Tier 3 · Banks & finance houses", glc: "Tier 4 · Flagship GLCs", firm: "Tier 5 · Connected private firms", elite: "Executives & political figures", judge: "Tier 6 · Judges & legal figures", parliament: "Parliament · Dewan Rakyat", senate: "Senate · Dewan Negara", gov: "Cabinet & state governments", ec: "Election Commission (SPR)", statefund: "State sovereign funds & state GLICs", fundmgr: "Fund managers / fund CEOs", royal: "Malay Royal Houses", party: "Political parties & coalitions", offshore: "Tier 7 · Offshore, shadow fleet & sanctioned", sanctions: "US Treasury OFAC (sanctions)" };
+  // Legend sync (v4): the types that have their own one-click filter, with the colour and shape used on the map.
+  const TIER_META = { royal: { label: "Malay Royal House", color: "#eab308", shape: "diamond" }, party: { label: "Political party / coalition", color: "#f43f5e", shape: "diamond" }, statefund: { label: "State sovereign fund / state GLIC", color: "#b45309", shape: "hexagon" }, offshore: { label: "Offshore, shadow fleet & sanctioned (Tier 7)", color: "#ec4899", shape: "star" } };
+  const CLIP = { diamond: "polygon(50% 0,100% 50%,50% 100%,0 50%)", star: "polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)", hexagon: "polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)" };
   const PERSON = { elite: 1, fundmgr: 1, royal: 1, judge: 1 };
   const KIND_TEXT = { exact: "exact name match", alias: "reviewed alias", related: "related name (group company), not the same entity" };
   let data = null, cy = null, ready = false, wantActive = false;
-  const state = { types: new Set(TYPE_ORDER), diagram: "all", showUnverified: true, layout: "columns", query: "", bridge: false };
+  const state = { types: new Set(TYPE_ORDER), diagram: "all", showUnverified: true, layout: "columns", query: "", bridge: false, linkedOnly: false };
   const byId = {}, edgeById = {}, icijToElite = {};
 
   function toast(msg) { const t = $("eliteToast"); if (!t) return; t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
@@ -75,17 +78,18 @@
     const counts = {}; data.nodes.forEach((n) => { counts[n.type] = (counts[n.type] || 0) + 1; });
     $("eliteLayers").innerHTML = TYPE_ORDER.filter((t) => counts[t]).map((t) => {
       const n = data.nodes.find((x) => x.type === t);
-      return '<label class="toggle-item"><span class="toggle-left"><input type="checkbox" class="elite-type" data-type="' + t + '" checked><span class="swatch" style="background:' + n.color + '"></span>' + esc(TIER_TITLE[t]) + '</span><span class="slider-val">' + (counts[t] || 0) + "</span></label>";
+      return '<label class="toggle-item"><span class="toggle-left"><input type="checkbox" class="elite-type" data-type="' + t + '" checked><span class="swatch" style="background:' + ((TIER_META[t] || n).color) + ';width:13px;height:13px;' + (CLIP[(TIER_META[t] || n).shape] ? 'border-radius:0;clip-path:' + CLIP[(TIER_META[t] || n).shape] + ';' : '') + '"></span>' + esc(TIER_TITLE[t]) + '</span><span class="slider-val">' + (counts[t] || 0) + "</span></label>";
     }).join("");
     $("eliteLayers").addEventListener("change", (e) => {
       const el = e.target.closest(".elite-type"); if (!el) return;
+      state.linkedOnly = false;
       if (el.checked) state.types.add(el.dataset.type); else state.types.delete(el.dataset.type);
       applyFilters(true);
     });
     const opts = data.nodes.slice().sort((a, b) => a.label.localeCompare(b.label)).map((n) => '<option value="' + n.id + '">' + esc(n.label) + "</option>").join("");
     $("elitePathFrom").innerHTML = opts; $("elitePathTo").innerHTML = opts;
     $("elitePathFrom").value = "dewan_negara"; $("elitePathTo").value = "tnb";
-    $("eliteDiagram").innerHTML = '<option value="all">All three diagrams</option>' + Object.entries(data.meta.diagrams).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
+    $("eliteDiagram").innerHTML = '<option value="all">All diagrams</option>' + Object.entries(data.meta.diagrams).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
     const c = data.meta.counts;
     $("eliteKpis").innerHTML = '<div class="kpi"><b>' + c.edges_sourced + '</b><span>links with a public source</span></div><div class="kpi"><b>' + c.edges_unverified + '</b><span>links from the diagrams, unverified</span></div><div class="kpi"><b>' + c.nodes_with_icij_link + '</b><span>entities matched to the ICIJ graph</span></div><div class="kpi"><b>' + (c.nodes_on_bursa_roster_exact) + '</b><span>entities on the Bursa roster</span></div><div class="kpi"><b>' + (c.people || 0) + '</b><span>people mapped</span></div><div class="kpi"><b>' + (c.people_politics_and_boards || 0) + '</b><span>people in politics <em>and</em> on boards</span></div>';
     const br = data.nodes.filter((n) => n.bridge).sort((a, b) => b.boards.length + b.politics.length - a.boards.length - a.politics.length || a.label.localeCompare(b.label));
@@ -98,7 +102,11 @@
     $("eliteShowUnverified").addEventListener("change", (e) => { state.showUnverified = e.target.checked; applyFilters(true); });
     $("eliteLayout").addEventListener("change", (e) => { state.layout = e.target.value; runLayout(); });
     $("eliteTiersLow").addEventListener("click", () => setTypes(["ministry", "glic", "bank"]));
-    $("eliteTiersAll").addEventListener("click", () => setTypes(TYPE_ORDER));
+    $("eliteTiersAll").addEventListener("click", () => { $("eliteDiagram").value = "all"; state.diagram = "all"; setTypes(TYPE_ORDER); });
+    const chip = (id, types, diagram) => { const b = $(id); if (b) b.addEventListener("click", () => { $("eliteDiagram").value = diagram || "all"; state.diagram = diagram || "all"; setTypes(types, true); }); };
+    chip("eliteRoyals", ["royal", "firm", "glc", "statefund"]);
+    chip("eliteParties", ["party", "elite", "gov"], "map9");
+    chip("eliteStateFunds", ["statefund", "gov", "elite", "royal", "glic"]);
     const t7 = $("eliteTier7"); if (t7) t7.addEventListener("click", () => setTypes(["offshore", "sanctions", "firm", "glc"]));
     $("elitePathGo").addEventListener("click", () => tracePath($("elitePathFrom").value, $("elitePathTo").value, $("elitePathSourced").checked));
     $("elitePathClear").addEventListener("click", () => { clearPath(); });
@@ -111,8 +119,8 @@
     $("eliteMethod").textContent = data.meta.method; (() => { const t = data.meta.disclaimer; const k = t.indexOf(". ") + 1; $("eliteDisclaimerText").innerHTML = "<strong>" + esc(t.slice(0, k)) + "</strong>" + esc(t.slice(k)); })();
   }
 
-  function setTypes(list) {
-    state.types = new Set(list);
+  function setTypes(list, linkedOnly) {
+    state.types = new Set(list); state.linkedOnly = !!linkedOnly;
     document.querySelectorAll(".elite-type").forEach((el) => { el.checked = state.types.has(el.dataset.type); });
     applyFilters(true);
   }
@@ -129,6 +137,7 @@
         e.style("display", diagOk && stOk && e.source().visible() && e.target().visible() ? "element" : "none");
       });
     });
+    if (state.linkedOnly) cy.nodes().forEach((n) => { if (n.visible() && n.connectedEdges(":visible").length === 0) n.style("display", "none"); });
     if (state.diagram !== "all") cy.nodes().forEach((n) => { if (n.visible() && n.connectedEdges(":visible").length === 0 && n.data("maps").indexOf(state.diagram) < 0) n.style("display", "none"); });
     updateStats();
     if (relayout) runLayout();
@@ -158,7 +167,7 @@
     const vis = cy.elements(":visible");
     if (state.layout === "columns") {
       // Tier columns, left to right: judges | ministry | GLICs | banks | GLCs | firms | executives.
-      const COL = { parliament: 0, senate: 0, gov: 0, ec: 0, ministry: 0, glic: 2, statefund: 2, bank: 3, glc: 3, firm: 4, elite: 5, fundmgr: 5, judge: 5, royal: 1, offshore: 6, sanctions: 7 };
+      const COL = { parliament: 0, senate: 0, gov: 0, party: 0, ec: 0, ministry: 0, glic: 2, statefund: 2, bank: 3, glc: 3, firm: 4, elite: 5, fundmgr: 5, judge: 5, royal: 1, offshore: 6, sanctions: 7 };
       const colOf = (n) => { const t = n.data("type"); if (PERSON[t] && t !== "royal") { const d = byId[n.id()]; if (d && d.politics && d.politics.length) return 1; } return COL[t] == null ? 3 : COL[t]; };
       const nodes = vis.nodes(), edges = vis.edges();
       const col = {}, nbrs = {}, cols = {};
@@ -198,7 +207,7 @@
       });
       cy.layout({ name: "preset", fit: true, padding: 30 }).run();
     } else if (state.layout === "concentric") {
-      vis.layout({ name: "concentric", animate: false, padding: 30, minNodeSpacing: 24, concentric: (n) => 8 - ({ parliament: 1, senate: 1, gov: 1, ec: 1, ministry: 1, glic: 2, statefund: 2, bank: 3, glc: 4, firm: 5, royal: 6, elite: 6, fundmgr: 6, judge: 7, offshore: 7, sanctions: 7 }[n.data("type")] || 7), levelWidth: () => 1 }).run();
+      vis.layout({ name: "concentric", animate: false, padding: 30, minNodeSpacing: 24, concentric: (n) => 8 - ({ parliament: 1, senate: 1, gov: 1, party: 1, ec: 1, ministry: 1, glic: 2, statefund: 2, bank: 3, glc: 4, firm: 5, royal: 6, elite: 6, fundmgr: 6, judge: 7, offshore: 7, sanctions: 7 }[n.data("type")] || 7), levelWidth: () => 1 }).run();
     } else {
       vis.layout({ name: "cose", animate: false, padding: 30, nodeRepulsion: () => 26000, idealEdgeLength: () => 120, edgeElasticity: () => 80, gravity: 1, componentSpacing: 50, numIter: 2000, randomize: false }).run();
     }
@@ -221,7 +230,7 @@
 
   function showIntro() {
     const c = data.meta.counts;
-    $("eliteInspector").innerHTML = '<div class="inspector-empty">Click a person or institution to see the roles documented for it, and a link to see its public source. <strong>Solid lines</strong> have at least one public source. <strong>Dashed amber lines</strong> come from Tuan Muda\u2019s diagrams and are unverified.<br><br>' + c.nodes + " entities, " + c.edges + " links: " + c.edges_sourced + " sourced, " + c.edges_unverified + " unverified (all unverified links come from the round-1 diagrams; the " + (c.edges_round3 || 0) + " round-3 public-record links are all sourced). Round 4 adds Tuan Muda’s maps 4–6; each of its links was re-checked, and those that could not be confirmed are shown as unverified. Grey dashed lines are proximity leads only. <strong>Red rings</strong> mark the " + (c.people_politics_and_boards || 0) + " people documented both in politics (Parliament, Senate, Cabinet, state government or Election Commission) and on a GLIC, GLC, state-fund or company board. Pink lines are political offices, cyan lines Election Commission roles, dotted violet lines family ties. Gold rings mark entities whose name matches a record in the Bursa roster or the ICIJ graph.</div>";
+    $("eliteInspector").innerHTML = '<div class="inspector-empty">Click a person or institution to see the roles documented for it, and a link to see its public source. <strong>Solid lines</strong> have at least one public source. <strong>Dashed amber lines</strong> come from Tuan Muda\u2019s diagrams and are unverified.<br><br>' + c.nodes + " entities, " + c.edges + " links: " + c.edges_sourced + " sourced, " + c.edges_unverified + " unverified (all unverified links come from the round-1 diagrams; the " + (c.edges_round3 || 0) + " round-3 public-record links are all sourced). Round 5 (v4) adds Tuan Muda’s maps 9–10 (parties, royal houses, state funds, Sabah and Sarawak) and round 4 added maps 4–6; for both, each of its links was re-checked, and those that could not be confirmed are shown as unverified. Grey dashed lines are proximity leads only. <strong>Red rings</strong> mark the " + (c.people_politics_and_boards || 0) + " people documented both in politics (Parliament, Senate, Cabinet, state government or Election Commission) and on a GLIC, GLC, state-fund or company board. Pink lines are political offices, cyan lines Election Commission roles, dotted violet lines family ties. Gold rings mark entities whose name matches a record in the Bursa roster or the ICIJ graph.</div>";
   }
 
   function selectNode(id) {
