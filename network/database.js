@@ -282,6 +282,7 @@
       <table class="kv-table"><tr><td class="kv-key">id</td><td>${escapeHtml(r.id)}</td></tr>${rows}</table>
       <div class="section-title" style="margin-top:14px">Connections</div>
       ${relHtml}`;
+    if (window.EliteLoop) window.EliteLoop.decorate(r.id, document.getElementById("recordBody"));
     document.getElementById("btnViewInGraph").addEventListener("click", () => {
       if (window.NetworkApp) window.NetworkApp.focusInGraph(r.id);
     });
@@ -395,7 +396,9 @@
   }
 
   window.DatabaseView = {
-    setGraph(graph) { build(graph); }
+    setGraph(graph) { build(graph); },
+    isReady() { return state.byId.size > 0; },
+    showRecord(id) { setView("database"); openRecord(id); }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);

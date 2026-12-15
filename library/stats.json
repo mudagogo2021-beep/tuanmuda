@@ -79,9 +79,9 @@
     "reproducibility_full_or_partial": 0.318
   },
   "storage": {
-    "library_bytes": 5583397,
+    "library_bytes": 5563421,
     "recipes_bytes": 689443,
-    "items_json_bytes": 809374
+    "items_json_bytes": 814275
   },
   "link_health": {
     "checked": 0,
@@ -3880,7 +3880,7 @@
       "category": "apps",
       "type": "app",
       "date": "2026-12-03",
-      "updated": "2026-12-06",
+      "updated": "2026-12-15",
       "platforms": [
         "github-pages"
       ],

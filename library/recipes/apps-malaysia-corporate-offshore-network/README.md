@@ -33,3 +33,15 @@ A name match is a public-record research lead. It is not proof of control, nomin
 ## Hosting
 
 Static files on GitHub Pages at `/tuanmuda/network/`.
+
+## Elite Loop view (preview, 15 December 2026)
+
+Preview on branch `network-elite-loop-2026-12-15`, not published until Tuan Muda approves it.
+
+1. Take the entities and links exactly as drawn in Tuan Muda's three network diagrams, supplied as one Cytoscape.js page. Extract `NETWORK_DATA` into `network/elite-loop-src/diagrams_raw.json`: 46 entities and 55 links. Keep the submitted page as `network/elite-loop-src/original_submission_index.html`.
+2. Check every link against public sources (official company, fund and ministry pages, Bursa filings and press releases, news reports). Record them per link in `network/elite-loop-src/evidence.json`. 37 links have at least one public source. 18 have none and are shown dashed and labelled "From Tuan Muda's diagrams, unverified".
+3. Rewrite loaded diagram wording in neutral terms, and describe roles with dates where a source gives them. Keep the diagram wording in `rel_diagram`. Where a source differs from the diagram, follow the source and note it.
+4. Match organisations, never people, by name to the Bursa roster (subset in `network/elite-loop-src/bursa_roster_subset.json`) and to the ICIJ graph. Label each match exact, reviewed alias, or related (group company). 9 entities link to 18 ICIJ records; 5 are exact or alias.
+5. Run `python3 network/elite-loop-src/build_elite_loop.py` to write `network/elite_loop.json`.
+6. Add the Elite Loop tab to `network/index.html` with `network/elite.js`, in the page's existing style: tier filters, diagram filter, sourced-only toggle, shortest-path tracer, inspector with sources, PNG and JSON export, tier-column default layout, and jump buttons between the Elite Loop inspector, the graph inspector and the database record drawer.
+7. Serve over HTTP and check in a browser. No console errors. The existing graph and database still work.

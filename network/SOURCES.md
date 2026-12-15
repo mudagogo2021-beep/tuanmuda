@@ -68,3 +68,34 @@ What was added (non-address nodes, plus one-hop neighbours, and companies regist
 The viewer opens on one hop from the 33 matched issuers: 184 nodes and 186 unique edges. The full-network control stays off until it is chosen, because a force layout of 13,234 nodes is heavy.
 
 Scripts used to compile the file, and not stored in this repository: `compile_bursa_icij_graph.py`, `compile_icij_malaysia_labuan.py`, `compile_expand_malaysia_search.py`.
+
+## Elite Loop view (preview, 15 December 2026)
+
+Status: preview on branch `network-elite-loop-2026-12-15`. Not published until Tuan Muda approves it.
+
+The Elite Loop tab (`network/#elite`) draws 46 entities and 55 links from three network diagrams by Tuan Muda: Diagram 1 (expanded rotation), Diagram 2 (capital and guarantee flows) and Diagram 3 (judiciary and GLC boards). The diagrams as submitted are kept in `elite-loop-src/diagrams_raw.json` and `elite-loop-src/original_submission_index.html`.
+
+### Sourcing
+
+- On 15 December 2026 each link was checked against public sources: official company, fund and ministry pages, Bursa filings and press releases, and news reports. The sources are listed per link in `elite-loop-src/evidence.json` and shown in the inspector.
+- **37 links have at least one public source** (solid lines).
+- **18 links are drawn from the diagrams and are unverified** (dashed amber lines, labelled "From Tuan Muda's diagrams · unverified"). They are leads to check, not findings.
+- Loaded wording from the diagrams was rewritten in neutral terms. The diagram's own wording is kept in `rel_diagram`. Where a source differed from the diagram, the page follows the source and says so (for example, Abdul Rahman Ahmad was CIMB Group CEO, not chairman).
+- Some sourced links rest on secondary sources such as Wikipedia, and are labelled as secondary in the link text where that applies.
+- Connections show documented public roles, not wrongdoing. Many of the roles shown have ended; dates are given where a source states them.
+
+### Matches to the Bursa roster and the ICIJ graph
+
+Organisations were matched by name only. People are not matched, because a name alone cannot show that two records are the same person.
+
+- 9 entities link to 18 ICIJ-graph records.
+  - 5 are exact or reviewed-alias name matches: Khazanah, EPF, Tabung Haji, Maybank (also the Bursa node `bursa:1155`) and Scomi.
+  - 4 are related group-company names only: PETRONAS, Sapura, Sime Darby and PNB.
+- Bursa roster: 10 entities match exactly or by alias (Sapura Energy is now listed as Vantris Energy Berhad). 3 more match related group companies only.
+- A match is a research lead, not proof that the records describe the same entity.
+
+### Files
+
+- `elite_loop.json` — the Elite Loop data with source status per link.
+- `elite.js` — the view.
+- `elite-loop-src/build_elite_loop.py` — builds `elite_loop.json` from the diagrams and the evidence file.

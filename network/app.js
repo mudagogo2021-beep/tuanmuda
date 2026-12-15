@@ -947,6 +947,7 @@
           <table class="kv-table">${rows}</table>
         </div>
       `;
+      if (window.EliteLoop) window.EliteLoop.decorate(d.id, document.getElementById("inspectorContent"));
     }
 
     function renderEdgeInspector(d) {
@@ -1324,6 +1325,7 @@
     }
 
     window.NetworkApp = {
+      isReady() { return rawGraph.nodes.length > 0; },
       focusInGraph(nodeId) {
         showGraphWorkspace();
         requestAnimationFrame(() => renderFocusNeighborhood(nodeId));

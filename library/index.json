@@ -7216,8 +7216,8 @@
       "type": "app",
       "date": "2026-12-03",
       "added": "2026-12-03",
-      "updated": "2026-12-06",
-      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included.",
+      "updated": "2026-12-15",
+      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was prepared as a preview (branch network-elite-loop-2026-12-15, not yet published): 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges. 37 links have a public source; 18 are drawn from the diagrams and labelled unverified. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
       "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-malaysia-corporate-offshore-network.html",
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/network/",
       "platforms": [
@@ -7289,6 +7289,36 @@
           "value": "458",
           "note": "Entities whose only malaysia hit was the Hong Kong office building Malaysia Building were not added. Counted in metadata malaysia_search_expansion.hk_malaysia_building_address_only_excluded.",
           "estimate": false
+        },
+        {
+          "label": "Elite Loop entities",
+          "value": "46",
+          "note": "network/elite_loop.json counts.nodes (preview branch network-elite-loop-2026-12-15).",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop links",
+          "value": "55",
+          "note": "network/elite_loop.json counts.edges.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop links with a public source",
+          "value": "37",
+          "note": "Links with at least one public source URL in network/elite-loop-src/evidence.json, checked 15 December 2026.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop links from the diagrams, unverified",
+          "value": "18",
+          "note": "Dashed links labelled 'From Tuan Muda's diagrams, unverified'.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop entities matched to the ICIJ graph",
+          "value": "9",
+          "note": "Organisation-name matches only: 5 exact or reviewed alias, 4 related group-company names. People are not matched.",
+          "estimate": false
         }
       ],
       "sources": [
@@ -7327,6 +7357,14 @@
         {
           "name": "Cytoscape.js 3.35.0",
           "url": "https://js.cytoscape.org/"
+        },
+        {
+          "name": "Elite Loop data (preview)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite_loop.json"
+        },
+        {
+          "name": "Elite Loop evidence: public source for each sourced link (preview)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/evidence.json"
         }
       ],
       "recipe_completeness": "partial"

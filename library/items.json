@@ -15597,9 +15597,9 @@
       "title": "Malaysia Corporate & Offshore Network",
       "date": "2026-12-03",
       "added": "2026-12-03",
-      "updated": "2026-12-06",
-      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included.",
-      "description": "Searchable database and interactive graph of Bursa Malaysia × ICIJ Offshore Leaks by Tuan Muda (@youngsirmuda). 13,234 records and 23,773 unique edges. Name matches for 33 listed issuers are research leads, not proof of control, nominee ownership, or wrongdoing.",
+      "updated": "2026-12-15",
+      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was prepared as a preview (branch network-elite-loop-2026-12-15, not yet published): 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges. 37 links have a public source; 18 are drawn from the diagrams and labelled unverified. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
+      "description": "Searchable database and interactive graph of Bursa Malaysia × ICIJ Offshore Leaks by Tuan Muda (@youngsirmuda), with an Elite Loop view of documented roles across Malaysia's state institutions. 13,234 records and 23,773 unique edges. Name matches for 33 listed issuers are research leads, not proof of control, nominee ownership, or wrongdoing.",
       "full_text": null,
       "key_numbers": [
         {
@@ -15667,6 +15667,36 @@
           "value": "458",
           "note": "Entities whose only malaysia hit was the Hong Kong office building Malaysia Building were not added. Counted in metadata malaysia_search_expansion.hk_malaysia_building_address_only_excluded.",
           "estimate": false
+        },
+        {
+          "label": "Elite Loop entities",
+          "value": "46",
+          "note": "network/elite_loop.json counts.nodes (preview branch network-elite-loop-2026-12-15).",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop links",
+          "value": "55",
+          "note": "network/elite_loop.json counts.edges.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop links with a public source",
+          "value": "37",
+          "note": "Links with at least one public source URL in network/elite-loop-src/evidence.json, checked 15 December 2026.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop links from the diagrams, unverified",
+          "value": "18",
+          "note": "Dashed links labelled 'From Tuan Muda's diagrams, unverified'.",
+          "estimate": false
+        },
+        {
+          "label": "Elite Loop entities matched to the ICIJ graph",
+          "value": "9",
+          "note": "Organisation-name matches only: 5 exact or reviewed alias, 4 related group-company names. People are not matched.",
+          "estimate": false
         }
       ],
       "sources": [
@@ -15705,6 +15735,14 @@
         {
           "name": "Cytoscape.js 3.35.0",
           "url": "https://js.cytoscape.org/"
+        },
+        {
+          "name": "Elite Loop data (preview)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite_loop.json"
+        },
+        {
+          "name": "Elite Loop evidence: public source for each sourced link (preview)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/evidence.json"
         }
       ],
       "links": {
@@ -15738,6 +15776,10 @@
           {
             "name": "Compiled graph: 13,234 nodes and 23,773 unique edges (33 matched Bursa issuers plus the expanded ICIJ Malaysia network).",
             "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/nominee_icij_graph.json"
+          },
+          {
+            "name": "Elite Loop (preview): Tuan Muda's three network diagrams, with public sources per link recorded in network/elite-loop-src/evidence.json.",
+            "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/#elite"
           }
         ],
         "steps": [
@@ -15749,7 +15791,14 @@
           "Publish the reviewed pairs as network/bursa_icij_matches.json (52 exact, 2 fuzzy, 33 listed issuers) and the compiled graph as network/nominee_icij_graph.json. Minify the JSON without dropping fields.",
           "On 3 December 2026, expand the graph with compile_expand_malaysia_search.py (not stored in this repository) to the official ICIJ search for malaysia: https://offshoreleaks.icij.org/search?q=malaysia&c=&j=&d= . Add non-address malaysia hits in names, former names, and officers linked only to non-Malaysia entities, plus companies registered at a Malaysian address. Omit the address nodes. Exclude 458 entities whose only hit was the Hong Kong office building Malaysia Building. Collapse duplicate edges. Result: 13,234 nodes and 23,773 unique edges, up from 7,623 nodes and 16,485 unique edges. A rematch of the 823 issuers added no exact or fuzzy pairs.",
           "Build the viewer at network/index.html with Cytoscape.js 3.35.0 (network/vendor/cytoscape.min.js) and network/app.js, in the Tuan Muda navy-and-gold theme. The page loads the published graph in the browser, with search, filters, presets, an inspector, and client-side JSON drag-and-drop or file upload. Uploaded files are not sent to a server.",
-          "Host the static network/ directory on GitHub Pages. State on the page that a name match is a research lead, not proof of control, nominee ownership, or wrongdoing, and that private SSM filings are not in the published file."
+          "Host the static network/ directory on GitHub Pages. State on the page that a name match is a research lead, not proof of control, nominee ownership, or wrongdoing, and that private SSM filings are not in the published file.",
+          "On 15 December 2026, take the entities and links exactly as drawn in Tuan Muda's three network diagrams (Diagram 1 expanded rotation, Diagram 2 capital and guarantee flows, Diagram 3 judiciary and GLC boards). They were supplied as one Cytoscape.js page; extract its NETWORK_DATA into network/elite-loop-src/diagrams_raw.json: 46 entities and 55 links. Keep the submitted page as network/elite-loop-src/original_submission_index.html.",
+          "Check every link against public sources: official company, fund and ministry pages, Bursa filings and press releases, and news reports. Record the sources per link in network/elite-loop-src/evidence.json. A link with at least one public source is 'sourced' (37). A link with none stays drawn but is marked 'From Tuan Muda's diagrams, unverified' (18, dashed amber).",
+          "Rewrite loaded diagram wording in neutral terms and describe each role with dates where a source gives them. Keep the diagram's own wording in rel_diagram. Where a source differs from the diagram, follow the source and say so in the link note (for example, Abdul Rahman Ahmad was CIMB Group CEO, not chairman).",
+          "Match organisations, never people, by name to the Bursa roster (Wikidata P7288/P414 subset in network/elite-loop-src/bursa_roster_subset.json) and to the ICIJ graph. Label each match exact, reviewed alias, or related (group company, not the same entity). Result: 9 entities link to 18 ICIJ records; 5 are exact or alias. Held-back same-name person records are not shown.",
+          "Run network/elite-loop-src/build_elite_loop.py to write network/elite_loop.json.",
+          "Add the Elite Loop tab to network/index.html with network/elite.js, styled like the existing page. It has tier filters, a diagram filter, a sourced-only toggle, a shortest-path tracer, an inspector with sources, and PNG/JSON export. The default layout is tier columns. Add jump buttons between the Elite Loop inspector, the graph inspector and the database record drawer. The existing Graph and Searchable database views are unchanged.",
+          "Serve the page over HTTP and check it in a browser: no console errors, and the graph (184 nodes, 186 edges) and database (13,234 records) still work. This is a preview on branch network-elite-loop-2026-12-15 and is not published until Tuan Muda approves it."
         ],
         "scripts": [
           {
@@ -15764,7 +15813,11 @@
           "network/index.html",
           "network/app.js",
           "network/vendor/cytoscape.min.js",
-          "network/SOURCES.md"
+          "network/SOURCES.md",
+          "network/elite.js",
+          "network/elite_loop.json",
+          "network/elite-loop-src/build_elite_loop.py",
+          "network/elite-loop-src/evidence.json"
         ],
         "tools": [
           "Python (compile_icij_malaysia_labuan.py, compile_bursa_icij_graph.py, and compile_expand_malaysia_search.py; those files are not in this repository)",

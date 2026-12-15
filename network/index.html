@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malaysia Corporate &amp; Offshore Network — Tuan Muda (@youngsirmuda)</title>
-<meta name="description" content="Searchable database and interactive graph of Bursa Malaysia × ICIJ Offshore Leaks by Tuan Muda (@youngsirmuda). 13,234 records. Name matches are research leads, not proof of control or wrongdoing.">
+<meta name="description" content="Searchable database and interactive graph of Bursa Malaysia × ICIJ Offshore Leaks by Tuan Muda (@youngsirmuda). 13,234 records. Name matches are research leads, not proof of control or wrongdoing. The Elite Loop view shows documented roles across Malaysia&#39;s state institutions.">
 <meta name="author" content="Tuan Muda">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mudagogo2021-beep.github.io/tuanmuda/network/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tuan Muda">
 <meta property="og:title" content="Malaysia Corporate &amp; Offshore Network — Tuan Muda (@youngsirmuda)">
-<meta property="og:description" content="Bursa Malaysia listed issuers cross-matched with the ICIJ Offshore Leaks Database. A public-interest research tool by Tuan Muda (@youngsirmuda).">
+<meta property="og:description" content="Bursa Malaysia listed issuers cross-matched with the ICIJ Offshore Leaks Database. A public-interest research tool by Tuan Muda (@youngsirmuda), with an Elite Loop view of documented roles across Malaysia&#39;s state institutions.">
 <meta property="og:url" content="https://mudagogo2021-beep.github.io/tuanmuda/network/">
 <meta property="og:image" content="https://mudagogo2021-beep.github.io/tuanmuda/img/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Malaysia Corporate &amp; Offshore Network — Tuan Muda (@youngsirmuda)">
-<meta name="twitter:description" content="Bursa Malaysia × ICIJ Offshore Leaks, explored in the browser. By Tuan Muda (@youngsirmuda).">
+<meta name="twitter:description" content="Bursa Malaysia × ICIJ Offshore Leaks, plus the Elite Loop view of documented roles. Explored in the browser. By Tuan Muda (@youngsirmuda).">
 <meta name="twitter:image" content="https://mudagogo2021-beep.github.io/tuanmuda/img/og-image-v2.jpg">
 <meta name="theme-color" content="#070b18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Malaysia Corporate & Offshore Network Explorer","url":"https://mudagogo2021-beep.github.io/tuanmuda/network/","applicationCategory":"Data visualization","isAccessibleForFree":true,"description":"Interactive graph of Bursa Malaysia listed issuers cross-matched with the ICIJ Offshore Leaks Database. By Tuan Muda (@youngsirmuda).","author":{"@type":"Person","name":"Tuan Muda","alternateName":["youngsirmuda","@youngsirmuda"],"url":"https://mudagogo2021-beep.github.io/tuanmuda/"}}</script>
@@ -165,6 +165,39 @@ body.drawer-open #databaseView{padding-right:min(440px,100%)}
 .focus-banner{position:absolute;top:52px;left:12px;z-index:6;display:flex;gap:8px;align-items:center;max-width:min(560px,calc(100% - 24px));padding:8px 10px;border-radius:12px;background:#1a1408ee;border:1px solid #5c4a1e;color:#f3e6c2;font-size:.75rem}
 .focus-banner[hidden]{display:none}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+
+/* Elite Loop view */
+.chip .chip-new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:99px;background:#e8c35a33;color:var(--au);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
+.chip.is-on .chip-new{background:#1a1405;color:var(--au)}
+body[data-view="elite"] .graph-only,body[data-view="elite"] .actions{display:none}
+body[data-view="elite"] #graphWorkspace{position:absolute;width:1200px;height:700px;visibility:hidden;pointer-events:none}
+body[data-view="elite"] .loader{display:none}
+body[data-view="elite"] aside.disclaimer{display:none}
+#eliteView{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+#eliteView[hidden]{display:none}
+.elite-note{flex:none;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px;background:#0f1a2e;border-bottom:1px solid #27406b;color:#cfe0ff;font-size:.8rem;line-height:1.45}
+.elite-note p{margin:0;max-width:1180px}.elite-note strong{color:#fff}
+#eliteCy{position:absolute;inset:0}
+.ebadge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.02em;border:1px solid var(--line);background:#ffffff10;color:var(--tx)}
+.ebadge.ok{background:#2a7a4a33;color:#7be0a4;border-color:#2a7a4a}
+.ebadge.warn{background:#5a3a1a66;color:#f2b58a;border-color:#a8672f}
+.ebadge.gold{background:#fbbf2426;color:#fcd34d;border-color:#fbbf24}
+.ebadge.mute{background:#ffffff0d;color:var(--mu)}
+.esrc{margin:4px 0 0 16px;padding:0}.esrc li{margin:3px 0;font-size:.78rem;word-break:break-word}
+.unv{background:#2a1a08;border:1px dashed #a8672f;color:#f6d3b4;border-radius:10px;padding:9px 11px;font-size:.78rem;line-height:1.45}
+.xr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;display:flex;flex-direction:column;gap:4px;background:var(--card)}
+.xr small,.rel-link small{display:block;color:var(--mu);font-size:.7rem}
+.xr-btns,.btn-row{display:flex;flex-wrap:wrap;gap:6px}
+.btn-row .btn,.xr-btns .btn{border-radius:8px;font-size:.72rem;padding:5px 9px}
+.esteps{margin:8px 0 0 18px;padding:0;font-size:.78rem}.esteps li{margin:7px 0}
+.elite-xref{margin-top:14px}
+.legend-line{display:inline-block;width:26px;height:0;border-top:2px solid #6ea8ff;vertical-align:middle;margin-right:6px}
+.legend-line.dash{border-top:2px dashed #f2b58a}
+.ring{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid #fbbf24;margin-right:6px;vertical-align:middle}
+.ring.dash{border:2px dashed #fbbf24}
+.row-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#eliteView .control-card .btn{border-radius:10px}
+@media(max-width:980px){#eliteView{min-height:90vh}}
 @media(max-width:980px){
   body{height:auto;min-height:100vh;overflow:auto}
   .app{flex:none}
@@ -205,11 +238,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="toolbar">
     <div class="tool-title">
       <div class="eb">Tuan Muda · @youngsirmuda</div>
-      <h1>Malaysia Corporate &amp; Offshore Network</h1>
+      <h1 id="toolTitle">Malaysia Corporate &amp; Offshore Network</h1>
     </div>
     <div class="view-switch" role="tablist" aria-label="View">
       <button type="button" class="chip is-on" id="viewGraph" role="tab" aria-selected="true" aria-controls="graphWorkspace">Graph</button>
       <button type="button" class="chip" id="viewDatabase" role="tab" aria-selected="false" aria-controls="databaseView">Searchable database</button>
+      <button type="button" class="chip" id="viewElite" role="tab" aria-selected="false" aria-controls="eliteView">Elite Loop<span class="chip-new">new</span></button>
     </div>
     <div class="presets graph-only" role="group" aria-label="Graph presets">
       <button type="button" class="chip" data-preset="matched" aria-pressed="false">Matched issuers</button>
@@ -324,6 +358,82 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     </aside>
   </div>
 
+  <section id="eliteView" hidden aria-label="Elite Loop: Malaysia corporate state network">
+    <div class="elite-note">
+      <p id="eliteDisclaimerText"></p>
+      <button type="button" class="btn" id="eliteAboutBtn">Method &amp; sources</button>
+    </div>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Elite Loop controls">
+        <div>
+          <div class="section-title">Malaysia corporate state &amp; elite network</div>
+          <div class="kpis" id="eliteKpis" style="grid-template-columns:1fr 1fr"></div>
+        </div>
+        <div>
+          <div class="section-title">Search &amp; layout</div>
+          <div class="control-card">
+            <input type="text" id="eliteSearch" class="text-input" placeholder="Person or institution…" aria-label="Search the Elite Loop">
+            <select id="eliteLayout" aria-label="Layout">
+              <option value="columns" selected>By tier (columns)</option>
+              <option value="rows">By tier (rows)</option>
+              <option value="cose">Force-directed</option>
+              <option value="concentric">Concentric by tier</option>
+            </select>
+            <select id="eliteDiagram" aria-label="Source diagram"></select>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Tier filter</div>
+          <div class="control-card toggle-list" id="eliteLayers"></div>
+          <div class="row-actions" style="margin-top:8px"><button type="button" class="chip" id="eliteTiersLow">Tiers 1–3 only</button><button type="button" class="chip" id="eliteTiersAll">All tiers</button></div>
+          <label class="toggle-item" style="margin-top:8px"><span class="toggle-left"><input type="checkbox" id="eliteShowUnverified" checked> Show unverified links</span></label>
+        </div>
+        <div>
+          <div class="section-title">Shortest-path tracer</div>
+          <div class="control-card">
+            <select id="elitePathFrom" aria-label="Path from"></select>
+            <select id="elitePathTo" aria-label="Path to"></select>
+            <label class="toggle-item"><span class="toggle-left"><input type="checkbox" id="elitePathSourced"> Sourced links only</span></label>
+            <div class="row-actions"><button type="button" class="btn btn-primary" id="elitePathGo">Trace path</button><button type="button" class="btn" id="elitePathClear">Clear</button></div>
+            <div id="elitePathOut"></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Legend</div>
+          <div class="control-card">
+            <div class="legend-grid" style="grid-template-columns:1fr">
+              <div class="legend-item"><span class="legend-line"></span> Link with a public source</div>
+              <div class="legend-item"><span class="legend-line dash"></span> From the diagrams, unverified</div>
+              <div class="legend-item"><span class="ring"></span> Exact name match in ICIJ / Bursa data</div>
+              <div class="legend-item"><span class="ring dash"></span> Related name (group company) only</div>
+            </div>
+            <p class="note">Wording is neutral on purpose. A board seat or a senior post is a documented role, and many of the roles here have ended. Dates are given where a source states them.</p>
+          </div>
+        </div>
+      </aside>
+      <main class="canvas-wrap">
+        <div class="stats-bar" aria-live="polite">
+          <div class="stat-item"><span>Entities:</span><strong id="eliteStatNodes">0</strong></div>
+          <div class="stat-item"><span>Links:</span><strong id="eliteStatEdges">0</strong></div>
+          <div class="stat-item"><span>Sourced:</span><strong id="eliteStatSourced">0</strong></div>
+          <div class="stat-item"><span>Unverified:</span><strong id="eliteStatUnverified">0</strong></div>
+        </div>
+        <div style="position:absolute;top:10px;right:12px;z-index:5;display:flex;gap:6px">
+          <button type="button" class="btn" id="eliteRelayout">Re-run layout</button>
+          <button type="button" class="btn" id="eliteFit">Fit view</button>
+          <button type="button" class="btn" id="eliteExportPng">Export PNG</button>
+          <button type="button" class="btn" id="eliteExportJson">Export JSON</button>
+        </div>
+        <div id="eliteCy" role="img" aria-label="Interactive network of Malaysian state institutions, banks, companies, executives and judges"></div>
+        <div class="status-toast" id="eliteToast" role="status"></div>
+      </main>
+      <aside class="inspector" aria-label="Elite Loop inspector">
+        <div class="section-title">Entity / link inspector</div>
+        <div id="eliteInspector" class="inspector-empty">Loading…</div>
+      </aside>
+    </div>
+  </section>
+
   <section id="databaseView" hidden aria-label="Searchable database">
     <div class="db-bar">
       <input type="search" id="dbSearch" class="text-input" placeholder="Search name, ticker, former name, jurisdiction, country, leak, ICIJ id…" aria-label="Search records" autocomplete="off">
@@ -433,8 +543,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </dialog>
 
+<dialog class="about" id="eliteAbout" aria-labelledby="eliteAboutTitle">
+  <div class="about-h">
+    <div><div class="eb">Elite Loop · method &amp; sources</div><h2 id="eliteAboutTitle">How this view was built</h2></div>
+    <button type="button" class="btn" id="eliteAboutClose">Close</button>
+  </div>
+  <div class="about-b">
+    <p>A research view by <strong>Tuan Muda</strong> (@youngsirmuda), added on 15 December 2026 next to the Bursa × ICIJ graph and database. It draws how Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms and senior office-holders are linked through documented roles.</p>
+    <div class="callout"><strong>Documented roles, not wrongdoing.</strong> A person holding a board seat or an executive post is normal and legal. This view does not allege improper influence, control or any offence, and many of the roles shown have ended.</div>
+    <h3>Where the links come from</h3>
+    <p id="eliteMethod"></p>
+    <ul>
+      <li><strong>Sourced</strong> links (solid) each carry at least one public source: official company or fund pages, Bursa filings or press releases, or news reports. Click a link to open its sources.</li>
+      <li><strong>Unverified</strong> links (dashed amber) are drawn as in Tuan Muda's diagrams. No public source was found quickly. Treat them as leads to check, not findings.</li>
+      <li>Where a source differed from the diagram, the page follows the source and says so in the link's note.</li>
+    </ul>
+    <h3>Tiers</h3>
+    <ol>
+      <li>Ministry and state guarantors</li><li>GLICs and sovereign funds</li><li>Banks and finance houses</li><li>Flagship GLCs</li><li>Connected private firms</li><li>Judges and legal figures with later board seats, plus an offshore/nominee layer. That layer is not populated here: use the Graph and Searchable database views for the ICIJ records.</li>
+    </ol>
+    <h3>Matches to the other views</h3>
+    <p>Organisations were matched by name to the Bursa roster (Wikidata P7288/P414) and to the ICIJ graph. <em>Exact</em> and <em>reviewed alias</em> matches are the same organisation name; <em>related</em> means a group company with a similar name, which is not the same legal entity. People are not matched: a name alone cannot show two records are the same person. Use the buttons in the inspector to jump between this view, the graph and the database.</p>
+    <h3>Files</h3>
+    <p><a href="elite_loop.json">elite_loop.json</a> · <a href="elite-loop-src/build_elite_loop.py">build script</a> · <a href="elite-loop-src/evidence.json">evidence.json</a> · <a href="elite-loop-src/diagrams_raw.json">diagrams as submitted</a> · <a href="SOURCES.md">SOURCES.md</a></p>
+  </div>
+</dialog>
+
 <script src="vendor/cytoscape.min.js"></script>
 <script src="app.js"></script>
 <script src="database.js"></script>
+<script src="elite.js"></script>
 </body>
 </html>

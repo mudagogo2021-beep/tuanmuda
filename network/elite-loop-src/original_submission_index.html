@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malaysia Corporate State & GLC Elite Network | Tuan Muda</title>
+  <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --border: #243047;
+      --text: #e6edf7;
+      --muted: #8fa1bf;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+
+    /* Sidebar */
+    #sidebar {
+      width: 360px; background: var(--panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto; padding: 16px; gap: 14px; z-index: 10;
+    }
+    h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; color: #fff; }
+    .subtitle { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .section { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); font-weight: 700; }
+
+    /* Controls */
+    input, select, button {
+      background: #0d1320; border: 1px solid var(--border); color: var(--text);
+      padding: 7px 10px; border-radius: 6px; font-size: 12px; width: 100%;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; background: #182236; }
+    button:hover { background: #22314d; border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    button.primary:hover { background: #0369a1; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+
+    /* Legend pills */
+    .legend { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px;
+      padding: 4px 8px; border-radius: 999px; background: #0d1320; border: 1px solid var(--border); cursor: pointer;
+    }
+    .pill.inactive { opacity: 0.4; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    /* Inspector */
+    #inspector {
+      background: #0d1320; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; font-size: 12px; line-height: 1.5; min-height: 95px;
+    }
+    .tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; background: #1e293b; margin-right: 4px; }
+
+    /* Graph Canvas */
+    #cy { flex: 1; height: 100%; position: relative; }
+    #hud {
+      position: absolute; bottom: 14px; right: 14px; background: rgba(18, 24, 38, 0.9);
+      border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-size: 11px; color: var(--muted);
+      pointer-events: none;
+    }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      #sidebar { width: 100%; height: 46vh; border-right: none; border-bottom: 1px solid var(--border); }
+      #cy { height: 54vh; }
+    }
+  </style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div>
+    <h1>Malaysia Corporate State &amp; Elite Loop</h1>
+    <p class="subtitle">Unified graph linking GLC/GLIC rotations, capital &amp; guarantee pipelines, judiciary boards, and expandable bank/firm/offshore nodes.</p>
+  </div>
+
+  <!-- Search & Layout -->
+  <div class="section">
+    <div class="section-title">1. Search &amp; View Filter</div>
+    <input type="text" id="searchInput" placeholder="Search person, GLIC, bank, firm, judge..." />
+    <div class="btn-grid">
+      <button onclick="filterMap('all')">All 3 Maps</button>
+      <button onclick="filterMap('bridges')">Bridge Hubs Only</button>
+      <button onclick="filterMap('map1')">Map 1: Rotation</button>
+      <button onclick="filterMap('map2')">Map 2: Flows</button>
+      <button onclick="filterMap('map3')">Map 3: Judiciary</button>
+      <button onclick="runLayout()">Re-Run Layout</button>
+    </div>
+  </div>
+
+  <!-- Tier Legend -->
+  <div class="section">
+    <div class="section-title">2. Institutional Tiers (Click to Toggle)</div>
+    <div class="legend" id="legendContainer"></div>
+  </div>
+
+  <!-- Loop / Path Finder -->
+  <div class="section">
+    <div class="section-title">3. Trace How the Circle Connects</div>
+    <select id="pathStart"></select>
+    <select id="pathEnd"></select>
+    <div class="btn-grid">
+      <button class="primary" onclick="traceShortestPath()">Trace Chain</button>
+      <button onclick="resetHighlight()">Clear Highlight</button>
+    </div>
+  </div>
+
+  <!-- Node Inspector -->
+  <div class="section">
+    <div class="section-title">4. Node / Edge Inspector</div>
+    <div id="inspector">Click any node or edge to inspect cross-map links, tier role, and connected counterparties.</div>
+  </div>
+
+  <!-- Expand Network Tool -->
+  <div class="section">
+    <div class="section-title">5. Expand Network (Banks → Firms → Offshore)</div>
+    <input type="text" id="newNodeLabel" placeholder="New Entity Name (e.g. Labuan SPV / Vendor Sdn Bhd)" />
+    <select id="newNodeType">
+      <option value="bank">Domestic / Investment Bank</option>
+      <option value="firm">Small / Mid-Cap / Private Firm</option>
+      <option value="offshore">Offshore Bank / Labuan / BVI / Cayman SPV</option>
+      <option value="glc">GLC / State Enterprise</option>
+      <option value="glic">GLIC / Sovereign Fund</option>
+      <option value="elite">Technocrat / Politician / Dynasty</option>
+      <option value="judge">Judiciary / Regulator</option>
+      <option value="ministry">Ministry / State Guarantor</option>
+    </select>
+    <select id="connectToNode"></select>
+    <input type="text" id="newEdgeRel" placeholder="Relationship (e.g. Credit Line, Subcontract, Nominee)" />
+    <div class="btn-grid">
+      <button class="primary" onclick="addNodeAndLink()">+ Add &amp; Link</button>
+      <button onclick="linkExistingNodes()">Link 2 Existing</button>
+    </div>
+    <div class="btn-grid-3">
+      <button onclick="exportJSON()">Export JSON</button>
+      <button onclick="importJSONPrompt()">Import JSON</button>
+      <button onclick="resetToDefault()">Reset Data</button>
+    </div>
+  </div>
+</aside>
+
+<main id="cy">
+  <div id="hud">Scroll to zoom · Drag canvas to pan · Click node to inspect connections</div>
+</main>
+
+<script>
+/**
+ * TIER DEFINITIONS:
+ * Designed to scale from Sovereign Apex -> GLICs -> Banks -> GLCs -> Small Firms -> Offshore/Nominee Shells
+ */
+const TIER_META = {
+  ministry: { label: "Ministry / Guarantor", color: "#ef4444", shape: "diamond" },
+  glic:     { label: "GLIC / Sovereign Fund", color: "#f59e0b", shape: "hexagon" },
+  bank:     { label: "Domestic Bank / Finance", color: "#10b981", shape: "round-rectangle" },
+  glc:      { label: "Flagship GLC", color: "#3b82f6", shape: "ellipse" },
+  firm:     { label: "Private / Small Firm", color: "#a855f7", shape: "round-triangle" },
+  elite:    { label: "Technocrat / Dynasty", color: "#94a3b8", shape: "ellipse" },
+  judge:    { label: "Judiciary / Legal", color: "#38bdf8", shape: "octagon" },
+  offshore: { label: "Offshore Bank / SPV", color: "#ec4899", shape: "star" }
+};
+
+/**
+ * UNIFIED DATASET FROM ALL 3 NETWORK MAPS
+ * Each node/edge tracks `maps: [...]` so cross-map bridges are automatically identified.
+ */
+const DEFAULT_NETWORK_DATA = {
+  nodes: [
+    // Tier 1: Ministry & Sovereign Guarantors
+    { id: "mof", label: "Finance Ministry (MoF Inc.)", type: "ministry", maps: ["map1", "map2"], notes: "Central fiscal & shareholder apex across GLC/GLIC system." },
+    { id: "fm2", label: "Finance Minister II", type: "ministry", maps: ["map1"], notes: "Executive oversight link to GLICs and sovereign funds." },
+    { id: "danajamin", label: "Danajamin Loan", type: "ministry", maps: ["map1", "map2"], notes: "State-backed financial guarantee vehicle bridging MoF to private corporates." },
+
+    // Tier 2: GLICs & Sovereign Funds
+    { id: "khazanah", label: "Khazanah Nasional", type: "glic", maps: ["map1", "map2"], notes: "Core sovereign wealth hub linking technocrats, GLCs, and venture bets." },
+    { id: "epf", label: "EPF (KWSP)", type: "glic", maps: ["map1", "map2"], notes: "Major pension liquidity pool rotated across Amir Hamzah, Shahril Ridza, Azman Mokhtar." },
+    { id: "pnb", label: "PNB", type: "glic", maps: ["map1", "map3"], notes: "Cross-map bridge linking corporate leadership (Abdul Rahman Ahmad) and former Chief Justices." },
+    { id: "tabung_haji", label: "Tabung Haji", type: "glic", maps: ["map3"], notes: "GLIC board linked via Tan Sri Apandi Ali." },
+    { id: "sarawak_swf", label: "Sarawak Sovereign Fund", type: "glic", maps: ["map3"], notes: "State sovereign vehicle linked via Tan Sri Sulong Matjeraie." },
+
+    // Tier 3: Domestic Banks & Investment Houses
+    { id: "cimb", label: "CIMB", type: "bank", maps: ["map1", "map2"], notes: "Primary banking node linking Nazir Razak, Azman Mokhtar, and Abdul Rahman Ahmad." },
+    { id: "maybank", label: "Maybank", type: "bank", maps: ["map3"], notes: "Largest domestic banking group linked in Map 3 via Justice Mohd Nazlan." },
+    { id: "ecm_libra", label: "ECM Libra", type: "bank", maps: ["map1"], notes: "Investment banking node linking Khairy Jamaluddin, Kamaluddin Abdullah, and Kamarudin Meranun." },
+
+    // Tier 4: Flagship GLCs
+    { id: "petronas", label: "PETRONAS", type: "glc", maps: ["map1", "map2", "map3"], notes: "Triple-map anchor linking executive rotation, MoF dividends, and judiciary boards." },
+    { id: "tnb", label: "Tenaga Nasional", type: "glc", maps: ["map1", "map2"], notes: "Utility GLC bridging Khazanah and Amir Hamzah Azizan." },
+    { id: "tm", label: "Telekom Malaysia", type: "glc", maps: ["map1"], notes: "Telecom GLC linked via Jamaludin Ibrahim." },
+    { id: "axiata", label: "Axiata", type: "glc", maps: ["map1"], notes: "Regional telecom GLC bridging Azman Mokhtar and Jamaludin Ibrahim." },
+    { id: "sime_darby", label: "Sime Darby", type: "glc", maps: ["map1"], notes: "Conglomerate GLC linked to Khazanah." },
+    { id: "uem", label: "UEM Group", type: "glc", maps: ["map1"], notes: "Infrastructure GLC subsidiary linked to Azman Mokhtar / Khazanah." },
+    { id: "mas", label: "Malaysia Airlines", type: "glc", maps: ["map1"], notes: "National carrier linked to Khazanah / Shahril Ridza Ridzuan." },
+    { id: "mahb", label: "MAHB", type: "glc", maps: ["map3"], notes: "Airport operator GLC linked via Tan Sri Zainun Ali." },
+    { id: "prasarana", label: "Prasarana", type: "glc", maps: ["map3"], notes: "Public transport GLC linked via Tan Sri Zaharah Ibrahim." },
+
+    // Tier 5: Connected Private Conglomerates & Small/Mid-Cap Firms
+    { id: "sapura", label: "Sapura Energy / SapuraKencana", type: "firm", maps: ["map1", "map2"], notes: "Oil & gas contractor bridging Mokhzani Mahathir, Azman Mokhtar, and Tengku Muhammad Taufik." },
+    { id: "kencana", label: "Kencana Petroleum", type: "firm", maps: ["map1"], notes: "Upstream O&G firm linked to Mokhzani Mahathir prior to SapuraKencana merger." },
+    { id: "scomi", label: "SCOMI", type: "firm", maps: ["map1"], notes: "Industrial/transport contractor linked to Kamaluddin Abdullah and Khairy Jamaluddin." },
+    { id: "airasia", label: "AirAsia", type: "firm", maps: ["map1", "map2"], notes: "Private aviation group linked to Kamarudin Meranun, Kamal Badawi, and Danajamin." },
+    { id: "tune", label: "Tune Group", type: "firm", maps: ["map1"], notes: "Private holding vehicle linked to Khairy Jamaluddin and Kamarudin Meranun." },
+    { id: "fashionvalet", label: "FashionValet", type: "firm", maps: ["map2"], notes: "Private venture recipient of Khazanah investment." },
+    { id: "jiankun", label: "Jiankun Intl", type: "firm", maps: ["map3"], notes: "Listed small-cap property firm linked via Tan Sri Apandi Ali." },
+
+    // Tier 6: Technocrats, Corporate Mandarins & Political Dynasties
+    { id: "amir_hamzah", label: "Amir Hamzah Azizan", type: "elite", maps: ["map1", "map2"], notes: "Rotates from Petronas lineage -> TNB -> EPF -> Finance Minister II / MoF." },
+    { id: "azizan", label: "Azizan Zainul Abidin (Father)", type: "elite", maps: ["map1"], notes: "Former Petronas president; generational bridge to Amir Hamzah Azizan." },
+    { id: "nor_mohamed", label: "Nor Mohamed Yakcop", type: "elite", maps: ["map1"], notes: "Architect linking Finance Minister II, Khazanah, and MoF financing." },
+    { id: "azman_mokhtar", label: "Azman Mokhtar", type: "elite", maps: ["map1"], notes: "Central Khazanah node connected to EPF, UEM, CIMB, Axiata, Sapura." },
+    { id: "shahril_ridza", label: "Shahril Ridza Ridzuan", type: "elite", maps: ["map1"], notes: "EPF-to-Khazanah rotation node linked to Malaysia Airlines & GLC boards." },
+    { id: "nazir_razak", label: "Nazir Razak", type: "elite", maps: ["map1", "map2"], notes: "Banking-to-GLIC bridge connecting CIMB, Khazanah, and Amir Hamzah." },
+    { id: "tengku_taufik", label: "Tengku Muhammad Taufik", type: "elite", maps: ["map1", "map2"], notes: "Petronas CEO node linking MoF, SapuraKencana, and GLC leadership." },
+    { id: "abdul_rahman", label: "Abdul Rahman Ahmad", type: "elite", maps: ["map1"], notes: "Rotates across PNB, CIMB, and Khazanah ecosystem." },
+    { id: "jamaludin", label: "Jamaludin Ibrahim", type: "elite", maps: ["map1"], notes: "Telecom/GLC rotation across Telekom Malaysia and Axiata." },
+    { id: "mokhzani", label: "Mokhzani Mahathir", type: "elite", maps: ["map1"], notes: "Bridges Kencana/SapuraKencana, Khazanah, and Khairy Jamaluddin." },
+    { id: "khairy", label: "Khairy Jamaluddin", type: "elite", maps: ["map1"], notes: "Connects Tune Group, ECM Libra, SCOMI, Kamarudin Meranun, and Mokhzani." },
+    { id: "kamaluddin", label: "Kamaluddin Abdullah (Kamal Badawi)", type: "elite", maps: ["map1", "map2"], notes: "Links SCOMI, ECM Libra, and AirAsia." },
+    { id: "kamarudin", label: "Kamarudin Meranun", type: "elite", maps: ["map1"], notes: "Tune/AirAsia co-founder linked to Khairy Jamaluddin and ECM Libra." },
+
+    // Tier 7: Judiciary & Legal Appointees (Map 3)
+    { id: "nazlan", label: "Justice Mohd Nazlan", type: "judge", maps: ["map3"], notes: "Former Maybank general counsel / High Court judge." },
+    { id: "arifin", label: "Tun Arifin Zakaria", type: "judge", maps: ["map3"], notes: "Former Chief Justice appointed to PNB." },
+    { id: "zainun", label: "Tan Sri Zainun Ali", type: "judge", maps: ["map3"], notes: "Former Federal Court judge appointed to PNB and MAHB." },
+    { id: "sulong", label: "Tan Sri Sulong Matjeraie", type: "judge", maps: ["map3"], notes: "Former Federal Court judge linked to Sarawak Sovereign Fund." },
+    { id: "apandi", label: "Tan Sri Apandi Ali", type: "judge", maps: ["map3"], notes: "Former Attorney General linked to Tabung Haji and Jiankun Intl." },
+    { id: "zaharah", label: "Tan Sri Zaharah Ibrahim", type: "judge", maps: ["map3"], notes: "Former Chief Judge of Malaya appointed to Petronas and Prasarana." }
+  ],
+  edges: [
+    // Map 1 & Map 2 Combined Edges
+    { source: "khazanah", target: "tnb", rel: "GLIC Control / Rotation", maps: ["map1", "map2"], directed: true },
+    { source: "khazanah", target: "nor_mohamed", rel: "Board / Policy Oversight", maps: ["map1"], directed: false },
+    { source: "khazanah", target: "amir_hamzah", rel: "Board / MoF II Link", maps: ["map1"], directed: false },
+    { source: "nazir_razak", target: "khazanah", rel: "Board / GLIC Link", maps: ["map1", "map2"], directed: true },
+    { source: "khazanah", target: "azman_mokhtar", rel: "Managing Director", maps: ["map1"], directed: false },
+    { source: "khazanah", target: "shahril_ridza", rel: "Managing Director", maps: ["map1"], directed: false },
+    { source: "khazanah", target: "sime_darby", rel: "GLIC Shareholding", maps: ["map1"], directed: false },
+    { source: "khazanah", target: "fashionvalet", rel: "Venture Capital Injection", maps: ["map2"], directed: true },
+
+    { source: "amir_hamzah", target: "tnb", rel: "CEO Rotation", maps: ["map1", "map2"], directed: true },
+    { source: "amir_hamzah", target: "epf", rel: "CEO Rotation", maps: ["map1", "map2"], directed: true },
+    { source: "amir_hamzah", target: "mof", rel: "Finance Minister II", maps: ["map1"], directed: true },
+    { source: "amir_hamzah", target: "nazir_razak", rel: "Elite Network Link", maps: ["map1"], directed: false },
+    { source: "azizan", target: "amir_hamzah", rel: "Generational / Family Link", maps: ["map1"], directed: false },
+    { source: "azizan", target: "petronas", rel: "Former President", maps: ["map1"], directed: false },
+
+    { source: "tengku_taufik", target: "petronas", rel: "President & Group CEO", maps: ["map1", "map2"], directed: true },
+    { source: "tengku_taufik", target: "sapura", rel: "Contract / Restructuring Link", maps: ["map2"], directed: true },
+    { source: "tengku_taufik", target: "azman_mokhtar", rel: "GLC Leadership Network", maps: ["map1"], directed: false },
+    { source: "petronas", target: "mof", rel: "Sovereign Dividend / Ownership", maps: ["map2"], directed: true },
+
+    { source: "nor_mohamed", target: "fm2", rel: "Ministerial Post", maps: ["map1"], directed: false },
+    { source: "nor_mohamed", target: "mof", rel: "Treasury / Khazanah Axis", maps: ["map1"], directed: false },
+    { source: "danajamin", target: "mof", rel: "State-Backed Guarantee", maps: ["map1", "map2"], directed: true },
+    { source: "airasia", target: "danajamin", rel: "Guaranteed Loan Facility", maps: ["map1", "map2"], directed: true },
+
+    { source: "kamaluddin", target: "airasia", rel: "Corporate / Equity Link", maps: ["map2"], directed: true },
+    { source: "kamaluddin", target: "scomi", rel: "Shareholder / Family Link", maps: ["map1"], directed: false },
+    { source: "kamaluddin", target: "ecm_libra", rel: "Investment Banking Link", maps: ["map1"], directed: false },
+
+    { source: "khairy", target: "tune", rel: "Corporate Link", maps: ["map1"], directed: false },
+    { source: "khairy", target: "kamarudin", rel: "Business / Political Link", maps: ["map1"], directed: false },
+    { source: "khairy", target: "mokhzani", rel: "Elite Network Link", maps: ["map1"], directed: false },
+    { source: "khairy", target: "scomi", rel: "Corporate Link", maps: ["map1"], directed: false },
+    { source: "kamarudin", target: "airasia", rel: "Co-Founder / Executive", maps: ["map1"], directed: false },
+    { source: "kamarudin", target: "ecm_libra", rel: "Corporate Finance Link", maps: ["map1"], directed: false },
+
+    { source: "mokhzani", target: "kencana", rel: "Founder / Controlling Stake", maps: ["map1"], directed: false },
+    { source: "mokhzani", target: "sapura", rel: "Merged O&G Vehicle", maps: ["map1"], directed: false },
+    { source: "mokhzani", target: "khazanah", rel: "GLC Ecosystem Link", maps: ["map1"], directed: false },
+
+    { source: "azman_mokhtar", target: "sapura", rel: "Institutional Exposure", maps: ["map1"], directed: false },
+    { source: "azman_mokhtar", target: "epf", rel: "GLIC Interlock", maps: ["map1"], directed: false },
+    { source: "shahril_ridza", target: "epf", rel: "CEO Rotation", maps: ["map1"], directed: false },
+    { source: "shahril_ridza", target: "mas", rel: "Board / Restructuring", maps: ["map1"], directed: false },
+    { source: "azman_mokhtar", target: "uem", rel: "Subsidiary Oversight", maps: ["map1"], directed: false },
+    { source: "azman_mokhtar", target: "cimb", rel: "GLIC-Bank Interlock", maps: ["map1"], directed: false },
+    { source: "nazir_razak", target: "cimb", rel: "Group CEO / Chairman", maps: ["map1", "map2"], directed: true },
+    { source: "azman_mokhtar", target: "axiata", rel: "Khazanah Portfolio", maps: ["map1"], directed: false },
+
+    { source: "abdul_rahman", target: "pnb", rel: "President & Group CEO", maps: ["map1"], directed: false },
+    { source: "abdul_rahman", target: "cimb", rel: "Chairman Rotation", maps: ["map1"], directed: false },
+    { source: "jamaludin", target: "tm", rel: "GLC Leadership", maps: ["map1"], directed: false },
+    { source: "jamaludin", target: "axiata", rel: "Group CEO Rotation", maps: ["map1"], directed: false },
+
+    // Map 3: Judiciary & GLC/GLIC Board Connections
+    { source: "nazlan", target: "maybank", rel: "Former General Counsel", maps: ["map3"], directed: false },
+    { source: "arifin", target: "pnb", rel: "Post-Retirement Board", maps: ["map3"], directed: false },
+    { source: "zainun", target: "pnb", rel: "Post-Retirement Board", maps: ["map3"], directed: false },
+    { source: "zainun", target: "mahb", rel: "Post-Retirement Board", maps: ["map3"], directed: false },
+    { source: "sulong", target: "sarawak_swf", rel: "Board Appointment", maps: ["map3"], directed: false },
+    { source: "apandi", target: "tabung_haji", rel: "GLIC Board Link", maps: ["map3"], directed: false },
+    { source: "apandi", target: "jiankun", rel: "Corporate Chairman", maps: ["map3"], directed: false },
+    { source: "zaharah", target: "petronas", rel: "Post-Retirement Board", maps: ["map3"], directed: false },
+    { source: "zaharah", target: "prasarana", rel: "Post-Retirement Chairman", maps: ["map3"], directed: false }
+  ]
+};
+
+let networkData = JSON.parse(localStorage.getItem("tuanmuda_glc_network_v1")) || structuredClone(DEFAULT_NETWORK_DATA);
+let activeTiers = new Set(Object.keys(TIER_META));
+let cy;
+
+function buildElements(data) {
+  const elements = [];
+  data.nodes.forEach(n => {
+    const meta = TIER_META[n.type] || TIER_META.firm;
+    const isBridge = (n.maps && n.maps.length > 1);
+    elements.push({
+      group: "nodes",
+      data: {
+        id: n.id,
+        label: n.label,
+        type: n.type,
+        tierLabel: meta.label,
+        color: meta.color,
+        shape: meta.shape,
+        maps: n.maps || ["custom"],
+        isBridge,
+        notes: n.notes || "User-expanded entity."
+      }
+    });
+  });
+
+  data.edges.forEach((e, idx) => {
+    elements.push({
+      group: "edges",
+      data: {
+        id: e.id || `e_${idx}_${e.source}_${e.target}`,
+        source: e.source,
+        target: e.target,
+        rel: e.rel || "Connected",
+        maps: e.maps || ["custom"],
+        directed: e.directed ? "triangle" : "none"
+      }
+    });
+  });
+  return elements;
+}
+
+function initGraph() {
+  cy = cytoscape({
+    container: document.getElementById("cy"),
+    elements: buildElements(networkData),
+    style: [
+      {
+        selector: "node",
+        style: {
+          "background-color": "data(color)",
+          "shape": "data(shape)",
+          "label": "data(label)",
+          "color": "#e6edf7",
+          "font-size": "11px",
+          "font-weight": "600",
+          "text-valign": "bottom",
+          "text-margin-y": 5,
+          "text-outline-width": 2,
+          "text-outline-color": "#0b0f17",
+          "width": ele => ele.data("isBridge") ? 36 : 26,
+          "height": ele => ele.data("isBridge") ? 36 : 26,
+          "border-width": ele => ele.data("isBridge") ? 3 : 1,
+          "border-color": ele => ele.data("isBridge") ? "#ffffff" : "#1e293b"
+        }
+      },
+      {
+        selector: "edge",
+        style: {
+          "width": 1.6,
+          "line-color": "#334155",
+          "target-arrow-color": "#64748b",
+          "target-arrow-shape": "data(directed)",
+          "curve-style": "bezier",
+          "label": "data(rel)",
+          "font-size": "8px",
+          "color": "#64748b",
+          "text-rotation": "autorotate",
+          "text-opacity": 0
+        }
+      },
+      {
+        selector: "edge:selected, edge.highlighted",
+        style: {
+          "line-color": "#38bdf8",
+          "target-arrow-color": "#38bdf8",
+          "width": 3,
+          "text-opacity": 1,
+          "color": "#e0f2fe"
+        }
+      },
+      {
+        selector: "node.highlighted",
+        style: {
+          "border-width": 4,
+          "border-color": "#38bdf8",
+          "z-index": 99
+        }
+      },
+      {
+        selector: ".dimmed",
+        style: { "opacity": 0.14 }
+      }
+    ],
+    layout: { name: "cose", animate: true, nodeRepulsion: 9500, idealEdgeLength: 110 }
+  });
+
+  // Node inspection
+  cy.on("tap", "node", evt => {
+    const node = evt.target;
+    const d = node.data();
+    const neighbors = node.neighborhood("node").map(n => n.data("label"));
+    const edges = node.connectedEdges().map(e => `${e.source().data("label")} → ${e.target().data("label")} (${e.data("rel")})`);
+
+    resetHighlight();
+    node.addClass("highlighted");
+    node.neighborhood().addClass("highlighted");
+    cy.elements().not(node.closedNeighborhood()).addClass("dimmed");
+
+    document.getElementById("inspector").innerHTML = `
+      <div><span class="tag" style="background:${d.color};color:#000">${d.tierLabel}</span>
+      ${d.isBridge ? '<span class="tag">CROSS-MAP BRIDGE</span>' : ''}</div>
+      <strong style="font-size:13px;display:block;margin:4px 0;">${d.label}</strong>
+      <div style="color:#94a3b8;margin-bottom:6px;">${d.notes}</div>
+      <div><strong>Direct Links (${neighbors.length}):</strong> ${edges.join(" · ")}</div>
+    `;
+  });
+
+  cy.on("tap", "edge", evt => {
+    const e = evt.target.data();
+    document.getElementById("inspector").innerHTML = `
+      <span class="tag">LINK</span> <strong>${e.rel}</strong><br/>
+      From: <b>${cy.getElementById(e.source).data("label")}</b><br/>
+      To: <b>${cy.getElementById(e.target).data("label")}</b><br/>
+      Sources: ${e.maps.join(", ")}
+    `;
+  });
+
+  cy.on("tap", evt => {
+    if (evt.target === cy) resetHighlight();
+  });
+
+  populateDropdowns();
+  renderLegend();
+}
+
+function renderLegend() {
+  const box = document.getElementById("legendContainer");
+  box.innerHTML = "";
+  Object.entries(TIER_META).forEach(([key, meta]) => {
+    const pill = document.createElement("div");
+    pill.className = "pill" + (activeTiers.has(key) ? "" : " inactive");
+    pill.innerHTML = `<span class="dot" style="background:${meta.color}"></span>${meta.label}`;
+    pill.onclick = () => {
+      if (activeTiers.has(key)) activeTiers.delete(key);
+      else activeTiers.add(key);
+      renderLegend();
+      applyTierVisibility();
+    };
+    box.appendChild(pill);
+  });
+}
+
+function applyTierVisibility() {
+  cy.nodes().forEach(n => {
+    n.style("display", activeTiers.has(n.data("type")) ? "element" : "none");
+  });
+}
+
+function filterMap(mode) {
+  resetHighlight();
+  if (mode === "all") {
+    cy.elements().style("display", "element");
+    return;
+  }
+  if (mode === "bridges") {
+    cy.nodes().forEach(n => {
+      n.style("display", n.data("isBridge") ? "element" : "none");
+    });
+    return;
+  }
+  cy.nodes().forEach(n => {
+    const show = (n.data("maps") || []).includes(mode);
+    n.style("display", show ? "element" : "none");
+  });
+}
+
+function traceShortestPath() {
+  const s = document.getElementById("pathStart").value;
+  const t = document.getElementById("pathEnd").value;
+  if (!s || !t || s === t) return;
+
+  resetHighlight();
+  const dijkstra = cy.elements().dijkstra(`#${s}`, () => 1, false);
+  const path = dijkstra.pathTo(cy.getElementById(t));
+
+  if (path.length === 0) {
+    document.getElementById("inspector").innerHTML = "No path found between selected entities under current filters.";
+    return;
+  }
+  cy.elements().addClass("dimmed");
+  path.removeClass("dimmed").addClass("highlighted");
+
+  const chain = path.nodes().map(n => n.data("label")).join(" ➔ ");
+  document.getElementById("inspector").innerHTML = `
+    <span class="tag">CLOSED-LOOP PATH</span>
+    <div style="margin-top:6px;">${chain}</div>
+  `;
+}
+
+function resetHighlight() {
+  cy.elements().removeClass("dimmed highlighted");
+}
+
+function runLayout() {
+  cy.layout({ name: "cose", animate: true, nodeRepulsion: 9500, idealEdgeLength: 110 }).run();
+}
+
+function populateDropdowns() {
+  const sorted = [...networkData.nodes].sort((a, b) => a.label.localeCompare(b.label));
+  ["pathStart", "pathEnd", "connectToNode"].forEach((id, idx) => {
+    const sel = document.getElementById(id);
+    sel.innerHTML = sorted.map(n => `<option value="${n.id}">${n.label}</option>`).join("");
+    if (idx === 1 && sorted.length > 1) sel.selectedIndex = 1;
+  });
+}
+
+// Search filter
+document.getElementById("searchInput").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  resetHighlight();
+  if (!q) return;
+  const matches = cy.nodes().filter(n => n.data("label").toLowerCase().includes(q));
+  cy.elements().addClass("dimmed");
+  matches.removeClass("dimmed").addClass("highlighted");
+  matches.neighborhood().removeClass("dimmed");
+});
+
+// Expand network with new Bank, Small Firm, or Offshore SPV
+function addNodeAndLink() {
+  const label = document.getElementById("newNodeLabel").value.trim();
+  const type = document.getElementById("newNodeType").value;
+  const targetId = document.getElementById("connectToNode").value;
+  const rel = document.getElementById("newEdgeRel").value.trim() || "Connected Entity";
+  if (!label || !targetId) return;
+
+  const newId = "node_" + Date.now();
+  const newNode = { id: newId, label, type, maps: ["custom"], notes: `Added via network builder (${TIER_META[type].label}).` };
+  const newEdge = { source: targetId, target: newId, rel, maps: ["custom"], directed: true };
+
+  networkData.nodes.push(newNode);
+  networkData.edges.push(newEdge);
+  saveAndRefresh();
+  document.getElementById("newNodeLabel").value = "";
+  document.getElementById("newEdgeRel").value = "";
+}
+
+function linkExistingNodes() {
+  const source = document.getElementById("pathStart").value;
+  const target = document.getElementById("pathEnd").value;
+  const rel = document.getElementById("newEdgeRel").value.trim() || "Cross-Link";
+  if (!source || !target || source === target) return;
+
+  networkData.edges.push({ source, target, rel, maps: ["custom"], directed: true });
+  saveAndRefresh();
+}
+
+function saveAndRefresh() {
+  localStorage.setItem("tuanmuda_glc_network_v1", JSON.stringify(networkData));
+  cy.elements().remove();
+  cy.add(buildElements(networkData));
+  populateDropdowns();
+  runLayout();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(networkData, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "tuanmuda_glc_network.json";
+  a.click();
+}
+
+function importJSONPrompt() {
+  const raw = prompt("Paste exported JSON network data:");
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed.nodes && parsed.edges) {
+      networkData = parsed;
+      saveAndRefresh();
+    }
+  } catch (err) {
+    alert("Invalid JSON format.");
+  }
+}
+
+function resetToDefault() {
+  localStorage.removeItem("tuanmuda_glc_network_v1");
+  networkData = structuredClone(DEFAULT_NETWORK_DATA);
+  saveAndRefresh();
+}
+
+initGraph();
+</script>
+</body>
+</html>
+
+How to Keep Expanding Your GitHub Graph (Banks → Small Firms → Offshore)
+When you uncover additional corporate registry links (e.g., from SSM filings, Bursa announcements, or ICIJ Offshore Leaks), you can extend DEFAULT_NETWORK_DATA in the script—or use the Expand Network sidebar and click Export JSON—following this four-step chain:
+ * Attach Domestic Credit Lines (type: "bank"): Connect Maybank, CIMB, or regional banks (e.g., RHB, AmBank, Affin) to mid-cap contractors via rel: "Syndicated Facility / Sukuk".
+ * Attach Subcontractors & Vendor Firms (type: "firm"): Link small Sdn Bhd vendors or listed small-caps (like Jiankun Intl or SCOMI subsidiaries) to flagship GLCs (PETRONAS, TNB, Prasarana) via rel: "Vendor Concession / Subcontract".
+ * Attach Nominee & Offshore Layers (type: "offshore"): Add Labuan entities, BVI/Cayman SPVs, or Singapore/Swiss private banking intermediaries with rel: "Beneficial Owner / Offshore SPV" to show how capital exits the domestic ring and re-enters as foreign institutional or private equity stakes.
+ * Update Your GitHub Page: Replace DEFAULT_NETWORK_DATA with your exported JSON so every visitor to mudagogo2021-beep.github.io/tuanmuda/network/ sees the expanded loop immediately.

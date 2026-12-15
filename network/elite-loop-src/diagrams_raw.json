@@ -1,0 +1,938 @@
+{
+ "nodes": [
+  {
+   "id": "mof",
+   "label": "Finance Ministry (MoF Inc.)",
+   "type": "ministry",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Central fiscal & shareholder apex across GLC/GLIC system."
+  },
+  {
+   "id": "fm2",
+   "label": "Finance Minister II",
+   "type": "ministry",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Executive oversight link to GLICs and sovereign funds."
+  },
+  {
+   "id": "danajamin",
+   "label": "Danajamin Loan",
+   "type": "ministry",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "State-backed financial guarantee vehicle bridging MoF to private corporates."
+  },
+  {
+   "id": "khazanah",
+   "label": "Khazanah Nasional",
+   "type": "glic",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Core sovereign wealth hub linking technocrats, GLCs, and venture bets."
+  },
+  {
+   "id": "epf",
+   "label": "EPF (KWSP)",
+   "type": "glic",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Major pension liquidity pool rotated across Amir Hamzah, Shahril Ridza, Azman Mokhtar."
+  },
+  {
+   "id": "pnb",
+   "label": "PNB",
+   "type": "glic",
+   "maps": [
+    "map1",
+    "map3"
+   ],
+   "notes": "Cross-map bridge linking corporate leadership (Abdul Rahman Ahmad) and former Chief Justices."
+  },
+  {
+   "id": "tabung_haji",
+   "label": "Tabung Haji",
+   "type": "glic",
+   "maps": [
+    "map3"
+   ],
+   "notes": "GLIC board linked via Tan Sri Apandi Ali."
+  },
+  {
+   "id": "sarawak_swf",
+   "label": "Sarawak Sovereign Fund",
+   "type": "glic",
+   "maps": [
+    "map3"
+   ],
+   "notes": "State sovereign vehicle linked via Tan Sri Sulong Matjeraie."
+  },
+  {
+   "id": "cimb",
+   "label": "CIMB",
+   "type": "bank",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Primary banking node linking Nazir Razak, Azman Mokhtar, and Abdul Rahman Ahmad."
+  },
+  {
+   "id": "maybank",
+   "label": "Maybank",
+   "type": "bank",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Largest domestic banking group linked in Map 3 via Justice Mohd Nazlan."
+  },
+  {
+   "id": "ecm_libra",
+   "label": "ECM Libra",
+   "type": "bank",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Investment banking node linking Khairy Jamaluddin, Kamaluddin Abdullah, and Kamarudin Meranun."
+  },
+  {
+   "id": "petronas",
+   "label": "PETRONAS",
+   "type": "glc",
+   "maps": [
+    "map1",
+    "map2",
+    "map3"
+   ],
+   "notes": "Triple-map anchor linking executive rotation, MoF dividends, and judiciary boards."
+  },
+  {
+   "id": "tnb",
+   "label": "Tenaga Nasional",
+   "type": "glc",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Utility GLC bridging Khazanah and Amir Hamzah Azizan."
+  },
+  {
+   "id": "tm",
+   "label": "Telekom Malaysia",
+   "type": "glc",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Telecom GLC linked via Jamaludin Ibrahim."
+  },
+  {
+   "id": "axiata",
+   "label": "Axiata",
+   "type": "glc",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Regional telecom GLC bridging Azman Mokhtar and Jamaludin Ibrahim."
+  },
+  {
+   "id": "sime_darby",
+   "label": "Sime Darby",
+   "type": "glc",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Conglomerate GLC linked to Khazanah."
+  },
+  {
+   "id": "uem",
+   "label": "UEM Group",
+   "type": "glc",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Infrastructure GLC subsidiary linked to Azman Mokhtar / Khazanah."
+  },
+  {
+   "id": "mas",
+   "label": "Malaysia Airlines",
+   "type": "glc",
+   "maps": [
+    "map1"
+   ],
+   "notes": "National carrier linked to Khazanah / Shahril Ridza Ridzuan."
+  },
+  {
+   "id": "mahb",
+   "label": "MAHB",
+   "type": "glc",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Airport operator GLC linked via Tan Sri Zainun Ali."
+  },
+  {
+   "id": "prasarana",
+   "label": "Prasarana",
+   "type": "glc",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Public transport GLC linked via Tan Sri Zaharah Ibrahim."
+  },
+  {
+   "id": "sapura",
+   "label": "Sapura Energy / SapuraKencana",
+   "type": "firm",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Oil & gas contractor bridging Mokhzani Mahathir, Azman Mokhtar, and Tengku Muhammad Taufik."
+  },
+  {
+   "id": "kencana",
+   "label": "Kencana Petroleum",
+   "type": "firm",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Upstream O&G firm linked to Mokhzani Mahathir prior to SapuraKencana merger."
+  },
+  {
+   "id": "scomi",
+   "label": "SCOMI",
+   "type": "firm",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Industrial/transport contractor linked to Kamaluddin Abdullah and Khairy Jamaluddin."
+  },
+  {
+   "id": "airasia",
+   "label": "AirAsia",
+   "type": "firm",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Private aviation group linked to Kamarudin Meranun, Kamal Badawi, and Danajamin."
+  },
+  {
+   "id": "tune",
+   "label": "Tune Group",
+   "type": "firm",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Private holding vehicle linked to Khairy Jamaluddin and Kamarudin Meranun."
+  },
+  {
+   "id": "fashionvalet",
+   "label": "FashionValet",
+   "type": "firm",
+   "maps": [
+    "map2"
+   ],
+   "notes": "Private venture recipient of Khazanah investment."
+  },
+  {
+   "id": "jiankun",
+   "label": "Jiankun Intl",
+   "type": "firm",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Listed small-cap property firm linked via Tan Sri Apandi Ali."
+  },
+  {
+   "id": "amir_hamzah",
+   "label": "Amir Hamzah Azizan",
+   "type": "elite",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Rotates from Petronas lineage -> TNB -> EPF -> Finance Minister II / MoF."
+  },
+  {
+   "id": "azizan",
+   "label": "Azizan Zainul Abidin (Father)",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Former Petronas president; generational bridge to Amir Hamzah Azizan."
+  },
+  {
+   "id": "nor_mohamed",
+   "label": "Nor Mohamed Yakcop",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Architect linking Finance Minister II, Khazanah, and MoF financing."
+  },
+  {
+   "id": "azman_mokhtar",
+   "label": "Azman Mokhtar",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Central Khazanah node connected to EPF, UEM, CIMB, Axiata, Sapura."
+  },
+  {
+   "id": "shahril_ridza",
+   "label": "Shahril Ridza Ridzuan",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "EPF-to-Khazanah rotation node linked to Malaysia Airlines & GLC boards."
+  },
+  {
+   "id": "nazir_razak",
+   "label": "Nazir Razak",
+   "type": "elite",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Banking-to-GLIC bridge connecting CIMB, Khazanah, and Amir Hamzah."
+  },
+  {
+   "id": "tengku_taufik",
+   "label": "Tengku Muhammad Taufik",
+   "type": "elite",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Petronas CEO node linking MoF, SapuraKencana, and GLC leadership."
+  },
+  {
+   "id": "abdul_rahman",
+   "label": "Abdul Rahman Ahmad",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Rotates across PNB, CIMB, and Khazanah ecosystem."
+  },
+  {
+   "id": "jamaludin",
+   "label": "Jamaludin Ibrahim",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Telecom/GLC rotation across Telekom Malaysia and Axiata."
+  },
+  {
+   "id": "mokhzani",
+   "label": "Mokhzani Mahathir",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Bridges Kencana/SapuraKencana, Khazanah, and Khairy Jamaluddin."
+  },
+  {
+   "id": "khairy",
+   "label": "Khairy Jamaluddin",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Connects Tune Group, ECM Libra, SCOMI, Kamarudin Meranun, and Mokhzani."
+  },
+  {
+   "id": "kamaluddin",
+   "label": "Kamaluddin Abdullah (Kamal Badawi)",
+   "type": "elite",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "notes": "Links SCOMI, ECM Libra, and AirAsia."
+  },
+  {
+   "id": "kamarudin",
+   "label": "Kamarudin Meranun",
+   "type": "elite",
+   "maps": [
+    "map1"
+   ],
+   "notes": "Tune/AirAsia co-founder linked to Khairy Jamaluddin and ECM Libra."
+  },
+  {
+   "id": "nazlan",
+   "label": "Justice Mohd Nazlan",
+   "type": "judge",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Former Maybank general counsel / High Court judge."
+  },
+  {
+   "id": "arifin",
+   "label": "Tun Arifin Zakaria",
+   "type": "judge",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Former Chief Justice appointed to PNB."
+  },
+  {
+   "id": "zainun",
+   "label": "Tan Sri Zainun Ali",
+   "type": "judge",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Former Federal Court judge appointed to PNB and MAHB."
+  },
+  {
+   "id": "sulong",
+   "label": "Tan Sri Sulong Matjeraie",
+   "type": "judge",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Former Federal Court judge linked to Sarawak Sovereign Fund."
+  },
+  {
+   "id": "apandi",
+   "label": "Tan Sri Apandi Ali",
+   "type": "judge",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Former Attorney General linked to Tabung Haji and Jiankun Intl."
+  },
+  {
+   "id": "zaharah",
+   "label": "Tan Sri Zaharah Ibrahim",
+   "type": "judge",
+   "maps": [
+    "map3"
+   ],
+   "notes": "Former Chief Judge of Malaya appointed to Petronas and Prasarana."
+  }
+ ],
+ "edges": [
+  {
+   "source": "khazanah",
+   "target": "tnb",
+   "rel": "GLIC Control / Rotation",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "khazanah",
+   "target": "nor_mohamed",
+   "rel": "Board / Policy Oversight",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khazanah",
+   "target": "amir_hamzah",
+   "rel": "Board / MoF II Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "nazir_razak",
+   "target": "khazanah",
+   "rel": "Board / GLIC Link",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "khazanah",
+   "target": "azman_mokhtar",
+   "rel": "Managing Director",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khazanah",
+   "target": "shahril_ridza",
+   "rel": "Managing Director",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khazanah",
+   "target": "sime_darby",
+   "rel": "GLIC Shareholding",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khazanah",
+   "target": "fashionvalet",
+   "rel": "Venture Capital Injection",
+   "maps": [
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "amir_hamzah",
+   "target": "tnb",
+   "rel": "CEO Rotation",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "amir_hamzah",
+   "target": "epf",
+   "rel": "CEO Rotation",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "amir_hamzah",
+   "target": "mof",
+   "rel": "Finance Minister II",
+   "maps": [
+    "map1"
+   ],
+   "directed": true
+  },
+  {
+   "source": "amir_hamzah",
+   "target": "nazir_razak",
+   "rel": "Elite Network Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "azizan",
+   "target": "amir_hamzah",
+   "rel": "Generational / Family Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "azizan",
+   "target": "petronas",
+   "rel": "Former President",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "tengku_taufik",
+   "target": "petronas",
+   "rel": "President & Group CEO",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "tengku_taufik",
+   "target": "sapura",
+   "rel": "Contract / Restructuring Link",
+   "maps": [
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "tengku_taufik",
+   "target": "azman_mokhtar",
+   "rel": "GLC Leadership Network",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "petronas",
+   "target": "mof",
+   "rel": "Sovereign Dividend / Ownership",
+   "maps": [
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "nor_mohamed",
+   "target": "fm2",
+   "rel": "Ministerial Post",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "nor_mohamed",
+   "target": "mof",
+   "rel": "Treasury / Khazanah Axis",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "danajamin",
+   "target": "mof",
+   "rel": "State-Backed Guarantee",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "airasia",
+   "target": "danajamin",
+   "rel": "Guaranteed Loan Facility",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "kamaluddin",
+   "target": "airasia",
+   "rel": "Corporate / Equity Link",
+   "maps": [
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "kamaluddin",
+   "target": "scomi",
+   "rel": "Shareholder / Family Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "kamaluddin",
+   "target": "ecm_libra",
+   "rel": "Investment Banking Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khairy",
+   "target": "tune",
+   "rel": "Corporate Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khairy",
+   "target": "kamarudin",
+   "rel": "Business / Political Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khairy",
+   "target": "mokhzani",
+   "rel": "Elite Network Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "khairy",
+   "target": "scomi",
+   "rel": "Corporate Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "kamarudin",
+   "target": "airasia",
+   "rel": "Co-Founder / Executive",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "kamarudin",
+   "target": "ecm_libra",
+   "rel": "Corporate Finance Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "mokhzani",
+   "target": "kencana",
+   "rel": "Founder / Controlling Stake",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "mokhzani",
+   "target": "sapura",
+   "rel": "Merged O&G Vehicle",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "mokhzani",
+   "target": "khazanah",
+   "rel": "GLC Ecosystem Link",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "azman_mokhtar",
+   "target": "sapura",
+   "rel": "Institutional Exposure",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "azman_mokhtar",
+   "target": "epf",
+   "rel": "GLIC Interlock",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "shahril_ridza",
+   "target": "epf",
+   "rel": "CEO Rotation",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "shahril_ridza",
+   "target": "mas",
+   "rel": "Board / Restructuring",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "azman_mokhtar",
+   "target": "uem",
+   "rel": "Subsidiary Oversight",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "azman_mokhtar",
+   "target": "cimb",
+   "rel": "GLIC-Bank Interlock",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "nazir_razak",
+   "target": "cimb",
+   "rel": "Group CEO / Chairman",
+   "maps": [
+    "map1",
+    "map2"
+   ],
+   "directed": true
+  },
+  {
+   "source": "azman_mokhtar",
+   "target": "axiata",
+   "rel": "Khazanah Portfolio",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "abdul_rahman",
+   "target": "pnb",
+   "rel": "President & Group CEO",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "abdul_rahman",
+   "target": "cimb",
+   "rel": "Chairman Rotation",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "jamaludin",
+   "target": "tm",
+   "rel": "GLC Leadership",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "jamaludin",
+   "target": "axiata",
+   "rel": "Group CEO Rotation",
+   "maps": [
+    "map1"
+   ],
+   "directed": false
+  },
+  {
+   "source": "nazlan",
+   "target": "maybank",
+   "rel": "Former General Counsel",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "arifin",
+   "target": "pnb",
+   "rel": "Post-Retirement Board",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "zainun",
+   "target": "pnb",
+   "rel": "Post-Retirement Board",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "zainun",
+   "target": "mahb",
+   "rel": "Post-Retirement Board",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "sulong",
+   "target": "sarawak_swf",
+   "rel": "Board Appointment",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "apandi",
+   "target": "tabung_haji",
+   "rel": "GLIC Board Link",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "apandi",
+   "target": "jiankun",
+   "rel": "Corporate Chairman",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "zaharah",
+   "target": "petronas",
+   "rel": "Post-Retirement Board",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  },
+  {
+   "source": "zaharah",
+   "target": "prasarana",
+   "rel": "Post-Retirement Chairman",
+   "maps": [
+    "map3"
+   ],
+   "directed": false
+  }
+ ]
+}
