@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 262
-Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 43, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
+Published items: 263
+Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 44, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -3191,6 +3191,25 @@ The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the ch
 - source: Parliament of Australia: Senators and Members search https://www.aph.gov.au/Senators_and_Members/Parliamentarian_Search_Results
 - source: AEC 2025 federal election: House members elected https://results.aec.gov.au/31496/Website/HouseMembersElected-31496.htm
 - source: Wikipedia: 48th Parliament of Australia, membership changes https://en.wikipedia.org/wiki/48th_Parliament_of_Australia#Membership_changes
+- source: Natural Earth 1:10m admin-1 (public domain) https://www.naturalearthdata.com/
+- recipe: full
+
+## India's Parliament by ancestral caste and community: source list
+- id: map-india-parliament-18-caste-source-list
+- category: maps / type: dataset
+- date: 2026-12-16
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-india-parliament-18-caste-source-list.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/
+- summary: Member-by-member source list for the map and seat charts of the 18th Lok Sabha and the Rajya Sabha by ancestral caste and community (as of 15 December 2026): all 783 sitting members (539 Lok Sabha, 244 Rajya Sabha), each with chamber, party, state, seat, category, jati, basis (248 documented, 535 deduced), evidence and source, with both images, a CSV download and a symbol key for the caste and community flags.
+- key number: Members: 783 (539 Lok Sabha, 244 Rajya Sabha) (no note)
+- key number: Basis: 248 documented, 535 deduced (Deduced entries are estimates)
+- key number: Categories: 10 (Forward, intermediate/dominant, OBC, SC, ST, Muslim, Sikh, Christian, Buddhist, Jain)
+- source: members_researched_783.csv (each row carries its evidence and source) https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/members_researched_783.csv
+- source: Lok Sabha members, sansad.in https://sansad.in/ls/members
+- source: Rajya Sabha members, sansad.in https://sansad.in/rs/members
+- source: Election Commission of India, Delimitation of Parliamentary and Assembly Constituencies Order, 2008 (reserved seats) https://www.eci.gov.in/
+- source: Wikipedia: List of members of the 18th Lok Sabha https://en.wikipedia.org/wiki/List_of_members_of_the_18th_Lok_Sabha
+- source: Wikipedia: List of current members of the Rajya Sabha https://en.wikipedia.org/wiki/List_of_current_members_of_the_Rajya_Sabha
 - source: Natural Earth 1:10m admin-1 (public domain) https://www.naturalearthdata.com/
 - recipe: full
 

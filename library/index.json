@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 262,
+  "item_count": 263,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -8516,6 +8516,72 @@
         {
           "name": "Wikipedia: 48th Parliament of Australia, membership changes",
           "url": "https://en.wikipedia.org/wiki/48th_Parliament_of_Australia#Membership_changes"
+        },
+        {
+          "name": "Natural Earth 1:10m admin-1 (public domain)",
+          "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "recipe_completeness": "full"
+    },
+    {
+      "id": "map-india-parliament-18-caste-source-list",
+      "title": "India's Parliament by ancestral caste and community: source list",
+      "category": "maps",
+      "type": "dataset",
+      "date": "2026-12-16",
+      "added": "2026-12-16",
+      "updated": "2026-12-16",
+      "summary": "Member-by-member source list for the map and seat charts of the 18th Lok Sabha and the Rajya Sabha by ancestral caste and community (as of 15 December 2026): all 783 sitting members (539 Lok Sabha, 244 Rajya Sabha), each with chamber, party, state, seat, category, jati, basis (248 documented, 535 deduced), evidence and source, with both images, a CSV download and a symbol key for the caste and community flags.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-india-parliament-18-caste-source-list.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [
+        {
+          "label": "Members",
+          "value": "783 (539 Lok Sabha, 244 Rajya Sabha)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "248 documented, 535 deduced",
+          "note": "Deduced entries are estimates",
+          "estimate": false
+        },
+        {
+          "label": "Categories",
+          "value": "10",
+          "note": "Forward, intermediate/dominant, OBC, SC, ST, Muslim, Sikh, Christian, Buddhist, Jain",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_783.csv (each row carries its evidence and source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/members_researched_783.csv"
+        },
+        {
+          "name": "Lok Sabha members, sansad.in",
+          "url": "https://sansad.in/ls/members"
+        },
+        {
+          "name": "Rajya Sabha members, sansad.in",
+          "url": "https://sansad.in/rs/members"
+        },
+        {
+          "name": "Election Commission of India, Delimitation of Parliamentary and Assembly Constituencies Order, 2008 (reserved seats)",
+          "url": "https://www.eci.gov.in/"
+        },
+        {
+          "name": "Wikipedia: List of members of the 18th Lok Sabha",
+          "url": "https://en.wikipedia.org/wiki/List_of_members_of_the_18th_Lok_Sabha"
+        },
+        {
+          "name": "Wikipedia: List of current members of the Rajya Sabha",
+          "url": "https://en.wikipedia.org/wiki/List_of_current_members_of_the_Rajya_Sabha"
         },
         {
           "name": "Natural Earth 1:10m admin-1 (public domain)",

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-15T14:46:30-05:00",
+  "updated": "2026-12-16T09:31:13-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -18288,6 +18288,100 @@
       },
       "added": "2026-12-15",
       "updated": "2026-12-15"
+    },
+    {
+      "id": "map-india-parliament-18-caste-source-list",
+      "status": "published",
+      "visibility": "public",
+      "category": "maps",
+      "type": "dataset",
+      "title": "India's Parliament by ancestral caste and community: source list",
+      "date": "2026-12-16",
+      "summary": "Member-by-member source list for the map and seat charts of the 18th Lok Sabha and the Rajya Sabha by ancestral caste and community (as of 15 December 2026): all 783 sitting members (539 Lok Sabha, 244 Rajya Sabha), each with chamber, party, state, seat, category, jati, basis (248 documented, 535 deduced), evidence and source, with both images, a CSV download and a symbol key for the caste and community flags.",
+      "description": "Public source list supporting the India Parliament ancestral caste and community flag map and seat charts. One flag or symbol per member for their caste or community, with a plain colour where no widely recognised community flag or symbol exists; Lok Sabha members are circles and Rajya Sabha members are gold rounded squares (1.5x); party colour on the ring; deduced entries are diagonally striped and counted separately. Dataset compiled by @youngsirmuda. Not an official publication of the Parliament of India.",
+      "key_numbers": [
+        {
+          "label": "Members",
+          "value": "783 (539 Lok Sabha, 244 Rajya Sabha)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "248 documented, 535 deduced",
+          "note": "Deduced entries are estimates",
+          "estimate": false
+        },
+        {
+          "label": "Categories",
+          "value": "10",
+          "note": "Forward, intermediate/dominant, OBC, SC, ST, Muslim, Sikh, Christian, Buddhist, Jain",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_783.csv (each row carries its evidence and source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/members_researched_783.csv"
+        },
+        {
+          "name": "Lok Sabha members, sansad.in",
+          "url": "https://sansad.in/ls/members"
+        },
+        {
+          "name": "Rajya Sabha members, sansad.in",
+          "url": "https://sansad.in/rs/members"
+        },
+        {
+          "name": "Election Commission of India, Delimitation of Parliamentary and Assembly Constituencies Order, 2008 (reserved seats)",
+          "url": "https://www.eci.gov.in/"
+        },
+        {
+          "name": "Wikipedia: List of members of the 18th Lok Sabha",
+          "url": "https://en.wikipedia.org/wiki/List_of_members_of_the_18th_Lok_Sabha"
+        },
+        {
+          "name": "Wikipedia: List of current members of the Rajya Sabha",
+          "url": "https://en.wikipedia.org/wiki/List_of_current_members_of_the_Rajya_Sabha"
+        },
+        {
+          "name": "Natural Earth 1:10m admin-1 (public domain)",
+          "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/",
+        "csv": "https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/members_researched_783.csv"
+      },
+      "platforms": [
+        "github-pages"
+      ],
+      "image": "data/india-parliament-18-caste/india_parliament_caste_map.jpg",
+      "recipe": {
+        "completeness": "full",
+        "data_sources": [
+          "Lok Sabha and Rajya Sabha member records from sansad.in (fetched 15 Dec 2026), cross-checked against Wikipedia member lists.",
+          "Election Commission of India reserved constituencies (Delimitation Order, 2008): members elected from SC/ST-reserved seats are SC/ST by law.",
+          "Member Wikipedia articles (English, Hindi, Tamil, Bengali) and news profiles (The Hindu, Indian Express, ThePrint, Times of India, Hindustan Times and others); each CSV row carries its evidence and source.",
+          "Categories follow Jaffrelot & Verniers, the Ashoka University TCPD/SPINPER Indian Politicians dataset and Lokniti-CSDS.",
+          "Community flag and symbol designs from Wikimedia Commons (public domain, CC0, CC BY-SA), Wikipedia and Flags of the World, cited in the symbol key and symbol_credits.csv.",
+          "Natural Earth 1:10m admin-1 boundaries (public domain), de facto lines."
+        ],
+        "steps": [
+          "Built and verified the roster of sitting members on 15 Dec 2026: 539 of 543 Lok Sabha seats and 244 of 245 Rajya Sabha seats filled (783 members).",
+          "Grouped each member by ancestral caste or community: Forward caste, intermediate/dominant caste, OBC, SC (Dalit), ST (Adivasi), Muslim, Sikh, Christian, Buddhist, Jain, with the jati where known. A caste counts as documented only when a named source states it or the member holds an SC/ST-reserved seat; otherwise it was deduced from surname, family, region and community and marked deduced. All 783 members are assigned (248 documented, 535 deduced).",
+          "Assigned each member a widely recognised community flag or symbol (Ambedkarite blue flag for SC, Sarna flag for ST members from the central-eastern Adivasi belt, Santal flag, Nishan Sahib, green crescent and star as a Muslim community symbol, Christian flag, Buddhist flag, Jain flag, Lingayat flag, Meitei Salai Taret flag, Hindu Sindhi flag), drawn as simple vectors, and a plain palette colour where none exists. No party flag or symbol and not the State Emblem of India is used.",
+          "Rendered the portrait map (3000 px wide) with flags as large as fit fully inside each state, Lok Sabha circles, Rajya Sabha gold rounded squares at 1.5x in the top rows, party rings, diagonal stripes for deduced members, and boxes for small states and nominated members.",
+          "Rendered the seat charts of both houses (INDIA bloc left, NDA right) with the same flag markers, category and bloc tables and the symbol key.",
+          "Published the source list as data/india-parliament-18-caste/: CSV, roster verification CSV, web-size JPGs of both images, symbol credits CSV and a static index.html with counts, method notes, judgement calls, roster sources, credits, the symbol key with sources and a searchable, filterable table that loads the CSV."
+        ],
+        "tools": [
+          "Python (shapely, Pillow)",
+          "GitHub Pages"
+        ]
+      },
+      "added": "2026-12-16",
+      "updated": "2026-12-16"
     }
   ],
   "item_count": 261,
