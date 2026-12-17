@@ -8,8 +8,8 @@ Timezone: America/New_York. Generated 2026-11-29.
 Rules: do not invent numbers or links; treat missing facts as unknown; label estimates as estimates.
 In public text, do not use the four-letter program acronym for food stamps; spell out Supplemental Nutrition Assistance Program (food stamps) once, then say food stamps.
 
-Published items: 263
-Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 44, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
+Published items: 264
+Categories: {"books": 6, "3d": 9, "videos": 4, "shorts": 182, "maps": 45, "shop": 5, "writeups": 3, "apps": 9, "posters": 1}
 
 ## TRUMP VS. WALL ST.
 - id: book-b0hjczxmfp
@@ -3211,5 +3211,24 @@ The full documentary, How Stonehenge Was Built With Stone Age Tech, is on the ch
 - source: Wikipedia: List of members of the 18th Lok Sabha https://en.wikipedia.org/wiki/List_of_members_of_the_18th_Lok_Sabha
 - source: Wikipedia: List of current members of the Rajya Sabha https://en.wikipedia.org/wiki/List_of_current_members_of_the_Rajya_Sabha
 - source: Natural Earth 1:10m admin-1 (public domain) https://www.naturalearthdata.com/
+- recipe: full
+
+## UK House of Commons: ancestral heritage of every MP — source list
+- id: map-uk-parliament-commons-origins-source-list
+- category: maps / type: dataset
+- date: 2026-12-17
+- library: https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-uk-parliament-commons-origins-source-list.html
+- live: https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/
+- summary: Member-by-member source list for the ancestral heritage map and benches chart of the UK House of Commons (as of 16 December 2026): all 650 sitting MPs with constituency, nation or English region, party, heritage group, basis (170 documented, 480 deduced), surname used, evidence and a source link, with both images and a CSV download.
+- key number: MPs: 650 (650 of 650 seats filled) (no note)
+- key number: Basis: 170 documented, 480 deduced (Deduced entries are estimates)
+- key number: Heritage groups: 45 (no note)
+- key number: Largest groups: England 166, Anglo-Saxon (Old English) 158, Ireland 58, Scotland 57, Wales 50 (no note)
+- source: members_researched_650.csv (each row carries its evidence and source) https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/members_researched_650.csv
+- source: UK Parliament Members API (current members of the House of Commons) https://members-api.parliament.uk/
+- source: Wiktionary surname etymologies https://en.wiktionary.org/
+- source: Forebears surname definitions (Bardsley's dictionary) https://forebears.io/
+- source: ONS Regions and Countries December 2024 (BGC); Source: ONS, contains OS data © Crown copyright and database right 2024 (OGL v3.0) https://geoportal.statistics.gov.uk/
+- source: Flag of Lower Saxony, Wikimedia Commons (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Lower_Saxony.svg
 - recipe: full
 

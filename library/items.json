@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Tuan Muda Library",
-  "updated": "2026-12-16T09:31:13-05:00",
+  "updated": "2026-12-17T10:47:23-05:00",
   "timezone": "America/New_York",
   "notes": [
     "Ingested 196 rows from projects.json (working cache dated from the shared computer on 2026-11-29).",
@@ -18382,6 +18382,102 @@
       },
       "added": "2026-12-16",
       "updated": "2026-12-16"
+    },
+    {
+      "id": "map-uk-parliament-commons-origins-source-list",
+      "status": "published",
+      "visibility": "public",
+      "category": "maps",
+      "type": "dataset",
+      "title": "UK House of Commons: ancestral heritage of every MP — source list",
+      "date": "2026-12-17",
+      "summary": "Member-by-member source list for the ancestral heritage map and benches chart of the UK House of Commons (as of 16 December 2026): all 650 sitting MPs with constituency, nation or English region, party, heritage group, basis (170 documented, 480 deduced), surname used, evidence and a source link, with both images and a CSV download.",
+      "description": "Public source list supporting the UK House of Commons ancestral heritage flag map and benches chart. 45 heritage groups. English, Scottish, Welsh, Irish and Northern Irish MPs are traced further by surname origin or documented family line; surnames with Old English roots are grouped as Anglo-Saxon (Old English, N. Germany), shown with the Lower Saxony flag. Deduced entries are surname-based estimates and are shown as legend counts only, with no stripes. Dataset compiled by @youngsirmuda. Not an official publication of the UK Parliament.",
+      "key_numbers": [
+        {
+          "label": "MPs",
+          "value": "650 (650 of 650 seats filled)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "170 documented, 480 deduced",
+          "note": "Deduced entries are estimates",
+          "estimate": false
+        },
+        {
+          "label": "Heritage groups",
+          "value": "45",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Largest groups",
+          "value": "England 166, Anglo-Saxon (Old English) 158, Ireland 58, Scotland 57, Wales 50",
+          "note": "",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_650.csv (each row carries its evidence and source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/members_researched_650.csv"
+        },
+        {
+          "name": "UK Parliament Members API (current members of the House of Commons)",
+          "url": "https://members-api.parliament.uk/"
+        },
+        {
+          "name": "Wiktionary surname etymologies",
+          "url": "https://en.wiktionary.org/"
+        },
+        {
+          "name": "Forebears surname definitions (Bardsley's dictionary)",
+          "url": "https://forebears.io/"
+        },
+        {
+          "name": "ONS Regions and Countries December 2024 (BGC); Source: ONS, contains OS data © Crown copyright and database right 2024 (OGL v3.0)",
+          "url": "https://geoportal.statistics.gov.uk/"
+        },
+        {
+          "name": "Flag of Lower Saxony, Wikimedia Commons (public domain)",
+          "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Lower_Saxony.svg"
+        }
+      ],
+      "links": {
+        "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/",
+        "csv": "https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/members_researched_650.csv"
+      },
+      "platforms": [
+        "github-pages"
+      ],
+      "image": "data/uk-parliament-commons/uk_commons_origins_map.jpg",
+      "recipe": {
+        "completeness": "full",
+        "data_sources": [
+          "UK Parliament Members API, current House of Commons members (16 Dec 2026), cross-checked with Wikipedia's list of by-elections (latest: Holborn and St Pancras, 8 Oct 2026); party colours from the API.",
+          "Heritage evidence: Wikipedia biographies and 'of … descent' categories, Wikidata (birthplace), and MPs' own statements or interviews where linked; each CSV row carries its evidence and source URL.",
+          "Surname origins: Wiktionary etymologies and Forebears surname definitions (Bardsley), plus standard Old English word and place-name elements; linked per MP where used.",
+          "Constituency to nation/region: ONS Westminster constituency (July 2024) lookups. Boundaries: ONS Regions and Countries December 2024 (BGC), OGL v3.0.",
+          "Flags: national flags; Cornwall uses St Piran's flag; Northern Ireland uses St Patrick's Saltire (no official flag); Anglo-Saxon (Old English) uses the flag of Lower Saxony (Saxon steed), Wikimedia Commons, public domain."
+        ],
+        "steps": [
+          "Built the roster of all 650 sitting MPs on 16 Dec 2026 (no vacancies) and placed each MP in the nation or English region of their constituency, with a London cut-out for its 75 MPs.",
+          "Researched documented heritage first (Wikipedia, Wikidata, news, MPs' own statements); marked documented when a named source states family origin. Otherwise deduced the heritage from surname, family and region and marked it deduced. Every MP has one group; no 'unknown'.",
+          "Traced English, Scottish, Welsh, Irish and Northern Irish MPs further to country of origin: Norman-French surnames to France, Old Norse to Denmark (Orkney/Shetland names to Norway), German lines to Germany, Gaelic Irish to Ireland, Gaelic Scots to Scotland, Welsh patronymics to Wales, Cornish to Cornwall; maiden names used where documented. Moved only where the references clearly state the origin.",
+          "Anglo-Saxon pass: a surname counts as Old English / Anglo-Saxon when its root word or place-name elements are Old English (occupational names such as Smith from smið and Wright from wyrhta, place-name elements such as -ton, -ham, -ley, -worth, -wood, nicknames, and patronymics from Old English personal names), including Lowland Scots Anglian names. These MPs form the group 'Anglo-Saxon (Old English)', labelled 'Anglo-Saxon (Old English, N. Germany)' because the Angles and Saxons came from northern Germany, and shown with the Lower Saxony flag. The Old English root or element is recorded in the CSV.",
+          "Welsh patronymic surnames (Jones, Davies, Williams, Thomas, Hughes and similar) go to Wales wherever the MP sits, unless the MP has a documented non-UK/Irish line; Robertson goes to Scotland. Colum and Sorcha Eastwood stay in Northern Ireland.",
+          "Rendered the portrait map (3000 px wide) with one flag per MP, as large as fit inside each region, ordered most common group to least, party-colour rings, no stripes; legend shows 'N (X documented / Y deduced)'. Rendered the benches chart grouped by party. Containment and overlap checks: 0 problems.",
+          "Published the source list as data/uk-parliament-commons/: CSV, web-size JPGs of both images, the full-size Reddit JPG, and a static index.html with counts, method notes, sources and the full table."
+        ],
+        "tools": [
+          "Python (shapely, Pillow, cairosvg)",
+          "GitHub Pages"
+        ]
+      },
+      "added": "2026-12-17",
+      "updated": "2026-12-17"
     }
   ],
   "item_count": 261,

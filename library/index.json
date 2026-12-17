@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 263,
+  "item_count": 264,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -8586,6 +8586,74 @@
         {
           "name": "Natural Earth 1:10m admin-1 (public domain)",
           "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "recipe_completeness": "full"
+    },
+    {
+      "id": "map-uk-parliament-commons-origins-source-list",
+      "title": "UK House of Commons: ancestral heritage of every MP — source list",
+      "category": "maps",
+      "type": "dataset",
+      "date": "2026-12-17",
+      "added": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "Member-by-member source list for the ancestral heritage map and benches chart of the UK House of Commons (as of 16 December 2026): all 650 sitting MPs with constituency, nation or English region, party, heritage group, basis (170 documented, 480 deduced), surname used, evidence and a source link, with both images and a CSV download.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-uk-parliament-commons-origins-source-list.html",
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/",
+      "platforms": [
+        "github-pages"
+      ],
+      "key_numbers": [
+        {
+          "label": "MPs",
+          "value": "650 (650 of 650 seats filled)",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Basis",
+          "value": "170 documented, 480 deduced",
+          "note": "Deduced entries are estimates",
+          "estimate": false
+        },
+        {
+          "label": "Heritage groups",
+          "value": "45",
+          "note": "",
+          "estimate": false
+        },
+        {
+          "label": "Largest groups",
+          "value": "England 166, Anglo-Saxon (Old English) 158, Ireland 58, Scotland 57, Wales 50",
+          "note": "",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "members_researched_650.csv (each row carries its evidence and source)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/members_researched_650.csv"
+        },
+        {
+          "name": "UK Parliament Members API (current members of the House of Commons)",
+          "url": "https://members-api.parliament.uk/"
+        },
+        {
+          "name": "Wiktionary surname etymologies",
+          "url": "https://en.wiktionary.org/"
+        },
+        {
+          "name": "Forebears surname definitions (Bardsley's dictionary)",
+          "url": "https://forebears.io/"
+        },
+        {
+          "name": "ONS Regions and Countries December 2024 (BGC); Source: ONS, contains OS data © Crown copyright and database right 2024 (OGL v3.0)",
+          "url": "https://geoportal.statistics.gov.uk/"
+        },
+        {
+          "name": "Flag of Lower Saxony, Wikimedia Commons (public domain)",
+          "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Lower_Saxony.svg"
         }
       ],
       "recipe_completeness": "full"

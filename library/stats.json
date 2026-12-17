@@ -2,7 +2,7 @@
   "generated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
   "totals": {
-    "public_items": 263,
+    "public_items": 264,
     "unpublished_private": 65,
     "unlisted_private": 2,
     "full_database": 293
@@ -12,7 +12,7 @@
     "3d": 9,
     "videos": 4,
     "shorts": 182,
-    "maps": 44,
+    "maps": 45,
     "shop": 5,
     "writeups": 3,
     "apps": 9,
@@ -30,26 +30,26 @@
     "writeup": 2,
     "website": 5,
     "game": 1,
-    "dataset": 3
+    "dataset": 4
   },
   "by_platform": {
     "amazon": 6,
     "youtube": 193,
     "ko-fi": 9,
-    "github-pages": 53,
+    "github-pages": 54,
     "threads": 2,
     "reddit": 5
   },
   "added_by_month": {
     "2026-11": 228,
-    "2026-12": 35
+    "2026-12": 36
   },
   "published_by_month": {
     "2026": 11,
     "unknown": 187,
     "2026-11": 54,
     "2026-10": 1,
-    "2026-12": 10
+    "2026-12": 11
   },
   "freshness": {
     "stale_days_threshold": 90,
@@ -58,37 +58,37 @@
     "publication_date_unknown": 187
   },
   "completeness": {
-    "average": 0.4114,
+    "average": 0.4136,
     "components": {
-      "summary": 0.3802,
-      "key_numbers": 0.076,
-      "sources": 0.2738,
+      "summary": 0.3826,
+      "key_numbers": 0.0795,
+      "sources": 0.2765,
       "live_link": 1.0,
-      "recipe_scripts": 0.327
+      "recipe_scripts": 0.3295
     }
   },
-  "source_coverage": 0.2738,
-  "source_backed_rate": 0.85,
+  "source_coverage": 0.2765,
+  "source_backed_rate": 0.8095,
   "recipe": {
     "levels": {
       "unknown": 178,
       "partial": 80,
-      "full": 5
+      "full": 6
     },
-    "reproducibility_full": 0.019,
-    "reproducibility_full_or_partial": 0.3232
+    "reproducibility_full": 0.0227,
+    "reproducibility_full_or_partial": 0.3258
   },
   "storage": {
-    "library_bytes": 5622344,
+    "library_bytes": 5650549,
     "recipes_bytes": 704663,
-    "items_json_bytes": 827698
+    "items_json_bytes": 834650
   },
   "link_health": {
     "checked": 0,
     "ok": 0,
     "broken": 0,
     "unknown": 0,
-    "unchecked": 263,
+    "unchecked": 264,
     "broken_urls": [],
     "note": "Link check not run in this stats object.",
     "rate": null
@@ -110,25 +110,25 @@
       {
         "id": "completeness",
         "name": "Completeness",
-        "score": 41.1,
+        "score": 41.4,
         "how": "For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.",
         "detail": {
-          "summary": 0.3802,
-          "key_numbers": 0.076,
-          "sources": 0.2738,
+          "summary": 0.3826,
+          "key_numbers": 0.0795,
+          "sources": 0.2765,
           "live_link": 1.0,
-          "recipe_scripts": 0.327
+          "recipe_scripts": 0.3295
         }
       },
       {
         "id": "source_backed",
         "name": "Accuracy / source-backed rate",
-        "score": 85.0,
+        "score": 81.0,
         "how": "Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.",
         "detail": {
-          "items_with_key_numbers": 20,
+          "items_with_key_numbers": 21,
           "items_without_key_numbers": 243,
-          "source_coverage_any_source": 0.2738
+          "source_coverage_any_source": 0.2765
         }
       },
       {
@@ -140,16 +140,16 @@
           "stale_items": 0,
           "stale_days_threshold": 90,
           "publication_date_unknown": 187,
-          "publication_date_unknown_share": 0.711
+          "publication_date_unknown_share": 0.7083
         }
       },
       {
         "id": "coverage",
         "name": "Coverage vs inventory",
-        "score": 116.4,
+        "score": 116.8,
         "how": "Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.",
         "detail": {
-          "public_items": 263,
+          "public_items": 264,
           "unpublished_in_private_index": 65,
           "unlisted_in_private_index": 2,
           "full_database_items": 293
@@ -158,13 +158,13 @@
       {
         "id": "reproducibility",
         "name": "Reproducibility",
-        "score": 1.9,
+        "score": 2.3,
         "how": "Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.",
         "detail": {
-          "full": 5,
+          "full": 6,
           "partial": 80,
           "unknown": 178,
-          "full_or_partial_rate": 0.3232,
+          "full_or_partial_rate": 0.3258,
           "scripts_copied_count": 34
         }
       },
@@ -178,7 +178,7 @@
           "ok": 0,
           "broken": 0,
           "unknown": 0,
-          "unchecked": 263,
+          "unchecked": 264,
           "note": "Link check not run in this stats object.",
           "rate": null
         }
@@ -205,7 +205,7 @@
       }
     ],
     "composite": {
-      "score": 77.7,
+      "score": 77.3,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -4434,6 +4434,22 @@
       "has_sources": true,
       "has_live": true,
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/india-parliament-18-caste/"
+    },
+    {
+      "id": "map-uk-parliament-commons-origins-source-list",
+      "title": "UK House of Commons: ancestral heritage of every MP — source list",
+      "category": "maps",
+      "type": "dataset",
+      "date": "2026-12-17",
+      "updated": "2026-12-17",
+      "platforms": [
+        "github-pages"
+      ],
+      "completeness": 1.0,
+      "recipe": "full",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/"
     }
   ]
 }
