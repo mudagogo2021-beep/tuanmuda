@@ -14,12 +14,12 @@
    "map9": "Diagram 9 · parties, coalitions & ministers (Dec 2026)",
    "map10": "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
   },
-  "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 4 merges Tuan Muda's unified master (maps 4-6: the Dec 2026 PN reshuffle, tycoons, and the OFAC shadow-fleet cluster): every link it labelled sourced was re-opened and confirmed, corrected, downgraded to unverified or dropped, as logged in elite-loop-src/v3_master_review.json; proximity and name-match links are flagged as leads only. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries.",
+  "method": "Round 1 entities and links come from three network diagrams by Tuan Muda; on 15 Dec 2026 each was checked against public sources (official sites, company and Bursa filings, news reports). Links with at least one public source are 'sourced'; the rest stay drawn but are marked 'unverified'. Organisations were matched to the Bursa roster and the ICIJ Offshore Leaks graph by name only. People are not matched. Round 4 merges Tuan Muda's unified master (maps 4-6: the Dec 2026 PN reshuffle, tycoons, and the OFAC shadow-fleet cluster): every link it labelled sourced was re-opened and confirmed, corrected, downgraded to unverified or dropped, as logged in elite-loop-src/v3_master_review.json; proximity and name-match links are flagged as leads only. Round 3 (also 15 Dec 2026) adds chairs, CEOs, MPs, senators, ministers, Election Commission chairs, royals and state-fund heads from public records only: each round-3 link was kept only after its source page was opened and the person, institution and role were read together; round-3 links have no unverified entries. On 21 December 2026 a cabinet-reshuffle patch added nine sourced links (Finance handover, Rural and Regional Development, MARA, Selangor Menteri Besar transition, UMNO rejection of posts, and post-BN backing) and one missing node; existing royal and party types were left unchanged.",
   "disclaimer": "Connections show documented public roles and relationships, not wrongdoing, control or improper influence. A person holding a board seat or a post is normal. Many roles listed here have ended; dates are given where a source states them. An ICIJ or Bursa name match is a research lead, not evidence that two records are the same entity.",
   "counts": {
-   "nodes": 238,
-   "edges": 278,
-   "edges_sourced": 244,
+   "nodes": 239,
+   "edges": 287,
+   "edges_sourced": 253,
    "edges_unverified": 34,
    "nodes_with_icij_link": 11,
    "nodes_with_exact_icij": 5,
@@ -29,40 +29,40 @@
    "icij_records_linked": 20,
    "edges_round1": 55,
    "edges_round3": 92,
-   "people": 130,
-   "people_politics_and_boards": 19,
+   "people": 131,
+   "people_politics_and_boards": 20,
    "by_type": {
     "ministry": 4,
     "glic": 10,
+    "statefund": 13,
     "bank": 8,
     "glc": 14,
     "firm": 21,
-    "elite": 104,
+    "elite": 105,
     "judge": 7,
-    "offshore": 11,
     "parliament": 1,
     "senate": 1,
     "gov": 5,
     "ec": 1,
-    "statefund": 13,
     "fundmgr": 13,
     "royal": 6,
-    "sanctions": 1,
-    "party": 18
+    "offshore": 11,
+    "party": 18,
+    "sanctions": 1
    },
    "edges_by_kind": {
-    "board": 42,
+    "board": 43,
+    "politics": 87,
     "exec": 33,
-    "politics": 79,
-    "ec": 2,
     "civil": 1,
-    "family": 12,
-    "stake": 15,
     "appoint": 4,
-    "sanction": 12,
-    "codesignation": 3,
+    "ec": 2,
+    "stake": 15,
+    "family": 12,
     "namematch": 2,
-    "lead": 2
+    "sanction": 12,
+    "lead": 2,
+    "codesignation": 3
    },
    "edges_round4_master": 49,
    "edges_round4_added": 10,
@@ -91,17 +91,19 @@
    "edges_v4_added": 3,
    "edges_leads": 6,
    "edges_by_map": {
-    "map1": 48,
+    "map1": 49,
     "map2": 12,
     "map3": 9,
     "v2": 92,
-    "map4": 30,
+    "map4": 31,
+    "map9": 61,
     "map5": 14,
     "map6": 21,
-    "map9": 52,
-    "map10": 25
-   }
-  }
+    "map10": 26
+   },
+   "edges_dec21_patch_added": 9
+  },
+  "updated": "2026-12-21"
  },
  "nodes": [
   {
@@ -117,18 +119,20 @@
     "map2",
     "v2",
     "map4",
-    "map5"
+    "map5",
+    "map9"
    ],
    "diagrams": [
     "Diagram 1 · expanded rotation",
     "Diagram 2 · capital & guarantee flows",
     "Round 3 · public-record roles (15 Dec 2026)",
     "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
-    "Diagram 5 · tycoons, contractors & offshore SPVs"
+    "Diagram 5 · tycoons, contractors & offshore SPVs",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 9,
+   "n_sourced": 10,
    "n_unverified": 1
   },
   {
@@ -1642,14 +1646,18 @@
    "color": "#f59e0b",
    "shape": "hexagon",
    "maps": [
-    "v2"
+    "v2",
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 1
+   "n_sourced": 3
   },
   {
    "id": "felda",
@@ -1877,14 +1885,18 @@
    "color": "#b45309",
    "shape": "hexagon",
    "maps": [
-    "v2"
+    "v2",
+    "map9",
+    "map10"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
-   "n_sourced": 2
+   "n_sourced": 3
   },
   {
    "id": "kdebwm",
@@ -2008,10 +2020,12 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "v2"
+    "v2",
+    "map9"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
@@ -2024,7 +2038,7 @@
     "Khazanah Nasional"
    ],
    "bridge": true,
-   "n_sourced": 4
+   "n_sourced": 7
   },
   {
    "id": "zafrul",
@@ -2120,10 +2134,13 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "v2"
+    "v2",
+    "map8",
+    "map9"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
@@ -2134,7 +2151,7 @@
     "MARA"
    ],
    "bridge": true,
-   "n_sourced": 2
+   "n_sourced": 3
   },
   {
    "id": "shabery",
@@ -2195,10 +2212,15 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "v2"
+    "v2",
+    "map8",
+    "map9",
+    "map10"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)",
+    "Diagram 10 · royal houses, state funds, Sabah & Sarawak"
    ],
    "bursa": [],
    "icij": [],
@@ -2210,7 +2232,7 @@
     "MBI Selangor"
    ],
    "bridge": true,
-   "n_sourced": 3
+   "n_sourced": 5
   },
   {
    "id": "onn_hafiz",
@@ -2410,19 +2432,28 @@
    "color": "#94a3b8",
    "shape": "ellipse",
    "maps": [
-    "v2"
+    "v2",
+    "map1",
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Round 3 · public-record roles (15 Dec 2026)"
+    "Round 3 · public-record roles (15 Dec 2026)",
+    "Diagram 1 · expanded rotation",
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
-   "politics": [],
+   "politics": [
+    "Federal Cabinet",
+    "Finance Ministry (MOF Inc.)"
+   ],
    "boards": [
     "KWAP (Retirement Fund)"
    ],
-   "bridge": false,
-   "n_sourced": 2
+   "bridge": true,
+   "n_sourced": 4
   },
   {
    "id": "anifah",
@@ -3453,16 +3484,18 @@
    "color": "#3b82f6",
    "shape": "ellipse",
    "maps": [
-    "map4"
+    "map4",
+    "map9"
    ],
    "diagrams": [
-    "Diagram 4 · opposition & dynasty realignment (Dec 2026)"
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
    ],
    "bursa": [],
    "icij": [],
    "origin": "master",
    "n_unverified": 1,
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "opcom",
@@ -4490,7 +4523,7 @@
    "tier": 1,
    "color": "#f43f5e",
    "shape": "diamond",
-   "n_sourced": 4,
+   "n_sourced": 5,
    "n_unverified": 1
   },
   {
@@ -4816,7 +4849,7 @@
    ],
    "boards": [],
    "bridge": false,
-   "n_sourced": 1
+   "n_sourced": 2
   },
   {
    "id": "zambry_kadir",
@@ -5709,7 +5742,7 @@
    "tier": 1,
    "color": "#f43f5e",
    "shape": "diamond",
-   "n_sourced": 3
+   "n_sourced": 4
   },
   {
    "id": "party_pkr",
@@ -5790,6 +5823,33 @@
    "color": "#b45309",
    "shape": "hexagon",
    "n_sourced": 1
+  },
+  {
+   "id": "saifuddin_nasution",
+   "label": "Saifuddin Nasution Ismail",
+   "type": "elite",
+   "typeLabel": "Executive / political figure",
+   "tier": 0,
+   "color": "#94a3b8",
+   "shape": "ellipse",
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "diagrams": [
+    "Diagram 4 · opposition & dynasty realignment (Dec 2026)",
+    "Diagram 9 · parties, coalitions & ministers (Dec 2026)"
+   ],
+   "bursa": [],
+   "icij": [],
+   "origin": "dec21_patch",
+   "note": "Added 21 Dec 2026 so the patch's FELCRA/MARA links have a node; the patch referenced this ID but did not define it.",
+   "n_sourced": 2,
+   "politics": [
+    "Federal Cabinet"
+   ],
+   "boards": [],
+   "bridge": false
   }
  ],
  "edges": [
@@ -12780,6 +12840,258 @@
    "origin": "v4",
    "review": "added",
    "note": "Added on 2026-12-15 while checking the maps 9-10 file; the sources were read."
+  },
+  {
+   "id": "e251",
+   "source": "johan_merican",
+   "target": "mof",
+   "directed": true,
+   "maps": [
+    "map1",
+    "map9"
+   ],
+   "rel_diagram": "Finance Minister (Dec 21, 2026)",
+   "rel": "Former Treasury Secretary-General (since Feb 2023) appointed Finance Minister on 21 Dec 2026 as Anwar relinquished Finance",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "New Straits Times, 21 Dec 2026",
+     "url": "https://www.nst.com.my/news/nation/2026/12/1603640/johan-brings-extensive-fiscal-experience-finance-ministry"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": ""
+  },
+  {
+   "id": "e252",
+   "source": "anwar",
+   "target": "johan_merican",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Technocratic Finance Handover",
+   "rel": "Anwar relinquished Finance to Johan Mahmood Merican and took over Home Affairs on 21 Dec 2026",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Lianhe Zaobao, 21 Dec 2026",
+     "url": "https://www.zaobao.com.sg/en/news/sea/barisan-nasionals-withdrawal-new-deputy-pm-eight-hours-upheaval-malaysian-politics"
+    },
+    {
+     "label": "The Rakyat Post, 21 Dec 2026: Anwar takes over Home Ministry (reshuffle list: Johan Mahmood Merican – Finance Minister)",
+     "url": "https://www.therakyatpost.com/news/2026/12/21/anwar-takes-over-home-ministry-as-khaled-nordin-tapped-to-replace-zahid-as-dpm"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": "The cited Lianhe Zaobao article (as fetched 21 Dec 2026) does not mention the Finance handover; the reshuffle list is confirmed by The Rakyat Post (21 Dec 2026)."
+  },
+  {
+   "id": "e253",
+   "source": "saifuddin_nasution",
+   "target": "felcra",
+   "directed": true,
+   "maps": [
+    "map4",
+    "map9"
+   ],
+   "rel_diagram": "Rural & Regional Dev. Takeover",
+   "rel": "Moved from Home Affairs to Minister of Rural and Regional Development on 21 Dec 2026, taking over FELCRA/MARA oversight from Zahid",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Lianhe Zaobao, 21 Dec 2026",
+     "url": "https://www.zaobao.com.sg/en/news/sea/barisan-nasionals-withdrawal-new-deputy-pm-eight-hours-upheaval-malaysian-politics"
+    },
+    {
+     "label": "The Rakyat Post, 21 Dec 2026: Anwar takes over Home Ministry (reshuffle list: Saifuddin Nasution – Rural and Regional Development Minister)",
+     "url": "https://www.therakyatpost.com/news/2026/12/21/anwar-takes-over-home-ministry-as-khaled-nordin-tapped-to-replace-zahid-as-dpm"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": "The cited Lianhe Zaobao article (as fetched 21 Dec 2026) does not mention Saifuddin's move to Rural and Regional Development; the reshuffle list is confirmed by The Rakyat Post (21 Dec 2026). FELCRA oversight follows from the portfolio."
+  },
+  {
+   "id": "e254",
+   "source": "amirudin",
+   "target": "mbi",
+   "directed": true,
+   "maps": [
+    "map9",
+    "map10"
+   ],
+   "rel_diagram": "Outgoing Selangor MB",
+   "rel": "Selangor Menteri Besar transitioning to federal Cabinet once Sultan of Selangor names successor",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge Malaysia, 21 Dec 2026",
+     "url": "https://theedgemalaysia.com/node/830580"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": ""
+  },
+  {
+   "id": "e255",
+   "source": "amirudin",
+   "target": "anwar",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Minister in PM's Dept (Dec 21, 2026)",
+   "rel": "Appointed Minister in the Prime Minister's Department with Agong and Sultan of Selangor consent",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Edge Malaysia, 21 Dec 2026",
+     "url": "https://theedgemalaysia.com/node/830580"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": ""
+  },
+  {
+   "id": "e256",
+   "source": "asyraf_wajdi",
+   "target": "mara",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Resigned MARA Chairman (Dec 21, 2026)",
+   "rel": "Resigned as MARA Chairman following BN's withdrawal from the unity government",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "The Rakyat Post, 21 Dec 2026",
+     "url": "https://www.therakyatpost.com/news/2026/12/21/bn-pulls-support-from-madani-government-all-ministers-told-to-resign/"
+    },
+    {
+     "label": "The Rakyat Post, 21 Dec 2026: Asyraf Wajdi resigns as MARA chairman after BN quits Madani government",
+     "url": "https://www.therakyatpost.com/news/2026/12/21/asyraf-wajdi-resigns-as-mara-chairman-after-bn-quits-madani-government"
+    }
+   ],
+   "kind": "board",
+   "kindLabel": "Board / chair role",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": "The cited Rakyat Post article reports BN's withdrawal; Asyraf Wajdi's MARA resignation is reported in the linked Rakyat Post article of the same day."
+  },
+  {
+   "id": "e257",
+   "source": "saifuddin_nasution",
+   "target": "mara",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Ministerial Oversight",
+   "rel": "MARA falls under the Ministry of Rural and Regional Development transferred to Saifuddin Nasution on 21 Dec 2026",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Lianhe Zaobao, 21 Dec 2026",
+     "url": "https://www.zaobao.com.sg/en/news/sea/barisan-nasionals-withdrawal-new-deputy-pm-eight-hours-upheaval-malaysian-politics"
+    },
+    {
+     "label": "The Rakyat Post, 21 Dec 2026: Anwar takes over Home Ministry (reshuffle list: Saifuddin Nasution – Rural and Regional Development Minister)",
+     "url": "https://www.therakyatpost.com/news/2026/12/21/anwar-takes-over-home-ministry-as-khaled-nordin-tapped-to-replace-zahid-as-dpm"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": "The cited Lianhe Zaobao article (as fetched 21 Dec 2026) does not mention Saifuddin's move; the reshuffle list is confirmed by The Rakyat Post (21 Dec 2026). MARA's place under the ministry is inferred from the portfolio."
+  },
+  {
+   "id": "e258",
+   "source": "khaled_nordin",
+   "target": "party_umno",
+   "directed": false,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "UMNO Rejects DPM Post (Dec 21 Night)",
+   "rel": "UMNO Supreme Council stuck by BN withdrawal and rejected all ministerial posts including DPM offered to Khaled Nordin",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini, 21 Dec 2026",
+     "url": "https://www.malaysiakini.com/news/916963-umno-stays-out-of-govt-rejects-dpm-post"
+    },
+    {
+     "label": "The Star, 21 Dec 2026",
+     "url": "https://www.thestar.com.my/news/nation/2026/12/21/umno-says-no-to-all-ministerial-posts-including-dpm-says-zahid"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": ""
+  },
+  {
+   "id": "e259",
+   "source": "coalition_gps",
+   "target": "anwar",
+   "directed": true,
+   "maps": [
+    "map9"
+   ],
+   "rel_diagram": "Post-BN Backing Confirmed (Dec 21 Night)",
+   "rel": "GPS, GRS, and UPKO reaffirmed support for Anwar's unity government following BN's pullout",
+   "status": "sourced",
+   "sources": [
+    {
+     "label": "Malaysiakini, 21 Dec 2026",
+     "url": "https://www.malaysiakini.com/news/916961-gps-stands-by-anwars-govt-after-bn-pullout"
+    },
+    {
+     "label": "The Edge Malaysia (UPKO), 21 Dec 2026",
+     "url": "https://theedgemalaysia.com/node/830610"
+    }
+   ],
+   "kind": "politics",
+   "kindLabel": "Political office",
+   "start": "",
+   "end": "",
+   "accessed": "2026-12-21",
+   "origin": "dec21_patch",
+   "note": "Edge drawn from GPS; the claim also covers GRS and UPKO (The Edge, 21 Dec 2026, for UPKO)."
   }
  ]
 }

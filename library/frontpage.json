@@ -1,6 +1,7 @@
 {
   "_note": "Optional front-page overrides. Facts must come from the item's own library entry (items.json). Any library item without an entry here still appears, using its title and summary. 'lead' pins the lead story; leave null to use the newest notable item.",
-  "lead": "apps-universal-city-demographics-wealth-sankey-explorer",
+  "edition_date": "Tuesday, 22 December 2026",
+  "lead": "map-ge15-bn-pn-coalition-flips",
   "stories": {
     "apps-universal-city-demographics-wealth-sankey-explorer": {
       "kicker": "New · Data tool",
@@ -71,6 +72,27 @@
       "kicker": "Business",
       "headline": "A plan for locally owned Cybercab branches",
       "dek": "An independent proposal by Tuan Muda for local ownership of a national Cybercab branch network, starting in Hartford-area suburbs and suburban New Jersey."
+    },
+    "map-ge15-bn-pn-coalition-flips": {
+      "kicker": "Politics · Maps",
+      "headline": "If BN and PN had run as one coalition in GE15, 28 PH/MUDA seats would have flipped",
+      "dek": "A counterfactual of all 222 Dewan Rakyat seats: combined BN+PN votes at full transfer flip 28 PH/MUDA seats. Built from SPR GE15 results and the TindakMalaysia dataset. This is a seat count under that assumption, not a forecast."
+    },
+    "short-s4RQXnl0lFo": {
+      "kicker": "Shorts · 3D",
+      "headline": "How 7 Malaysian engines sound at full rev, from the Kriss 110 to the Bufori V8"
+    },
+    "short-8ovCUmPMlnQ": {
+      "kicker": "Shorts · 3D",
+      "headline": "Seven more Malaysian engine sounds, as 3D cutaways"
+    },
+    "short-bhyoQFibr7w": {
+      "kicker": "Shorts · 3D",
+      "headline": "Formula 1 engines from V12 to V6 hybrid, synced to real RPM"
+    },
+    "short-a8ZoYgiyP_A": {
+      "kicker": "Shorts · 3D",
+      "headline": "Four iconic American engines, from the 426 HEMI to the Corvette Z06"
     }
   }
 }

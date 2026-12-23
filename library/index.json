@@ -3,7 +3,7 @@
   "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/",
   "updated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
-  "item_count": 264,
+  "item_count": 269,
   "items": [
     {
       "id": "book-b0hjczxmfp",
@@ -7216,8 +7216,8 @@
       "type": "app",
       "date": "2026-12-03",
       "added": "2026-12-03",
-      "updated": "2026-12-15",
-      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was published on 15 December 2026 after Tuan Muda approved it: 238 entities and 278 links (244 sourced, 34 unverified). Round 1 is 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges; 18 of its links are unverified. Round 3 adds 92 public-record links: GLIC, GLC and state-fund chairs and CEOs, MPs, senators, ministers, Menteri Besar, Election Commission chairs, royals on boards and family ties. Round 4 merges Tuan Muda's master maps 4–6 (the Dec 2026 PN reshuffle, tycoons, and an OFAC shadow-fleet cluster); of its 49 links labelled sourced, 21 were confirmed, 18 corrected, 7 downgraded and 3 dropped. Round 5 (v4) merges Tuan Muda's maps 9–10 file (parties, politicians, royal houses, state funds, Sabah and Sarawak); of its 75 links labelled sourced, 31 were confirmed, 34 corrected, 6 downgraded and 4 dropped. 19 people hold sourced roles in both politics and on boards. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
+      "updated": "2026-12-22",
+      "summary": "Searchable database and graph by Tuan Muda (@youngsirmuda): 13,234 nodes and 23,773 unique edges. 33 listed issuers have 52 exact and 2 fuzzy name matches, unchanged by the 3 December 2026 expansion to the official ICIJ search for malaysia. Wikidata P7288 and P414 supplied 823 public stock codes after live Bursa pages returned HTTP 403. The graph is 33 Bursa issuers, 6,542 other ICIJ entities, 423 Labuan entities, 5,578 officers, and 658 intermediaries. 458 Hong Kong “Malaysia Building” false positives were excluded. A name match is a public-record research lead, not proof of control, nominee ownership, or wrongdoing. Private SSM filings are not included. On 15 December 2026 a third view, Elite Loop, was published after Tuan Muda approved it. On 21 December 2026 the Elite Loop was updated for the cabinet reshuffle: 239 entities and 287 links (253 sourced, 34 unverified). Round 1 is 46 entities and 55 links from three of Tuan Muda's network diagrams of Malaysia's finance ministry, GLICs, banks, flagship GLCs, connected firms, executives and judges; 18 of its links are unverified. Round 3 adds 92 public-record links: GLIC, GLC and state-fund chairs and CEOs, MPs, senators, ministers, Menteri Besar, Election Commission chairs, royals on boards and family ties. Round 4 merges Tuan Muda's master maps 4–6 (the Dec 2026 PN reshuffle, tycoons, and an OFAC shadow-fleet cluster); of its 49 links labelled sourced, 21 were confirmed, 18 corrected, 7 downgraded and 3 dropped. Round 5 (v4) merges Tuan Muda's maps 9–10 file (parties, politicians, royal houses, state funds, Sabah and Sarawak); of its 75 links labelled sourced, 31 were confirmed, 34 corrected, 6 downgraded and 4 dropped. 20 people hold sourced roles in both politics and on boards. 9 entities match records in the ICIJ graph by organisation name. Connections show documented roles, not wrongdoing.",
       "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/apps-malaysia-corporate-offshore-network.html",
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/network/",
       "platforms": [
@@ -7292,20 +7292,20 @@
         },
         {
           "label": "Elite Loop entities",
-          "value": "238",
-          "note": "meta.counts.nodes in network/elite_loop.json (46 round 1, 89 round 3, 38 round 4, 65 round 5).",
+          "value": "239",
+          "note": "meta.counts.nodes in network/elite_loop.json after the 21 Dec 2026 cabinet-reshuffle patch (238 before the patch; one node added for Saifuddin Nasution Ismail).",
           "estimate": false
         },
         {
           "label": "Elite Loop links",
-          "value": "278",
-          "note": "meta.counts.edges (55 round 1, 92 round 3, 49 from the round-4 master, 10 added in round 4, 69 from the maps 9-10 file, 3 added in round 5).",
+          "value": "287",
+          "note": "meta.counts.edges after the 21 Dec 2026 patch added 9 sourced links (e251–e259).",
           "estimate": false
         },
         {
           "label": "Elite Loop links with a public source",
-          "value": "244",
-          "note": "meta.counts.edges_sourced.",
+          "value": "253",
+          "note": "meta.counts.edges_sourced after the 21 Dec 2026 patch.",
           "estimate": false
         },
         {
@@ -7322,14 +7322,14 @@
         },
         {
           "label": "Elite Loop people in politics and on boards",
-          "value": "19",
-          "note": "meta.counts.people_politics_and_boards.",
+          "value": "20",
+          "note": "meta.counts.people_politics_and_boards after Johan Mahmood Merican’s 21 Dec 2026 Finance Minister role was recorded beside his KWAP chair.",
           "estimate": false
         },
         {
           "label": "Elite Loop people mapped",
-          "value": "130",
-          "note": "meta.counts.people.",
+          "value": "131",
+          "note": "meta.counts.people after the 21 Dec 2026 patch.",
           "estimate": false
         },
         {
@@ -7401,6 +7401,10 @@
         {
           "name": "Elite Loop round 5 (v4): review of every maps 9-10 link (published)",
           "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite-loop-src/v4_master_review.json"
+        },
+        {
+          "name": "Elite Loop Dec 21 2026 cabinet-reshuffle patch (published)",
+          "url": "https://mudagogo2021-beep.github.io/tuanmuda/network/elite_loop.json"
         }
       ],
       "recipe_completeness": "partial"
@@ -8657,6 +8661,261 @@
         }
       ],
       "recipe_completeness": "full"
+    },
+    {
+      "id": "short-s4RQXnl0lFo",
+      "title": "How 7 Malaysian Engines Sound at Full Rev | Kriss 110 to Bufori V8",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-18",
+      "added": "2026-12-22",
+      "updated": "2026-12-23",
+      "summary": "A 56-second vertical Short of seven Malaysian vehicles from the Modenas Kriss 110 to the Bufori Geneva V8. Each engine is a Blender 5.2 Cycles cutaway with a HUD composite; Creative Commons donor audio is labelled on screen.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-s4RQXnl0lFo.html",
+      "live": "https://youtube.com/shorts/s4RQXnl0lFo",
+      "platforms": [
+        "youtube",
+        "threads"
+      ],
+      "key_numbers": [
+        {
+          "label": "Duration",
+          "value": "56 s",
+          "note": "Seven 8.0 s slots at 24 fps, from the 18 Dec 2026 source notes.",
+          "estimate": false
+        },
+        {
+          "label": "Frame",
+          "value": "1080×1920",
+          "note": "Vertical Short, Blender 5.2 Cycles OptiX on LaptopROG.",
+          "estimate": false
+        },
+        {
+          "label": "Vehicles",
+          "value": "7",
+          "note": "Kriss 110, Blade 650R, Kancil, X50, Saga '85, Perdana V6, Bufori V8.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "YouTube Short",
+          "url": "https://youtube.com/shorts/s4RQXnl0lFo"
+        },
+        {
+          "name": "Threads 3-part post",
+          "url": "https://www.threads.com/@youngsirmuda/post/DhHUrkDAjlF"
+        },
+        {
+          "name": "Verified photo and audio sources (library recipe)",
+          "url": ""
+        }
+      ],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "short-8ovCUmPMlnQ",
+      "title": "7 Iconic Malaysian Engine Sounds (3D Cutaway) — Part 2",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-19",
+      "added": "2026-12-22",
+      "updated": "2026-12-23",
+      "summary": "Part 2 of the Malaysian engine-sound Shorts: Honda EX5, Yamaha RX-Z, Perodua Axia, Proton Wira, Toyota Hilux, BMW M3 and Lamborghini Huracán. Zero overlap with Part 1. Cutaways follow factory bore × stroke; audio is physically modelled and badged on screen.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-8ovCUmPMlnQ.html",
+      "live": "https://youtube.com/shorts/8ovCUmPMlnQ",
+      "platforms": [
+        "youtube",
+        "threads"
+      ],
+      "key_numbers": [
+        {
+          "label": "Duration",
+          "value": "56 s",
+          "note": "Seven 8.0 s slots at 24 fps, from the 19 Dec 2026 source notes.",
+          "estimate": false
+        },
+        {
+          "label": "Vehicles",
+          "value": "7",
+          "note": "EX5, RX-Z, Axia, Wira, Hilux, BMW M3, Huracán. No overlap with Part 1.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "YouTube Short",
+          "url": "https://youtube.com/shorts/8ovCUmPMlnQ"
+        },
+        {
+          "name": "Threads post",
+          "url": "https://www.threads.com/@youngsirmuda/post/DhJ_rOnAgMz"
+        },
+        {
+          "name": "Verified specs, photos and logos (library recipe)",
+          "url": ""
+        }
+      ],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "short-bhyoQFibr7w",
+      "title": "Formula 1 Engine Evolution: V12 to V6 Hybrid (Real RPM Sync)",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-20",
+      "added": "2026-12-22",
+      "updated": "2026-12-23",
+      "summary": "A 3D cutaway Short of four Formula 1 engines: 1995 Ferrari 3.0L V12, 2004 Williams-BMW V10, 2013 Red Bull-Renault V8, and 2024 Mercedes-AMG 1.6L V6 turbo-hybrid. Real sampled audio is RPM-synced. Specs, photos and logos are listed in the recipe.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-bhyoQFibr7w.html",
+      "live": "https://youtube.com/shorts/bhyoQFibr7w",
+      "platforms": [
+        "youtube",
+        "reddit"
+      ],
+      "key_numbers": [
+        {
+          "label": "Engines",
+          "value": "4",
+          "note": "V12, V10, V8, V6 turbo-hybrid.",
+          "estimate": false
+        },
+        {
+          "label": "Frame rate",
+          "value": "60 fps",
+          "note": "From the approved publication note for the v6 render.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "YouTube Short",
+          "url": "https://youtube.com/shorts/bhyoQFibr7w"
+        },
+        {
+          "name": "Reddit r/formula1",
+          "url": "https://www.reddit.com/r/formula1/comments/1ypt7co/f1_engine_evolution_cutaway_1995_ferrari_v12_2004/"
+        },
+        {
+          "name": "Ferrari 412 T2",
+          "url": "https://www.ferrari.com/en-EN/formula1/412-t2"
+        },
+        {
+          "name": "Mercedes-AMG F1 W15 technical specifications",
+          "url": "https://www.mercedesamgf1.com/f1-w15-2024-technical-specifications"
+        }
+      ],
+      "recipe_completeness": "partial"
+    },
+    {
+      "id": "short-a8ZoYgiyP_A",
+      "title": "Iconic American Engines: 426 HEMI to Corvette Z06 (Real RPM Sync)",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-21",
+      "added": "2026-12-22",
+      "updated": "2026-12-23",
+      "summary": "A 40-second, 60 fps Short of four iconic American engines, from the 426 HEMI to the Corvette Z06, with real RPM-synced audio.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/short-a8ZoYgiyP_A.html",
+      "live": "https://youtube.com/shorts/a8ZoYgiyP_A",
+      "platforms": [
+        "youtube",
+        "threads"
+      ],
+      "key_numbers": [
+        {
+          "label": "Duration",
+          "value": "40 s",
+          "note": "From the approved publication note.",
+          "estimate": false
+        },
+        {
+          "label": "Frame rate",
+          "value": "60 fps",
+          "note": "From the approved publication note.",
+          "estimate": false
+        },
+        {
+          "label": "Engines",
+          "value": "4",
+          "note": "Four iconic American engines, 426 HEMI to Corvette Z06.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "YouTube Short",
+          "url": "https://youtube.com/shorts/a8ZoYgiyP_A"
+        },
+        {
+          "name": "Threads post",
+          "url": "https://www.threads.com/@youngsirmuda/post/DhNtBpMAgyx"
+        }
+      ],
+      "recipe_completeness": "unknown"
+    },
+    {
+      "id": "map-ge15-bn-pn-coalition-flips",
+      "title": "If BN and PN had run as one coalition in GE15, 28 PH/MUDA seats would have flipped [OC]",
+      "category": "maps",
+      "type": "animation",
+      "date": "2026-12-22",
+      "added": "2026-12-22",
+      "updated": "2026-12-23",
+      "summary": "A 36.5 s vertical animation of all 222 Dewan Rakyat seats. Under a combined BN+PN vote at 100% transfer, 28 PH/MUDA seats flip. Built from SPR GE15 results and the TindakMalaysia GE15 dataset. This is a counterfactual seat count, not a forecast.",
+      "url": "https://mudagogo2021-beep.github.io/tuanmuda/library/items/map-ge15-bn-pn-coalition-flips.html",
+      "live": "https://www.reddit.com/r/malaysia/comments/1yr7slg/if_bn_and_pn_had_run_as_one_coalition_in_ge15_28/",
+      "platforms": [
+        "reddit",
+        "threads"
+      ],
+      "key_numbers": [
+        {
+          "label": "Dewan Rakyat seats",
+          "value": "222",
+          "note": "All seats drawn in the animation, from the dataset kit notes.",
+          "estimate": false
+        },
+        {
+          "label": "Seats that flip at 100% BN+PN transfer",
+          "value": "28",
+          "note": "PH/MUDA seats named in the published title. Counterfactual, not a forecast.",
+          "estimate": false
+        },
+        {
+          "label": "Animation",
+          "value": "36.5 s · 1080×1920 · 30 fps",
+          "note": "From README_DATASET_KIT.md for build_flip_animation_v4.py.",
+          "estimate": false
+        }
+      ],
+      "sources": [
+        {
+          "name": "Reddit r/malaysia",
+          "url": "https://www.reddit.com/r/malaysia/comments/1yr7slg/if_bn_and_pn_had_run_as_one_coalition_in_ge15_28/"
+        },
+        {
+          "name": "Reddit r/Bolehland",
+          "url": "https://www.reddit.com/r/Bolehland/comments/1yr7urx/if_bn_and_pn_had_run_as_one_coalition_in_ge15_28/"
+        },
+        {
+          "name": "Threads post",
+          "url": "https://www.threads.com/@youngsirmuda/post/DhQz3dHAtDw"
+        },
+        {
+          "name": "Threads sources reply",
+          "url": "https://www.threads.com/@youngsirmuda/post/DhQ0NfEGZH0"
+        },
+        {
+          "name": "Election Commission of Malaysia (SPR) GE15 gazetted results, 19 Nov 2022",
+          "url": ""
+        },
+        {
+          "name": "TindakMalaysia GE15 dataset",
+          "url": ""
+        }
+      ],
+      "recipe_completeness": "partial"
     }
   ]
 }
