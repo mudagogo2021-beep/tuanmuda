@@ -6,3 +6,6 @@ library/tools/__pycache__/
 
 # Local staging files are not part of the public explorer
 explorer/staging/
+
+# Library regenerate writes a private index here when /workspace is the repo root
+tuanmuda-library-private/

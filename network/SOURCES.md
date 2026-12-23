@@ -140,6 +140,12 @@ Tuan Muda supplied a file with 69 new entities and 75 new links for two more dia
 - **Types and filters:** new `party` type (political party / coalition, #f43f5e, diamond). The existing royal nodes were restyled as `royal` (Malay Royal House, #eab308, diamond). State funds keep their existing `statefund` type (#b45309, hexagon); PDT Johor, Terengganu Inc, PETROS, MBI Kedah, PKINK and Yayasan Sabah were moved into it. One-click chips were added for royal houses, political parties and state funds. Map 9 and map 10 were added to the maps filter. Tier 7 (`offshore`, #ec4899, star) is unchanged.
 - **Totals now:** 238 entities and 278 links, of which 244 are sourced and 34 unverified. 19 people hold sourced roles in both politics and on boards.
 
+### 21 December 2026 cabinet-reshuffle patch
+
+On 21 December 2026 the Elite Loop was updated for the cabinet reshuffle. Existing node IDs were kept (`anwar`, `amirudin`, `mbi`). Johan Mahmood Merican, Amirudin Shari, Asyraf Wajdi Dusuki and MARA were already in the graph; their map membership was extended. One node was added because the patch cited it without defining it: Saifuddin Nasution Ismail. Nine sourced links were added (`e251`–`e259`): the Finance handover to Johan Mahmood Merican, Saifuddin Nasution’s move to Rural and Regional Development and FELCRA/MARA oversight, Amirudin Shari’s Cabinet appointment, Asyraf Wajdi’s MARA resignation, UMNO’s rejection of ministerial posts, and GPS/GRS/UPKO backing after BN’s pullout. Where a cited article did not itself name the portfolio move, a second public report is listed and the gap is stated in the link note. Royal (`royal`) and party (`party`) types, colours and shapes were left unchanged. The disclaimer is unchanged: connections show documented public roles, not wrongdoing.
+
+- **Totals now:** 239 entities and 287 links, of which 253 are sourced and 34 unverified. 20 people hold sourced roles in both politics and on boards.
+
 ### Files
 
 - `elite_loop.json` — the Elite Loop data with source status per link.
@@ -153,3 +159,5 @@ Tuan Muda supplied a file with 69 new entities and 75 new links for two more dia
 - `elite-loop-src/master_9-10_2026-12-15.json` — Tuan Muda's maps 9–10 file as received.
 - `elite-loop-src/v4_master_review.json` — the verdict, the source read and the reason for every maps 9–10 link.
 - `elite-loop-src/v4_merge.py` — merges round 5.
+- `elite-loop-src/muda_patch_dec21_night.json` — the 21 December 2026 cabinet-reshuffle patch as received.
+- `elite-loop-src/merge_dec21_patch.py` — merges that patch, resolving ID aliases onto existing nodes.

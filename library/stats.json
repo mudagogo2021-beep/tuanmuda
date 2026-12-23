@@ -2,17 +2,17 @@
   "generated": "2026-11-29T12:20:00-05:00",
   "timezone": "America/New_York",
   "totals": {
-    "public_items": 264,
-    "unpublished_private": 65,
-    "unlisted_private": 2,
-    "full_database": 293
+    "public_items": 269,
+    "unpublished_private": 3,
+    "unlisted_private": 0,
+    "full_database": 272
   },
   "by_category": {
     "books": 6,
     "3d": 9,
     "videos": 4,
-    "shorts": 182,
-    "maps": 45,
+    "shorts": 186,
+    "maps": 46,
     "shop": 5,
     "writeups": 3,
     "apps": 9,
@@ -21,7 +21,7 @@
   "by_type": {
     "book": 6,
     "youtube-video": 9,
-    "youtube-short": 185,
+    "youtube-short": 189,
     "app": 7,
     "interactive-map": 34,
     "map": 1,
@@ -30,26 +30,27 @@
     "writeup": 2,
     "website": 5,
     "game": 1,
-    "dataset": 4
+    "dataset": 4,
+    "animation": 1
   },
   "by_platform": {
     "amazon": 6,
-    "youtube": 193,
+    "youtube": 197,
     "ko-fi": 9,
     "github-pages": 54,
-    "threads": 2,
-    "reddit": 5
+    "threads": 6,
+    "reddit": 7
   },
   "added_by_month": {
     "2026-11": 228,
-    "2026-12": 36
+    "2026-12": 41
   },
   "published_by_month": {
     "2026": 11,
     "unknown": 187,
     "2026-11": 54,
     "2026-10": 1,
-    "2026-12": 11
+    "2026-12": 16
   },
   "freshness": {
     "stale_days_threshold": 90,
@@ -58,37 +59,37 @@
     "publication_date_unknown": 187
   },
   "completeness": {
-    "average": 0.4136,
+    "average": 0.4245,
     "components": {
-      "summary": 0.3826,
-      "key_numbers": 0.0795,
-      "sources": 0.2765,
+      "summary": 0.3941,
+      "key_numbers": 0.0967,
+      "sources": 0.29,
       "live_link": 1.0,
-      "recipe_scripts": 0.3295
+      "recipe_scripts": 0.342
     }
   },
-  "source_coverage": 0.2765,
-  "source_backed_rate": 0.8095,
+  "source_coverage": 0.29,
+  "source_backed_rate": 0.8462,
   "recipe": {
     "levels": {
-      "unknown": 178,
-      "partial": 80,
+      "unknown": 179,
+      "partial": 84,
       "full": 6
     },
-    "reproducibility_full": 0.0227,
-    "reproducibility_full_or_partial": 0.3258
+    "reproducibility_full": 0.0223,
+    "reproducibility_full_or_partial": 0.3346
   },
   "storage": {
-    "library_bytes": 5650549,
-    "recipes_bytes": 704663,
-    "items_json_bytes": 834650
+    "library_bytes": 5817859,
+    "recipes_bytes": 723432,
+    "items_json_bytes": 859559
   },
   "link_health": {
     "checked": 0,
     "ok": 0,
     "broken": 0,
     "unknown": 0,
-    "unchecked": 264,
+    "unchecked": 269,
     "broken_urls": [],
     "note": "Link check not run in this stats object.",
     "rate": null
@@ -110,25 +111,25 @@
       {
         "id": "completeness",
         "name": "Completeness",
-        "score": 41.4,
+        "score": 42.4,
         "how": "For each public item, award 1/5 for each of: non-empty summary or description; at least one key number; at least one source; an http(s) live link; a recipe pathway (steps, scripts, or data sources, or completeness full/partial). Score is the mean across items.",
         "detail": {
-          "summary": 0.3826,
-          "key_numbers": 0.0795,
-          "sources": 0.2765,
+          "summary": 0.3941,
+          "key_numbers": 0.0967,
+          "sources": 0.29,
           "live_link": 1.0,
-          "recipe_scripts": 0.3295
+          "recipe_scripts": 0.342
         }
       },
       {
         "id": "source_backed",
         "name": "Accuracy / source-backed rate",
-        "score": 81.0,
+        "score": 84.6,
         "how": "Among public items that list key numbers, the share whose every key number has a non-empty note that does not contain the word unknown. Items with no key numbers are excluded from this denominator (they still lower completeness). This is not a live fact-check of the figures.",
         "detail": {
-          "items_with_key_numbers": 21,
+          "items_with_key_numbers": 26,
           "items_without_key_numbers": 243,
-          "source_coverage_any_source": 0.2765
+          "source_coverage_any_source": 0.29
         }
       },
       {
@@ -140,32 +141,32 @@
           "stale_items": 0,
           "stale_days_threshold": 90,
           "publication_date_unknown": 187,
-          "publication_date_unknown_share": 0.7083
+          "publication_date_unknown_share": 0.6952
         }
       },
       {
         "id": "coverage",
         "name": "Coverage vs inventory",
-        "score": 116.8,
+        "score": 100.0,
         "how": "Public library items divided by all published+public rows in the full private database (projects.json, live site pages, Atlas datasets/posters). Unpublished and unlisted work is excluded from this score and counted separately.",
         "detail": {
-          "public_items": 264,
-          "unpublished_in_private_index": 65,
-          "unlisted_in_private_index": 2,
-          "full_database_items": 293
+          "public_items": 269,
+          "unpublished_in_private_index": 3,
+          "unlisted_in_private_index": 0,
+          "full_database_items": 272
         }
       },
       {
         "id": "reproducibility",
         "name": "Reproducibility",
-        "score": 2.3,
+        "score": 2.2,
         "how": "Share of public items whose recipe.completeness is exactly `full` (data sources, steps, and copied scripts). A secondary rate counts `full` plus `partial`.",
         "detail": {
           "full": 6,
-          "partial": 80,
-          "unknown": 178,
-          "full_or_partial_rate": 0.3258,
-          "scripts_copied_count": 34
+          "partial": 84,
+          "unknown": 179,
+          "full_or_partial_rate": 0.3346,
+          "scripts_copied_count": 38
         }
       },
       {
@@ -178,7 +179,7 @@
           "ok": 0,
           "broken": 0,
           "unknown": 0,
-          "unchecked": 264,
+          "unchecked": 269,
           "note": "Link check not run in this stats object.",
           "rate": null
         }
@@ -205,7 +206,7 @@
       }
     ],
     "composite": {
-      "score": 77.3,
+      "score": 75.5,
       "how": "Unweighted mean of the measures that have a numeric score in this build. Measures with a null score (for example, no links checked) are omitted from the mean. This composite is a dashboard convenience, not a claim that the library is complete.",
       "included": [
         "completeness",
@@ -3880,7 +3881,7 @@
       "category": "apps",
       "type": "app",
       "date": "2026-12-03",
-      "updated": "2026-12-15",
+      "updated": "2026-12-22",
       "platforms": [
         "github-pages"
       ],
@@ -4450,6 +4451,91 @@
       "has_sources": true,
       "has_live": true,
       "live": "https://mudagogo2021-beep.github.io/tuanmuda/data/uk-parliament-commons/"
+    },
+    {
+      "id": "short-s4RQXnl0lFo",
+      "title": "How 7 Malaysian Engines Sound at Full Rev | Kriss 110 to Bufori V8",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-18",
+      "updated": "2026-12-23",
+      "platforms": [
+        "youtube",
+        "threads"
+      ],
+      "completeness": 1.0,
+      "recipe": "partial",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://youtube.com/shorts/s4RQXnl0lFo"
+    },
+    {
+      "id": "short-8ovCUmPMlnQ",
+      "title": "7 Iconic Malaysian Engine Sounds (3D Cutaway) — Part 2",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-19",
+      "updated": "2026-12-23",
+      "platforms": [
+        "youtube",
+        "threads"
+      ],
+      "completeness": 1.0,
+      "recipe": "partial",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://youtube.com/shorts/8ovCUmPMlnQ"
+    },
+    {
+      "id": "short-bhyoQFibr7w",
+      "title": "Formula 1 Engine Evolution: V12 to V6 Hybrid (Real RPM Sync)",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-20",
+      "updated": "2026-12-23",
+      "platforms": [
+        "youtube",
+        "reddit"
+      ],
+      "completeness": 1.0,
+      "recipe": "partial",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://youtube.com/shorts/bhyoQFibr7w"
+    },
+    {
+      "id": "short-a8ZoYgiyP_A",
+      "title": "Iconic American Engines: 426 HEMI to Corvette Z06 (Real RPM Sync)",
+      "category": "shorts",
+      "type": "youtube-short",
+      "date": "2026-12-21",
+      "updated": "2026-12-23",
+      "platforms": [
+        "youtube",
+        "threads"
+      ],
+      "completeness": 1.0,
+      "recipe": "unknown",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://youtube.com/shorts/a8ZoYgiyP_A"
+    },
+    {
+      "id": "map-ge15-bn-pn-coalition-flips",
+      "title": "If BN and PN had run as one coalition in GE15, 28 PH/MUDA seats would have flipped [OC]",
+      "category": "maps",
+      "type": "animation",
+      "date": "2026-12-22",
+      "updated": "2026-12-23",
+      "platforms": [
+        "reddit",
+        "threads"
+      ],
+      "completeness": 1.0,
+      "recipe": "partial",
+      "has_sources": true,
+      "has_live": true,
+      "live": "https://www.reddit.com/r/malaysia/comments/1yr7slg/if_bn_and_pn_had_run_as_one_coalition_in_ge15_28/"
     }
   ]
 }

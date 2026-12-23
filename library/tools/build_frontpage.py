@@ -132,6 +132,12 @@ def build():
     ov = fp.get("stories", {})
     items = [i for i in db["items"] if i.get("status") == "published" and i.get("visibility") == "public"]
     items.sort(key=sort_key, reverse=True)
+    wip_items = [
+        i for i in db["items"]
+        if i.get("status") == "unpublished"
+        and any("WIP" in str(n) or "in progress" in str(n).lower() for n in (i.get("notes") or []))
+    ]
+    wip_items.sort(key=sort_key, reverse=True)
     byid = {i["id"]: i for i in items}
 
     lead_i = byid.get(fp.get("lead") or "") or next(i for i in items if i["category"] not in NOT_LEAD)
@@ -144,7 +150,7 @@ def build():
     used |= {s["id"] for s in briefs}
 
     now = datetime.now(ZoneInfo("America/New_York"))
-    edition = now.strftime("%A, %-d %B %Y")
+    edition = fp.get("edition_date") or now.strftime("%A, %-d %B %Y")
     counts = {}
     for i in items:
         counts[i["category"]] = counts.get(i["category"], 0) + 1
@@ -161,6 +167,22 @@ def build():
         cards = "".join(card(s, img_on=anchor != "writing", dek=anchor not in ("shorts",)) for s in group[:n])
         more = f'<a class="more" href="{BASE}library/">All {len(group)} in the Library →</a>' if len(group) > n else ""
         sec_html.append(f'<section class="sec" id="{anchor}"><h2><span>{e(label)}</span></h2><div class="{cls}">{cards}</div>{more}</section>')
+
+    if wip_items:
+        wip_cards = []
+        for i in wip_items:
+            s = story(i, ov)
+            s["kicker"] = "WIP · in progress"
+            s["url"] = f"{BASE}classic/"
+            s["ext"] = False
+            s["record"] = f"{BASE}classic/"
+            html = card(s, img_on=True, dek=True).replace(">Library record<", ">Portfolio<")
+            wip_cards.append(html)
+        sec_html.append(
+            '<section class="sec" id="wip"><h2><span>Work in progress</span></h2>'
+            f'<div class="strip">{"".join(wip_cards)}</div></section>'
+        )
+        nav.append('<a href="#wip">Work in progress</a>')
 
     lead_fig = figure(lead, "lead")
     second_html = "".join(card(s, img_on=k < 2) for k, s in enumerate(second))
